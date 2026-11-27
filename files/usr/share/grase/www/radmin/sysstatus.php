@@ -1,3 +1,13 @@
+<?php
+/*
+ * Requires an authenticated administrator. This page was previously
+ * reachable without logging in and disclosed service status and the
+ * gateway address.
+ */
+$PAGE = 'sysstatus';
+require_once 'includes/pageaccess.inc.php';
+require_once 'includes/session.inc.php';
+?>
 <HTML>
 <HEAD>
     <TITLE>System Monitor</TITLE>
@@ -41,7 +51,11 @@
     function pid_running_time($pid)
     {
         // Check if proc is running, and get start time
-        $lstart = shell_exec('ps  -o lstart= -p ' . $pid);
+        $pid = (int) trim($pid);
+        if ($pid <= 0) {
+            return false;
+        }
+        $lstart = shell_exec('ps -o lstart= -p ' . escapeshellarg((string) $pid));
         // Work out how long it's been running
         if ($lstart) { // Running, calculate time
             $runningseconds = time() - strtotime($lstart);
@@ -54,7 +68,10 @@
     function proc_running_time($pid)
     {
         // Check if proc is running, and get start time
-        $lstart = shell_exec("ps --sort pid -o lstart= -C $pid | head -n 1");
+        if (!preg_match('/^[A-Za-z0-9_.-]{1,32}$/', $pid)) {
+            return false;
+        }
+        $lstart = shell_exec('ps --sort pid -o lstart= -C ' . escapeshellarg($pid) . ' | head -n 1');
         // Work out how long it's been running
         if ($lstart) { // Running, calculate time
             $runningseconds = time() - strtotime($lstart);
@@ -101,12 +118,16 @@
         "procname" => "openvpn",
         "pid" => "/var/run/openvpn.grase.pid"
     );
-    $gateway_ip = shell_exec('/sbin/route -n |grep -o ^0\.0\.0\.0[[:space:]]*[^[:space:]]*| awk \'{print $2 }\'');
-    $monitored_processes[] = array("label" => "*Network (Gateway:$gateway_ip)", "ping" => $gateway_ip);
-    $monitored_processes[] = array("label" => "Internet (Google US)", "ping" => "google.com");
-    $monitored_processes[] = array("label" => "Internet (Google AU)", "ping" => "google.com.au");
-    $monitored_processes[] = array("label" => "VPN (VPN Endpoint)", "ping" => "10.64.62.1");
-    $monitored_processes[] = array("label" => "Network (VPN Server)", "ping" => "vpn.grasehotspot.net");
+    $gateway_ip = trim((string) shell_exec('/sbin/route -n |grep -o ^0\.0\.0\.0[[:space:]]*[^[:space:]]*| awk \'{print $2 }\''));
+    if (filter_var($gateway_ip, FILTER_VALIDATE_IP)) {
+        $monitored_processes[] = array(
+            "label" => "*Network (Gateway:" . htmlspecialchars($gateway_ip) . ")",
+            "ping" => $gateway_ip
+        );
+    }
+    $monitored_processes[] = array("label" => "Internet (google.com)", "ping" => "google.com");
+    // The original project's VPN endpoints (10.64.62.1, vpn.grasehotspot.net)
+    // were retired upstream and have been removed.
 
 
     foreach ($monitored_processes as $proc) {
@@ -128,8 +149,12 @@
             }
         } elseif (isset($proc['ping'])) {
             unset($output_dummy);
-            exec('ping -c 3 -q ' . $proc['ping'], $output_dummy, $return);
-            $avg_time = shell_exec("echo " . array_pop($output_dummy) . "|tail -n 1|cut -f 2 -d '='|cut -f 2 -d '/'");
+            exec('ping -c 3 -q ' . escapeshellarg($proc['ping']), $output_dummy, $return);
+            // Parse "rtt min/avg/max/mdev = a/b/c/d ms" without a shell
+            $avg_time = '';
+            if (preg_match('#=\s*[\d.]+/([\d.]+)/#', (string) end($output_dummy), $m)) {
+                $avg_time = $m[1];
+            }
             if ($return == 1) {
                 output_status($proc, 0, '');
             } //Host down
@@ -141,8 +166,7 @@
             }// Host up
         } elseif (isset($proc['uptime'])) {
             // read in the uptime (using exec)
-            $uptime = exec("cat /proc/uptime");
-            $uptime = split(" ", $uptime);
+            $uptime = explode(" ", trim((string) @file_get_contents('/proc/uptime')));
             $uptimeSecs = $uptime[0];
 
             // get the static uptime

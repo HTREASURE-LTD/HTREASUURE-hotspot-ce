@@ -154,18 +154,26 @@ function buildPerlCommand($conditions)
 
 /* Start Page Logic */
 
-if (trim($_GET['acctid']) != '') {
+$command = '';
+if (isset($_GET['acctid']) && ctype_digit(trim((string) $_GET['acctid']))) {
     $session = DatabaseFunctions::getInstance()->getRadiusSessionDetails($_GET['acctid']);
 
-    // Build up components for perl matching command
-    $conditions['starttime'] = escapeshellcmd(format_unixtime($session['AcctStartTime']));
-    $finishTime = escapeshellcmd(format_unixtime($session['AcctStopTime']));
+    // Build up components for perl matching command. Every value ends up
+    // inside a shell + perl expression, so only accept strictly validated
+    // values: integer timestamps and a literal IP address.
+    $conditions['starttime'] = (int) format_unixtime($session['AcctStartTime']);
+    $finishTime = (int) format_unixtime($session['AcctStopTime']);
 
-    if ($finishTime != "0.0.0 0:00:00" && $finishTime != '') {
+    if ($finishTime > 0) {
         $conditions['finishtime'] = $finishTime;
     }
 
-    $conditions['ipaddress'] = escapeshellcmd($session['FramedIPAddress']);
+    $framedIP = isset($session['FramedIPAddress']) ? trim($session['FramedIPAddress']) : '';
+    if (!filter_var($framedIP, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+        $framedIP = '';
+    }
+    // Escape regex metacharacters ('.') so the IP is matched literally
+    $conditions['ipaddress'] = $framedIP === '' ? '' : str_replace('.', '\\.', $framedIP);
 
     /* We use a perl command as it's faster and easier to code the
      * matching logic than trying to process the entire log file in PHP */
@@ -173,7 +181,11 @@ if (trim($_GET['acctid']) != '') {
 
     $username = $session['Username'];
 
-    $command = "gunzip -fc /var/log/squid3/access.log*  | $perlCommand ";
+    if ($conditions['starttime'] > 0 && $conditions['ipaddress'] !== '') {
+        $command = "gunzip -fc /var/log/squid3/access.log*  | $perlCommand ";
+    } else {
+        $templateEngine->assign("error", "Session has no valid IP address or start time");
+    }
 } else {
     $error = "Invalid Acctid";
     $templateEngine->assign("error", $error);

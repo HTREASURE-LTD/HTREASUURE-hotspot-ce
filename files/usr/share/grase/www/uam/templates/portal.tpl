@@ -18,7 +18,7 @@
         </div>
     {/if}
 
-    {if $user_url}{if $js}<noscript>{/if}<p id="userurlnojs" style="text-align: center;">{t}If you are already logged in, continue to your site{/t} <br/><a href="{$user_url}" style="font-size: smaller">'{$user_url|truncate:60}'</a></p>{if $js}</noscript>{/if}{/if}
+    {if $user_url}{if $js}<noscript>{/if}<p id="userurlnojs" style="text-align: center;">{t}If you are already logged in, continue to your site{/t} <br/><a href="{$user_url|escape}" style="font-size: smaller">'{$user_url|truncate:60|escape}'</a></p>{if $js}</noscript>{/if}{/if}
 
     {if $error}
     <div class="ui-widget" id="errormessages">

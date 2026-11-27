@@ -87,10 +87,14 @@ if (isset($_POST['addadminusersubmit'])) {
         $errors[] = T_("Need an access level to create admin user");
     }
     if (isset($adminUsers[$_POST['newUsername']])) {
-        $errors[] = sprintf(T_("User %s already exists"), $_POST['newUsername']);
+        $errors[] = sprintf(T_("User %s already exists"), htmlspecialchars((string) $_POST['newUsername'], ENT_QUOTES, 'UTF-8'));
     }
     if (trim($_POST['newPassword']) == "" || trim($_POST['newUsername']) == "") {
         $errors[] = T_("Need both username and password");
+    } elseif (!\Grase\Validate::adminUsername($_POST['newUsername'])) {
+        // Admin usernames are rendered in several admin templates; restrict
+        // them to a safe character set (prevents stored XSS).
+        $errors[] = T_("Username may only contain letters, numbers, dot, underscore, @ and hyphen");
     }
 
     if (sizeof($errors) == 0) {
@@ -107,7 +111,7 @@ if (isset($_POST['addadminusersubmit'])) {
 // Delete admin user
 if (isset($_POST['deleteadminusersubmit'])) {
     if ($_POST['deleteusername']) {
-        $success[] = sprintf(T_("User %s Deleted"), $_POST['deleteusername']);
+        $success[] = sprintf(T_("User %s Deleted"), htmlspecialchars((string) $_POST['deleteusername'], ENT_QUOTES, 'UTF-8'));
         $Auth->removeUser($_POST['deleteusername']) or $error_delete = "Error Deleting User";
         AdminLog::getInstance()->log("Admin User Deleted, ${_POST['deleteusername']}");
     } else {

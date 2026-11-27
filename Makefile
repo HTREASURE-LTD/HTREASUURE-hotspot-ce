@@ -20,3 +20,7 @@ composer:
 
 clean:
 	rm -fr ext-libs
+
+test-security:
+	php tests/security/ValidateTest.php
+	php tests/security/AdminPasswordHashTest.php

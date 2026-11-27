@@ -23,6 +23,42 @@ namespace Grase;
 
 class Validate
 {
+    /**
+     * A JSONP callback name that is safe to reflect into a JS response:
+     * a JavaScript identifier, optionally dotted (max 4 parts).
+     */
+    public static function jsonpCallback($callback)
+    {
+        return is_string($callback)
+            && preg_match('/^[A-Za-z_$][A-Za-z0-9_$]{0,63}(\.[A-Za-z_$][A-Za-z0-9_$]{0,63}){0,3}$/D', $callback) === 1;
+    }
+
+    /**
+     * A plain http(s) URL suitable for a "continue to your site" link.
+     * Rejects javascript:, data: and similar schemes, and HTML-breaking
+     * characters.
+     */
+    public static function continueUrl($url)
+    {
+        return is_string($url) && preg_match('#^https?://[^\s"\'<>]+$#iD', $url) === 1;
+    }
+
+    /**
+     * A CoovaChilli CHAP challenge (hex string, may be empty).
+     */
+    public static function chapChallenge($challenge)
+    {
+        return is_string($challenge) && preg_match('/^[0-9a-fA-F]{0,64}$/D', $challenge) === 1;
+    }
+
+    /**
+     * Admin account username restricted to a template-safe character set.
+     */
+    public static function adminUsername($username)
+    {
+        return is_string($username) && preg_match('/^[A-Za-z0-9._@-]{1,50}$/D', $username) === 1;
+    }
+
 
     public static function numericLimit($limit)
     {

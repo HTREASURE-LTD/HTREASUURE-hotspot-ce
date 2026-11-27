@@ -80,7 +80,7 @@ $DatabaseConnections = new DatabaseConnections();
 
 $options = array(
     'dsn' => $DatabaseConnections->getRadminDSN(),
-    'cryptType' => 'sha1salt',
+    'cryptType' => 'grasehash',
     'sessionName' => 'GRASE Radius Admin For Internet',
     // accesslevel contains the users access levels as a bitmask
     'db_fields' => array('accesslevel')

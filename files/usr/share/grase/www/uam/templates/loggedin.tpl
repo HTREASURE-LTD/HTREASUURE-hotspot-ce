@@ -10,7 +10,7 @@
 {/if}
 
 
-{if $user_url}<span><a href="{$user_url}">{t}Continue to your site{/t} {$user_url|truncate:60}</a></span>{/if}
+{if $user_url}<span><a href="{$user_url|escape}">{t}Continue to your site{/t} {$user_url|truncate:60|escape}</a></span>{/if}
 
 
 <div style="clear: left; clear: right">&nbsp;</div>

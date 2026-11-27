@@ -9,6 +9,7 @@ if (isset($_GET['disablejs'])) {
     setcookie('grasenojs', 'javascriptdisabled', time() + 60 * 60 * 24 * 30);
     // Redirect via header to reload page?
     header("Location: http://$lanIP:3990/prelogin");
+    exit;
 }
 
 if (isset($_GET['enablejs'])) {
@@ -16,17 +17,28 @@ if (isset($_GET['enablejs'])) {
     setcookie('grasenojs', '', time() - 60 * 60 * 24 * 30);
     // Redirect via header to reload page?
     header("Location: http://$lanIP:3990/prelogin");
+    exit;
 }
 
-$res = @$_GET['res'];
-$userurl = @$_GET['userurl'];
-$challenge = @$_GET['challenge'];
+$res = isset($_GET['res']) ? (string) $_GET['res'] : null;
+$userurl = isset($_GET['userurl']) ? (string) $_GET['userurl'] : '';
+$challenge = isset($_GET['challenge']) ? (string) $_GET['challenge'] : '';
 
 if ($userurl == 'http://logout/') {
     $userurl = '';
 }
 if ($userurl == 'http://1.0.0.0/') {
     $userurl = '';
+}
+// Only plain http(s) URLs may be offered as a "continue" link. This blocks
+// javascript:, data: and other scheme-based injection via the userurl
+// parameter (templates additionally HTML-escape the value).
+if ($userurl !== '' && !\Grase\Validate::continueUrl($userurl)) {
+    $userurl = '';
+}
+// The CHAP challenge is a hex string issued by CoovaChilli.
+if (!\Grase\Validate::chapChallenge($challenge)) {
+    $challenge = '';
 }
 
 if ($Settings->getSetting('disablejavascript') == 'TRUE') {
@@ -54,8 +66,17 @@ if ($Settings->getSetting('autocreategroup')) {
 /*
  * We need uamip and uamport to pass to jqchilli.js
  */
-$uamIP = (empty($_GET['uamip'])) ? $lanIP : $_GET['uamip'];
-$uamPort = (empty($_GET['uamport'])) ? 3990 : $_GET['uamport'];
+$uamIP = (empty($_GET['uamip']) || !filter_var($_GET['uamip'], FILTER_VALIDATE_IP))
+    ? $lanIP
+    : $_GET['uamip'];
+$uamPort = filter_var(
+    isset($_GET['uamport']) ? $_GET['uamport'] : null,
+    FILTER_VALIDATE_INT,
+    array('options' => array('min_range' => 1, 'max_range' => 65535))
+);
+if ($uamPort === false) {
+    $uamPort = 3990;
+}
 $smarty->assign(
     'uamquery',
     http_build_query([
@@ -76,6 +97,7 @@ $smarty->assign(
 if (!isset($_GET['res'])) {
     // Redirect to prelogin
     header("Location: http://$lanIP:3990/prelogin");
+    exit;
 }
 
 // Already been through prelogin
@@ -103,8 +125,9 @@ switch ($res) {
     case 'failed':
         // Login failed? Show error and display login again
         $reply = array("Login Failed");
-        if ($_GET['reply'] != '') {
-            $reply = array($_GET['reply']);
+        if (!empty($_GET['reply'])) {
+            // Reply-Message comes via the URL, so treat it as untrusted text.
+            $reply = array(htmlspecialchars((string) $_GET['reply'], ENT_QUOTES, 'UTF-8'));
         }
         $smarty->assign("error", $reply);
         //break; // Fall through?
@@ -120,7 +143,7 @@ switch ($res) {
         // If this is an automac login (check UID vs MAC) then we skip the
         // normal success and go back to portal which should work better as
         // it's not a nojs login
-        if ($_GET['uid'] == mactoautousername($_GET['mac'])) {
+        if (isset($_GET['uid'], $_GET['mac']) && $_GET['uid'] == mactoautousername($_GET['mac'])) {
             break;
         }
 

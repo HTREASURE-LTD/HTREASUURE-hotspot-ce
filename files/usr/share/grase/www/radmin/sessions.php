@@ -40,12 +40,12 @@ if (isset($_GET['username'])) {
         "sessions",
         DatabaseFunctions::getInstance()->getRadiusUserSessionsDetails($_GET['username'])
     );
-    $templateEngine->assign("username", $_GET['username']);
+    $templateEngine->assign("username", htmlspecialchars((string) $_GET['username'], ENT_QUOTES, 'UTF-8'));
 } elseif (isset($_GET['allsessions'])) {
     $sessions = DatabaseFunctions::getInstance()->getRadiusUserSessionsDetails();
     $totalRows = sizeof($sessions);
-    $numPerPage = $_GET['items'] ? abs($_GET['items']) : 25; // TODO check this is safe
-    $page = $_GET['page'] ? abs($_GET['page']) : 0; //TODO check this is safe
+    $numPerPage = !empty($_GET['items']) ? max(1, min(1000, abs((int) $_GET['items']))) : 25;
+    $page = !empty($_GET['page']) ? abs((int) $_GET['page']) : 0;
 
     $pages = floor($totalRows / $numPerPage);
     if ($page > $pages) {
