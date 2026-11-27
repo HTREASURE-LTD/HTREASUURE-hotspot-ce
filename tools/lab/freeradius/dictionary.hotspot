@@ -1,0 +1,14 @@
+# HT Hotspot CE / GRASE check attributes (internal, never sent in RADIUS packets).
+# From GRASE Hotspot grase-conf-freeradius (GPL-3.0-or-later, (C) Timothy White).
+# The ChilliSpot vendor dictionary already ships with FreeRADIUS 3.2.
+ATTRIBUTE	Max-Octets		3050	string
+ATTRIBUTE	Max-Hourly-Octets	3051	string
+ATTRIBUTE	Max-Daily-Octets	3052	string
+ATTRIBUTE	Max-Weekly-Octets	3053	string
+ATTRIBUTE	Max-Monthly-Octets	3054	string
+ATTRIBUTE	Max-All-Session		3060	string
+ATTRIBUTE	Max-Hourly-Session	3061	string
+ATTRIBUTE	Max-Daily-Session	3062	string
+ATTRIBUTE	Max-Weekly-Session	3063	string
+ATTRIBUTE	Max-Monthly-Session	3064	string
+ATTRIBUTE	GRASE-ExpireAfter	3065	string

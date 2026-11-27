@@ -1,0 +1,15 @@
+[Unit]
+Description=HT Hotspot CE captive portal gateway (CoovaChilli)
+After=network-online.target freeradius.service ht-hotspot-nat.service
+Wants=network-online.target
+Requires=freeradius.service
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/modprobe tun
+ExecStart=/usr/sbin/chilli --fg -c /etc/chilli.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

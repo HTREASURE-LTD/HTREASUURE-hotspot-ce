@@ -1,0 +1,8 @@
+# HT Hotspot CE: GRASE quota/expiry engine (rlm_perl).
+# Converts radcheck limits (Max-Octets, Max-All-Session, GRASE-ExpireAfter, ...)
+# into ChilliSpot-Max-Total-Octets / Session-Timeout replies.
+perl {
+	filename = ${confdir}/perl_modules/sql_counters.pl
+	func_authenticate = authenticate
+	func_authorize = authorize
+}

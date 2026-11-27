@@ -1,0 +1,48 @@
+# HT Hotspot CE: SQL module (installed by tools/lab/setup-lab.sh).
+# @DB_*@ placeholders are filled in by the setup script; file mode 0640 root:freerad.
+sql {
+	dialect = "mysql"
+	driver = "rlm_sql_${dialect}"
+
+	mysql {
+		warnings = auto
+	}
+
+	server = "@DB_HOST@"
+	port = 3306
+	login = "@DB_USER@"
+	password = "@DB_PASS@"
+	radius_db = "@DB_NAME@"
+
+	acct_table1 = "radacct"
+	acct_table2 = "radacct"
+	postauth_table = "radpostauth"
+	authcheck_table = "radcheck"
+	groupcheck_table = "radgroupcheck"
+	authreply_table = "radreply"
+	groupreply_table = "radgroupreply"
+	usergroup_table = "radusergroup"
+
+	delete_stale_sessions = yes
+
+	pool {
+		start = 2
+		min = 2
+		max = 16
+		spare = 4
+		uses = 0
+		retry_delay = 30
+		lifetime = 0
+		idle_timeout = 60
+	}
+
+	# NAS clients come from clients.conf (Chilli on localhost), not the nas table
+	read_clients = no
+	client_table = "nas"
+
+	group_attribute = "SQL-Group"
+
+	# Stock FreeRADIUS 3.2 queries, with the password column of
+	# radpostauth redacted (stock config logs attempted passwords).
+	$INCLUDE ${modconfdir}/${.:name}/main/${dialect}/queries-hotspot.conf
+}

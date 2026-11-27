@@ -1,0 +1,74 @@
+# HT Hotspot CE: FreeRADIUS virtual server for a CoovaChilli gateway on the
+# same machine. Listens on localhost only.
+server hotspot {
+	listen {
+		type = auth
+		ipaddr = 127.0.0.1
+		port = 1812
+	}
+	listen {
+		type = acct
+		ipaddr = 127.0.0.1
+		port = 1813
+	}
+
+	authorize {
+		filter_username
+		preprocess
+		chap
+		sql
+		expiration {
+			userlock = 1
+		}
+		if (userlock) {
+			update reply {
+				Reply-Message := "Your account has expired"
+			}
+			reject
+		}
+		logintime {
+			userlock = 1
+		}
+		if (userlock) {
+			update reply {
+				Reply-Message := "You are not allowed to log in at this time"
+			}
+			reject
+		}
+		# GRASE quota engine: remaining time / data -> Session-Timeout / ChilliSpot-Max-Total-Octets
+		perl
+		pap
+	}
+
+	authenticate {
+		Auth-Type PAP {
+			pap
+		}
+		Auth-Type CHAP {
+			chap
+		}
+	}
+
+	preacct {
+		preprocess
+		acct_unique
+		suffix
+	}
+
+	accounting {
+		sql
+		attr_filter.accounting_response
+	}
+
+	session {
+		sql
+	}
+
+	post-auth {
+		sql
+		Post-Auth-Type REJECT {
+			sql
+			attr_filter.access_reject
+		}
+	}
+}
