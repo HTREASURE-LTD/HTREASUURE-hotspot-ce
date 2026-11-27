@@ -1,0 +1,52 @@
+name: v4 tests
+
+on:
+  push:
+    paths: ['files/usr/share/grase/symfony4/**', '.github/workflows/v4-tests.yml']
+  pull_request:
+    paths: ['files/usr/share/grase/symfony4/**', '.github/workflows/v4-tests.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: files/usr/share/grase/symfony4
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: grase_test
+          MARIADB_USER: grase
+          MARIADB_PASSWORD: grasetest
+          MARIADB_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      APP_ENV: test
+      DATABASE_URL: mysql://grase:grasetest@127.0.0.1:3306/grase_test?serverVersion=10.11.0-MariaDB&charset=utf8mb4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, pdo_mysql, mbstring, xml
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: composer install --no-interaction --no-progress
+      - run: composer audit
+      - run: npm ci --ignore-scripts && npx encore production
+      - name: Load install schema and migrate
+        run: |
+          mysql -h127.0.0.1 -ugrase -pgrasetest grase_test < ../../../../files/usr/share/dbconfig-common/data/grase-db/install/mysql
+          php bin/console grase:db:upgrade-migration-metadata
+          php bin/console doctrine:migrations:migrate -n
+      - run: php bin/console lint:container && php bin/console lint:twig templates && php bin/console lint:yaml config
+      - run: vendor/bin/phpunit

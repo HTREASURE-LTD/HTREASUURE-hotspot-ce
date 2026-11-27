@@ -1,0 +1,61 @@
+security:
+    password_hashers:
+        # Legacy GRASE salted SHA-1 hashes: only used to verify old passwords,
+        # which are then transparently re-hashed with the "auto" algorithm.
+        sha1salted:
+            id: App\Service\Sha1Salted
+
+        App\Entity\Radmin\User:
+            algorithm: auto
+            migrate_from:
+                - sha1salted
+
+    providers:
+        radmin_db:
+            entity:
+                class: App\Entity\Radmin\User
+                property: username
+
+    role_hierarchy:
+        ROLE_USER: [ROLE_CREATE, ROLE_REPORTS]
+        ROLE_ADMIN: ROLE_USER
+        ROLE_SUPERADMIN: [ROLE_USER, ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            provider: radmin_db
+            form_login:
+                login_path: _grase_login
+                check_path: _grase_security_check
+                enable_csrf: true
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            logout:
+                path: _grase_logout
+                target: grase_radmin_homepage
+
+    # Only the *first* access control that matches is used
+    access_control:
+        - { path: ^/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/uam$, roles: PUBLIC_ACCESS }
+        - { path: ^/uam/toslogin$, roles: PUBLIC_ACCESS }
+        - { path: ^/groups, roles: ROLE_ADMIN }
+        - { path: ^/$, roles: ROLE_USER }
+        - { path: ^/, roles: ROLE_SUPERADMIN }
+
+when@test:
+    security:
+        password_hashers:
+            App\Entity\Radmin\User:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10
+                migrate_from:
+                    - sha1salted

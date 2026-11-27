@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Validator\Constraints;
+
+use Symfony\Component\Validator\Constraint;
+use Symfony\Component\Validator\ConstraintValidator;
+
+/**
+ * This class is used to Validate the Group Expiry time strings
+ */
+class StrToTimeValidator extends ConstraintValidator
+{
+    /**
+     * @param mixed      $value
+     * @param Constraint $constraint
+     *
+     * @return bool
+     */
+    public function validate(mixed $value, Constraint $constraint): void
+    {
+        if (null === $value) {
+            return;
+        }
+        if (strtotime($value) === false) {
+            $this->context->buildViolation('grase.constraint.strtotime.invalid.%string%')
+                ->setParameter('%string%', $value)
+                ->addViolation();
+        } elseif (strtotime($value) < time()) {
+            $this->context->buildViolation('grase.constraint.strtotime.expiryInPast')
+                ->addViolation();
+        }
+    }
+}

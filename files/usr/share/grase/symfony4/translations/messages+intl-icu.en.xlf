@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="en">
+  <file id="messages.en">
+    <unit id="oUeBhnx" name="grase.migrate.db.adminlogs">
+      <segment>
+        <source>grase.migrate.db.adminlogs</source>
+        <target>Starting to migrate {number} admin log entries to the Audit Log</target>
+      </segment>
+    </unit>
+    <unit id="7rmXkz0" name="grase.menu.settings.header">
+      <segment>
+        <source>grase.menu.settings.header</source>
+        <target>SETTINGS</target>
+      </segment>
+    </unit>
+    <unit id="tGabzac" name="grase.menu.settings.network">
+      <segment>
+        <source>grase.menu.settings.network</source>
+        <target>Network</target>
+      </segment>
+    </unit>
+    <unit id="_bNB9Pe" name="grase.menu.settings.advanced">
+      <segment>
+        <source>grase.menu.settings.advanced</source>
+        <target>Advanced</target>
+      </segment>
+    </unit>
+    <unit id="42CzBpW" name="grase.menu.groups">
+      <segment>
+        <source>grase.menu.groups</source>
+        <target>Groups</target>
+      </segment>
+    </unit>
+    <unit id="iELNm3M" name="grase.menu.users">
+      <segment>
+        <source>grase.menu.users</source>
+        <target>Users</target>
+      </segment>
+    </unit>
+    <unit id="R27FyiT" name="grase.menu.users.new">
+      <segment>
+        <source>grase.menu.users.new</source>
+        <target>New User</target>
+      </segment>
+    </unit>
+    <unit id="2bvhWq7" name="grase.menu.users.allusers">
+      <segment>
+        <source>grase.menu.users.allusers</source>
+        <target>All Users</target>
+      </segment>
+    </unit>
+    <unit id="HYsb.o_" name="grase.menu.dhcp_leases">
+      <segment>
+        <source>grase.menu.dhcp_leases</source>
+        <target>DHCP Leases</target>
+      </segment>
+    </unit>
+    <unit id="svwZ3O_" name="page.auditlog.information">
+      <segment>
+        <source>page.auditlog.information</source>
+        <target>Displaying of audit logs is limited to the last 500 entries. Audit logs include all actions performed by users on the administration side of the GRASE Hotspot.</target>
+      </segment>
+    </unit>
+    <unit id="ghHDN4d" name="page.auditlog.header">
+      <segment>
+        <source>page.auditlog.header</source>
+        <target>Audit Log</target>
+      </segment>
+    </unit>
+    <unit id="FRpJ6.y" name="audit.login.interactive">
+      <segment>
+        <source>audit.login.interactive</source>
+        <target>Interactive Login</target>
+      </segment>
+    </unit>
+    <unit id="PmeB152" name="grase.menu.admin.auditlog">
+      <segment>
+        <source>grase.menu.admin.auditlog</source>
+        <target>Audit Log</target>
+      </segment>
+    </unit>
+    <unit id="UPCAiq0" name="grase.menu.admin.header">
+      <segment>
+        <source>grase.menu.admin.header</source>
+        <target>ADMIN</target>
+      </segment>
+    </unit>
+    <unit id="KzCqs5Q" name="grase.menu.accounts.header">
+      <segment>
+        <source>grase.menu.accounts.header</source>
+        <target>ACCOUNTS</target>
+      </segment>
+    </unit>
+    <unit id="RTdpdaL" name="grase.menu.dashboard">
+      <segment>
+        <source>grase.menu.dashboard</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="I._YGGC" name="grase.menu.logout">
+      <segment>
+        <source>grase.menu.logout</source>
+        <target>Logout</target>
+      </segment>
+    </unit>
+    <unit id="g3No7rv" name="grase.timestamp">
+      <segment>
+        <source>grase.timestamp</source>
+        <target>Timestamp</target>
+      </segment>
+    </unit>
+    <unit id="0pBNokB" name="grase.user">
+      <segment>
+        <source>grase.user</source>
+        <target>User</target>
+      </segment>
+    </unit>
+    <unit id="0GFULzr" name="grase.ip">
+      <segment>
+        <source>grase.ip</source>
+        <target>IP</target>
+      </segment>
+    </unit>
+    <unit id="jiip63n" name="grase.audit.action">
+      <segment>
+        <source>grase.audit.action</source>
+        <target>Action</target>
+      </segment>
+    </unit>
+    <unit id="rzgv1MY" name="grase.audit.context">
+      <segment>
+        <source>grase.audit.context</source>
+        <target>Context</target>
+      </segment>
+    </unit>
+    <unit id="PlgPBjD" name="grase.audit.level">
+      <segment>
+        <source>grase.audit.level</source>
+        <target>Level</target>
+      </segment>
+    </unit>
+    <unit id="I_xUoqe" name="grase.form.user.password_placeholder">
+      <segment>
+        <source>grase.form.user.password_placeholder</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="zlWLWYV" name="grase.form.user.change_password_placeholder">
+      <segment>
+        <source>grase.form.user.change_password_placeholder</source>
+        <target>Change Password</target>
+      </segment>
+    </unit>
+    <unit id="65cFLWo" name="grase.form.user.group.label">
+      <segment>
+        <source>grase.form.user.group.label</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="B.W.B2V" name="grase.form.user.group.help">
+      <segment>
+        <source>grase.form.user.group.help</source>
+        <target>Choose the user group (Expiry is based on the user group)</target>
+      </segment>
+    </unit>
+    <unit id=".aoahL4" name="grase.form.user.lockReason.label">
+      <segment>
+        <source>grase.form.user.lockReason.label</source>
+        <target>Account Lock Message</target>
+      </segment>
+    </unit>
+    <unit id="4ISwcBb" name="grase.form.user.lockReason.help">
+      <segment>
+        <source>grase.form.user.lockReason.help</source>
+        <target>Enter a reason here to lock the account. Clear the reason to unlock the account</target>
+      </segment>
+    </unit>
+    <unit id="J6M5R_n" name="grase.form.user.submit.update">
+      <segment>
+        <source>grase.form.user.submit.update</source>
+        <target>Update User</target>
+      </segment>
+    </unit>
+    <unit id="xzse_DF" name="grase.form.user.submit.create">
+      <segment>
+        <source>grase.form.user.submit.create</source>
+        <target>Create User</target>
+      </segment>
+    </unit>
+    <unit id="jEacwad" name="grase.command.settingsSanity.updatedSettings">
+      <segment>
+        <source>grase.command.settingsSanity.updatedSettings</source>
+        <target>Updated {updatedSettings} settings. Removed {removedSettings} settings.</target>
+      </segment>
+    </unit>
+    <unit id="VVbH1mL" name="settings.sanity.removed_setting">
+      <segment>
+        <source>settings.sanity.removed_setting</source>
+        <target>Removed old setting</target>
+      </segment>
+    </unit>
+    <unit id="7P2xMh6" name="settings.sanity.created_missing_setting">
+      <segment>
+        <source>settings.sanity.created_missing_setting</source>
+        <target>Created missing setting during Sanity Check</target>
+      </segment>
+    </unit>
+    <unit id="LHKhbOB" name="settings.sanity.updated_setting">
+      <segment>
+        <source>settings.sanity.updated_setting</source>
+        <target>Updated Setting during Sanity Check</target>
+      </segment>
+    </unit>
+    <unit id="yb.Gs7N" name="grase.form.user.datalimit.both_selected_error">
+      <segment>
+        <source>grase.form.user.datalimit.both_selected_error</source>
+        <target>You can't select both a data limit and write your own custom limit</target>
+      </segment>
+    </unit>
+    <unit id="DIbGzgG" name="time.hours">
+      <segment>
+        <source>time.hours</source>
+        <target>{hours, plural, one {# hour} other {# hours}}</target>
+      </segment>
+    </unit>
+    <unit id="PNJ2NL." name="time.minutes">
+      <segment>
+        <source>time.minutes</source>
+        <target>{minutes, plural, one {# min} other {# mins}}</target>
+      </segment>
+    </unit>
+    <unit id="3GXQzwu" name="grase.error.invalid-csrf">
+      <segment>
+        <source>grase.error.invalid-csrf</source>
+        <target>Form submitted without correct security token. Please try again</target>
+      </segment>
+    </unit>
+    <unit id="Nzpm1Q." name="grase.session.logout.mac.success">
+      <segment>
+        <source>grase.session.logout.mac.success</source>
+        <target>Logged out device {mac}</target>
+      </segment>
+    </unit>
+    <unit id="qvoUOCm" name="grase.session.logout.mac.failed">
+      <segment>
+        <source>grase.session.logout.mac.failed</source>
+        <target>failed to logout device {mac}</target>
+      </segment>
+    </unit>
+    <unit id="gLyDqnM" name="grase.session.tooltip.terminatecause">
+      <segment>
+        <source>grase.session.tooltip.terminatecause</source>
+        <target>Stop Reason: {terminatecause}</target>
+      </segment>
+    </unit>
+    <unit id="IBPta6Z" name="grase.menu.sessions.header">
+      <segment>
+        <source>grase.menu.sessions.header</source>
+        <target>SESSIONS</target>
+      </segment>
+    </unit>
+    <unit id="6JD_HmT" name="grase.menu.sessions.active">
+      <segment>
+        <source>grase.menu.sessions.active</source>
+        <target>Active Sessions</target>
+      </segment>
+    </unit>
+    <unit id="ms897CI" name="grase.session.tooltip.captive.portal.config.login">
+      <segment>
+        <source>grase.session.tooltip.captive.portal.config.login</source>
+        <target>Captive Portal Config Login</target>
+      </segment>
+    </unit>
+    <unit id="3zQMQti" name="grase.cron.audit.activate.expireAfterLogin">
+      <segment>
+        <source>grase.cron.audit.activate.expireAfterLogin</source>
+        <target>Activating user expiry after first login</target>
+      </segment>
+    </unit>
+    <unit id="dpWxw_F" name="grase.cron.output.activate.expireAfterLogin">
+      <segment>
+        <source>grase.cron.output.activate.expireAfterLogin</source>
+        <target><![CDATA[Activating user expiry after first login: {user} -> {expiry}]]></target>
+      </segment>
+    </unit>
+    <unit id="Uc9ixdH" name="grase.cron.runner.error.job">
+      <segment>
+        <source>grase.cron.runner.error.job</source>
+        <target>Cron runner job {name} failed</target>
+      </segment>
+    </unit>
+    <unit id="sgrn5tF" name="grase.cron.runner.starting.job">
+      <segment>
+        <source>grase.cron.runner.starting.job</source>
+        <target>Starting Cron Job</target>
+      </segment>
+    </unit>
+    <unit id="QGsypVw" name="grase.cron.audit.clearStaleSessions">
+      <segment>
+        <source>grase.cron.audit.clearStaleSessions</source>
+        <target>Clearing Stale Radius Accounting Sessions</target>
+      </segment>
+    </unit>
+    <unit id="lh30NKb" name="grase.cron.output.clearStaleSessions">
+      <segment>
+        <source>grase.cron.output.clearStaleSessions</source>
+        <target>Cleared {updatedSessions} stale radius accounting sessions</target>
+      </segment>
+    </unit>
+    <unit id="x9agY7f" name="grase.cron.audit.deleteExpiredUser">
+      <segment>
+        <source>grase.cron.audit.deleteExpiredUser</source>
+        <target>Deleting expired user</target>
+      </segment>
+    </unit>
+    <unit id="4kXqH6j" name="grase.cron.output.deleteExpiredUser">
+      <segment>
+        <source>grase.cron.output.deleteExpiredUser</source>
+        <target>Deleting expired user {user} who expired on {expiry}</target>
+      </segment>
+    </unit>
+    <unit id="gji5dgN" name="grase.cron.audit.clearOldPostAuth">
+      <segment>
+        <source>grase.cron.audit.clearOldPostAuth</source>
+        <target>Clearing old PostAuth table entries</target>
+      </segment>
+    </unit>
+    <unit id="uObSii4" name="grase.cron.output.clearOldPostAuth">
+      <segment>
+        <source>grase.cron.output.clearOldPostAuth</source>
+        <target>Cleared {oldPostAuthSessions} old rows from the postAuth table</target>
+      </segment>
+    </unit>
+    <unit id="LIFNtXS" name="grase.cron.output.clearOldPostAuth.error">
+      <segment>
+        <source>grase.cron.output.clearOldPostAuth.error</source>
+        <target>Something went wrong trying to clear old PostAuth rows. Please check the logs for details</target>
+      </segment>
+    </unit>
+    <unit id="2jKPIE." name="grase.cron.log.clearOldPostAuth.error">
+      <segment>
+        <source>grase.cron.log.clearOldPostAuth.error</source>
+        <target>Cron task clearOldPostAuth DELETE query failed with an error</target>
+      </segment>
+    </unit>
+    <unit id="pkZ471D" name="grase.cron.audit.condensePreviousMonths">
+      <segment>
+        <source>grase.cron.audit.condensePreviousMonths</source>
+        <target>Condensed old radius accounting data</target>
+      </segment>
+    </unit>
+    <unit id="lriSRwn" name="grase.cron.output.condensePreviousMonths">
+      <segment>
+        <source>grase.cron.output.condensePreviousMonths</source>
+        <target>Condensed old radius accounting data for {condensedUsers} in {month}</target>
+      </segment>
+    </unit>
+    <unit id="dzSjDL5" name="grase.cron.audit.condensePreviousMonths.cleanup">
+      <segment>
+        <source>grase.cron.audit.condensePreviousMonths.cleanup</source>
+        <target>Deleted old accounting data rows that have been condensed into monthly table</target>
+      </segment>
+    </unit>
+    <unit id="OKjz4Va" name="grase.cron.output.condensePreviousMonths.cleanup">
+      <segment>
+        <source>grase.cron.output.condensePreviousMonths.cleanup</source>
+        <target>Deleted {deletedRows} old sessions from {month} that have been condensed</target>
+      </segment>
+    </unit>
+    <unit id="3b5VHQF" name="grase.command.migrate-v3.error.radiusFileMissing">
+      <segment>
+        <source>grase.command.migrate-v3.error.radiusFileMissing</source>
+        <target>Can't find radius backup file at {filename}. Please check the file exists.</target>
+      </segment>
+    </unit>
+    <unit id="PI8Xxkt" name="grase.command.migrate-v3.error.radminFileMissing">
+      <segment>
+        <source>grase.command.migrate-v3.error.radminFileMissing</source>
+        <target>Can't find radmin backup file at {filename}. Please check the file exists.</target>
+      </segment>
+    </unit>
+    <unit id="cVqW_Rp" name="grase.command.migrate-v3.warning-override-database">
+      <segment>
+        <source>grase.command.migrate-v3.warning-override-database</source>
+        <target>This command will overwrite the database. All data will be replaced with the data in the provided backup files. All tables will be removed, even extra tables not part of the Grase Hotspot if they have been installed in this database. This is not reversible. DATA LOSS WILL OCCUR</target>
+      </segment>
+    </unit>
+    <unit id="qTBFzCR" name="grase.command.migrate-v3.confirm-import">
+      <segment>
+        <source>grase.command.migrate-v3.confirm-import</source>
+        <target>Are you sure you want to import the radius/radmin V3 backups and overwrite the current database?</target>
+      </segment>
+    </unit>
+    <unit id="GJNDPAG" name="grase.command.migrate-v3.error.backupFileInvalid">
+      <segment>
+        <source>grase.command.migrate-v3.error.backupFileInvalid</source>
+        <target>Backup file {filename} appears invalid. Only backup files generated from V3 backups can be loaded with this tool</target>
+      </segment>
+    </unit>
+    <unit id="ySChq83" name="grase.command.migrate-v3.noChangesMade">
+      <segment>
+        <source>grase.command.migrate-v3.noChangesMade</source>
+        <target>No changes have been made to your database</target>
+      </segment>
+    </unit>
+    <unit id="zBXtaCC" name="grase.command.migrate-v3.startImportBackupFile">
+      <segment>
+        <source>grase.command.migrate-v3.startImportBackupFile</source>
+        <target>Importing backup file {filename}</target>
+      </segment>
+    </unit>
+    <unit id="IcksrdZ" name="grase.command.migrate-v3.startClearDatabase">
+      <segment>
+        <source>grase.command.migrate-v3.startClearDatabase</source>
+        <target>Clearing all data in database in preparation for import</target>
+      </segment>
+    </unit>
+    <unit id="oOe.HfA" name="grase.command.migrate-v3.error.importFailed">
+      <segment>
+        <source>grase.command.migrate-v3.error.importFailed</source>
+        <target>The database import failed. Please check the logs for the error. Your database has been modified</target>
+      </segment>
+    </unit>
+    <unit id="yyK8.pQ" name="grase.command.migrate-v3.success.completed">
+      <segment>
+        <source>grase.command.migrate-v3.success.completed</source>
+        <target>Database import from V3 files has completed successfully</target>
+      </segment>
+    </unit>
+    <unit id="7h5gttc" name="grase.command.migrate-v3.startMigrations">
+      <segment>
+        <source>grase.command.migrate-v3.startMigrations</source>
+        <target>Starting Database migrations to upgrade V3 database to latest schema</target>
+      </segment>
+    </unit>
+    <unit id="GqJCsI5" name="grase.command.migrate-v3.error.doctrineMigrations">
+      <segment>
+        <source>grase.command.migrate-v3.error.doctrineMigrations</source>
+        <target>Database migrations have failed. Perhaps this wasn't a backup from the latest V3 Grase? Please check the migrations errors and manually run 'doctrine:migrations:migrate' again.</target>
+      </segment>
+    </unit>
+    <unit id="mbUSyvJ" name="grase.command.migrate-v3.startSettingsValidate">
+      <segment>
+        <source>grase.command.migrate-v3.startSettingsValidate</source>
+        <target>Checking settings are valid after upgrade</target>
+      </segment>
+    </unit>
+    <unit id=".eNBk8X" name="grase.command.migrate-v3.error.settingsValidation">
+      <segment>
+        <source>grase.command.migrate-v3.error.settingsValidation</source>
+        <target>Validation of settings has failed. Please check errors and manually run 'grase:settings-validate' again.</target>
+      </segment>
+    </unit>
+    <unit id="i2xqEpM" name="grase.form.user.reset_expiry">
+      <segment>
+        <source>grase.form.user.reset_expiry</source>
+        <target>Expiry (based on Group)</target>
+      </segment>
+    </unit>
+    <unit id="3ojhD5I" name="grase.form.user.submit.reset_expiry">
+      <segment>
+        <source>grase.form.user.submit.reset_expiry</source>
+        <target>Reset Expiry</target>
+      </segment>
+    </unit>
+    <unit id="0p06T.J" name="grase.user.save_success.%username%">
+      <segment>
+        <source>grase.user.save_success.%username%</source>
+        <target>User {username} has been updated</target>
+      </segment>
+    </unit>
+    <unit id="CQI_zHk" name="grase.form.user.expireAfter.label">
+      <segment>
+        <source>grase.form.user.expireAfter.label</source>
+        <target>Expire After First Login</target>
+      </segment>
+    </unit>
+    <unit id="bE5w.cu" name="grase.form.user.expireAfter.none">
+      <segment>
+        <source>grase.form.user.expireAfter.none</source>
+        <target>No 'Expire After First Login' is set</target>
+      </segment>
+    </unit>
+    <unit id="ppQjWNn" name="grase.form.user.submit.delete">
+      <segment>
+        <source>grase.form.user.submit.delete</source>
+        <target>Delete User</target>
+      </segment>
+    </unit>
+    <unit id="Dtsu3Sj" name="grase.form.user.delete.label">
+      <segment>
+        <source>grase.form.user.delete.label</source>
+        <target>Delete User</target>
+      </segment>
+    </unit>
+    <unit id="aDfYYxr" name="grase.form.user.submit.delete.confirm.%username%">
+      <segment>
+        <source>grase.form.user.submit.delete.confirm.%username%</source>
+        <target>Do you really want to delete {username}?</target>
+      </segment>
+    </unit>
+    <unit id="Vt4RLtg" name="grase.form.user.delete.success.%username%">
+      <segment>
+        <source>grase.form.user.delete.success.%username%</source>
+        <target>User {username} has been deleted</target>
+      </segment>
+    </unit>
+    <unit id="5ebc6gA" name="grase.form.user.delete.fail.%username%">
+      <segment>
+        <source>grase.form.user.delete.fail.%username%</source>
+        <target>Deleting user {username} failed</target>
+      </segment>
+    </unit>
+    <unit id="0_1mi.1" name="grase.form.user.delete.warning">
+      <segment>
+        <source>grase.form.user.delete.warning</source>
+        <target>User accounts are automatically deleted 2 months after expiry. Only accounts with zero usage should be manually deleted to prevent errors in the reports or statistics.</target>
+      </segment>
+    </unit>
+    <unit id="UUJttpK" name="grase.advancedSettings.warning">
+      <segment>
+        <source>grase.advancedSettings.warning</source>
+        <target>Modifying settings here isn't recommended as no validation is done (the result must be able to be json_encoded safely)</target>
+      </segment>
+    </unit>
+    <unit id="9Wx_hhi" name="grase.advancedSettings.warning.long">
+      <segment>
+        <source>grase.advancedSettings.warning.long</source>
+        <target>All settings in the Radmin Settings table are shown here. Modifying settings here isn't recommended as no validation is done (the result must be able to be json_encoded safely). This page allows you to see and modify hidden settings. Some settings may reset back to defaults if you try to set them to an incorrect value, others will just break.</target>
+      </segment>
+    </unit>
+    <unit id="VOA57dz" name="grase.advancedSettings.warning.caution">
+      <segment>
+        <source>grase.advancedSettings.warning.caution</source>
+        <target>CAUTION: Some settings here are internal and modifying them will break things</target>
+      </segment>
+    </unit>
+    <unit id="H00SOGx" name="grase.advancedSettings.edit.save_success.%setting%">
+      <segment>
+        <source>grase.advancedSettings.edit.save_success.%setting%</source>
+        <target>Updated setting: {setting}</target>
+      </segment>
+    </unit>
+    <unit id="dXhuk7T" name="grase.advancedSettings.edit.title">
+      <segment>
+        <source>grase.advancedSettings.edit.title</source>
+        <target>Edit Advanced Settings</target>
+      </segment>
+    </unit>
+    <unit id="50vuuD8" name="grase.status.title">
+      <segment>
+        <source>grase.status.title</source>
+        <target>Status Dashboard</target>
+      </segment>
+    </unit>
+    <unit id="IDG7X2A" name="grase.status.card.header.device_information">
+      <segment>
+        <source>grase.status.card.header.device_information</source>
+        <target>Device Information</target>
+      </segment>
+    </unit>
+    <unit id="pGeqmGL" name="grase.status.card.model_name">
+      <segment>
+        <source>grase.status.card.model_name</source>
+        <target>Model</target>
+      </segment>
+    </unit>
+    <unit id="BX6lYmy" name="grase.status.card.hostname">
+      <segment>
+        <source>grase.status.card.hostname</source>
+        <target>Hostname</target>
+      </segment>
+    </unit>
+    <unit id="QDp4SAt" name="grase.status.card.httpserver">
+      <segment>
+        <source>grase.status.card.httpserver</source>
+        <target>HTTP Server</target>
+      </segment>
+    </unit>
+    <unit id="elhAUST" name="grase.status.card.uptime">
+      <segment>
+        <source>grase.status.card.uptime</source>
+        <target>System Uptime</target>
+      </segment>
+    </unit>
+    <unit id="VmhalLo" name="grase.status.card.current_time">
+      <segment>
+        <source>grase.status.card.current_time</source>
+        <target>Current Server Time</target>
+      </segment>
+    </unit>
+    <unit id="3FIN47v" name="grase.status.card.hardware_version">
+      <segment>
+        <source>grase.status.card.hardware_version</source>
+        <target>Hardware Version</target>
+      </segment>
+    </unit>
+    <unit id="_XS6AB9" name="grase.status.card.app_version">
+      <segment>
+        <source>grase.status.card.app_version</source>
+        <target>Software Version</target>
+      </segment>
+    </unit>
+    <unit id="WRT1BNT" name="grase.status.card.app_url">
+      <segment>
+        <source>grase.status.card.app_url</source>
+        <target>Software URL</target>
+      </segment>
+    </unit>
+    <unit id="Uiw41GZ" name="grase.status.card.header.lan">
+      <segment>
+        <source>grase.status.card.header.lan</source>
+        <target>LAN Interface</target>
+      </segment>
+    </unit>
+    <unit id="J1gEE0D" name="grase.status.card.ipaddress">
+      <segment>
+        <source>grase.status.card.ipaddress</source>
+        <target>IP Address</target>
+      </segment>
+    </unit>
+    <unit id="vFLg1no" name="grase.status.card.netmask">
+      <segment>
+        <source>grase.status.card.netmask</source>
+        <target>Netmask</target>
+      </segment>
+    </unit>
+    <unit id="Io2qpiH" name="grase.status.card.mac">
+      <segment>
+        <source>grase.status.card.mac</source>
+        <target>MAC Address</target>
+      </segment>
+    </unit>
+    <unit id="oyXv5tA" name="grase.status.card.net_interface">
+      <segment>
+        <source>grase.status.card.net_interface</source>
+        <target>Network Interface</target>
+      </segment>
+    </unit>
+    <unit id="boFvcSb" name="grase.status.card.header.wan">
+      <segment>
+        <source>grase.status.card.header.wan</source>
+        <target>WAN Interface</target>
+      </segment>
+    </unit>
+    <unit id="Tox5SjQ" name="grase.status.card.gateway">
+      <segment>
+        <source>grase.status.card.gateway</source>
+        <target>Gateway</target>
+      </segment>
+    </unit>
+    <unit id="HFyyQgQ" name="grase.status.card.dns_primary">
+      <segment>
+        <source>grase.status.card.dns_primary</source>
+        <target>DNS 1</target>
+      </segment>
+    </unit>
+    <unit id=".207r31" name="grase.status.card.dns_secondary">
+      <segment>
+        <source>grase.status.card.dns_secondary</source>
+        <target>DNS 2</target>
+      </segment>
+    </unit>
+    <unit id="Irj_.ez" name="grase.status.card.systeminfo.title">
+      <segment>
+        <source>grase.status.card.systeminfo.title</source>
+        <target>System Information</target>
+      </segment>
+    </unit>
+    <unit id="oBI4kxy" name="grase.command.finished_users.no_option">
+      <segment>
+        <source>grase.command.finished_users.no_option</source>
+        <target>At least 1 of --delete-out-of-data-users or --delete-out-of-time-users must be specified</target>
+      </segment>
+    </unit>
+    <unit id="YGN6WpF" name="grase.command.output.deleteOutOfTimeUser">
+      <segment>
+        <source>grase.command.output.deleteOutOfTimeUser</source>
+        <target>Deleting out-of-time user {user}</target>
+      </segment>
+    </unit>
+    <unit id="MH4S_pJ" name="grase.command.output.deleteOutOfDataUser">
+      <segment>
+        <source>grase.command.output.deleteOutOfDataUser</source>
+        <target>Deleting out-of-data user {user}</target>
+      </segment>
+    </unit>
+    <unit id="q3xIFv1" name="grase.command.audit.deleteOutOfDataUser">
+      <segment>
+        <source>grase.command.audit.deleteOutOfDataUser</source>
+        <target>Deleting out-of-data user</target>
+      </segment>
+    </unit>
+    <unit id="oYrEdHM" name="grase.command.audit.deleteOutOfTimeUser">
+      <segment>
+        <source>grase.command.audit.deleteOutOfTimeUser</source>
+        <target>Deleting out-of-time user</target>
+      </segment>
+    </unit>
+    <unit id="3XZ54Yw" name="grase.command.output.dry-run-warning">
+      <segment>
+        <source>grase.command.output.dry-run-warning</source>
+        <target>Running in Dry Run mode. No users will be deleted</target>
+      </segment>
+    </unit>
+    <unit id="xMxllMW" name="grase.searchResults.title">
+      <segment>
+        <source>grase.searchResults.title</source>
+        <target>__grase.searchResults.title</target>
+      </segment>
+    </unit>
+    <unit id="4LUCYvy" name="grase.searchResults.title.users">
+      <segment>
+        <source>grase.searchResults.title.users</source>
+        <target>__grase.searchResults.title.users</target>
+      </segment>
+    </unit>
+    <unit id="kq8jGYd" name="grase.table.header.username">
+      <segment>
+        <source>grase.table.header.username</source>
+        <target>__grase.table.header.username</target>
+      </segment>
+    </unit>
+    <unit id="7jcGESV" name="grase.searchResults.title.groups">
+      <segment>
+        <source>grase.searchResults.title.groups</source>
+        <target>__grase.searchResults.title.groups</target>
+      </segment>
+    </unit>
+    <unit id="1reAlIu" name="grase.command.first-run.skipping">
+      <segment>
+        <source>grase.command.first-run.skipping</source>
+        <target>First run wizard has already run. Please use --force to force run it if you wish to rerun it.</target>
+      </segment>
+    </unit>
+    <unit id="8iRUP_H" name="grase.command.first-run.admin-reset.confirm">
+      <segment>
+        <source>grase.command.first-run.admin-reset.confirm</source>
+        <target>An admin user already exists, are you sure you want to reset the admin user's password?</target>
+      </segment>
+    </unit>
+    <unit id="Q_kzJqo" name="grase.command.first-run.admin-reset.title">
+      <segment>
+        <source>grase.command.first-run.admin-reset.title</source>
+        <target>Reset Admin User Password (username admin)</target>
+      </segment>
+    </unit>
+    <unit id="W5iLtjj" name="grase.command.first-run.admin-reset.password1">
+      <segment>
+        <source>grase.command.first-run.admin-reset.password1</source>
+        <target>Please enter a new password for the admin user (weak passwords and passwords in the haveibeenpwned.com database aren't allowed)</target>
+      </segment>
+    </unit>
+    <unit id="UFyKB5z" name="grase.command.first-run.admin-reset.password2">
+      <segment>
+        <source>grase.command.first-run.admin-reset.password2</source>
+        <target>Confirm the password</target>
+      </segment>
+    </unit>
+    <unit id="9cz_dyg" name="grase.command.first-run.admin-reset.passwords_must_match">
+      <segment>
+        <source>grase.command.first-run.admin-reset.passwords_must_match</source>
+        <target>The password's didn't match.</target>
+      </segment>
+    </unit>
+    <unit id="SXJalzQ" name="grase.command.first-run.admin-reset.success">
+      <segment>
+        <source>grase.command.first-run.admin-reset.success</source>
+        <target>The password has been successfully set!</target>
+      </segment>
+    </unit>
+    <unit id="wH7n3To" name="grase.command.first-run.admin-reset.validationLimit">
+      <segment>
+        <source>grase.command.first-run.admin-reset.validationLimit</source>
+        <target>Too many password validation errors have occurred. First Run Wizard has failed.</target>
+      </segment>
+    </unit>
+    <unit id="R3BtPMe" name="grase.command.first-run.admin-reset.random">
+      <segment>
+        <source>grase.command.first-run.admin-reset.random</source>
+        <target>Admin user password has been set to: {password}</target>
+      </segment>
+    </unit>
+    <unit id="vx4a5nw" name="grase.command.first-run.locale.%current%">
+      <segment>
+        <source>grase.command.first-run.locale.%current%</source>
+        <target>The current locale is set to {current}. Please enter the locale you wish to run this wizard in</target>
+      </segment>
+    </unit>
+    <unit id="sy.jY7C" name="grase.command.first-run.setup-wan.title">
+      <segment>
+        <source>grase.command.first-run.setup-wan.title</source>
+        <target>WAN Network Interface Setup</target>
+      </segment>
+    </unit>
+    <unit id="kXEHiCh" name="grase.command.first-run.setup-wan.current-%wan%">
+      <segment>
+        <source>grase.command.first-run.setup-wan.current-%wan%</source>
+        <target>The WAN network interface is currently "{wan}"</target>
+      </segment>
+    </unit>
+    <unit id="TuEU0y5" name="grase.command.first-run.setup-wan.no-available-wan-interfaces.error">
+      <segment>
+        <source>grase.command.first-run.setup-wan.no-available-wan-interfaces.error</source>
+        <target>No available WAN interfaces detected. (Interfaces must be active and have a gateway set)</target>
+      </segment>
+    </unit>
+    <unit id="bn42WsM" name="grase.command.first-run.setup-wan.no-available-wan-interfaces.manual-input">
+      <segment>
+        <source>grase.command.first-run.setup-wan.no-available-wan-interfaces.manual-input</source>
+        <target>Please enter a manual WAN interface if detection has failed, or leave it blank to skip</target>
+      </segment>
+    </unit>
+    <unit id="WrcvRAJ" name="grase.command.first-run.setup-wan.select-nic">
+      <segment>
+        <source>grase.command.first-run.setup-wan.select-nic</source>
+        <target>Please select the network interface to use as the WAN</target>
+      </segment>
+    </unit>
+    <unit id="r7fWod3" name="grase.command.first-run.setup-wan.no-available-wan-interfaces.no-change">
+      <segment>
+        <source>grase.command.first-run.setup-wan.no-available-wan-interfaces.no-change</source>
+        <target>The WAN inteface has not been changed</target>
+      </segment>
+    </unit>
+    <unit id="xI8eGU2" name="grase.command.first-run.setup-lan.title">
+      <segment>
+        <source>grase.command.first-run.setup-lan.title</source>
+        <target>LAN Network Interface Setup</target>
+      </segment>
+    </unit>
+    <unit id="F9H7E2U" name="grase.command.first-run.setup-lan.current-%lan%">
+      <segment>
+        <source>grase.command.first-run.setup-lan.current-%lan%</source>
+        <target>The LAN network interface is currently "{lan}"</target>
+      </segment>
+    </unit>
+    <unit id="KjJ7d_u" name="grase.command.first-run.setup-lan.no-available-lan-interfaces.error">
+      <segment>
+        <source>grase.command.first-run.setup-lan.no-available-lan-interfaces.error</source>
+        <target>No available LAN interfaces detected. Interfaces must not be managed by network manager. Run (replace enp1s0 with your LAN interface) `nmcli device set enp1s0 managed no` to prevent network manager from managing the LAN device that the hotspot will run on.</target>
+      </segment>
+    </unit>
+    <unit id="n5rO5fH" name="grase.command.first-run.setup-lan.no-available-lan-interfaces.manual-input">
+      <segment>
+        <source>grase.command.first-run.setup-lan.no-available-lan-interfaces.manual-input</source>
+        <target>Manually enter a LAN interface or leave blank to skip. The Hotspot will not work without a LAN interface</target>
+      </segment>
+    </unit>
+    <unit id="5jVCjmi" name="grase.command.first-run.setup-lan.no-available-lan-interfaces.no-change">
+      <segment>
+        <source>grase.command.first-run.setup-lan.no-available-lan-interfaces.no-change</source>
+        <target>No changes have been made to the LAN interface setting.</target>
+      </segment>
+    </unit>
+    <unit id="HdW0xUY" name="grase.command.first-run.setup-lan.select-nic">
+      <segment>
+        <source>grase.command.first-run.setup-lan.select-nic</source>
+        <target>Select the Network Interface to use an the LAN</target>
+      </segment>
+    </unit>
+    <unit id="NdBvydb" name="grase.command.first-run.setup-lan-ip.title">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.title</source>
+        <target>LAN IP Setup</target>
+      </segment>
+    </unit>
+    <unit id="s067R5E" name="grase.command.first-run.setup-lan-ip.current-%ip%-%mask%">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.current-%ip%-%mask%</source>
+        <target>The current LAN IP/netmask is {ip}/{mask}</target>
+      </segment>
+    </unit>
+    <unit id="DkVuwHY" name="grase.command.first-run.setup-lan-ip.ip-question">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.ip-question</source>
+        <target>Enter the LAN IP address (this is the address the server will run on)</target>
+      </segment>
+    </unit>
+    <unit id="MaHCGtu" name="grase.command.first-run.setup-lan-ip.mask-question">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.mask-question</source>
+        <target>Enter the LAN network mask (e.g. 255.255.255.0 or 24 for CIDR notation). This will set the size of the network and determine how many client computers you can have</target>
+      </segment>
+    </unit>
+    <unit id="vBZULT." name="grase.command.first-run.setup-lan-ip.invalid-mask">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.invalid-mask</source>
+        <target>An invalid network mask has been specified for the LAN</target>
+      </segment>
+    </unit>
+    <unit id="XTvVD3o" name="grase.command.first-run.setup-lan-ip.validationLimit">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.validationLimit</source>
+        <target>Too many LAN IP validation errors have occurred. First Run Wizard has failed.</target>
+      </segment>
+    </unit>
+    <unit id="iuHs5S0" name="grase.command.first-run.setup-lan-ip.setting-%ip%-%mask%">
+      <segment>
+        <source>grase.command.first-run.setup-lan-ip.setting-%ip%-%mask%</source>
+        <target>Setting LAN IP to {ip}/{mask}</target>
+      </segment>
+    </unit>
+    <unit id="AORbJDa" name="grase.network-settings.save_success">
+      <segment>
+        <source>grase.network-settings.save_success</source>
+        <target>Network settings saved</target>
+      </segment>
+    </unit>
+    <unit id="5rXnwOV" name="grase.network-settings.title">
+      <segment>
+        <source>grase.network-settings.title</source>
+        <target>Network Settings</target>
+      </segment>
+    </unit>
+    <unit id="4QwoyoL" name="grase.network-settings.information">
+      <segment>
+        <source>grase.network-settings.information</source>
+        <target>These settings are used by Coova Chilli and Dnsmasq. Both Coova Chilli and Dnsmasq will need to be reloaded when these settings change. A cron job will automatically check for changes every 5 minutes and reload these daemons if needed.</target>
+      </segment>
+    </unit>
+    <unit id="hkCXgiw" name="login.first-run-wizard.warning.title">
+      <segment>
+        <source>login.first-run-wizard.warning.title</source>
+        <target>First Run Wizard has not been Run!</target>
+      </segment>
+    </unit>
+    <unit id="1ISqFWh" name="login.first-run-wizard.warning.body">
+      <segment>
+        <source>login.first-run-wizard.warning.body</source>
+        <target><![CDATA[
+          The first run wizard has not been run, or a newer wizard is available.<br/>Please run the wizard with the command
+          <code>sudo -u www-data /usr/share/grase/symfony4/bin/console grase:first-run</code>
+          Login may not be possible until this has been run.
+           ]]></target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

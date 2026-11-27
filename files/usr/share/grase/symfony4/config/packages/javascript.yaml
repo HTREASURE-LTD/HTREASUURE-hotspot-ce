@@ -1,0 +1,5 @@
+bazinga_js_translation:
+  locale_fallback: en
+  default_domain: 'js'
+  active_domains:
+    - 'js'

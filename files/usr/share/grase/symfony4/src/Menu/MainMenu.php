@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Menu;
+
+use App\Entity\Radius\Group;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * Builds the main sidebar menu for navigating the hotspot admin.
+ */
+class MainMenu
+{
+    public function __construct(private readonly EntityManagerInterface $entityManager)
+    {
+    }
+
+    public function createMenu(): MenuItem
+    {
+        $menu = new MenuItem('sidebar_menu', '');
+
+        $menu->addChild(new MenuItem('nav_config_dashboard', 'grase.menu.dashboard', 1))
+            ->setRoute('grase_radmin_homepage')
+            ->setIcon('dashboard');
+
+        $menu->addChild(new MenuItem('nav_header_accounts', 'grase.menu.accounts.header', 5))
+            ->setHeader();
+
+        $usersMenu = $menu->addChild(new MenuItem('nav_config_users', 'grase.menu.users', 5))
+            ->setLink('#')
+            ->setCollapsible()
+            ->setIcon('people');
+        $usersMenu->addChild(new MenuItem('nav_config_users-all', 'grase.menu.users.allusers'))
+            ->setRoute('grase_users')
+            ->setIcon('people');
+        $this->buildUserGroupsItems($usersMenu);
+
+        $menu->addChild(new MenuItem('nav_create_user', 'grase.menu.users.new', 6))
+            ->setRoute('grase_user_new')
+            ->setIcon('person_add');
+
+        $menu->addChild(new MenuItem('nav_config_groups', 'grase.menu.groups', 10))
+            ->setRoute('grase_groups')
+            ->setIcon('people_outline');
+
+        $menu->addChild(new MenuItem('nav_header_sessions', 'grase.menu.sessions.header', 15))
+            ->setHeader();
+
+        $menu->addChild(new MenuItem('nav_session_active_sessions', 'grase.menu.sessions.active', 16))
+            ->setRoute('grase_session')
+            ->setIcon('compare_arrows');
+
+        $menu->addChild(new MenuItem('nav_report_dhcp_leases', 'grase.menu.dhcp_leases', 16))
+            ->setRoute('grase_dhcp_leases')
+            ->setIcon('dns');
+
+        $menu->addChild(new MenuItem('nav_header_settings', 'grase.menu.settings.header', 30))
+            ->setHeader();
+
+        $settings = $menu->addChild(new MenuItem('nav_config_settings', 'grase.menu.settings.header', 30))
+            ->setLink('#')
+            ->setCollapsible()
+            ->setIcon('settings_application');
+        $settings->addChild(new MenuItem('nav_config_network_settings', 'grase.menu.settings.network', 1))
+            ->setRoute('grase_settings_network')
+            ->setIcon('settings_ethernet');
+        $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
+            ->setRoute('grase_settings_advanced')
+            ->setIcon('settings_application');
+
+        $menu->addChild(new MenuItem('nav_header_admin', 'grase.menu.admin.header', 40))
+            ->setHeader();
+
+        $menu->addChild(new MenuItem('nav_admin_auditlog', 'grase.menu.admin.auditlog', 40))
+            ->setRoute('grase_auditlog')
+            ->setIcon('security');
+
+        $menu->addChild(new MenuItem('nav_logout', 'grase.menu.logout', 100))
+            ->setRoute('_grase_logout')
+            ->setIcon('exit_to_app');
+
+        return $menu;
+    }
+
+    /**
+     * Add a menu item for each group that has users, to list users in that group.
+     */
+    private function buildUserGroupsItems(MenuItem $usersMenu): void
+    {
+        $groups = $this->entityManager->getRepository(Group::class)->findBy([], ['name' => 'ASC']);
+        /** @var Group $group */
+        foreach ($groups as $group) {
+            if (!$group->getUsergroups()->isEmpty()) {
+                // Group names are user data: never translated, always escaped by Twig.
+                $usersMenu->addChild(new MenuItem('nav_config_users_' . $group->getId(), $group->getName()))
+                    ->setRoute('grase_users', ['group' => $group->getName()])
+                    ->setIcon('people')
+                    ->setTranslate(false);
+            }
+        }
+    }
+}

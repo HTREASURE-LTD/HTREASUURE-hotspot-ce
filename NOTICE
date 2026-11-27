@@ -1,0 +1,25 @@
+HT Hotspot CE
+Copyright (C) 2026 HTREASURE LTD
+
+This product is a modified version (fork) of GRASE Hotspot:
+  GRASE Hotspot - https://grasehotspot.org/
+  Copyright (C) 2008-2021 Timothy White and contributors
+  Source: https://github.com/GraseHotspot/grase-www-portal
+
+Both GRASE Hotspot and HT Hotspot CE are free software: you can redistribute
+them and/or modify them under the terms of the GNU General Public License as
+published by the Free Software Foundation, either version 3 of the License,
+or (at your option) any later version. See COPYING / debian/copyright.
+
+Modifications by HTREASURE LTD are listed in the git history, in
+SECURITY-3.8.2.md (3.8.x line) and in
+files/usr/share/grase/symfony4/UPGRADING-4.0.md (4.x line).
+
+"GRASE" is the name of the original project. Its use here is only to credit
+the original work and describe compatibility; HT Hotspot CE is not
+affiliated with or endorsed by the GRASE project.
+
+Third-party components keep their own licences (see composer.lock and
+package-lock.json), including FreeRADIUS (GPL-2.0), CoovaChilli (GPL-2.0),
+Symfony (MIT), Doctrine (MIT), Twig (BSD-3-Clause), Bootstrap (MIT) and
+AdminLTE (MIT).

@@ -1,0 +1,52 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}
+    {% trans %}User Accounts{% endtrans %}
+{% endblock page_title %}
+
+{% block page_subtitle %}
+
+{% endblock page_subtitle %}
+
+{% block content %}
+
+    <div class="col-xs-12">
+        <div class="box">
+            <div class="box-header">
+                <h3 class="box-title">{% trans %}User Accounts{% endtrans %}</h3>
+            </div>
+            <div class="box-body">
+                <table id="usersTable" class="table table-bordered table-hover dataTable"
+                       data-paging="true" data-page-length="10" data-searching="true"
+                       data-ordering="true" data-info="true" data-autowidth="true">
+                    <thead>
+                    <tr>
+                        <th>{% trans %}grase.table.header.username{% endtrans %}</th>
+                        <th>{% trans %}Data Usage{% endtrans %}</th>
+                        <th>{% trans %}Time Usage{% endtrans %}</th>
+                        <th>{% trans %}Expiry{% endtrans %}</th>
+                        <th>{% trans %}Last Logout{% endtrans %}</th>
+                        <th>{% trans %}Group{% endtrans %}</th>
+                        <th>{% trans %}Comment{% endtrans %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>{{ user.username }}<span class="float-right"><a href="{{ path('grase_user_edit', {id: user.username}) }}"><i class="fas fa-user-edit"></i></a> <a data-toggle="popover" tabindex="0" data-trigger="focus" title="{% trans %}Password{% endtrans %}" data-content="{{ user.password }}"><i class="material-icons md-18 md-dark">lock</i></a></span></td>
+                            <td data-order="{{ user.datausagetotal }}">{{ user.datausagetotal|format_bytes }}/{{ user.datalimit|format_bytes }}</td>
+                            <td data-order="{{ user.totalSessionTime }}">{{ user.totalSessionTime }}/{{ user.timelimit }}</td>
+                            <td data-order="{{ user.expiry ? user.expiry | date('U') }}">{% if user.expiry %}{{ user.expiry|format_datetime('medium', 'short') }}{% endif %}{{ user.expireAfter ? "(#{user.expireAfter})" }}</td>
+                            <td data-order="{{ user.lastLogout ? user.lastLogout | date('U') }}">{% if user.lastLogout %}{{ user.lastLogout |format_datetime('medium', 'short') }}{% endif %}</td>
+                            <td>{{ user.allUserGroupsNames }}</td>
+                            <td>{{ user.comment }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

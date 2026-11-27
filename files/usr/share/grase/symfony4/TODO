@@ -1,0 +1,29 @@
+For build
+# yarn encore production
+Bump VERSION file numbers
+Make data-tables default paging configurable per user
+
+chmod: cannot access '/usr/share/grase/www/images': No such file or directory
+cp: cannot stat '/usr/share/grase/www/favicon.ico': No such file or directory
+.env APP_SECRET
+
+Test large ints in fields that accept MB's (bigIntVal)
+
+alter table batch
+	add constraint batch_pk
+		primary key (batchID, UserName);
+
+Find a real JS translation engine that does ICU message format (https://formatjs.io/github/)
+
+autocreatepassword needs to be present and randomised if not already present (Setting Sanity)
+
+UAM Portal detection pages
+http://detectportal.firefox.com/success.txt
+
+
+Verify group limits (groups vs radgroupcheck)
+Settings Sanity radreply coovachilli values
+
+Redo templates
+
+Work out default network interfaces to set CoovaChilli on (first run wizard?)

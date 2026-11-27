@@ -1,0 +1,79 @@
+grase_radmin_homepage:
+    #path:     /hello/{name}
+    path:     /
+    defaults:
+        _controller: App\Controller\DefaultController::indexAction
+
+
+grase_users:
+    path: /users/{group}
+    defaults:
+        _controller: App\Controller\UserController::displayUsersAction
+        group: null
+
+grase_user_edit:
+    path: /user/{id}/edit
+    defaults:
+        _controller: App\Controller\UserController::editUserAction
+
+grase_user_delete:
+    path: /user/{user}/delete
+    methods: POST
+    defaults:
+        _controller: App\Controller\UserController::deleteUserAction
+
+
+grase_user_new:
+    path: /user/new
+    defaults:
+        _controller: App\Controller\UserController::createUserAction
+
+grase_groups:
+    path: /groups/
+    defaults:
+        _controller: App\Controller\GroupController::displayGroupsAction
+
+grase_group_edit:
+    path: /group/{id}/edit
+    defaults:
+        _controller: App\Controller\GroupController::editGroupAction
+
+grase_dhcp_leases:
+    path: /leases
+    defaults:
+        _controller: App\Controller\DefaultController::dhcpLeasesAction
+
+grase_auditlog:
+    path: /audit
+    defaults:
+        _controller: App\Controller\DefaultController::auditLogDisplayAction
+
+grase_session:
+    path: /session
+    defaults:
+        _controller: App\Controller\DefaultController::monitorSessionAction
+
+grase_session_logoutmac:
+    path: /session/logoutmac
+    methods: POST
+    defaults:
+        _controller: App\Controller\DefaultController::logoutChilliSessionAction
+
+grase_global_search:
+    path: /search
+    defaults:
+        _controller: App\Controller\DefaultController::searchAction
+
+grase_uam_login:
+    path: /uam
+    defaults:
+        _controller: App\Controller\UamController::uamAction
+
+grase_uam_toslogin:
+    path: /uam/toslogin
+    defaults:
+        _controller: App\Controller\UamController::tosLoginAction
+
+#grase_security:
+#    resource: "@App/Controller/SecurityController.php"
+#    type:     annotation

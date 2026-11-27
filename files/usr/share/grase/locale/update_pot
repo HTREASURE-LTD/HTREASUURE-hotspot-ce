@@ -1,0 +1,6 @@
+#!/bin/sh
+
+php tsmarty2c.php ../www/radmin/templates > ../www/radmin/templates/smarty.c
+php tsmarty2c.php ../www/uam/templates > ../www/uam/templates/smarty.c
+
+poedit en/LC_MESSAGES/grase.pot

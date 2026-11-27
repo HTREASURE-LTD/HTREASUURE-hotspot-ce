@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title 'Grase' %}
+
+{% block sidebar %}
+    <!-- Main Sidebar Container -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <!-- Brand Logo -->
+        <a href="{{ path('grase_radmin_homepage') }}" class="brand-link">
+            <img src="{{ asset('build/images/grase_512.png') }}" alt="Grase Logo" class="brand-image img-circle elevation-3"
+                 style="opacity: .8">
+            <span class="brand-text font-weight-light">HT Hotspot CE <span class="text-muted small">v{{ shivas_app_version }}</span></span>
+        </a>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Sidebar user panel (optional) -->
+            {% if app.user %}
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    {# TODO Decide if we want to use ui-avatars or something else #}
+                    <img src="https://ui-avatars.com/api/?background=0D8ABC&color=fff&size=160&name={{ app.user.username | first }}" class="img-circle elevation-2" alt="User Image">
+                </div>
+                <div class="info">
+                    <a class="d-block"> {{ app.user.username }}</a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Sidebar Menu -->
+            <nav class="mt-2">
+                {% include 'menu.html.twig' with {'menu': main_menu()} only %}
+            </nav>
+            <!-- /.sidebar-menu -->
+        </div>
+        <!-- /.sidebar -->
+    </aside>
+
+
+
+
+{% endblock %}
+
+{% block page_content_wrapper %}
+
+    {% block flash_messages %}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    {% endblock %}
+
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        {% block content_header %}{% endblock %}
+    </div>
+
+
+    <!-- Content -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+{% endblock %}
