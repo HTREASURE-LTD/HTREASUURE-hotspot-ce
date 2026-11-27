@@ -11,13 +11,20 @@ permissions:
 
 jobs:
   test:
+    name: test (PHP ${{ matrix.php }}, MariaDB ${{ matrix.mariadb }})
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.5', mariadb: '11.8' }   # Ubuntu 26.04 LTS
+          - { php: '8.3', mariadb: '10.11' }  # Ubuntu 24.04 LTS
     defaults:
       run:
         working-directory: files/usr/share/grase/symfony4
     services:
       mariadb:
-        image: mariadb:10.11
+        image: mariadb:${{ matrix.mariadb }}
         env:
           MARIADB_DATABASE: grase_test
           MARIADB_USER: grase
@@ -29,12 +36,12 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     env:
       APP_ENV: test
-      DATABASE_URL: mysql://grase:grasetest@127.0.0.1:3306/grase_test?serverVersion=10.11.0-MariaDB&charset=utf8mb4
+      DATABASE_URL: mysql://grase:grasetest@127.0.0.1:3306/grase_test?serverVersion=${{ matrix.mariadb }}.0-MariaDB&charset=utf8mb4
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
           extensions: intl, pdo_mysql, mbstring, xml
           tools: composer:v2
       - uses: actions/setup-node@v4

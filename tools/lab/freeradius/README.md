@@ -1,6 +1,6 @@
 # FreeRADIUS configuration for HT Hotspot CE
 
-Installed by `tools/lab/setup-lab.sh` onto FreeRADIUS 3.2 (Ubuntu 24.04, `/etc/freeradius/3.0`).
+Installed by `tools/lab/setup-lab.sh` onto FreeRADIUS 3.2 (Ubuntu 26.04 or 24.04; config in `/etc/freeradius/3.0` on both).
 
 - `perl_modules/`, `dictionary.hotspot`: the GRASE quota and expiry engine, taken unchanged from
   [GraseHotspot/grase-conf-freeradius](https://github.com/GraseHotspot/grase-conf-freeradius)

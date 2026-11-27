@@ -125,7 +125,7 @@ class SystemInformation
     private function discoverLANInterface()
     {
         // Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-        $details = preg_split("/\s+/", (string) `/sbin/route -n 2>/dev/null |grep -v 10.64.6|grep tun`);
+        $details = preg_split("/\s+/", (string) shell_exec('/sbin/route -n 2>/dev/null |grep -v 10.64.6|grep tun'));
         $this->lan->netmask = $details[2] ?? null;
         $this->lan->iface = $details[7] ?? null;
 
@@ -160,7 +160,7 @@ class SystemInformation
     private function discoverWANInterface()
     {
         // Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-        $lines = preg_split("/\n/", trim((string) `/sbin/route -n 2>/dev/null | sort -r |grep -v Kernel|grep -v Destination`));
+        $lines = preg_split("/\n/", trim((string) shell_exec('/sbin/route -n 2>/dev/null | sort -r |grep -v Kernel|grep -v Destination')));
 
         $details = preg_split("/\s+/", $lines[0]);
         $this->wan->iface = $details[7] ?? null;

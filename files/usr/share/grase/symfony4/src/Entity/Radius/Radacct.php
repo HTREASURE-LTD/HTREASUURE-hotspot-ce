@@ -715,7 +715,7 @@ class Radacct
      *
      * @return Radacct
      */
-    public function setUser(\App\Entity\Radius\User $user = null)
+    public function setUser(?\App\Entity\Radius\User $user = null)
     {
         $this->user = $user;
 

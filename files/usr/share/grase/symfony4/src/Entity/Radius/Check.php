@@ -139,7 +139,7 @@ class Check
      *
      * @return Check
      */
-    public function setUser(\App\Entity\Radius\User $user = null)
+    public function setUser(?\App\Entity\Radius\User $user = null)
     {
         $this->user = $user;
 
