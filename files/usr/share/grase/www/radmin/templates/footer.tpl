@@ -4,8 +4,7 @@
     <a href="/grase/uam/help">{t}Help Page{/t}</a>&nbsp;|&nbsp;<a href="{$website_link}">{$website_name}</a>&nbsp;|&nbsp;<a
             href="/grase/radmin/usermin">{t}My Account{/t}</a>&nbsp;|&nbsp;<a href="/grase/radmin/">{t}Admin{/t}</a>
 
-    <div id="copyright">&copy;&nbsp;{$smarty.now|date_format:'%Y'}&nbsp;<a href="http://grasehotspot.org/">Timothy
-            White</a></div>
+    <div id="copyright"><a href="http://grasehotspot.org/">GRASE Hotspot</a> &copy;&nbsp;2008-2021 Timothy White &middot; <strong>HT Hotspot CE</strong> &copy;&nbsp;2026 HTREASURE LTD &middot; GPL-3.0-or-later</div>
 
     <div id="generated">
         {php}global $pagestarttime; $mtime = microtime(); $mtime = explode(" ",$mtime); $mtime = $mtime[1] + $mtime[0]; $endtime = $mtime; $totaltime = round(($endtime - $pagestarttime), 2); echo "Page generated in ".$totaltime." seconds on ";{/php}

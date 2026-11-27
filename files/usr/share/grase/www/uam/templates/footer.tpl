@@ -6,8 +6,7 @@
         <a href="{$Support.link}">{t}Support{/t}: {$Support.name}</a>&nbsp;|&nbsp;
         <a href="/grase/radmin/">{t}Admin{/t}</a>
 
-        <div id="copyright">&copy;&nbsp;{$smarty.now|date_format:'%Y'}&nbsp;<a href="http://grasehotspot.org/">Timothy
-                White</a></div>
+        <div id="copyright"><a href="http://grasehotspot.org/">GRASE Hotspot</a> &copy;&nbsp;2008-2021 Timothy White &middot; <strong>HT Hotspot CE</strong> &copy;&nbsp;2026 HTREASURE LTD &middot; GPL-3.0-or-later</div>
         <div id="generated">
             {php}global $pagestarttime;$mtime = microtime();$mtime = explode(" ",$mtime);$mtime = $mtime[1] + $mtime[0];$endtime = $mtime;$totaltime = round(($endtime - $pagestarttime), 2);echo "Page generated in ".$totaltime." seconds on ";{/php}{$RealHostname}
             using
@@ -21,7 +20,7 @@
     </div>
 {else}
     <!-- Please consider putting a link to http://grasehotspot.org as well as a copyright statement if you are hiding the footer
-<div id="copyright">&copy;&nbsp;{$smarty.now|date_format:'%Y'}&nbsp;<a href="http://grasehotspot.org/">Timothy White</a></div>
+<div id="copyright"><a href="http://grasehotspot.org/">GRASE Hotspot</a> &copy;&nbsp;2008-2021 Timothy White &middot; <strong>HT Hotspot CE</strong> &copy;&nbsp;2026 HTREASURE LTD &middot; GPL-3.0-or-later</div>
 -->
 {/if}
 </div>

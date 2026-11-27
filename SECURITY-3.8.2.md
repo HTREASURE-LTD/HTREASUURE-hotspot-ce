@@ -1,7 +1,7 @@
-# Security release 3.8.2 (community fork of GRASE Hotspot 3.8.1)
+# HT Hotspot CE 3.8.2: security release (fork of GRASE Hotspot 3.8.1)
 
 Base: upstream branch `hotfix/3.8.1-1804` (GRASE Hotspot 3.8.1 for Ubuntu 18.04, last upstream commit 2019-08-03).
-Upstream project is in hiatus. This release is maintained by HTREASURE LTD as a GPL-3.0-or-later fork.
+The upstream project is in hiatus. **HT Hotspot CE** is HTREASURE LTD's GPL-3.0-or-later Community Edition fork. It is not affiliated with or endorsed by the GRASE project.
 
 ## Fixed
 

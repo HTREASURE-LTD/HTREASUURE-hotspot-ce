@@ -1,3 +1,20 @@
+grase-www-portal (3.8.2) bionic; urgency=high
+
+  * HT Hotspot CE 3.8.2: Community Edition security release (fork of
+    GRASE Hotspot 3.8.1, maintained by HTREASURE LTD).
+  * Fix reflected XSS / JSONP injection in captive portal (automac.php,
+    hotspot.php reply/userurl/challenge parameters).
+  * Hash admin passwords with bcrypt; upgrade legacy sha1salt hashes on
+    next login (constant-time verification).
+  * Require admin login for sysstatus.php; remove shell parsing.
+  * Escape reflected values on admin sessions/passwd pages; restrict admin
+    usernames to a safe character set.
+  * Validate values used to build the log viewer shell command.
+  * Update smarty/smarty 3.1.29 -> 3.1.48.
+  * See SECURITY-3.8.2.md.
+
+ -- HTREASURE LTD <noreply@htreasure.com>  Fri, 27 Nov 2026 12:00:00 +0000
+
 grase-www-portal (3.8.1) UNRELEASED; urgency=medium
 
   * Upgrade database to UTF8 as we store UTF8 in it

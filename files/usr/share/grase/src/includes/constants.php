@@ -21,7 +21,7 @@
 */
 /* Define all Constants here */
 
-define("APPLICATION_NAME", "GRASE");
+define("APPLICATION_NAME", "HT Hotspot CE");
 define("APPLICATION_VERSION", "3.8.0");
 
 // Account Status Constants (used in CSS) TODO: Obsolete these?
