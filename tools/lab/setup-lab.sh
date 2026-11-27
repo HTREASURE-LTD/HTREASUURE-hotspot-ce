@@ -162,6 +162,29 @@ done
 # ----------------------------------------------------------------------------
 # Preflight
 # ----------------------------------------------------------------------------
+check_tun() {
+    # CoovaChilli needs the TUN device. Containers cannot load kernel modules or
+    # create the device themselves; the host has to pass it in.
+    local virt
+    virt="$(systemd-detect-virt --container 2>/dev/null || true)"
+    if [[ -n "$virt" && "$virt" != "none" ]]; then
+        warn "Running inside a container (${virt}). A VM or bare metal is recommended for the lab."
+    fi
+    [[ -c /dev/net/tun ]] && return 0
+    modprobe tun 2>/dev/null && [[ -c /dev/net/tun ]] && return 0
+    if [[ -n "$virt" && "$virt" != "none" ]]; then
+        die "/dev/net/tun is not available in this ${virt} container, so CoovaChilli cannot run.
+  On the HOST, load the module (modprobe tun) and pass the device into the container:
+    Proxmox CT : add to /etc/pve/lxc/<ID>.conf
+                   lxc.cgroup2.devices.allow: c 10:200 rwm
+                   lxc.mount.entry: /dev/net dev/net none bind,create=dir
+    LXD/Incus  : incus config device add <name> tun unix-char path=/dev/net/tun
+  then restart the container and run this script again.
+  To install everything except the gateway now: --steps packages,database,app,freeradius,web,cron"
+    fi
+    die "/dev/net/tun is not available and 'modprobe tun' failed; CoovaChilli cannot run."
+}
+
 preflight() {
     [[ $EUID -eq 0 ]] || die "Run as root (sudo)."
     [[ -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh)."
@@ -192,6 +215,7 @@ preflight() {
         [[ "$LAN_IF" =~ ^[A-Za-z0-9_.:@-]{1,15}$ && "$WAN_IF" =~ ^[A-Za-z0-9_.:@-]{1,15}$ ]] || die "Invalid interface name"
         ip link show "$WAN_IF" >/dev/null 2>&1 || die "WAN interface '$WAN_IF' does not exist (see: ip -br link)"
         ip link show "$LAN_IF" >/dev/null 2>&1 || die "LAN interface '$LAN_IF' does not exist (see: ip -br link)"
+        check_tun
 
         # Safety: never take over the interface carrying the default route or this SSH session
         if ip route show default 2>/dev/null | grep -qw "dev ${LAN_IF}"; then
@@ -300,9 +324,19 @@ EOF
     log "Installing PHP dependencies (composer)"
     COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts
 
-    log "Building front-end assets (npm + Encore)"
-    npm ci --ignore-scripts --no-audit --no-fund
-    npx encore production
+    # Build as www-data, not root: npm running as root tries to restore the file
+    # owners recorded in package tarballs, which fails with "fchown EINVAL" in
+    # unprivileged containers (LXC/LXD/Incus/Proxmox CT) where those IDs are unmapped.
+    log "Building front-end assets (npm + Encore) as www-data"
+    local build_home="/var/cache/ht-hotspot-ce/build"
+    install -d -o www-data -g www-data -m 0750 "$build_home"
+    chown -R www-data:www-data "$APP_DIR"
+    as_builder() {
+        runuser -u www-data -- env HOME="$build_home" npm_config_cache="${build_home}/npm" \
+            npm_config_update_notifier=false "$@"
+    }
+    as_builder npm ci --ignore-scripts --no-audit --no-fund
+    as_builder npx encore production
 
     log "Preparing database and cache"
     php bin/console grase:generate-secret
