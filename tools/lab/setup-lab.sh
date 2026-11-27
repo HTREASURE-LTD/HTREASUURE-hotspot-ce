@@ -145,14 +145,26 @@ backup_once() {
 # ----------------------------------------------------------------------------
 # Arguments
 # ----------------------------------------------------------------------------
+need_value() {
+    # need_value <option> <next-arg>: options that take a value must get one
+    [[ -n "${2:-}" && "${2:0:2}" != "--" ]] && return 0
+    case "$1" in
+        --steps) die "--steps needs a list, e.g. --steps packages,database,app,freeradius,web,cron" ;;
+        --wan|--lan) die "$1 needs an interface name (see: ip -br link)" ;;
+        *) die "$1 needs a value (see --help)" ;;
+    esac
+}
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --wan) WAN_IF="${2:-}"; shift 2 ;;
-        --lan) LAN_IF="${2:-}"; shift 2 ;;
-        --lan-ip) LAN_IP="${2:-}"; shift 2 ;;
-        --dns) DNS_SERVERS="${2:-}"; shift 2 ;;
-        --steps) STEPS="${2:-}"; shift 2 ;;
-        --chilli-version) CHILLI_VERSION="${2:-}"; shift 2 ;;
+        --wan|--lan|--lan-ip|--dns|--steps|--chilli-version) need_value "$1" "${2:-}" ;;
+    esac
+    case "$1" in
+        --wan) WAN_IF="$2"; shift 2 ;;
+        --lan) LAN_IF="$2"; shift 2 ;;
+        --lan-ip) LAN_IP="$2"; shift 2 ;;
+        --dns) DNS_SERVERS="$2"; shift 2 ;;
+        --steps) STEPS="$2"; shift 2 ;;
+        --chilli-version) CHILLI_VERSION="$2"; shift 2 ;;
         --yes|-y) ASSUME_YES=1; shift ;;
         -h|--help) usage 0 ;;
         *) warn "Unknown option: $1"; usage 1 ;;
