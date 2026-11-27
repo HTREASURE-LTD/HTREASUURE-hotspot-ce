@@ -1,0 +1,13 @@
+[Unit]
+Description=HT Hotspot CE NAT for hotspot clients via @WAN_IF@
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'iptables -t nat -C POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE 2>/dev/null || iptables -t nat -A POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE'
+ExecStop=/bin/sh -c 'iptables -t nat -D POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

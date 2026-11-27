@@ -1,0 +1,4 @@
+# HT Hotspot CE maintenance: expiry activation, stale sessions, expired users, accounting condensing
+SHELL=/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+*/5 * * * * www-data cd @APP_DIR@ && php bin/console grase:cron:runner --no-interaction --quiet

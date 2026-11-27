@@ -1,0 +1,96 @@
+# HT Hotspot CE: lab setup and test guide
+
+`setup-lab.sh` builds a complete test hotspot on **one Ubuntu 24.04 machine with two network interfaces**. Use a dedicated mini PC or a VM, **never a production server**: the script reconfigures networking.
+
+```
+ Internet / router ── [WAN] HT Hotspot CE gateway [LAN] ── access point ── phones / laptops
+                         MariaDB · FreeRADIUS 3.2 · CoovaChilli 1.10 · Apache + PHP 8.3
+```
+
+## What you need
+
+- A PC, mini PC or VM with **2 network ports** and Ubuntu Server 24.04 LTS, with SSH access through the **WAN** port.
+- A Wi-Fi **access point** (or a router in AP/bridge mode) with its **own DHCP turned off**, plugged into the **LAN** port.
+- A phone and a laptop to test with.
+- About 15 minutes. The script downloads packages and builds CoovaChilli from source.
+
+VM users: give the VM two NICs. The LAN NIC needs a bridged or internal network that the AP (or a second test VM) can reach.
+
+## Install
+
+```bash
+git clone https://github.com/HTREASURE-LTD/ht-hotspot-ce
+cd ht-hotspot-ce
+ip -br link                                  # find your interface names
+sudo ./tools/lab/setup-lab.sh --wan enp1s0 --lan enp2s0
+sudo -u www-data php /usr/share/grase/symfony4/bin/console grase:first-run   # create the admin account
+```
+
+Options:
+- `--lan-ip 10.1.0.1` sets the hotspot gateway address (the network is /24).
+- `--dns "1.1.1.3 1.0.0.3"` sets the client DNS servers.
+- `--steps app,freeradius` re-runs individual steps.
+
+Re-running is safe. Secrets are kept in `/etc/ht-hotspot-ce/lab.env` and the log is at `/var/log/ht-hotspot-ce-setup.log`.
+
+**Safety checks.** The script refuses to use the interface carrying the default route, or the one your SSH session uses, as the LAN.
+
+## What it sets up
+
+| Component | Details |
+|---|---|
+| MariaDB | Database `grase`, user `grase` (random password), stock install schema + all migrations |
+| App | `/usr/share/grase/symfony4`, `APP_ENV=prod`, unique `APP_SECRET`, assets built with Encore |
+| FreeRADIUS 3.2 | Site `hotspot` on **127.0.0.1 only**, SQL module, GRASE Perl quota engine, attempted passwords **not** logged |
+| CoovaChilli 1.10 | Built from source, `/etc/chilli.conf`, systemd unit `ht-hotspot-chilli`, DHCP on the LAN |
+| Network | IP forwarding, NAT unit `ht-hotspot-nat`, LAN interface with no IP (netplan `60-ht-hotspot-lan.yaml`) |
+| Apache + PHP-FPM | App at `/grase`, `/` redirects there; `www-data` may run `chilli_query` via sudo |
+| Cron | `grase:cron:runner` every 5 minutes |
+
+## Test checklist
+
+Before you start, in the admin (`http://<gateway WAN IP>/grase/`):
+- Create a **group "Test 50MB"** with a 50 MB data limit.
+- Create a **group "Test 10min"** with a 10-minute time limit.
+- Create one user in each.
+
+| # | Test | How | Pass if |
+|---|---|---|---|
+| 1 | Portal redirect | Join the AP's Wi-Fi with a phone, open any `http://` site | Lands on the HT Hotspot CE login page |
+| 2 | Login | Log in with the 10-minute user | Internet works; user appears on **Sessions** |
+| 3 | Time limit | Wait 10 minutes | Disconnected; logging in again is refused with a time-limit message |
+| 4 | Data limit | Log in as the 50 MB user, download about 60 MB | Cut off around 50 MB |
+| 5 | Admin disconnect | Sessions → log the client out | Client loses access within seconds and is redirected to the portal |
+| 6 | Wrong password | Enter a bad password at the portal | Clear error, no access; `radpostauth` shows `[redacted]`, not the password |
+| 7 | Free login | Settings: enable the auto-create ("accept terms") group, then use the portal's free-login button | Access without a voucher |
+| 8 | Power cut | Pull the gateway's power, boot again | All services start; users can log in; no accounts lost |
+| 9 | Admin security | 5 wrong admin passwords | Login throttled; failures listed in **Audit log** |
+| 10 | Upgrade | Restore a real GRASE 4.0-dev/3.x database dump, run `grase:db:upgrade-migration-metadata` then `doctrine:migrations:migrate` | Users and history intact; old admin passwords work and are re-hashed |
+
+Record the results, and any errors with the diagnostics output below, in the release issue.
+
+## Diagnostics
+
+```bash
+systemctl status ht-hotspot-chilli freeradius apache2 php8.3-fpm
+sudo journalctl -u ht-hotspot-chilli -f          # gateway log
+sudo chilli_query list                            # connected clients and their state
+sudo systemctl stop freeradius && sudo freeradius -X   # watch each RADIUS request, Ctrl-C then start the service again
+tail -f /usr/share/grase/symfony4/var/log/prod.log
+radtest <user> <password> 127.0.0.1 0 "$(sudo grep RADIUS_SECRET /etc/ht-hotspot-ce/lab.env | cut -d= -f2)"
+```
+
+Common problems:
+- **No portal redirect.** Check that the AP's DHCP is off (clients must get a `10.1.0.x` address) and that `chilli_query list` shows the client.
+- **Login fails, "Reject" in `freeradius -X`.** Check the user's limits or expiry, and that FreeRADIUS reads the user from SQL.
+- **No internet after login.** Check `sysctl net.ipv4.ip_forward` is 1 and `sudo iptables -t nat -S POSTROUTING` shows the MASQUERADE rule on the WAN interface.
+
+## Limitations (lab only)
+
+- The admin and portal use plain HTTP. Add TLS before any real deployment.
+- The admin interface is reachable from the WAN side. Firewall it if the WAN is untrusted.
+- Not a replacement for proper Debian packaging, which is still to do for 4.x.
+
+## Credits
+
+FreeRADIUS quota modules (`freeradius/perl_modules`) are from GRASE Hotspot by Timothy White (GPL-3.0-or-later); see `freeradius/README.md`. CoovaChilli is GPL-2.0 and is built from https://github.com/coova/coova-chilli.
