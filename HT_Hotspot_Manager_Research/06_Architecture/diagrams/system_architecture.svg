@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760">
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#1b2430}
+.t{font-size:13px;font-weight:600}.s{font-size:11px;fill:#3d4a5c}.h{font-size:15px;font-weight:700;fill:#1F3864}
+.zone{fill:#f4f7fb;stroke:#9fb3cf;stroke-width:1.5;rx:14}
+.edge{fill:#f3faf3;stroke:#8fbf8f;stroke-width:1.5;rx:14}
+.gw{fill:#fff8ec;stroke:#d9b26a;stroke-width:1.5;rx:14}
+.box{fill:#ffffff;stroke:#2F5597;stroke-width:1.3;rx:8}
+.db{fill:#e9effa;stroke:#2F5597;stroke-width:1.3}
+.ln{stroke:#2F5597;stroke-width:1.6;fill:none;marker-end:url(#a)}
+.dash{stroke:#7a7a7a;stroke-width:1.4;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+.lab{font-size:10.5px;fill:#2F5597;font-weight:600}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2F5597"/></marker></defs>
+<rect width="1100" height="760" fill="#ffffff"/>
+<text class="h" x="20" y="28" style="font-size:18px">HT Hotspot Manager — proposed system architecture</text>
+<text class="s" x="20" y="46">Modular monolith in the cloud · identical edge stack on site · vendor adapters · FreeRADIUS standard schema</text>
+<rect class="zone" x="20" y="62" width="1060" height="270"/>
+<text class="h" x="36" y="86">HTREASURE Cloud — Model B (SaaS) / control plane for Model C</text>
+<rect class="box" x="40" y="100" width="200" height="56"/><text class="t" x="140.0" y="123.0" text-anchor="middle" dominant-baseline="middle">Admin PWA</text><text class="s" x="140.0" y="139.0" text-anchor="middle">operators · MSPs · resellers</text><text class="s" x="140.0" y="152.0" text-anchor="middle">cashiers · end-customer portal</text>
+<rect class="box" x="270" y="100" width="330" height="56"/><text class="t" x="435.0" y="123.0" text-anchor="middle" dominant-baseline="middle">Modular monolith (API)</text><text class="s" x="435.0" y="139.0" text-anchor="middle">tenants · sites · products · vouchers · resellers</text><text class="s" x="435.0" y="152.0" text-anchor="middle">reports · subscriptions · notifications · audit</text>
+<rect class="box" x="630" y="88" width="200" height="80"/><text class="t" x="730.0" y="123.0" text-anchor="middle" dominant-baseline="middle">Payment connectors</text><text class="s" x="730.0" y="139.0" text-anchor="middle">operator-owned keys</text><text class="s" x="730.0" y="152.0" text-anchor="middle">Paystack · Flutterwave</text><text class="s" x="730.0" y="165.0" text-anchor="middle">M-Pesa · Stripe</text>
+<rect class="box" x="860" y="100" width="200" height="56"/><text class="t" x="960.0" y="123.0" text-anchor="middle" dominant-baseline="middle">Update &amp; provisioning</text><text class="s" x="960.0" y="139.0" text-anchor="middle">signed manifests · .rsc preview</text><text class="s" x="960.0" y="152.0" text-anchor="middle">approval · rollback</text>
+<rect class="box" x="270" y="180" width="160" height="50"/><text class="t" x="350.0" y="200.0" text-anchor="middle" dominant-baseline="middle">Policy compiler</text><text class="s" x="350.0" y="216.0" text-anchor="middle">vendor-neutral → VSAs</text>
+<rect class="box" x="440" y="180" width="160" height="50"/><text class="t" x="520.0" y="200.0" text-anchor="middle" dominant-baseline="middle">Reconciler</text><text class="s" x="520.0" y="216.0" text-anchor="middle">stale sessions · CoA/DM</text>
+<rect class="box" x="630" y="180" width="200" height="50"/><text class="t" x="730.0" y="200.0" text-anchor="middle" dominant-baseline="middle">FreeRADIUS 3.2</text><text class="s" x="730.0" y="216.0" text-anchor="middle">RadSec TCP 2083 only</text>
+<rect class="box" x="860" y="180" width="200" height="50"/><text class="t" x="960.0" y="200.0" text-anchor="middle" dominant-baseline="middle">Monitoring &amp; backup</text><text class="s" x="960.0" y="216.0" text-anchor="middle">metrics · encrypted backups</text>
+<path class="db" d="M330,261 a130.0,9 0 0 1 260,0 v48 a130.0,9 0 0 1 -260,0 z"/><path class="db" d="M330,261 a130.0,9 0 0 0 260,0" fill="none"/><text class="t" x="460.0" y="287.0" text-anchor="middle">PostgreSQL</text><text class="s" x="460.0" y="302.0" text-anchor="middle">schemas: ht · radius · sync · audit (RLS)</text>
+<path class="db" d="M630,261 a100.0,9 0 0 1 200,0 v48 a100.0,9 0 0 1 -200,0 z"/><path class="db" d="M630,261 a100.0,9 0 0 0 200,0" fill="none"/><text class="t" x="730.0" y="287.0" text-anchor="middle">Valkey</text><text class="s" x="730.0" y="302.0" text-anchor="middle">cache · job queue</text>
+<path class="ln" d="M240,128 L268,128"/>
+<path class="ln" d="M600,128 L628,128" marker-start="url(#a)"/>
+<path class="ln" d="M435,156 L435,250"/>
+<path class="ln" d="M730,230 L590,270"/>
+<path class="ln" d="M600,140 L660,252"/>
+<rect class="edge" x="20" y="372" width="520" height="200"/>
+<text class="h" x="36" y="396">Site edge — Model A (on-prem) / Model C (hybrid)</text>
+<rect class="box" x="40" y="410" width="230" height="60"/><text class="t" x="155.0" y="435.0" text-anchor="middle" dominant-baseline="middle">HT Edge agent</text><text class="s" x="155.0" y="451.0" text-anchor="middle">local admin · cached portal</text><text class="s" x="155.0" y="464.0" text-anchor="middle">offline vouchers · sync outbox</text>
+<rect class="box" x="290" y="410" width="230" height="60"/><text class="t" x="405.0" y="435.0" text-anchor="middle" dominant-baseline="middle">FreeRADIUS 3.2</text><text class="s" x="405.0" y="451.0" text-anchor="middle">LAN only · local auth &amp; accounting</text>
+<path class="db" d="M150,499 a130.0,9 0 0 1 260,0 v48 a130.0,9 0 0 1 -260,0 z"/><path class="db" d="M150,499 a130.0,9 0 0 0 260,0" fill="none"/><text class="t" x="280.0" y="525.0" text-anchor="middle">PostgreSQL (same schema)</text><text class="s" x="280.0" y="540.0" text-anchor="middle">authoritative while offline</text>
+<path class="ln" d="M155,470 L220,490"/>
+<path class="ln" d="M405,470 L340,490"/>
+<rect class="gw" x="580" y="372" width="500" height="200"/>
+<text class="h" x="596" y="396">Gateways — vendor adapters (no traffic passes through HT)</text>
+<rect class="box" x="600" y="410" width="220" height="58"/><text class="t" x="710.0" y="434.0" text-anchor="middle" dominant-baseline="middle">MikroTik RouterOS 7.22+</text><text class="s" x="710.0" y="450.0" text-anchor="middle">Phase 1 · hotspot · RADIUS · CoA</text><text class="s" x="710.0" y="463.0" text-anchor="middle">Rate/Total-Limit · REST · WireGuard</text>
+<rect class="box" x="840" y="410" width="220" height="58"/><text class="t" x="950.0" y="434.0" text-anchor="middle" dominant-baseline="middle">OpenWrt 25.12 + uspot</text><text class="s" x="950.0" y="450.0" text-anchor="middle">Phase 5 · RADIUS · DM</text><text class="s" x="950.0" y="463.0" text-anchor="middle">limited CoA</text>
+<rect class="box" x="600" y="490" width="220" height="58"/><text class="t" x="710.0" y="514.0" text-anchor="middle" dominant-baseline="middle">TP-Link Omada 6.2.10+</text><text class="s" x="710.0" y="530.0" text-anchor="middle">Phase 5 · external portal API</text><text class="s" x="710.0" y="543.0" text-anchor="middle">no hotspot CoA</text>
+<rect class="box" x="840" y="490" width="220" height="58"/><text class="t" x="950.0" y="514.0" text-anchor="middle" dominant-baseline="middle">Ubiquiti UniFi 9.1+</text><text class="s" x="950.0" y="530.0" text-anchor="middle">Phase 5 · external portal API</text><text class="s" x="950.0" y="543.0" text-anchor="middle">CoA unreliable</text>
+<path class="ln" d="M155,410 L300,158" marker-start="url(#a)"/><text class="lab" x="40" y="356">WireGuard + mTLS · store-and-forward sync (to API)</text>
+<path class="ln" d="M600,440 L522,440" marker-start="url(#a)"/><text class="lab" x="528" y="432">RADIUS 1812/1813</text>
+<path class="dash" d="M710,410 L730,232"/><text class="lab" x="726" y="356">RadSec (cloud-only sites)</text>
+<path class="dash" d="M950,410 L960,156"/><text class="lab" x="900" y="300">.rsc preview → admin approves</text>
+<rect class="box" x="380" y="620" width="340" height="60"/><text class="t" x="550.0" y="645.0" text-anchor="middle" dominant-baseline="middle">Hotspot users</text><text class="s" x="550.0" y="661.0" text-anchor="middle">vouchers · subscriptions · paid access · free guest</text><text class="s" x="550.0" y="674.0" text-anchor="middle">portal over valid TLS · RFC 8910 option 114</text>
+<path class="ln" d="M600,620 L700,550"/>
+<path class="ln" d="M640,620 L900,550"/>
+<text class="s" x="20" y="720">Design rules: start as a modular monolith (no Kubernetes); RADIUS/DB never exposed publicly; HT never forwards subscriber traffic;</text>
+<text class="s" x="20" y="736">HT never holds end-user funds; edge keeps essential local operation during WAN or cloud outages.</text>
+</svg>

@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant U as End user (phone)
+  participant P as HT Portal
+  participant PG as Paystack/Flutterwave (OPERATOR's merchant account)
+  participant H as HT API
+  U->>P: Choose plan, pay
+  P->>PG: Initialise transaction with operator's key / subaccount
+  PG-->>U: Checkout (card/transfer/USSD)
+  PG->>H: Webhook (HMAC-SHA512 signed)
+  H->>PG: Re-verify transaction by reference
+  H->>H: Idempotent payment row, issue access account
+  H-->>P: Credentials, auto-login to gateway
+  Note over PG: Funds settle directly to the operator. HTREASURE never holds end-user funds.

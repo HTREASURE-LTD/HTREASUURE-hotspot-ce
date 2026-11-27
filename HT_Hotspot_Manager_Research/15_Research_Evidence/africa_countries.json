@@ -1,0 +1,392 @@
+[
+  {
+    "country": "Nigeria",
+    "tier": 1,
+    "population_m": 239.6,
+    "internet_pct": 45.5,
+    "gdp_pc_usd": null,
+    "mobile_data_usd_per_gb": 0.39,
+    "starlink": "live",
+    "mobile_money": null,
+    "payment_rails": [
+      "bank transfer",
+      "USSD",
+      "cards",
+      "OPay",
+      "Moniepoint",
+      "PalmPay",
+      "Paystack",
+      "Flutterwave"
+    ],
+    "data_protection_law": "Nigeria Data Protection Act 2023",
+    "notes": "Pop derived (109m users/45.5%, Oct 2025). Data price Cable 2026 via secondary. NCC licence needed for comms services. PayPal receive via Paga since Jan 2026. GDP pc current-$ not found.",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-nigeria",
+      "https://lesafriques.com/en/2026/10/mobile-data-costs-across-africa-full-53-country-ranking-0-38-to-43-75-per-gb/",
+      "https://tech.africa/starlink-africa/",
+      "https://nairametrics.com/2026/01/27/paypal-returns-to-nigeria-through-paga-13-years-after-partnership-request/"
+    ]
+  },
+  {
+    "country": "Ghana",
+    "tier": 1,
+    "population_m": 35.3,
+    "internet_pct": 74.6,
+    "gdp_pc_usd": 2400,
+    "mobile_data_usd_per_gb": 0.4,
+    "starlink": "live",
+    "mobile_money": "78% adults (Findex 2024, secondary)",
+    "payment_rails": [
+      "MTN MoMo",
+      "Telecel Cash",
+      "AirtelTigo Money",
+      "cards",
+      "Paystack 1.95%"
+    ],
+    "data_protection_law": "Data Protection Act 2012 (Act 843)",
+    "notes": "Internet % end-2025. GDP approx (secondary).",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-ghana",
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://lesafriques.com/en/2026/10/mobile-data-costs-across-africa-full-53-country-ranking-0-38-to-43-75-per-gb/",
+      "https://businessfront.com/finance/insights/cash-digital-banked-african-countries/",
+      "https://support.paystack.com/en/articles/2130306"
+    ]
+  },
+  {
+    "country": "Kenya",
+    "tier": 1,
+    "population_m": 57.8,
+    "internet_pct": 40.5,
+    "gdp_pc_usd": 2200,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live (new sales paused in 7 counties since Jul 2026, unverified)",
+    "mobile_money": "87% adults (Findex 2024, secondary)",
+    "payment_rails": [
+      "M-Pesa (Daraja)",
+      "Airtel Money",
+      "cards",
+      "Paystack M-Pesa 1.5%"
+    ],
+    "data_protection_law": "Data Protection Act 2019",
+    "notes": "Poa Internet hotspot model; TunapandaNET. M-Pesa Buy Goods 0.5% cap KES200 (2022), changed Aug 2026.",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-kenya",
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://tech.africa/starlink-africa/",
+      "https://businessfront.com/finance/insights/cash-digital-banked-african-countries/",
+      "https://wifinowevents.com/news-and-blog/poa-internet-deploys-3000-public-wi-fi-hotspots-in-kenya/"
+    ]
+  },
+  {
+    "country": "South Africa",
+    "tier": 1,
+    "population_m": 64.9,
+    "internet_pct": 79.6,
+    "gdp_pc_usd": 6253,
+    "mobile_data_usd_per_gb": 1.81,
+    "starlink": "not available (licence blocked by B-BBEE rule)",
+    "mobile_money": "low",
+    "payment_rails": [
+      "cards",
+      "EFT/instant EFT",
+      "Paystack 2.9%+R1"
+    ],
+    "data_protection_law": "POPIA 2013",
+    "notes": "Data price is 2023 survey. Zenzeleni community ISP under ICASA exemption.",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-south-africa",
+      "https://tradingeconomics.com/south-africa/gdp-per-capita-us-dollar-wb-data.html",
+      "https://www.news24.com/news24/tech-and-trends/gig-guide-the-countries-with-the-cheapest-and-most-expensive-data-and-how-sa-measures-up-20230927",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Uganda",
+    "tier": 1,
+    "population_m": null,
+    "internet_pct": 21.8,
+    "gdp_pc_usd": 1220,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "conflicting reports (cleared/scheduled 2026)",
+    "mobile_money": "68% adults (Findex 2024, secondary)",
+    "payment_rails": [
+      "MTN MoMo",
+      "Airtel Money"
+    ],
+    "data_protection_law": "Data Protection and Privacy Act 2019",
+    "notes": "Internet % conflicting: 21.8% (Oct 2026 Digital 2027, secondary) vs 28%.",
+    "sources": [
+      "https://techjaja.com/mtn-uganda-mogo-smartphone-financing-partnership",
+      "https://www.worldometers.info/gdp/gdp-per-capita/?region=africa&year=2024&metric=nominal",
+      "https://businessfront.com/finance/insights/cash-digital-banked-african-countries/",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Tanzania",
+    "tier": 1,
+    "population_m": 70.8,
+    "internet_pct": 29.1,
+    "gdp_pc_usd": 1200,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "coming soon",
+    "mobile_money": "high (Findex figure not found)",
+    "payment_rails": [
+      "M-Pesa (Vodacom)",
+      "Mixx by Yas",
+      "Airtel Money",
+      "HaloPesa"
+    ],
+    "data_protection_law": "Personal Data Protection Act 2022",
+    "notes": "Pop derived. 31.2% Oct 2026 per secondary. TCRA licensing RFI.",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-tanzania",
+      "https://www.worldometers.info/gdp/gdp-per-capita/?region=africa&year=2024&metric=nominal",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Rwanda",
+    "tier": 1,
+    "population_m": null,
+    "internet_pct": 34.0,
+    "gdp_pc_usd": 1090,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live",
+    "mobile_money": "high (not sourced)",
+    "payment_rails": [
+      "MTN MoMo",
+      "Airtel Money"
+    ],
+    "data_protection_law": "Law No. 058/2021",
+    "notes": "34% start-2025 secondary; 31.7% Oct 2026 secondary.",
+    "sources": [
+      "https://techjaja.com/mtn-uganda-mogo-smartphone-financing-partnership",
+      "https://www.worldometers.info/gdp/gdp-per-capita/?region=africa&year=2024&metric=nominal",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Zambia",
+    "tier": 2,
+    "population_m": 21.6,
+    "internet_pct": 33.0,
+    "gdp_pc_usd": 1235,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live",
+    "mobile_money": "69% adults (Findex 2024, secondary)",
+    "payment_rails": [
+      "MTN MoMo",
+      "Airtel Money",
+      "Zamtel Kwacha"
+    ],
+    "data_protection_law": "Data Protection Act 2021",
+    "notes": "Internet % secondary; pop derived from 7.13m users.",
+    "sources": [
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://businessfront.com/finance/insights/cash-digital-banked-african-countries/",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Zimbabwe",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": 2650,
+    "mobile_data_usd_per_gb": 43.75,
+    "starlink": "live",
+    "mobile_money": null,
+    "payment_rails": [
+      "EcoCash",
+      "OneMoney",
+      "InnBucks",
+      "USD cash"
+    ],
+    "data_protection_law": "Cyber and Data Protection Act 2021",
+    "notes": "Most expensive data in Africa (Cable 2026 via secondary).",
+    "sources": [
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://lesafriques.com/en/2026/10/mobile-data-costs-across-africa-full-53-country-ranking-0-38-to-43-75-per-gb/",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Botswana",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": 7700,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live",
+    "mobile_money": null,
+    "payment_rails": [
+      "Orange Money",
+      "MyZaka",
+      "Smega",
+      "cards"
+    ],
+    "data_protection_law": "Data Protection Act 18 of 2024 (in force Jan 2025)",
+    "notes": "",
+    "sources": [
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://tech.africa/starlink-africa/",
+      "https://cipit.strathmore.edu/understanding-botswanas-2018-and-2024-data-protection-acts/"
+    ]
+  },
+  {
+    "country": "Malawi",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": null,
+    "mobile_data_usd_per_gb": 0.38,
+    "starlink": "live",
+    "mobile_money": null,
+    "payment_rails": [
+      "Airtel Money",
+      "TNM Mpamba"
+    ],
+    "data_protection_law": "Data Protection Act 2024",
+    "notes": "Cheapest data in Africa (Cable 2026 via secondary). MACRA DPA since Jan 2025.",
+    "sources": [
+      "https://lesafriques.com/en/2026/10/mobile-data-costs-across-africa-full-53-country-ranking-0-38-to-43-75-per-gb/",
+      "https://tech.africa/starlink-africa/",
+      "https://cipit.strathmore.edu/review-of-the-malawi-data-protection-act-2024/"
+    ]
+  },
+  {
+    "country": "Ethiopia",
+    "tier": 2,
+    "population_m": 135.9,
+    "internet_pct": 21.7,
+    "gdp_pc_usd": 1300,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "not live / unspecified",
+    "mobile_money": null,
+    "payment_rails": [
+      "telebirr",
+      "M-Pesa Ethiopia",
+      "CBE Birr"
+    ],
+    "data_protection_law": "Personal Data Protection Proclamation (2024; number unconfirmed)",
+    "notes": "Pop derived. Data localisation rules for sensitive data.",
+    "sources": [
+      "https://datareportal.com/reports/digital-2026-ethiopia",
+      "https://www.worldometers.info/gdp/gdp-per-capita/?region=africa&year=2024&metric=nominal",
+      "https://tech.africa/starlink-africa/"
+    ]
+  },
+  {
+    "country": "Senegal",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": 1740,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live",
+    "mobile_money": "67% adults (Findex 2024, secondary)",
+    "payment_rails": [
+      "Wave",
+      "Orange Money",
+      "Free Money/Mixx"
+    ],
+    "data_protection_law": "Law 2008-12",
+    "notes": "Wave ~1% merchant fee (vendor blog).",
+    "sources": [
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://businessfront.com/finance/insights/cash-digital-banked-african-countries/",
+      "https://tech.africa/starlink-africa/",
+      "https://kolonell.com/en/blog/wave-1-percent-fee-real-merchant-margin-senegal-2026"
+    ]
+  },
+  {
+    "country": "Côte d'Ivoire",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": 2700,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "live since Jul 2026",
+    "mobile_money": "high (Findex figure not found)",
+    "payment_rails": [
+      "Orange Money",
+      "MTN MoMo",
+      "Moov Money",
+      "Wave",
+      "Paystack MoMo 1.95%"
+    ],
+    "data_protection_law": "Law 2013-450",
+    "notes": "Paystack local cards 3.2%.",
+    "sources": [
+      "https://www.worldometers.info/gdp/gdp-per-capita/?region=africa&year=2024&metric=nominal",
+      "https://tech.africa/starlink-africa/",
+      "https://support.paystack.com/en/articles/2130306"
+    ]
+  },
+  {
+    "country": "Cameroon",
+    "tier": 2,
+    "population_m": null,
+    "internet_pct": null,
+    "gdp_pc_usd": 1760,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "coming soon",
+    "mobile_money": null,
+    "payment_rails": [
+      "MTN MoMo",
+      "Orange Money"
+    ],
+    "data_protection_law": "Law No. 2024/017 (implementing decree pending)",
+    "notes": "",
+    "sources": [
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/",
+      "https://tech.africa/starlink-africa/",
+      "https://www.dlapiperdataprotection.com/?c=CM&t=law"
+    ]
+  },
+  {
+    "country": "Egypt",
+    "tier": 2,
+    "population_m": 119.0,
+    "internet_pct": 82.7,
+    "gdp_pc_usd": 3300,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "unknown",
+    "mobile_money": null,
+    "payment_rails": [
+      "InstaPay",
+      "Meeza",
+      "Vodafone Cash",
+      "Fawry"
+    ],
+    "data_protection_law": "Personal Data Protection Law 151/2020",
+    "notes": "North Africa avg USD 0.86/GB (secondary).",
+    "sources": [
+      "https://adops.africa/digital-2026-africa-media-plan/",
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/"
+    ]
+  },
+  {
+    "country": "Morocco",
+    "tier": 2,
+    "population_m": 38.5,
+    "internet_pct": 92.2,
+    "gdp_pc_usd": 4000,
+    "mobile_data_usd_per_gb": null,
+    "starlink": "unknown",
+    "mobile_money": null,
+    "payment_rails": [
+      "cards (CMI)",
+      "bank transfer",
+      "m-wallets"
+    ],
+    "data_protection_law": "Law 09-08",
+    "notes": "Pop derived.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Information_technology_in_Morocco",
+      "https://www.theglobaleconomy.com/rankings/gdp_per_capita_current_dollars/Africa/"
+    ]
+  }
+]
