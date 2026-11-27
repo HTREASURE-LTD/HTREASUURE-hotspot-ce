@@ -4,10 +4,10 @@ namespace App\Command;
 
 use App\Entity\Radius\Check;
 use App\Util\GraseConsoleStyle;
-use Doctrine\DBAL\FetchMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -16,9 +16,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Cron task to compact radius accounting rows (radacct) into a summary table (mtotacct)
  */
+#[AsCommand(name: 'grase:cron:condensePreviousMonthsAccounting')]
 class CondensePreviousMonthsAccountingCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:condensePreviousMonthsAccounting';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -50,7 +50,7 @@ class CondensePreviousMonthsAccountingCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Condense Previous Months Accounting');
@@ -62,7 +62,7 @@ class CondensePreviousMonthsAccountingCommand extends Command
      *
      * @throws \Exception
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
 
@@ -120,6 +120,8 @@ class CondensePreviousMonthsAccountingCommand extends Command
             // Cleanup
             $this->setupAndCleanTempTable();
         }
+
+        return Command::SUCCESS;
     }
 
     /**
@@ -147,14 +149,14 @@ class CondensePreviousMonthsAccountingCommand extends Command
         $updateCheckMaxOctetsQuery = $this->em->getConnection()->prepare($updateCheckMaxOctetsSql);
 
         // Select and total all radacct data for month into mtotaccttmp
-        $updateCheckMaxOctetsQuery->execute(
+        $updateCheckMaxOctetsQueryAffected = $updateCheckMaxOctetsQuery->executeStatement(
             [
                 'maxOctets' => Check::MAX_OCTETS,
                 'acctDate'  => $startAccountingMonth->format('Y-m-d'),
             ]
         );
 
-        $updatedRows = $updateCheckMaxOctetsQuery->rowCount();
+        $updatedRows = $updateCheckMaxOctetsQueryAffected;
 
         return $updatedRows;
     }
@@ -184,14 +186,14 @@ class CondensePreviousMonthsAccountingCommand extends Command
         $updateCheckMaxAllSessionQuery = $this->em->getConnection()->prepare($updateCheckMaxAllSessionSql);
 
         // Select and total all radacct data for month into mtotaccttmp
-        $updateCheckMaxAllSessionQuery->execute(
+        $updateCheckMaxAllSessionQueryAffected = $updateCheckMaxAllSessionQuery->executeStatement(
             [
                 'maxAllSession' => Check::MAX_ALL_SESSION,
                 'acctDate'      => $startAccountingMonth->format('Y-m-d'),
             ]
         );
 
-        $updatedRows = $updateCheckMaxAllSessionQuery->rowCount();
+        $updatedRows = $updateCheckMaxAllSessionQueryAffected;
 
         return $updatedRows;
     }
@@ -236,13 +238,13 @@ class CondensePreviousMonthsAccountingCommand extends Command
 
         $moveTempAccountingQuery = $this->em->getConnection()->prepare($moveTempAccountingSql);
 
-        $moveTempAccountingQuery->execute(
+        $moveTempAccountingQueryAffected = $moveTempAccountingQuery->executeStatement(
             [
                 'acctDate' => $startAccountingMonth->format('Y-m-d'),
             ]
         );
 
-        $updatedRows = $moveTempAccountingQuery->rowCount();
+        $updatedRows = $moveTempAccountingQueryAffected;
 
         return $updatedRows;
     }
@@ -267,14 +269,14 @@ class CondensePreviousMonthsAccountingCommand extends Command
         $deleteFromRadacctQuery = $this->em->getConnection()->prepare($deleteFromRadacctSql);
 
         // Select and total all radacct data for month into mtotaccttmp
-        $deleteFromRadacctQuery->execute(
+        $deleteFromRadacctQueryAffected = $deleteFromRadacctQuery->executeStatement(
             [
                 'startAccountingMonth' => $startAccountingMonth->format('Y-m-d H:i:s'),
                 'endAccountingMonth'   => $endAccountingMonth->format('Y-m-d H:i:s'),
             ]
         );
 
-        $deletedRows = $deleteFromRadacctQuery->rowCount();
+        $deletedRows = $deleteFromRadacctQueryAffected;
 
         return $deletedRows;
     }
@@ -319,7 +321,7 @@ class CondensePreviousMonthsAccountingCommand extends Command
         $intoMtotaccttmpQuery = $this->em->getConnection()->prepare($intoMtotaccttmpSql);
 
         // Select and total all radacct data for month into mtotaccttmp
-        $intoMtotaccttmpQuery->execute(
+        $intoMtotaccttmpQueryAffected = $intoMtotaccttmpQuery->executeStatement(
             [
                 'acctDate'             => $startAccountingMonth->format('Y-m-d'),
                 'startAccountingMonth' => $startAccountingMonth->format('Y-m-d H:i:s'),
@@ -327,7 +329,7 @@ class CondensePreviousMonthsAccountingCommand extends Command
             ]
         );
 
-        $insertedRows = $intoMtotaccttmpQuery->rowCount();
+        $insertedRows = $intoMtotaccttmpQueryAffected;
 
         if ($insertedRows) {
             // Log/audit
@@ -345,10 +347,10 @@ class CondensePreviousMonthsAccountingCommand extends Command
     private function setupAndCleanTempTable()
     {
         // Ensure the table exists
-        $this->em->getConnection()->exec('CREATE TABLE IF NOT EXISTS mtotaccttmp LIKE mtotacct');
+        $this->em->getConnection()->executeStatement('CREATE TABLE IF NOT EXISTS mtotaccttmp LIKE mtotacct');
 
         // Truncate the table
-        $this->em->getConnection()->exec('TRUNCATE mtotaccttmp');
+        $this->em->getConnection()->executeStatement('TRUNCATE mtotaccttmp');
     }
 
     /**
@@ -364,12 +366,8 @@ class CondensePreviousMonthsAccountingCommand extends Command
         // Find the months present in radacct
         // select DISTINCT EXTRACT(YEAR_MONTH FROM AcctStopTime) from radacct;
         // SELECT DISTINCT DATE_FORMAT(AcctStopTime, '%Y-%m') FROM radacct
-        $query = $this->em->getConnection()
-            ->query('SELECT DISTINCT DATE_FORMAT(AcctStopTime, \'%Y-%m\') AS AccountingMonths FROM radacct');
-        $results = $query->fetchAll(FetchMode::COLUMN);
-
-        $results[] = '2020-01';
-        $results[] = '2019-11';
+        $results = $this->em->getConnection()
+            ->fetchFirstColumn('SELECT DISTINCT DATE_FORMAT(AcctStopTime, \'%Y-%m\') AS AccountingMonths FROM radacct');
 
         // Turn the months into DateTime objects (1st of the month)
         $months = array_map(

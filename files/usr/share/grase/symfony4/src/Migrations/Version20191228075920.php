@@ -17,13 +17,13 @@ final class Version20191228075920 extends AbstractMigration
     /**
      * @param Schema $schema
      *
-     * @throws \Doctrine\DBAL\DBALException
-     * @throws \Doctrine\DBAL\Migrations\AbortMigrationException
+     * @throws \Doctrine\DBAL\Exception
+     * @throws \Doctrine\Migrations\Exception\AbortMigration
      */
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() !== 'mysql', 'Migration can only be executed safely on \'mysql\'.');
+        $this->abortIf(!($this->connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform), 'Migration can only be executed safely on \'mysql\'.');
 
         $this->addSql('DROP INDEX AcctUniqueId_2 ON radacct');
         $this->addSql('DROP INDEX acctuniqueid ON radacct');
@@ -49,13 +49,13 @@ final class Version20191228075920 extends AbstractMigration
     /**
      * @param Schema $schema
      *
-     * @throws \Doctrine\DBAL\DBALException
-     * @throws \Doctrine\DBAL\Migrations\AbortMigrationException
+     * @throws \Doctrine\DBAL\Exception
+     * @throws \Doctrine\Migrations\Exception\AbortMigration
      */
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->abortIf($this->connection->getDatabasePlatform()->getName() !== 'mysql', 'Migration can only be executed safely on \'mysql\'.');
+        $this->abortIf(!($this->connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform), 'Migration can only be executed safely on \'mysql\'.');
 
         $this->addSql('
             ALTER TABLE radacct

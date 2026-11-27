@@ -55,6 +55,7 @@ grase_session:
 
 grase_session_logoutmac:
     path: /session/logoutmac
+    methods: POST
     defaults:
         _controller: App\Controller\DefaultController::logoutChilliSessionAction
 

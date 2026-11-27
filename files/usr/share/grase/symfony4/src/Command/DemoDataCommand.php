@@ -10,19 +10,20 @@ use App\Entity\Setting;
 use App\Util\SettingsUtils;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Command to take a normal database, and destroy it to create a database for demo purposes
  * Class DemoDataCommand
  */
+#[AsCommand(name: 'grase:demodata')]
 class DemoDataCommand extends Command
 {
-    protected static $defaultName = 'grase:demodata';
 
     /** @var TranslatorInterface */
     private $translator;
@@ -33,7 +34,7 @@ class DemoDataCommand extends Command
     /** @var SettingsUtils */
     private $settingsUtils;
 
-    /** @var UserPasswordEncoderInterface */
+    /** @var UserPasswordHasherInterface */
     private $encoder;
 
     /** @var array Array of prepared userQueries for us to execute */
@@ -45,9 +46,9 @@ class DemoDataCommand extends Command
      * @param TranslatorInterface          $translator
      * @param EntityManagerInterface       $entityManager
      * @param SettingsUtils                $settingsUtils
-     * @param UserPasswordEncoderInterface $encoder
+     * @param UserPasswordHasherInterface $encoder
      */
-    public function __construct(TranslatorInterface $translator, EntityManagerInterface $entityManager, SettingsUtils $settingsUtils, UserPasswordEncoderInterface $encoder)
+    public function __construct(TranslatorInterface $translator, EntityManagerInterface $entityManager, SettingsUtils $settingsUtils, UserPasswordHasherInterface $encoder)
     {
         parent::__construct();
         $this->translator = $translator;
@@ -61,9 +62,9 @@ class DemoDataCommand extends Command
      * @param InputInterface  $input
      * @param OutputInterface $output
      *
-     * @return void
+     * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         // For all users, change the password
         /** @var \Doctrine\ORM\QueryBuilder $queryBuilder */
@@ -134,12 +135,12 @@ class DemoDataCommand extends Command
             ->getQuery()
             ->execute();
 
-        $mtotacctMacUsers = $db->query(
+        $mtotacctMacUsers = $db->fetchAllAssociative(
             'SELECT DISTINCT UserName from mtotacct WHERE UserName LIKE \'__-__-__-__-__-__\''
-        )->fetchAll();
+        );
 
         $db->beginTransaction();
-        $db->query('SET FOREIGN_KEY_CHECKS=0');
+        $db->executeStatement('SET FOREIGN_KEY_CHECKS=0');
 
         foreach (array_column($mtotacctMacUsers, 'UserName') as $mac) {
             if (substr($mac, 0, 2) === 'XX') {
@@ -174,22 +175,24 @@ class DemoDataCommand extends Command
             $this->renameUser($output, $oldUsername, $newUsername);
         }
 
-        $db->query('SET FOREIGN_KEY_CHECKS=1');
+        $db->executeStatement('SET FOREIGN_KEY_CHECKS=1');
         $db->commit();
 
         // Truncate the adminlog to protect the innocent
-        $db->query('TRUNCATE adminlog');
+        $db->executeStatement('TRUNCATE adminlog');
 
         // Create a new guest user for the demo
         $guestUser = new RadminUser();
         $guestUser->setUsername('guest');
-        $guestUser->setPassword($this->encoder->encodePassword($user, 'guest'));
+        $guestUser->setPassword($this->encoder->hashPassword($user, 'guest'));
         $this->entityManager->persist($guestUser);
         $this->entityManager->flush();
 
         // TODO set setting 'demosite' to true
 
         // TODO Clear audit log
+
+        return Command::SUCCESS;
     }
 
     /**
@@ -204,7 +207,7 @@ class DemoDataCommand extends Command
     {
         $output->writeln("Renaming $oldUsername to $newUsername");
         foreach ($this->renameUserQueries as $renameQuery) {
-            $renameQuery->execute([':oldName' => $oldUsername, ':newName' => $newUsername]);
+            $renameQuery->executeStatement(['oldName' => $oldUsername, 'newName' => $newUsername]);
         }
     }
 }

@@ -5,59 +5,40 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * @ORM\Entity()
- * @ORM\Table(name="audit_log")
- * @ORM\HasLifecycleCallbacks
- *
- * Shamelessly copied from https://nehalist.io/logging-events-to-database-in-symfony/
+ *Shamelessly copied from https://nehalist.io/logging-events-to-database-in-symfony/
  */
+#[ORM\Entity]
+#[ORM\Table(name: 'audit_log')]
+#[ORM\HasLifecycleCallbacks]
 class AuditLog
 {
-    /**
-     * @ORM\Id
-     * @ORM\Column(type="integer")
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(type: 'integer')]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @ORM\Column(name="message", type="text")
-     */
+    #[ORM\Column(name: 'message', type: 'text')]
     private $message;
 
-    /**
-     * @ORM\Column(name="username", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'username', type: 'string', length: 255, nullable: true)]
     private $username;
 
-    /**
-     * @ORM\Column(name="context", type="array")
-     */
+    #[ORM\Column(name: 'context', type: 'json')]
     private $context = [];
 
-    /**
-     * @ORM\Column(name="level", type="smallint")
-     */
+    #[ORM\Column(name: 'level', type: 'smallint')]
     private $level;
 
-    /**
-     * @ORM\Column(name="level_name", type="string", length=50)
-     */
+    #[ORM\Column(name: 'level_name', type: 'string', length: 50)]
     private $levelName;
 
-    /**
-     * @ORM\Column(name="extra", type="array")
-     */
+    #[ORM\Column(name: 'extra', type: 'json')]
     private $extra;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private $createdAt;
 
-    /**
-     * @ORM\PrePersist
-     */
+    #[ORM\PrePersist]
     public function onPrePersist()
     {
         $this->createdAt = $this->createdAt ?? new \DateTime();

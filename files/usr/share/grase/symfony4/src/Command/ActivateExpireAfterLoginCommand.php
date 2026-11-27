@@ -11,6 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -20,9 +21,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * This cron job activates a user's Expiry after the first login when they have an ExpireAfter
  * radcheck. This allows you to have a short expiry that only takes effect after first login.
  */
+#[AsCommand(name: 'grase:cron:activateExpireAfterLogin')]
 class ActivateExpireAfterLoginCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:activateExpireAfterLogin';
 
     /**
      * @var SettingsUtils
@@ -59,11 +60,11 @@ class ActivateExpireAfterLoginCommand extends Command
      * @param InputInterface  $input
      * @param OutputInterface $output
      *
-     * @return void
+     * @return int
      *
      * @throws \Exception
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
 
@@ -106,5 +107,7 @@ class ActivateExpireAfterLoginCommand extends Command
             $this->em->remove($checkItem);
             $this->em->flush();
         }
+
+        return Command::SUCCESS;
     }
 }

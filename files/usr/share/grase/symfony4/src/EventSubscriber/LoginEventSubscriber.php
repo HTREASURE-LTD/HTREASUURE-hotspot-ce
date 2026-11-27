@@ -2,57 +2,43 @@
 
 namespace App\EventSubscriber;
 
-use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
-use Symfony\Component\Security\Http\SecurityEvents;
+use Symfony\Component\Security\Http\Event\LoginFailureEvent;
+use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
 /**
- * Class LoginEventSubscriber
- *
- * Event subscriber for login events, creates an audit log entry when a login occurs
+ * Writes audit log entries for admin login successes and failures.
  */
 class LoginEventSubscriber implements EventSubscriberInterface
 {
-    /** @var LoggerInterface Audit Logger instance of Monolog */
-    protected $auditLogger;
-
     /**
-     * LoginEventSubscriber constructor.
-     *
-     * @param Logger $auditLogger
+     * @param LoggerInterface $auditLogger Monolog "audit" channel (autowired by argument name)
      */
-    public function __construct(LoggerInterface $auditLogger)
+    public function __construct(private readonly LoggerInterface $auditLogger)
     {
-        $this->auditLogger = $auditLogger;
     }
 
-    /**
-     * @return array
-     */
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
-            SecurityEvents::INTERACTIVE_LOGIN => [
-                ['interactiveLoginAudit', 0],
-            ],
+            LoginSuccessEvent::class => 'onLoginSuccess',
+            LoginFailureEvent::class => 'onLoginFailure',
         ];
     }
 
-    /**
-     * @param InteractiveLoginEvent $interactiveLoginEvent
-     *
-     * @return InteractiveLoginEvent
-     *
-     * Fired when an interactive login event occurs, audit logs the event
-     */
-    public function interactiveLoginAudit(InteractiveLoginEvent $interactiveLoginEvent)
+    public function onLoginSuccess(LoginSuccessEvent $event): void
     {
         $this->auditLogger->info('audit.login.interactive', [
-            'user' => $interactiveLoginEvent->getAuthenticationToken()->getUsername(),
+            'user' => $event->getUser()->getUserIdentifier(),
         ]);
+    }
 
-        return $interactiveLoginEvent;
+    public function onLoginFailure(LoginFailureEvent $event): void
+    {
+        $this->auditLogger->warning('audit.login.failed', [
+            'user' => (string) $event->getRequest()->request->get('_username', ''),
+            'ip'   => $event->getRequest()->getClientIp(),
+        ]);
     }
 }

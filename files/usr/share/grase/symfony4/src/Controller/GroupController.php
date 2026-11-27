@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Radius\Group;
 use App\Entity\Radius\GroupManager;
 use App\Form\Radius\GroupType;
@@ -24,7 +25,7 @@ class GroupController extends AbstractController
      *
      * @param TranslatorInterface $translator
      */
-    public function __construct(TranslatorInterface $translator)
+    public function __construct(TranslatorInterface $translator, private readonly ManagerRegistry $doctrine)
     {
         $this->translator = $translator;
     }
@@ -36,7 +37,7 @@ class GroupController extends AbstractController
      */
     public function displayGroupsAction()
     {
-        $groupsRepository = $this->getDoctrine()->getManager()->getRepository(Group::class);
+        $groupsRepository = $this->doctrine->getManager()->getRepository(Group::class);
 
         $groups = $groupsRepository->findAll();
 
@@ -60,7 +61,7 @@ class GroupController extends AbstractController
     public function editGroupAction(Request $request, GroupManager $groupManager, $id)
     {
         /** @var Group $group */
-        $group = $this->getDoctrine()
+        $group = $this->doctrine
                       ->getRepository(Group::class)
                       ->find($id);
 

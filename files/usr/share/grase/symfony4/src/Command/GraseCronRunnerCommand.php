@@ -6,6 +6,7 @@ use App\Util\GraseConsoleStyle;
 use Doctrine\ORM\EntityManagerInterface;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
@@ -15,9 +16,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Cron runner command to run the rest of the cron components
  */
+#[AsCommand(name: 'grase:cron:runner')]
 class GraseCronRunnerCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:runner';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -51,7 +52,7 @@ class GraseCronRunnerCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Cron Runner to automatically run other cron jobs')

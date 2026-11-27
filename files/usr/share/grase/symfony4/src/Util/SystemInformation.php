@@ -33,6 +33,14 @@ use App\Util\SystemInformation\NetworkInterface;
  */
 class SystemInformation
 {
+    /**
+     * Linux interface names: max 15 chars, no whitespace or shell metacharacters.
+     */
+    public static function isValidInterfaceName(?string $iface): bool
+    {
+        return null !== $iface && 1 === preg_match('/^[A-Za-z0-9_.:@-]{1,15}$/D', $iface);
+    }
+
     public $lan;
     public $wan;
     public $cpu;
@@ -68,19 +76,19 @@ class SystemInformation
      */
     public static function discoverIPAddressAndNetmask($iface)
     {
-        if (!$iface) {
+        if (!self::isValidInterfaceName($iface)) {
             return null;
         }
-        exec("ip -br address show $iface 2>/dev/null", $ipAndNetmask, $exitCode);
+        exec('ip -br address show ' . escapeshellarg($iface) . ' 2>/dev/null', $ipAndNetmask, $exitCode);
         if (0 !== $exitCode || sizeof($ipAndNetmask) === 0) {
             return null;
         }
-        $ipAndNetmask = preg_split('/\s+/', $ipAndNetmask[0])[2];
+        $ipAndNetmask = preg_split('/\s+/', $ipAndNetmask[0])[2] ?? '';
 
-        if ('' === $ipAndNetmask) {
+        if (!str_contains($ipAndNetmask, '/')) {
             return null;
         }
-        list($ip, $cidr) = explode('/', $ipAndNetmask);
+        [$ip, $cidr] = explode('/', $ipAndNetmask, 2);
         $netmask = GraseUtil::CIDRtoMask($cidr);
 
         return [$ip, $netmask];
@@ -95,11 +103,14 @@ class SystemInformation
      */
     public static function getInterfaceGateway($iface)
     {
-        exec("ip route show to default dev $iface 2>/dev/null", $result, $exitCode);
+        if (!self::isValidInterfaceName($iface)) {
+            return null;
+        }
+        exec('ip route show to default dev ' . escapeshellarg($iface) . ' 2>/dev/null', $result, $exitCode);
         if (0 !== $exitCode || sizeof($result) === 0) {
             return null;
         }
-        $result = preg_split('/\s+/', $result[0])[2];
+        $result = preg_split('/\s+/', $result[0])[2] ?? '';
 
         if ('' === $result) {
             return null;
@@ -114,7 +125,7 @@ class SystemInformation
     private function discoverLANInterface()
     {
         // Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-        $details = preg_split("/\s+/", `/sbin/route -n |grep -v 10.64.6|grep tun`);
+        $details = preg_split("/\s+/", (string) `/sbin/route -n 2>/dev/null |grep -v 10.64.6|grep tun`);
         $this->lan->netmask = $details[2] ?? null;
         $this->lan->iface = $details[7] ?? null;
 
@@ -133,12 +144,12 @@ class SystemInformation
      */
     private function discoverMAC($iface)
     {
-        if (!$iface) {
+        if (!self::isValidInterfaceName($iface)) {
             return '';
         }
 
-        return shell_exec(
-            "ip link show $iface |grep link/ether |
+        return (string) shell_exec(
+            'ip link show ' . escapeshellarg($iface) . " |grep link/ether |
             egrep -o \"[0-9a-g]{2}:[0-9a-g]{2}:[0-9a-g]{2}:[0-9a-g]{2}:[0-9a-g]{2}:[0-9a-g]{2}\" | head -n 1"
         );
     }
@@ -149,7 +160,7 @@ class SystemInformation
     private function discoverWANInterface()
     {
         // Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-        $lines = preg_split("/\n/", trim(`/sbin/route -n | sort -r |grep -v Kernel|grep -v Destination`));
+        $lines = preg_split("/\n/", trim((string) `/sbin/route -n 2>/dev/null | sort -r |grep -v Kernel|grep -v Destination`));
 
         $details = preg_split("/\s+/", $lines[0]);
         $this->wan->iface = $details[7] ?? null;
@@ -168,7 +179,7 @@ class SystemInformation
      */
     private function discoverDNS($ifaceobj)
     {
-        $nameservers = preg_split("/\n/", trim(shell_exec('grep nameserver /etc/resolv.conf')));
+        $nameservers = preg_split("/\n/", trim((string) shell_exec('grep nameserver /etc/resolv.conf 2>/dev/null')));
         $ifaceobj->dnsPrimary = array_values(array_slice(preg_split("/\s+/", $nameservers[0], 2), -1))[0];
         if (isset($nameservers[1])) {
             $nameserverArray = preg_split("/\s+/", $nameservers[1], 2);
@@ -193,7 +204,7 @@ class SystemInformation
      */
     private function discoverUptime()
     {
-        $uptime = trim(exec('cat /proc/uptime'));
+        $uptime = trim((string) @file_get_contents('/proc/uptime'));
         $uptime = explode(' ', $uptime);
         $idletime = $uptime[1];
         $uptime = $uptime[0];
@@ -271,7 +282,7 @@ class SystemInformation
      */
     private function httpd()
     {
-        $this->httpd->software = $_SERVER['SERVER_SOFTWARE'];
+        $this->httpd->software = $_SERVER['SERVER_SOFTWARE'] ?? PHP_SAPI;
         $this->httpd->gateway = PHP_SAPI;
     }
 

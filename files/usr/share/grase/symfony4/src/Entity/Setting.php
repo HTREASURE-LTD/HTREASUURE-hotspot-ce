@@ -6,25 +6,21 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints\Json;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 
-/**
- * @ORM\Table(name="settings")
- * @ORM\Entity
- */
+#[ORM\Table(name: 'settings')]
+#[ORM\Entity]
 class Setting
 {
     /**
      * @var string
-     *
-     * @ORM\Id
-     * @ORM\Column(name="setting", type="string", length=30, nullable=false)
      */
+    #[ORM\Id]
+    #[ORM\Column(name: 'setting', type: 'string', length: 30, nullable: false)]
     private $name;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="value", type="string", length=2000, nullable=false)
      */
+    #[ORM\Column(name: 'value', type: 'string', length: 2000, nullable: false)]
     private $value;
 
     public const MB_OPTIONS = 'mbOptions';

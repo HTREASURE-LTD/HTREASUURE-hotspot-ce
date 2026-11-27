@@ -56,8 +56,15 @@ class UamController extends AbstractController
         $challenge = $request->query->get('challenge');
 
         // Check if we have a result or if we need to redirect through the prelogin
-        if (!in_array($result, ['notyet', 'already', 'failed', 'success', 'logoff'])) {
-            return new RedirectResponse('http://' . $request->server->get('HTTP_HOST') . ':3990/prelogin');
+        if (!in_array($result, ['notyet', 'already', 'failed', 'success', 'logoff'], true)) {
+            // Redirect to CoovaChilli's prelogin on the hotspot LAN address. Never
+            // trust the Host header here (it would allow an open redirect).
+            $lanIp = $this->settingsUtils->getSettingValue(Setting::NETWORK_LAN_IP);
+            if (!filter_var($lanIp, FILTER_VALIDATE_IP)) {
+                $lanIp = filter_var($request->getHost(), FILTER_VALIDATE_IP) ?: '10.1.0.1';
+            }
+
+            return new RedirectResponse('http://' . $lanIp . ':3990/prelogin');
         }
 
         $freeLoginEnabled = strlen($this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
@@ -83,11 +90,15 @@ class UamController extends AbstractController
     public function tosLoginAction(Request $request)
     {
         $callback = $request->query->get('callback');
+        $jsonResponse = new JsonResponse();
+        try {
+            // Validates the callback is a safe JavaScript identifier
+            $jsonResponse->setCallback($callback);
+        } catch (\InvalidArgumentException) {
+            return new JsonResponse(['success' => false, 'error' => 'invalid callback'], JsonResponse::HTTP_BAD_REQUEST);
+        }
 
-        $response = (new AutoCreateUser())->autoMacUser($this->settingsUtils, $request, $this->em);
-
-        $jsonResponse = new JsonResponse($response);
-        $jsonResponse->setCallback($callback);
+        $jsonResponse->setData((new AutoCreateUser())->autoMacUser($this->settingsUtils, $request, $this->em));
 
         return $jsonResponse;
     }

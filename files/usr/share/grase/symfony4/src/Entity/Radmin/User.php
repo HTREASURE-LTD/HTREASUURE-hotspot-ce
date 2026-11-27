@@ -3,184 +3,96 @@
 namespace App\Entity\Radmin;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-/**
- * @ORM\Table(name="auth")
- * @ORM\Entity(repositoryClass="App\Entity\Radmin\UserRepository")
- */
-class User implements UserInterface, \Serializable //, ThemeUser
+#[ORM\Table(name: 'auth')]
+#[ORM\Entity(repositoryClass: \App\Entity\Radmin\UserRepository::class)]
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    /**
-     * @ORM\Column(type="string", length=50, unique=true)
-     * @ORM\Id
-     */
-    private $username;
+    #[ORM\Column(type: 'string', length: 50, unique: true)]
+    #[ORM\Id]
+    private ?string $username = null;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     */
-    private $password;
+    #[ORM\Column(type: 'string', length: 255)]
+    private ?string $password = null;
 
-    /**
-     * @var string
-     *
-     * @ORM\Column(type="string", length=25)
-     */
-    private $role;
+    #[ORM\Column(type: 'string', length: 25)]
+    private ?string $role = null;
 
-    private $isActive;
-
-    /**
-     * User constructor.
-     */
-    public function __construct()
+    public function getUserIdentifier(): string
     {
-        $this->isActive = true;
+        return (string) $this->username;
     }
 
     /**
-     * Get the Radmin Users username
-     *
-     * @return string
+     * Kept for templates and code that still call getUsername().
      */
-    public function getUsername()
+    public function getUsername(): string
     {
-        return $this->username;
+        return $this->getUserIdentifier();
     }
 
-    /**
-     * @return false|string|null
-     */
-    public function getSalt()
-    {
-        // you *may* need a real salt depending on your encoder
-        // see section on salt below
-        return substr($this->password, 0, 9);
-    }
-
-    /**
-     * @return string
-     */
-    public function getPassword()
+    public function getPassword(): ?string
     {
         return $this->password;
     }
 
-    /**
-     * @return array
-     */
-    public function getRoles()
+    public function getRoles(): array
     {
-        return [$this->role];
+        return $this->role ? [$this->role] : [];
     }
 
-    /**
-     * @param string $role
-     */
-    public function setRole($role)
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    public function setRole(?string $role): self
     {
         $this->role = $role;
+
+        return $this;
     }
 
-    /**
-     * Removes sensitive data from the user.
-     *
-     * This is important if, at any given point, sensitive information like
-     * the plain-text password is stored on this object.
-     */
-    public function eraseCredentials()
+    public function eraseCredentials(): void
     {
     }
 
     /**
-     * @see \Serializable::serialize()
-     *
-     * @return string
+     * Only identify the user in the session; never serialize the password hash.
      */
-    public function serialize()
+    public function __serialize(): array
     {
-        return serialize([
-            //$this->id,
-            $this->username,
-            $this->password,
-            // see section on salt below
-            //$this->salt,
-        ]);
+        return ['username' => $this->username, 'password' => $this->password !== null ? hash('crc32c', $this->password) : null];
     }
 
-    /**
-     * @see \Serializable::unserialize()
-     *
-     * @param string $serialized
-     */
-    public function unserialize($serialized)
+    public function __unserialize(array $data): void
     {
-        list(
-            //$this->id,
-            $this->username,
-            $this->password,
-            // see section on salt below
-            //$this->salt
-            ) = unserialize($serialized);
+        $this->username = $data['username'] ?? null;
+        $this->password = $data['password'] ?? null;
     }
 
-    /**
-     * Get id
-     *
-     * @return int
-     */
-    public function getId()
+    public function getId(): ?string
     {
         return $this->username;
     }
 
-    /**
-     * Set username
-     *
-     * @param string $username
-     *
-     * @return User
-     */
-    public function setUsername($username)
+    public function setUsername(string $username): self
     {
         $this->username = $username;
 
         return $this;
     }
 
-    /**
-     * Set password
-     *
-     * @param string $password
-     *
-     * @return User
-     */
-    public function setPassword($password)
+    public function setPassword(string $password): self
     {
         $this->password = $password;
 
         return $this;
     }
 
-    /**
-     * Set accessLevel
-     *
-     * @param int $accessLevel
-     *
-     * @return User
-     */
-    public function setAccessLevel($accessLevel)
-    {
-        $this->accessLevel = $accessLevel;
-
-        return $this;
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->username;
     }

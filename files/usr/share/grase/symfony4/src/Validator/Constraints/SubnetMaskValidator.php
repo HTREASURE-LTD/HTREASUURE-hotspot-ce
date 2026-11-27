@@ -23,7 +23,7 @@ class SubnetMaskValidator extends ConstraintValidator
      * @param mixed      $value
      * @param Constraint $constraint
      */
-    public function validate($value, Constraint $constraint)
+    public function validate(mixed $value, Constraint $constraint): void
     {
         if (!$constraint instanceof SubnetMask) {
             throw new UnexpectedTypeException($constraint, SubnetMask::class);

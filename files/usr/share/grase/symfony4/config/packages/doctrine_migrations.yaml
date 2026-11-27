@@ -1,5 +1,14 @@
 doctrine_migrations:
-    dir_name: '%kernel.project_dir%/src/Migrations'
-    # namespace is arbitrary but should be different from App\Migrations
-    # as migrations classes should NOT be autoloaded
-    namespace: DoctrineMigrations
+    migrations_paths:
+        # Keep the historical namespace so existing installs' migration versions still match
+        'DoctrineMigrations': '%kernel.project_dir%/src/Migrations'
+    storage:
+        # Keep the table used by GRASE 4.0 development installs (doctrine/migrations 1.x).
+        # Run "bin/console grase:db:upgrade-migration-metadata" once after upgrading.
+        table_storage:
+            table_name: 'migration_versions'
+            version_column_name: 'version'
+            version_column_length: 191
+            executed_at_column_name: 'executed_at'
+            execution_time_column_name: 'execution_time'
+    enable_profiler: false

@@ -26,8 +26,10 @@ class DateIntervalEnhanced extends DateInterval
         $to = clone $from;
         $to = $to->add($this);
         $diff = $from->diff($to);
-        foreach ($diff as $k => $v) {
-            $this->$k = $v;
+        // Copy only the writable interval components; "days" is computed by
+        // PHP and cannot be assigned on a subclass (dynamic property).
+        foreach (['y', 'm', 'd', 'h', 'i', 's', 'f', 'invert'] as $k) {
+            $this->$k = $diff->$k;
         }
 
         return $this;

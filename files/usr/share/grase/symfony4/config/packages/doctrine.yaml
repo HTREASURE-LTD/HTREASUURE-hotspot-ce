@@ -1,34 +1,42 @@
-parameters:
-    # Adds a fallback DATABASE_URL if the env var is not set.
-    # This allows you to run cache:warmup even if your
-    # environment variables are not available yet.
-    # You should not need to change this value.
-    env(DATABASE_URL): ''
-
 doctrine:
     dbal:
-        # configure these for your database server
-        driver: 'pdo_mysql'
-        server_version: '5.7'
+        url: '%env(resolve:DATABASE_URL)%'
+        # MariaDB on Ubuntu 24.04 / Debian 13; override in DATABASE_URL ?serverVersion=
+        server_version: '10.11.0-MariaDB'
         charset: utf8mb4
+        # FreeRADIUS / legacy tables that are not mapped by the ORM. Excluding them
+        # stops schema tooling from ever proposing to DROP them.
+        schema_filter: ~^(?!(nas|radgroupcheck|radgroupreply|batch|batches|templates|vouchers)$)~
         default_table_options:
             charset: utf8mb4
             collate: utf8mb4_unicode_ci
-
-        url: '%env(resolve:DATABASE_URL)%'
     orm:
-        auto_generate_proxy_classes: '%kernel.debug%'
         naming_strategy: doctrine.orm.naming_strategy.underscore
         auto_mapping: true
         mappings:
             App:
+                type: attribute
                 is_bundle: false
-                type: annotation
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
                 alias: App
-
-        # Functions from the DoctrineExtensions https://github.com/beberlei/DoctrineExtensions/blob/master/config/mysql.yml
         dql:
             datetime_functions:
                 strtodate: DoctrineExtensions\Query\Mysql\StrToDate
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                type: pool
+                pool: doctrine.result_cache_pool
+    framework:
+        cache:
+            pools:
+                doctrine.result_cache_pool:
+                    adapter: cache.app
+                doctrine.system_cache_pool:
+                    adapter: cache.system

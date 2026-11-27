@@ -30,12 +30,7 @@
 
             <!-- Sidebar Menu -->
             <nav class="mt-2">
-                {{ pd_menu_render('App\\Menu\\MainMenu', {
-                    'template': 'pdmenu.html.twig',
-                    'currentClass': 'active menu-open',
-                    'iconTemplate': '<i class="material-icons nav-icon">itext</i>'
-
-                }) }}
+                {% include 'menu.html.twig' with {'menu': main_menu()} only %}
             </nav>
             <!-- /.sidebar-menu -->
         </div>

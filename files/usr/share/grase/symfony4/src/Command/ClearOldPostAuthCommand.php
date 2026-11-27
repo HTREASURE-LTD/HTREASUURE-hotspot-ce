@@ -5,6 +5,7 @@ namespace App\Command;
 use App\Util\GraseConsoleStyle;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -14,9 +15,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Cron task to limit how long the postauth table gets by deleting anything older than the previous
  * month.
  */
+#[AsCommand(name: 'grase:cron:clearOldPostAuth')]
 class ClearOldPostAuthCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:clearOldPostAuth';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -48,7 +49,7 @@ class ClearOldPostAuthCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Clear Old Post Auth table entries (older than the previous month)')
@@ -61,7 +62,7 @@ class ClearOldPostAuthCommand extends Command
      *
      * @throws \Doctrine\DBAL\DBALException
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
 
@@ -88,5 +89,7 @@ class ClearOldPostAuthCommand extends Command
             $this->logger->error($this->translator->trans('grase.cron.log.clearOldPostAuth.error'), ['error' => $query->errorInfo()]);
             $io->error($this->translator->trans('grase.cron.output.clearOldPostAuth.error'));
         }
+
+        return Command::SUCCESS;
     }
 }

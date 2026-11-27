@@ -7,56 +7,38 @@ use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * User
- *
- * @ORM\Table(name="users")
- * @ORM\Entity(repositoryClass="App\Entity\Radius\UserRepository")
  */
+#[ORM\Table(name: 'users')]
+#[ORM\Entity(repositoryClass: \App\Entity\Radius\UserRepository::class)]
 class User
 {
     public const RADIUS_CONFIG_USER = 'CoovaChilli';
-    /**
-     * @ORM\Column(type="string", length=64)
-     * @ORM\Id
-     *
-     * @Groups({"user_get"})
-     */
+    #[ORM\Column(type: 'string', length: 64)]
+    #[ORM\Id]
     private $username;
 
-    /**
-     * @ORM\Column(type="string", nullable=true)
-     *
-     * @Groups({"user_get"})
-     */
+    #[ORM\Column(type: 'string', nullable: true)]
     private $comment;
 
     /**
-     * @ORM\OneToMany(targetEntity="Check", mappedBy="user", fetch="EAGER")
-     *
-     * @var Check[]
+     *@var Check[]
      */
+    #[ORM\OneToMany(targetEntity: Check::class, mappedBy: 'user', fetch: 'EAGER')]
     private $radiusCheck;
 
     /**
-     * @ORM\OneToMany(targetEntity="Reply", mappedBy="user", fetch="EAGER")
-     *
-     * @var Reply[]
+     *@var Reply[]
      */
+    #[ORM\OneToMany(targetEntity: Reply::class, mappedBy: 'user', fetch: 'EAGER')]
     private $radiusReply;
 
-    /**
-     * @ORM\OneToMany(targetEntity="UserGroup", mappedBy="user", fetch="EAGER", cascade={"persist", "remove"})
-     *
-     * @Groups({"user_get"})
-     */
+    #[ORM\OneToMany(targetEntity: UserGroup::class, mappedBy: 'user', fetch: 'EAGER', cascade: ['persist', 'remove'])]
     private $userGroups;
 
-    /**
-     * @ORM\OneToMany(targetEntity="Radacct", mappedBy="user", fetch="LAZY")
-     */
+    #[ORM\OneToMany(targetEntity: Radacct::class, mappedBy: 'user', fetch: 'LAZY')]
     private $radiusAccounting;
 
     /**
@@ -104,9 +86,7 @@ class User
     }
 
     /**
-     * @Groups({"user_get"})
-     *
-     * @return string|null
+     *@return string|null
      */
     public function getPassword()
     {
@@ -129,10 +109,7 @@ class User
 
     /**
      * Get the users time limit in a somewhat formatted way (good for displaying)
-     *
-     * @Groups({"user_get"})
-     *
-     * @return string
+     *@return string
      */
     public function getTimeLimit()
     {
@@ -191,10 +168,7 @@ class User
 
     /**
      * Get the users Data limit as it's raw bytes value
-     *
-     * @Groups({"user_get"})
-     *
-     * @return string | null
+     *@return string | null
      */
     public function getDataLimit()
     {
@@ -216,9 +190,7 @@ class User
     }
 
     /**
-     * @Groups({"user_get"})
-     *
-     * @return DateTime|null
+     *@return DateTime|null
      */
     public function getExpiry()
     {
@@ -461,9 +433,7 @@ class User
     }
 
     /**
-     * @Groups({"user_get_2"})
-     *
-     * @return string
+     *@return string
      */
     public function getTotalSessionTime()
     {
@@ -492,9 +462,7 @@ class User
     }
 
     /**
-     * @Groups({"user_get_2"})
-     *
-     * @return int
+     *@return int
      */
     public function getDataUsageTotal()
     {

@@ -20,9 +20,8 @@ class UpdateUserData
 {
     /**
      * @var string
-     *
-     * @Assert\NotBlank()
      */
+    #[Assert\NotBlank]
     public $username;
 
     /**
@@ -125,10 +124,9 @@ class UpdateUserData
     }
 
     /**
-     * @Assert\Callback
-     *
-     * @param ExecutionContextInterface $context
+     *@param ExecutionContextInterface $context
      */
+    #[Assert\Callback]
     public function validateFields(ExecutionContextInterface $context)
     {
         if (null !== $this->dataLimit['dataLimitDropdown'] && null !== $this->dataLimit['dataLimitCustom']) {

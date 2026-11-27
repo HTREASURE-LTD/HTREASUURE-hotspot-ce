@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Radius\Group;
 use App\Entity\Radius\User;
 use App\Entity\Radius\UserRepository;
@@ -36,7 +37,7 @@ class UserController extends AbstractController
      * @param TranslatorInterface $translator
      * @param SettingsUtils       $settingsUtils
      */
-    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils)
+    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils, private readonly ManagerRegistry $doctrine)
     {
         $this->translator = $translator;
         $this->settingsUtils = $settingsUtils;
@@ -52,8 +53,8 @@ class UserController extends AbstractController
     public function displayUsersAction($group = null)
     {
         /** @var UserRepository $userRepository */
-        $userRepository = $this->getDoctrine()->getManager()->getRepository(User::class);
-        $groupRepository = $this->getDoctrine()->getRepository(Group::class);
+        $userRepository = $this->doctrine->getManager()->getRepository(User::class);
+        $groupRepository = $this->doctrine->getRepository(Group::class);
 
         if ($group) {
             $groupObject = $groupRepository->findByName($group);
@@ -83,7 +84,7 @@ class UserController extends AbstractController
     public function editUserAction(Request $request, $id)
     {
         /** @var User $user */
-        $user = $this->getDoctrine()
+        $user = $this->doctrine
                      ->getRepository(User::class)
                      ->find($id);
 
@@ -100,7 +101,7 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $updateUserData->updateUser($user, $this->getDoctrine()->getManager());
+            $updateUserData->updateUser($user, $this->doctrine->getManager());
             $this->addFlash(
                 'success',
                 $this->translator->trans(
@@ -116,7 +117,7 @@ class UserController extends AbstractController
         $resetExpiryForm->handleRequest($request);
 
         if ($resetExpiryForm->isSubmitted() && $resetExpiryForm->isValid()) {
-            $updateUserData->updateUser($user, $this->getDoctrine()->getManager(), false, true);
+            $updateUserData->updateUser($user, $this->doctrine->getManager(), false, true);
             $this->addFlash(
                 'success',
                 $this->translator->trans(
@@ -161,7 +162,7 @@ class UserController extends AbstractController
         $deleteUserForm->handleRequest($request);
 
         if ($deleteUserForm->isSubmitted() && $deleteUserForm->isValid() && $updateUserData->username === $user->getUsername()) {
-            if (UpdateUserData::deleteUser($user, $this->getDoctrine()->getManager())) {
+            if (UpdateUserData::deleteUser($user, $this->doctrine->getManager())) {
                 $this->addFlash(
                     'success',
                     $this->translator->trans(
@@ -210,7 +211,7 @@ class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             // It's a new user, we need to set the username, we don't do this for editing though.
             $user->setUsername($newUserData->username);
-            $newUserData->updateUser($user, $this->getDoctrine()->getManager(), true);
+            $newUserData->updateUser($user, $this->doctrine->getManager(), true);
             $this->addFlash(
                 'success',
                 $this->translator->trans(

@@ -8,6 +8,7 @@ use App\Util\GraseConsoleStyle;
 use Doctrine\ORM\EntityManagerInterface;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Command\HelpCommand;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,9 +19,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Command for deleting all users who have used up their Data or Time limits
  */
+#[AsCommand(name: 'grase:deleteFinishedUsers')]
 class DeleteFinishedUsersCommand extends Command
 {
-    protected static $defaultName = 'grase:deleteFinishedUsers';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -52,7 +53,7 @@ class DeleteFinishedUsersCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Delete user accounts that have finished all Data or Time limits')
@@ -87,7 +88,7 @@ class DeleteFinishedUsersCommand extends Command
      *
      * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
         // Find the list of users, then run PHP code to do the actual deletes

@@ -6,6 +6,7 @@ use App\Util\GraseConsoleStyle;
 use Doctrine\ORM\EntityManagerInterface;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -15,9 +16,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Cron task to find all sessions that appear to have timed out but haven't been properly closed
  * Any sessions that hasn't had a radius accounting update in 15 minutes will be considered stale
  */
+#[AsCommand(name: 'grase:cron:clearStaleSessions')]
 class ClearStaleSessionsCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:clearStaleSessions';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -49,7 +50,7 @@ class ClearStaleSessionsCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Clear stale radius sessions (15 minutes without an update accounting packet)')
@@ -60,7 +61,7 @@ class ClearStaleSessionsCommand extends Command
      * @param InputInterface  $input
      * @param OutputInterface $output
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
 
@@ -80,7 +81,7 @@ class ClearStaleSessionsCommand extends Command
                                             )
                                      )
                             ) > 900";
-        $updatedSessions = $this->em->getConnection()->exec($sql);
+        $updatedSessions = $this->em->getConnection()->executeStatement($sql);
 
         if ($updatedSessions) {
             $this->auditLogger->info(
@@ -94,5 +95,7 @@ class ClearStaleSessionsCommand extends Command
                 )
             );
         }
+
+        return Command::SUCCESS;
     }
 }

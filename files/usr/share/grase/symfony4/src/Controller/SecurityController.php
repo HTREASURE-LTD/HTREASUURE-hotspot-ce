@@ -6,59 +6,39 @@ use App\Command\GraseFirstRunCommand;
 use App\Entity\Setting;
 use App\Util\SettingsUtils;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
-/**
- * @Route("/")
- */
 class SecurityController extends AbstractController
 {
     /**
-     * This route displays the login form. We don't need to process it as the symfony security layer does that
-     *
-     * @Route("/login", name="_grase_login")
-     *
-     * @param Request       $request
-     * @param SettingsUtils $settingsUtils
-     *
-     * @return Response
+     * Displays the login form. The security layer processes the submission.
      */
-    public function loginAction(Request $request, SettingsUtils $settingsUtils)
+    #[Route('/login', name: '_grase_login')]
+    public function loginAction(AuthenticationUtils $authenticationUtils, SettingsUtils $settingsUtils): Response
     {
-        if ($request->attributes->has(Security::AUTHENTICATION_ERROR)) {
-            $error = $request->attributes->get(Security::AUTHENTICATION_ERROR);
-        } else {
-            $error = $request->getSession()->get(Security::AUTHENTICATION_ERROR);
-        }
-
         $firstRunWizardVersion = $settingsUtils->getSettingValue(Setting::FIRST_RUN_WIZARD_VERSION);
 
         return $this->render(
             'login.html.twig',
             [
-                'last_username'        => $request->getSession()->get(Security::LAST_USERNAME),
-                'error'                => $error,
+                'last_username'        => $authenticationUtils->getLastUsername(),
+                'error'                => $authenticationUtils->getLastAuthenticationError(),
                 'firstRunWizardNeeded' => $firstRunWizardVersion < GraseFirstRunCommand::WIZARD_VERSION,
             ]
         );
     }
 
-    /**
-     * @Route("/login_check", name="_grase_security_check")
-     */
-    public function securityCheckAction()
+    #[Route('/login_check', name: '_grase_security_check')]
+    public function securityCheckAction(): never
     {
-        // The security layer will intercept this request
+        throw new \LogicException('Intercepted by the form_login authenticator.');
     }
 
-    /**
-     * @Route("/logout", name="_grase_logout")
-     */
-    public function logoutAction()
+    #[Route('/logout', name: '_grase_logout')]
+    public function logoutAction(): never
     {
-        // The security layer will intercept this request
+        throw new \LogicException('Intercepted by the logout key on the firewall.');
     }
 }

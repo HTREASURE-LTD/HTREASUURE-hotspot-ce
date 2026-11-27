@@ -4,36 +4,25 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
-use App\Entity\AuditLog;
-use Doctrine\DBAL\FetchMode;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use Doctrine\ORM\EntityManagerInterface;
-use Monolog\Logger;
-use Symfony\Component\Console\Helper\ProgressBar;
-use Symfony\Component\Console\Output\ConsoleOutput;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Migration to get the new audit_log tables
  */
-final class Version20190823234949 extends AbstractMigration implements ContainerAwareInterface
+final class Version20190823234949 extends AbstractMigration
 {
-    use ContainerAwareTrait;
-
     /**
      * @param Schema $schema
      *
-     * @throws \Doctrine\DBAL\DBALException
-     * @throws \Doctrine\DBAL\Migrations\AbortMigrationException
+     * @throws \Doctrine\DBAL\Exception
+     * @throws \Doctrine\Migrations\Exception\AbortMigration
      */
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
         $this->abortIf(
-            $this->connection->getDatabasePlatform()->getName() !== 'mysql',
+            !($this->connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform),
             'Migration can only be executed safely on \'mysql\'.'
         );
 
@@ -56,69 +45,55 @@ final class Version20190823234949 extends AbstractMigration implements Container
      *
      * After we've created the new tables, migrate the data in (with a limit)
      */
-    public function postUp(Schema $schema)
+    public function postUp(Schema $schema): void
     {
         parent::postUp($schema);
 
-        /** @var EntityManagerInterface $em */
-        $em = $this->container->get('doctrine.orm.entity_manager');
-        /** @var TranslatorInterface $translator */
-        $translator = $this->container->get('translator');
-
-        // TODO Limit the number of logs we migrate?
-        // Migrate adminlog to audit_log
-        $oldAdminLogs = $this->connection->query('
+        // Migrate the most recent adminlog rows to audit_log. Plain DBAL is used
+        // (not the ORM) so this migration keeps working as entities evolve.
+        // context/extra were Doctrine "array" columns at this point (PHP
+        // serialize); Version20261127000000 converts them to JSON afterwards.
+        $oldAdminLogs = $this->connection->fetchAllAssociative('
             SELECT * FROM (
-                SELECT id,timestamp, username, ipaddress, action
+                SELECT id, timestamp, username, ipaddress, action
                 FROM adminlog
                 WHERE action != "CRON"
                 ORDER BY id
                 DESC LIMIT 5000) AS ttable
-            ORDER BY id')->fetchAll(FetchMode::ASSOCIATIVE);
+            ORDER BY id');
 
-        $this->write($translator->trans('grase.migrate.db.adminlogs', ['number' => count($oldAdminLogs)]));
+        $this->write(sprintf('Migrating %d admin log entries', count($oldAdminLogs)));
 
-        $batchSize = 500;
-        $i = 0;
-        $progressBar = new ProgressBar(new ConsoleOutput());
-        foreach ($progressBar->iterate($oldAdminLogs) as $oldAdminLog) {
-            $i++;
-            $newAdminLog = new AuditLog();
-
-            if ($oldAdminLog['timestamp'] && $oldAdminLog['timestamp'] !== '0000-00-00 00:00:00') {
-                $newAdminLog->setCreatedAt(new \DateTime($oldAdminLog['timestamp']));
-            }
-            if ($oldAdminLog['username'] && $oldAdminLog['username'] !== 'Anon') {
-                $newAdminLog->setUsername($oldAdminLog['username']);
-            }
-            $newAdminLog->setMessage($oldAdminLog['action']);
-            $newAdminLog->setExtra(['ip' => $oldAdminLog['ipaddress']]);
-            $newAdminLog->setLevel(Logger::INFO);
-            $newAdminLog->setLevelName(Logger::getLevelName(Logger::INFO));
-            $em->persist($newAdminLog);
-            if (($i % $batchSize) === 0) {
-                $em->flush();
-                $em->clear(); // Detaches all objects from Doctrine!
-                $this->write('.');
-            }
+        $this->connection->beginTransaction();
+        foreach ($oldAdminLogs as $oldAdminLog) {
+            $createdAt = ($oldAdminLog['timestamp'] && $oldAdminLog['timestamp'] !== '0000-00-00 00:00:00')
+                ? $oldAdminLog['timestamp']
+                : date('Y-m-d H:i:s');
+            $username = ($oldAdminLog['username'] && $oldAdminLog['username'] !== 'Anon') ? $oldAdminLog['username'] : null;
+            $this->connection->insert('audit_log', [
+                'message'    => (string) $oldAdminLog['action'],
+                'username'   => $username,
+                'context'    => serialize([]),
+                'level'      => 200, // Monolog INFO
+                'level_name' => 'INFO',
+                'extra'      => serialize(['ip' => $oldAdminLog['ipaddress']]),
+                'created_at' => $createdAt,
+            ]);
         }
-        $em->flush(); //Persist objects that did not make up an entire batch
-        $em->clear();
-
-        // TODO remove adminlog table?
+        $this->connection->commit();
     }
 
     /**
      * @param Schema $schema
      *
-     * @throws \Doctrine\DBAL\DBALException
-     * @throws \Doctrine\DBAL\Migrations\AbortMigrationException
+     * @throws \Doctrine\DBAL\Exception
+     * @throws \Doctrine\Migrations\Exception\AbortMigration
      */
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
         $this->abortIf(
-            $this->connection->getDatabasePlatform()->getName() !== 'mysql',
+            !($this->connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform),
             'Migration can only be executed safely on \'mysql\'.'
         );
 

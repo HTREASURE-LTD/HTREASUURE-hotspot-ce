@@ -4,94 +4,68 @@ namespace App\Entity\Radius;
 
 use App\Validator\Constraints as GraseAssert;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * Group
- *
- * @ORM\Table(name="groups")
- * @ORM\Entity(repositoryClass="App\Entity\Radius\GroupRepository")
  */
+#[ORM\Table(name: 'groups')]
+#[ORM\Entity(repositoryClass: \App\Entity\Radius\GroupRepository::class)]
 class Group
 {
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
      */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="name", type="string", length=255)
-     *
-     * @Groups({"user_get"})
      */
+    #[ORM\Column(name: 'name', type: 'string', length: 255)]
     private $name;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Expiry", type="string", length=100, nullable=true)
-     *
-     * @GraseAssert\StrToTime
-     *
-     * @Groups({"user_get"})
+     *@GraseAssert\StrToTime
      */
+    #[ORM\Column(name: 'Expiry', type: 'string', length: 100, nullable: true)]
     private $expiry;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="ExpireAfter", type="string", length=100, nullable=true)
-     *
-     * @GraseAssert\StrToTime
-     *
-     * @Groups({"user_get"})
+     *@GraseAssert\StrToTime
      */
+    #[ORM\Column(name: 'ExpireAfter', type: 'string', length: 100, nullable: true)]
     private $expireAfter;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="MaxOctets", type="integer", nullable=true)
-     *
-     * @Groups({"user_get"})
      */
+    #[ORM\Column(name: 'MaxOctets', type: 'integer', nullable: true)]
     private $maxOctets;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="MaxSeconds", type="integer", nullable=true)
-     *
-     * @Groups({"user_get"})
      */
+    #[ORM\Column(name: 'MaxSeconds', type: 'integer', nullable: true)]
     private $maxSeconds;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Comment", type="string", length=300, nullable=true)
-     *
-     * @Groups({"user_get"})
      */
+    #[ORM\Column(name: 'Comment', type: 'string', length: 300, nullable: true)]
     private $comment;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="lastUpdated", type="datetime")
-     * @ORM\Version
      */
+    #[ORM\Column(name: 'lastUpdated', type: 'datetime')]
+    #[ORM\Version]
     private $lastUpdated;
 
-    /**
-     * @ORM\OneToMany(targetEntity="UserGroup", mappedBy="group", fetch="EAGER")
-     */
+    #[ORM\OneToMany(targetEntity: UserGroup::class, mappedBy: 'group', fetch: 'EAGER')]
     private $userGroups;
 
     /**

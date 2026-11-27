@@ -2,25 +2,26 @@
 
 namespace App\Controller;
 
+use Doctrine\Persistence\ManagerRegistry;
 use App\Data\NetworkSettingsData;
 use App\Entity\Setting;
 use App\Form\NetworkSettings;
 use App\Form\SettingType;
 use App\Util\SettingsUtils;
 use App\Util\SystemUtils;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Settings routes
- *
- * @Route("/settings", name="grase_settings_")
  */
+#[Route('/settings', name: 'grase_settings_')]
 class SettingController extends AbstractController
 {
     /**
@@ -39,7 +40,7 @@ class SettingController extends AbstractController
      * @param SettingsUtils       $settingsUtils
      * @param TranslatorInterface $translator
      */
-    public function __construct(SettingsUtils $settingsUtils, TranslatorInterface $translator)
+    public function __construct(SettingsUtils $settingsUtils, TranslatorInterface $translator, private readonly ManagerRegistry $doctrine)
     {
         $this->settingsUtils = $settingsUtils;
         $this->systemUtils = new SystemUtils();
@@ -47,14 +48,11 @@ class SettingController extends AbstractController
     }
 
     /**
-     * @Route("/network", name="network")
-     *
-     * @IsGranted("ROLE_SUPERADMIN")
-     *
-     * @param Request $request
-     *
-     * @return Response
+     *@param Request $request
+     *@return Response
      */
+    #[Route('/network', name: 'network')]
+    #[IsGranted('ROLE_SUPERADMIN')]
     public function networkSettingsAction(Request $request)
     {
         $networkSettingsData = new NetworkSettingsData($this->settingsUtils);
@@ -89,13 +87,10 @@ class SettingController extends AbstractController
 
     /**
      * Show all the settings in a table so we can see the "hidden" settings.
-     *
-     * @Route("/advanced", name="advanced")
-     *
-     * @IsGranted("ROLE_SUPERADMIN")
-     *
-     * @return Response
+     *@return Response
      */
+    #[Route('/advanced', name: 'advanced')]
+    #[IsGranted('ROLE_SUPERADMIN')]
     public function advancedSettingsAction()
     {
         $this->denyAccessUnlessGranted('ROLE_SUPERADMIN');
@@ -104,17 +99,30 @@ class SettingController extends AbstractController
     }
 
     /**
-     * "Advanced" edit any setting
-     *
-     * @Route("/advanced/{setting}/edit", name="advanced_edit", options={"expose"= true})
-     *
-     * @IsGranted("ROLE_SUPERADMIN")
-     *
-     * @param Setting $setting
-     * @param Request $request
-     *
-     * @return RedirectResponse|Response
+     * Settings list for the advanced settings table (replaces the API Platform
+     * collection endpoint). Values are HTML-escaped because DataTables renders
+     * cell data as HTML.
      */
+    #[Route('/advanced/data', name: 'advanced_data', methods: ['GET'])]
+    #[IsGranted('ROLE_SUPERADMIN')]
+    public function advancedSettingsDataAction(): JsonResponse
+    {
+        $settings = $this->doctrine->getRepository(Setting::class)->findBy([], ['name' => 'ASC']);
+
+        return new JsonResponse(array_map(static fn (Setting $setting) => [
+            'name'  => htmlspecialchars((string) $setting->getName(), ENT_QUOTES, 'UTF-8'),
+            'value' => htmlspecialchars((string) $setting->getRawValue(), ENT_QUOTES, 'UTF-8'),
+        ], $settings));
+    }
+
+    /**
+     * "Advanced" edit any setting
+     *@param Setting $setting
+     * @param Request $request
+     *@return RedirectResponse|Response
+     */
+    #[Route('/advanced/{setting}/edit', name: 'advanced_edit', options: ['expose' => true])]
+    #[IsGranted('ROLE_SUPERADMIN')]
     public function editAdvancedSettingAction(Setting $setting, Request $request)
     {
         $this->denyAccessUnlessGranted('ROLE_SUPERADMIN');
@@ -126,7 +134,7 @@ class SettingController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $setting = $form->getData();
 
-            $em = $this->getDoctrine()->getManager();
+            $em = $this->doctrine->getManager();
             $em->persist($setting);
             $em->flush();
 

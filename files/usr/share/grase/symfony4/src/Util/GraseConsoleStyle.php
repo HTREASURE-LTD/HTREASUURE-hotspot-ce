@@ -14,7 +14,7 @@ class GraseConsoleStyle extends SymfonyStyle
      *
      * {@inheritdoc}
      */
-    public function block($messages, $type = null, $style = null, $prefix = ' ', $padding = false, $escape = true)
+    public function block(string|array $messages, ?string $type = null, ?string $style = null, string $prefix = ' ', bool $padding = false, bool $escape = true): void
     {
         $messages = \is_array($messages) ? array_values($messages) : [$messages];
         $messages = array_map(function ($message) {
@@ -28,7 +28,7 @@ class GraseConsoleStyle extends SymfonyStyle
      *
      * {@inheritdoc}
      */
-    public function text($message)
+    public function text(string|array $message): void
     {
         $messages = \is_array($message) ? array_values($message) : [$message];
         $messages = array_map(function ($message) {

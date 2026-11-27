@@ -8,6 +8,7 @@ use App\Util\GraseConsoleStyle;
 use Doctrine\ORM\EntityManagerInterface;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -16,9 +17,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Cron task to find all expired users and delete them to keep the system clean
  */
+#[AsCommand(name: 'grase:cron:deleteExpiredUsers')]
 class DeleteExpiredUsersCommand extends Command
 {
-    protected static $defaultName = 'grase:cron:deleteExpiredUsers';
 
     /** @var EntityManagerInterface */
     private $em;
@@ -50,7 +51,7 @@ class DeleteExpiredUsersCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Delete user accounts that have been expired for more than 2 months')
@@ -63,7 +64,7 @@ class DeleteExpiredUsersCommand extends Command
      *
      * @throws \Exception
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
         // Find the list of users, then run PHP code to do the actual deletes
@@ -96,5 +97,7 @@ class DeleteExpiredUsersCommand extends Command
 
             UpdateUserData::deleteUser($user, $this->em);
         }
+
+        return Command::SUCCESS;
     }
 }

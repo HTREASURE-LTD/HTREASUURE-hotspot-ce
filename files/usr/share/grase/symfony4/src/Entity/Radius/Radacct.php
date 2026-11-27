@@ -7,197 +7,166 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Radacct
- *
- * @ORM\Table(name="radacct",
- *     uniqueConstraints={
- *          @ORM\UniqueConstraint(name="acctuniqueid", columns={"acctuniqueid"})
- *      },
- *     indexes={
- *          @ORM\Index(name="UserName", columns={"UserName"}),
- *          @ORM\Index(name="FramedIPAddress", columns={"FramedIPAddress"}),
- *          @ORM\Index(name="AcctSessionId", columns={"AcctSessionId"}),
- *          @ORM\Index(name="AcctStartTime", columns={"AcctStartTime"}),
- *          @ORM\Index(name="AcctStopTime", columns={"AcctStopTime"}),
- *          @ORM\Index(name="NASIPAddress", columns={"NASIPAddress"})
- *      })
- * @ORM\Entity(repositoryClass="App\Entity\Radius\RadacctRepository")
  */
+#[ORM\Table(name: 'radacct')]
+#[ORM\UniqueConstraint(name: 'acctuniqueid', columns: ['acctuniqueid'])]
+#[ORM\Index(name: 'UserName', columns: ['UserName'])]
+#[ORM\Index(name: 'FramedIPAddress', columns: ['FramedIPAddress'])]
+#[ORM\Index(name: 'AcctSessionId', columns: ['AcctSessionId'])]
+#[ORM\Index(name: 'AcctStartTime', columns: ['AcctStartTime'])]
+#[ORM\Index(name: 'AcctStopTime', columns: ['AcctStopTime'])]
+#[ORM\Index(name: 'NASIPAddress', columns: ['NASIPAddress'])]
+#[ORM\Entity(repositoryClass: \App\Entity\Radius\RadacctRepository::class)]
 class Radacct
 {
     /**
      * @var int
-     *
-     * @ORM\Column(name="RadAcctId", type="bigint")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'RadAcctId', type: 'bigint')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $radacctid;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="AcctSessionId", type="string", length=32, nullable=false)
      */
+    #[ORM\Column(name: 'AcctSessionId', type: 'string', length: 32, nullable: false)]
     private $acctsessionid;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="AcctUniqueId", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'AcctUniqueId', type: 'string', length: 32, nullable: true)]
     private $acctuniqueid;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="User", inversedBy="radiusAccounting")
-     * @ORM\JoinColumn(name="UserName", referencedColumnName="username")
-     */
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'radiusAccounting')]
+    #[ORM\JoinColumn(name: 'UserName', referencedColumnName: 'username')]
     private $user;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Groupname", type="string", length=64, nullable=false)
      */
+    #[ORM\Column(name: 'Groupname', type: 'string', length: 64, nullable: false)]
     private $groupname;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Realm", type="string", length=64, nullable=true)
      */
+    #[ORM\Column(name: 'Realm', type: 'string', length: 64, nullable: true)]
     private $realm;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="NASIPAddress", type="string", length=15, nullable=false)
      */
+    #[ORM\Column(name: 'NASIPAddress', type: 'string', length: 15, nullable: false)]
     private $nasipaddress;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="NASPortId", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'NASPortId', type: 'string', length: 32, nullable: true)]
     private $nasportid;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="NASPortType", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'NASPortType', type: 'string', length: 32, nullable: true)]
     private $nasporttype;
 
     /**
      * @var \DateTime
-     *
-     * @ORM\Column(name="AcctStartTime", type="datetime", nullable=true)
      */
+    #[ORM\Column(name: 'AcctStartTime', type: 'datetime', nullable: true)]
     private $acctstarttime;
 
     /**
      * @var \DateTime
-     *
-     * @ORM\Column(name="acctupdatetime", type="datetime", nullable=true)
      */
+    #[ORM\Column(name: 'acctupdatetime', type: 'datetime', nullable: true)]
     private $acctUpdateTime;
 
     /**
      * @var \DateTime
-     *
-     * @ORM\Column(name="AcctStopTime", type="datetime", nullable=true)
      */
+    #[ORM\Column(name: 'AcctStopTime', type: 'datetime', nullable: true)]
     private $acctstoptime;
 
     /**
      * @var \DateTime
-     *
-     * @ORM\Column(name="acctinterval", type="integer", length=12, nullable=true)
      */
+    #[ORM\Column(name: 'acctinterval', type: 'integer', length: 12, nullable: true)]
     private $acctInterval;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="AcctSessionTime", type="integer", nullable=true)
      */
+    #[ORM\Column(name: 'AcctSessionTime', type: 'integer', nullable: true)]
     private $acctsessiontime;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="AcctAuthentic", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'AcctAuthentic', type: 'string', length: 32, nullable: true)]
     private $acctauthentic;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="ConnectInfo_start", type="string", length=50, nullable=true)
      */
+    #[ORM\Column(name: 'ConnectInfo_start', type: 'string', length: 50, nullable: true)]
     private $connectinfoStart;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="ConnectInfo_stop", type="string", length=50, nullable=true)
      */
+    #[ORM\Column(name: 'ConnectInfo_stop', type: 'string', length: 50, nullable: true)]
     private $connectinfoStop;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="AcctInputOctets", type="bigint", nullable=true)
      */
+    #[ORM\Column(name: 'AcctInputOctets', type: 'bigint', nullable: true)]
     private $acctinputoctets;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="AcctOutputOctets", type="bigint", nullable=true)
      */
+    #[ORM\Column(name: 'AcctOutputOctets', type: 'bigint', nullable: true)]
     private $acctoutputoctets;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="CalledStationId", type="string", length=50, nullable=false)
      */
+    #[ORM\Column(name: 'CalledStationId', type: 'string', length: 50, nullable: false)]
     private $calledstationid;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="CallingStationId", type="string", length=50, nullable=false)
      */
+    #[ORM\Column(name: 'CallingStationId', type: 'string', length: 50, nullable: false)]
     private $callingstationid;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="AcctTerminateCause", type="string", length=32, nullable=false)
      */
+    #[ORM\Column(name: 'AcctTerminateCause', type: 'string', length: 32, nullable: false)]
     private $acctterminatecause;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="ServiceType", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'ServiceType', type: 'string', length: 32, nullable: true)]
     private $servicetype;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="FramedProtocol", type="string", length=32, nullable=true)
      */
+    #[ORM\Column(name: 'FramedProtocol', type: 'string', length: 32, nullable: true)]
     private $framedprotocol;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="FramedIPAddress", type="string", length=15, nullable=false)
      */
+    #[ORM\Column(name: 'FramedIPAddress', type: 'string', length: 15, nullable: false)]
     private $framedipaddress;
 
     /**

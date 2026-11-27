@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\AuditLog;
 use App\Entity\Radius\Group;
 use App\Entity\Radius\Radacct;
@@ -12,7 +13,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -29,7 +29,7 @@ class DefaultController extends AbstractController
      *
      * @param TranslatorInterface $translator
      */
-    public function __construct(TranslatorInterface $translator)
+    public function __construct(TranslatorInterface $translator, private readonly ManagerRegistry $doctrine)
     {
         $this->translator = $translator;
     }
@@ -59,8 +59,8 @@ class DefaultController extends AbstractController
      */
     public function monitorSessionAction()
     {
-        $activeSessions = $this->getDoctrine()->getRepository(Radacct::class)->findAllActiveSessions();
-        //$activeSessions = $this->getDoctrine()->getRepository(Radacct::class)->findBy([], null, 20);
+        $activeSessions = $this->doctrine->getRepository(Radacct::class)->findAllActiveSessions();
+        //$activeSessions = $this->doctrine->getRepository(Radacct::class)->findBy([], null, 20);
 
         return $this->render(
             'monitorSessions.html.twig',
@@ -76,32 +76,31 @@ class DefaultController extends AbstractController
      * Util::getChilliLeases()
      *
      * @param Request $request
-     * @param Session $session
      *
      * @return RedirectResponse
      */
-    public function logoutChilliSessionAction(Request $request, Session $session)
+    public function logoutChilliSessionAction(Request $request)
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         $mac = $request->request->get('mac');
         $submittedToken = $request->request->get('token');
         if (!$this->isCsrfTokenValid('logout-chilli-session', $submittedToken)) {
-            $session->getFlashBag()->add(
+            $this->addFlash(
                 'danger',
                 $this->translator->trans('grase.error.invalid-csrf')
             );
 
-            return $this->redirectToRoute('grase_sessions');
+            return $this->redirectToRoute('grase_session');
         }
 
         if (GraseUtil::logoutChilliSession($mac)) {
-            $session->getFlashBag()->add('success', $this->translator->trans(
+            $this->addFlash('success', $this->translator->trans(
                 'grase.session.logout.mac.success',
                 ['mac' => $mac]
             ));
         } else {
-            $session->getFlashBag()->add(
+            $this->addFlash(
                 'danger',
                 $this->translator->trans(
                     'grase.session.logout.mac.failed',
@@ -110,24 +109,23 @@ class DefaultController extends AbstractController
             );
         }
 
-        return $this->redirectToRoute('grase_sessions');
+        return $this->redirectToRoute('grase_session');
     }
 
     /**
      * Display all the DHCP leases from Coova Chilli. This function can only work on a local Coova Chilli node due to
      * the exec used in Util::getChilliLeases()
      *
-     * @param Session $session
      *
      * @return Response
      */
-    public function dhcpLeasesAction(Session $session)
+    public function dhcpLeasesAction()
     {
         $chilliLeases = GraseUtil::getChilliLeases();
         if ($chilliLeases && isset($chilliLeases['sessions'])) {
             $sessions = $chilliLeases['sessions'];
         } else {
-            $session->getFlashBag()->add(
+            $this->addFlash(
                 'danger',
                 'Unable to fetch DHCP leases for Coova Chilli'
             );
@@ -135,11 +133,11 @@ class DefaultController extends AbstractController
         }
 
         // Prewarm all users with a single query so we can get the comments as required
-        $users = $this->getDoctrine()->getRepository(User::class)->findAll();
+        $users = $this->doctrine->getRepository(User::class)->findAll();
         foreach ($sessions as $id => $session) {
             if (isset($session['session']) && isset($session['session']['userName'])) {
                 /** @var User $user */
-                $user = $this->getDoctrine()->getRepository(User::class)->find($session['session']['userName']);
+                $user = $this->doctrine->getRepository(User::class)->find($session['session']['userName']);
                 if ($user) {
                     $sessions[$id]['session']['comment'] = $user->getComment();
                 }
@@ -163,7 +161,7 @@ class DefaultController extends AbstractController
      */
     public function auditLogDisplayAction()
     {
-        $auditLogRepo = $this->getDoctrine()->getManager()->getRepository(AuditLog::class);
+        $auditLogRepo = $this->doctrine->getManager()->getRepository(AuditLog::class);
 
         $logEntries = $auditLogRepo->findBy([], ['createdAt' => 'DESC'], 500);
 
@@ -190,8 +188,8 @@ class DefaultController extends AbstractController
             throw $this->createNotFoundException('Empty search');
         }
 
-        $matchingUsers = $this->getDoctrine()->getRepository(User::class)->searchByUsername($search);
-        $matchingGroups = $this->getDoctrine()->getRepository(Group::class)->searchByGroupname($search);
+        $matchingUsers = $this->doctrine->getRepository(User::class)->searchByUsername($search);
+        $matchingGroups = $this->doctrine->getRepository(Group::class)->searchByGroupname($search);
 
         return $this->render(
             'searchResults.html.twig',

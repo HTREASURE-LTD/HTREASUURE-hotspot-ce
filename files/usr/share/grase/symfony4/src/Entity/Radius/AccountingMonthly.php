@@ -7,81 +7,69 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Mtotacct
- *
- * @ORM\Table(name="mtotacct")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'mtotacct')]
+#[ORM\Entity]
 class AccountingMonthly
 {
     /**
      * @var int
-     *
-     * @ORM\Column(name="MTotAcctId", type="bigint")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'MTotAcctId', type: 'bigint')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="User")
-     * @ORM\JoinColumn(name="UserName", referencedColumnName="username")
-     */
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\JoinColumn(name: 'UserName', referencedColumnName: 'username')]
     private $user;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="NASIPAddress", type="string", length=15, nullable=false)
      */
+    #[ORM\Column(name: 'NASIPAddress', type: 'string', length: 15, nullable: false)]
     private $nasIpAddress;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="ConnTotDuration", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'ConnTotDuration', type: 'integer', nullable: false)]
     private $totalDuration;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="ConnMaxDuration", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'ConnMaxDuration', type: 'integer', nullable: false)]
     private $maxDuration;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="ConnMinDuration", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'ConnMinDuration', type: 'integer', nullable: false)]
     private $minDuration;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="InputOctets", type="bigint", nullable=false)
      */
+    #[ORM\Column(name: 'InputOctets', type: 'bigint', nullable: false)]
     private $inputOctets;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="OutputOctets", type="bigint", nullable=false)
      */
+    #[ORM\Column(name: 'OutputOctets', type: 'bigint', nullable: false)]
     private $outputOctets;
 
     /**
      * @var DateTime
-     *
-     * @ORM\Column(name="AcctDate", type="date", nullable=false)
      */
+    #[ORM\Column(name: 'AcctDate', type: 'date', nullable: false)]
     private $month;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="ConnNum", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'ConnNum', type: 'integer', nullable: false)]
     private $numberOfConnections;
 
     /**

@@ -7,10 +7,10 @@ use Doctrine\ORM\Mapping\Index;
 
 /**
  * Check
- *
- * @ORM\Table(name="radcheck", indexes={@Index(name="userattribute", columns={"UserName", "Attribute", "op"})})
- * @ORM\Entity(repositoryClass="App\Entity\Radius\CheckRepository")
  */
+#[ORM\Table(name: 'radcheck')]
+#[ORM\Index(name: 'userattribute', columns: ['UserName', 'Attribute', 'op'])]
+#[ORM\Entity(repositoryClass: \App\Entity\Radius\CheckRepository::class)]
 class Check
 {
     public const GRASE_EXPIRE_AFTER = 'GRASE-ExpireAfter';
@@ -22,38 +22,32 @@ class Check
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
      */
+    #[ORM\Column(name: 'id', type: 'integer')]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private $id;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="User", inversedBy="radiusCheck")
-     * @ORM\JoinColumn(name="UserName", referencedColumnName="username", nullable=false)
-     */
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'radiusCheck')]
+    #[ORM\JoinColumn(name: 'UserName', referencedColumnName: 'username', nullable: false)]
     private $user;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Attribute", type="string", length=64)
      */
+    #[ORM\Column(name: 'Attribute', type: 'string', length: 64)]
     private $attribute;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="op", type="string", length=2)
      */
+    #[ORM\Column(name: 'op', type: 'string', length: 2)]
     private $op = ':=';
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="Value", type="string", length=255)
      */
+    #[ORM\Column(name: 'Value', type: 'string', length: 255)]
     private $value;
 
     /**

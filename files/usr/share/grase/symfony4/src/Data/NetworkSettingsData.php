@@ -12,20 +12,17 @@ use Symfony\Component\Validator\Constraints as Assert;
 class NetworkSettingsData
 {
     /**
-     * @Assert\NotBlank()
-     * @Assert\Ip(version="4")
-     *
-     * @var string
+     *@var string
      */
+    #[Assert\NotBlank]
+    #[Assert\Ip(version: '4')]
     public $lanIpAddress;
 
     /**
-     * @Assert\NotBlank()
-     *
-     * @\App\Validator\Constraints\SubnetMask()
-     *
-     * @var string
+     *@\App\Validator\Constraints\SubnetMask()
+     *@var string
      */
+    #[Assert\NotBlank]
     public $lanNetworkMask;
 
     /**
@@ -44,21 +41,15 @@ class NetworkSettingsData
 
     /**
      * @var array
-     *
-     * @Assert\NotBlank()
-     * @Assert\All({
-     *      @Assert\Ip(version="4")
-     * })
      */
+    #[Assert\NotBlank]
+    #[Assert\All([new Assert\Ip(version: '4')])]
     public $dnsServers;
 
     /**
      * @var array
-     *
-     * @Assert\All({
-     *      @Assert\Ip(version="4")
-     * })
      */
+    #[Assert\All([new Assert\Ip(version: '4')])]
     public $bogusNxDomains;
 
     /**

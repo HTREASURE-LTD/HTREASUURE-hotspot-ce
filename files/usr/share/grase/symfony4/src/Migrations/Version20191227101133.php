@@ -7,74 +7,55 @@ namespace DoctrineMigrations;
 use App\Entity\Setting;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\EntityRepository;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
 
 /**
  * Move old networkoptions serialized option to individual options
  */
-final class Version20191227101133 extends AbstractMigration implements ContainerAwareInterface
+final class Version20191227101133 extends AbstractMigration
 {
-    use ContainerAwareTrait;
 
-    /** @var EntityManagerInterface */
-    private $em;
-
-    /** @var EntityRepository */
-    private $settingsRepository;
-
-    /**
-     * @param Schema $schema
-     */
     public function up(Schema $schema): void
     {
         $this->addSql('ALTER TABLE settings CHANGE setting setting VARCHAR(30) NOT NULL');
     }
 
     /**
-     * @param Schema $schema
+     * Convert the legacy serialized "networkoptions" setting into individual JSON settings.
      */
     public function postUp(Schema $schema): void
     {
-        $this->em = $this->container->get('doctrine.orm.entity_manager');
-
-        $this->settingsRepository = $this->em->getRepository(Setting::class);
-
-        /** @var Setting $oldNetworkOptionsSetting */
-        $oldNetworkOptionsSetting = $this->settingsRepository->find('networkoptions');
-        if (!$oldNetworkOptionsSetting) {
-            // We have already converted the option, don't try to do it again
+        $raw = $this->connection->fetchOne("SELECT value FROM settings WHERE setting = 'networkoptions'");
+        if ($raw === false) {
+            // Already converted
             return;
         }
-        $oldNetworkOptions = unserialize($oldNetworkOptionsSetting->getRawValue());
+        // Never instantiate objects from stored data
+        $old = @unserialize((string) $raw, ['allowed_classes' => false]);
+        if (!is_array($old)) {
+            $this->write('Legacy networkoptions setting could not be decoded; skipping conversion');
 
-        $this->setAndCreateSetting(Setting::NETWORK_LAN_INTERFACE, $oldNetworkOptions['lanif']);
-        $this->setAndCreateSetting(Setting::NETWORK_LAN_IP, $oldNetworkOptions['lanipaddress']);
-        $this->setAndCreateSetting(Setting::NETWORK_LAN_MASK, $oldNetworkOptions['networkmask']);
-        $this->setAndCreateSetting(Setting::NETWORK_WAN_INTERFACE, $oldNetworkOptions['wanif']);
-        $this->setAndCreateSetting(Setting::NETWORK_DNS_SERVERS, (array) $oldNetworkOptions['dnsservers']);
-        $this->setAndCreateSetting(Setting::NETWORK_BOGUS_NX, (array) $oldNetworkOptions['bogusnx']);
+            return;
+        }
 
-        $this->setAndCreateSetting(Setting::NETWORK_LAST_CHANGED, time());
-
-        // delete networkoptions setting
-        $this->em->remove($oldNetworkOptionsSetting);
-
-        $this->em->flush();
+        $this->connection->beginTransaction();
+        $this->setSetting(Setting::NETWORK_LAN_INTERFACE, $old['lanif'] ?? null);
+        $this->setSetting(Setting::NETWORK_LAN_IP, $old['lanipaddress'] ?? null);
+        $this->setSetting(Setting::NETWORK_LAN_MASK, $old['networkmask'] ?? null);
+        $this->setSetting(Setting::NETWORK_WAN_INTERFACE, $old['wanif'] ?? null);
+        $this->setSetting(Setting::NETWORK_DNS_SERVERS, (array) ($old['dnsservers'] ?? []));
+        $this->setSetting(Setting::NETWORK_BOGUS_NX, (array) ($old['bogusnx'] ?? []));
+        $this->setSetting(Setting::NETWORK_LAST_CHANGED, time());
+        $this->connection->delete('settings', ['setting' => 'networkoptions']);
+        $this->connection->commit();
     }
 
     /**
-     * @param Schema $schema
-     *
-     * @throws \Doctrine\DBAL\Migrations\AbortMigrationException
+     * @throws \Doctrine\Migrations\Exception\AbortMigration
      */
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
         $this->abortIf(
-            $this->connection->getDatabasePlatform()->getName() !== 'mysql',
+            !($this->connection->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform),
             'Migration can only be executed safely on \'mysql\'.'
         );
 
@@ -82,23 +63,16 @@ final class Version20191227101133 extends AbstractMigration implements Container
     }
 
     /**
-     * Sets a setting value, creates it if missing
-     *
-     * @param $name
-     * @param $value
-     *
-     * @return Setting|object|null
+     * Upsert a setting row; values are stored JSON-encoded (see App\Entity\Setting::setValue).
      */
-    private function setAndCreateSetting($name, $value)
+    private function setSetting(string $name, mixed $value): void
     {
-        $setting = $this->settingsRepository->find($name);
-        if (!$setting) {
-            $setting = new Setting($name);
+        $json = json_encode($value);
+        $exists = $this->connection->fetchOne('SELECT 1 FROM settings WHERE setting = ?', [$name]);
+        if ($exists) {
+            $this->connection->update('settings', ['value' => $json], ['setting' => $name]);
+        } else {
+            $this->connection->insert('settings', ['setting' => $name, 'value' => $json]);
         }
-        $setting->setValue($value);
-
-        $this->em->persist($setting);
-
-        return $setting;
     }
 }

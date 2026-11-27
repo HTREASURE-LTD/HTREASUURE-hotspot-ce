@@ -4,7 +4,6 @@ namespace App\Util;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DBALException;
-use Doctrine\DBAL\FetchMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
@@ -64,7 +63,7 @@ class SqlFileImporter
             if (substr(trim($line), -1, 1) === ';') {
                 try {
                     // Perform the Query
-                    $this->connection->exec($query);
+                    $this->connection->executeStatement($query);
                 } catch (DBALException $e) {
                     $this->logger->error(
                         "Query failed while importing $filename",
@@ -145,17 +144,17 @@ class SqlFileImporter
      */
     public function eraseDatabase()
     {
-        $tables = $this->connection->query('SHOW TABLES')->fetchAll(FetchMode::COLUMN);
+        $tables = $this->connection->fetchFirstColumn('SHOW TABLES');
         $this->connection->beginTransaction();
 
-        $this->connection->exec('SET FOREIGN_KEY_CHECKS=0;');
+        $this->connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
 
         foreach ($tables as $table) {
             // TODO? Show which tables we've deleted?
-            $this->connection->exec("DROP TABLE ${table}");
+            $this->connection->executeStatement('DROP TABLE ' . $this->connection->quoteIdentifier($table));
         }
 
-        $this->connection->exec('SET FOREIGN_KEY_CHECKS=1;');
+        $this->connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
 
         $this->connection->commit();
     }

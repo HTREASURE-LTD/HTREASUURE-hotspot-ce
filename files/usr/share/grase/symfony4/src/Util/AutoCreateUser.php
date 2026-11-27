@@ -91,7 +91,11 @@ class AutoCreateUser
             $newUserData->updateUser($user, $em);
 
             // Create CHAP Challenge/Response token
-            $challenge = $_GET['challenge'];
+            // CHAP challenge issued by CoovaChilli: a hex string
+            $challenge = (string) $request->query->get('challenge', '');
+            if (!preg_match('/^[0-9a-fA-F]{2,64}$/D', $challenge)) {
+                return ['success' => false];
+            }
             $response = $this->chapChallengeResponse($challenge, $autoCreatePassword);
 
             return ['success' => true, 'username' => $autoUsername, 'challenge' => $challenge, 'response' => $response];

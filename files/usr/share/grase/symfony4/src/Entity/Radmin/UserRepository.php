@@ -4,7 +4,7 @@ namespace App\Entity\Radmin;
 
 use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 /**
  * UserRepository
@@ -23,10 +23,12 @@ class UserRepository extends EntityRepository implements PasswordUpgraderInterfa
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
-    public function upgradePassword(UserInterface $user, string $newEncodedPassword): void
+    public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
-        $user->setPassword($newEncodedPassword);
-
-        $this->getEntityManager()->flush($user);
+        if (!$user instanceof User) {
+            return;
+        }
+        $user->setPassword($newHashedPassword);
+        $this->getEntityManager()->flush();
     }
 }

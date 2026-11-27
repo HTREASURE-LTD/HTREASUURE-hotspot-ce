@@ -25,9 +25,6 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
-    App\Menu\MainMenu:
-        public: true
-
     # Audit log handler (replaces old admin log)
     monolog.audit_handler:
         class: App\Util\AuditLogHandler
@@ -52,6 +49,6 @@ services:
     App\Util\SettingsUtils:
         public: true
 
-
-    sha1salted_encoder:
-        class: App\Service\Sha1Salted
+    App\Command\GenerateSecretCommand:
+        arguments:
+            $projectDir: '%kernel.project_dir%'

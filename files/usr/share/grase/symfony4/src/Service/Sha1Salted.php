@@ -2,54 +2,36 @@
 
 namespace App\Service;
 
-use Symfony\Component\Security\Core\Encoder\PasswordEncoderInterface;
+use Symfony\Component\PasswordHasher\Exception\InvalidPasswordException;
+use Symfony\Component\PasswordHasher\PasswordHasherInterface;
 
 /**
- * Class to allow us to use our sha1salted password hashes. This should only be used for authenticating a user, and then
- * we should upgrade them to something better
+ * Verifies legacy GRASE "sha1salt" password hashes (9-char salt + sha1(salt . password)).
  *
- * @deprecated
+ * It is only used as a "migrate_from" hasher: once a user logs in successfully
+ * their password is re-hashed with the modern "auto" algorithm. It refuses to
+ * create new hashes.
  */
-class Sha1Salted implements PasswordEncoderInterface
+final class Sha1Salted implements PasswordHasherInterface
 {
-    /**
-     * @param string $raw
-     * @param null   $salt
-     *
-     * @return string
-     */
-    public function encodePassword($raw, $salt = null)
+    private const SALT_LENGTH = 9;
+
+    public function hash(#[\SensitiveParameter] string $plainPassword): string
     {
-        $saltLength = 9;
-        if (null === $salt) {
-            $salt = substr(md5(uniqid(rand(), true)), 0, $saltLength);
-        } else {
-            $salt = substr($salt, 0, $saltLength);
+        throw new InvalidPasswordException('Legacy sha1salt hashes must not be created.');
+    }
+
+    public function verify(string $hashedPassword, #[\SensitiveParameter] string $plainPassword): bool
+    {
+        if (\strlen($hashedPassword) !== self::SALT_LENGTH + 40 || '' === $plainPassword) {
+            return false;
         }
+        $salt = substr($hashedPassword, 0, self::SALT_LENGTH);
 
-        return $salt . sha1($salt . $raw);
+        return hash_equals($hashedPassword, $salt . sha1($salt . $plainPassword));
     }
 
-    /**
-     * @param string      $encoded
-     * @param string      $raw
-     * @param string|null $salt
-     *
-     * @return bool
-     */
-    public function isPasswordValid($encoded, $raw, $salt)
-    {
-        return $encoded === $this->encodePassword($raw, $encoded);
-    }
-
-    /**
-     * Anytime we have a sha1salted password, it needs to be rehashed with something better
-     *
-     * @param string $encoded
-     *
-     * @return bool
-     */
-    public function needsRehash(string $encoded)
+    public function needsRehash(string $hashedPassword): bool
     {
         return true;
     }

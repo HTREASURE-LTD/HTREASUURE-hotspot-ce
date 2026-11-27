@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Util\SettingsSanity;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -14,9 +15,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * This command just runs the Sanity checking on the settings in the Grase database. It'll reset to default any that are
  * invalid, and it'll upgrade some older settings to the new JSON format. It'll also remove obsolete settings.
  */
+#[AsCommand(name: 'grase:settings-validate')]
 class SettingSanityCommand extends Command
 {
-    protected static $defaultName = 'grase:settings-validate';
 
     /** @var SettingsSanity */
     private $settingsSanity;
@@ -41,9 +42,9 @@ class SettingSanityCommand extends Command
      * @param InputInterface  $input
      * @param OutputInterface $output
      *
-     * @return void
+     * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $changedSettings = $this->settingsSanity->sanityCheckSettings();
         $output->writeln(
@@ -55,5 +56,7 @@ class SettingSanityCommand extends Command
                 ]
             )
         );
+
+        return Command::SUCCESS;
     }
 }

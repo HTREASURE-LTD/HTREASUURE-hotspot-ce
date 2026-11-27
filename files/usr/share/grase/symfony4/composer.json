@@ -1,49 +1,61 @@
 {
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/GraseHotspot/pd-menu"
-        }
-    ],
+    "name": "grase/www-portal",
+    "description": "Hotspot administration portal (community continuation of GRASE Hotspot)",
     "type": "project",
-    "license": "proprietary",
+    "license": "GPL-3.0-or-later",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "require": {
-        "php": "^7.1.3",
+        "php": ">=8.3",
+        "ext-ctype": "*",
         "ext-dom": "*",
         "ext-iconv": "*",
         "ext-json": "*",
-        "api-platform/api-pack": "^1.1",
-        "appaydin/pd-menu": "dev-master",
-        "beberlei/doctrineextensions": "^1.2",
-        "doctrine/doctrine-migrations-bundle": "^1.3",
-        "friendsofsymfony/jsrouting-bundle": "^2.4",
-        "pnz/twig-extension-number": "^1.1",
-        "sensio/framework-extra-bundle": "^5.2",
-        "sensiolabs/security-checker": "^6.0",
-        "shivas/versioning-bundle": "^3.2",
-        "symfony/console": "^4.0",
-        "symfony/dotenv": "^4.0",
-        "symfony/flex": "^1.1",
-        "symfony/form": "^4.0",
-        "symfony/framework-bundle": "^4.0",
-        "symfony/monolog-bundle": "^3.4",
-        "symfony/translation": "^4.0",
-        "symfony/webpack-encore-bundle": "^1.6",
-        "symfony/yaml": "^4.0",
-        "twig/extra-bundle": "^3.0",
-        "twig/intl-extra": "^3.0",
-        "willdurand/js-translation-bundle": "^2.6"
+        "ext-pdo_mysql": "*",
+        "beberlei/doctrineextensions": "^1.5",
+        "doctrine/dbal": "^3.9",
+        "doctrine/doctrine-bundle": "^2.13",
+        "doctrine/doctrine-migrations-bundle": "^3.4",
+        "doctrine/orm": "^3.3",
+        "friendsofsymfony/jsrouting-bundle": "^3.5",
+        "shivas/versioning-bundle": "^4.2",
+        "symfony/console": "7.4.*",
+        "symfony/dotenv": "7.4.*",
+        "symfony/flex": "^2.4",
+        "symfony/form": "7.4.*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/lock": "7.4.*",
+        "symfony/monolog-bundle": "^3.10",
+        "symfony/rate-limiter": "7.4.*",
+        "symfony/runtime": "7.4.*",
+        "symfony/security-bundle": "7.4.*",
+        "symfony/translation": "7.4.*",
+        "symfony/twig-bundle": "7.4.*",
+        "symfony/validator": "7.4.*",
+        "symfony/webpack-encore-bundle": "^2.2",
+        "symfony/yaml": "7.4.*",
+        "twig/extra-bundle": "^3.13",
+        "twig/intl-extra": "^3.13",
+        "twig/twig": "^3.13",
+        "willdurand/js-translation-bundle": "^6.1 || ^7.0 || ^8.0"
     },
     "require-dev": {
-        "dealerdirect/phpcodesniffer-composer-installer": "^0.5.0",
-        "escapestudios/symfony2-coding-standard": "3.x-dev",
-        "friendsofphp/php-cs-fixer": "^2.16",
-        "symfony/debug-pack": "^1.0",
-        "symfony/maker-bundle": "^1.5",
-        "symfony/profiler-pack": "^1.0",
-        "symfony/var-dumper": "^4.0"
+        "phpunit/phpunit": "^11.5",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*",
+        "symfony/debug-bundle": "7.4.*",
+        "symfony/maker-bundle": "^1.61",
+        "symfony/stopwatch": "7.4.*",
+        "symfony/web-profiler-bundle": "7.4.*"
     },
     "config": {
+        "allow-plugins": {
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "platform": {
+            "php": "8.3.6"
+        },
         "preferred-install": {
             "*": "dist"
         },
@@ -60,16 +72,19 @@
         }
     },
     "replace": {
+        "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",
-        "symfony/polyfill-php71": "*",
-        "symfony/polyfill-php70": "*",
-        "symfony/polyfill-php56": "*"
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*"
     },
     "scripts": {
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "security-checker security:check": "script",
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
@@ -85,7 +100,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "4.4.*"
+            "require": "7.4.*"
         }
     }
 }

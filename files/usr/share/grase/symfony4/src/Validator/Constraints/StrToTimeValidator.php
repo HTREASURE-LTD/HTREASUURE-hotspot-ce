@@ -16,10 +16,10 @@ class StrToTimeValidator extends ConstraintValidator
      *
      * @return bool
      */
-    public function validate($value, Constraint $constraint)
+    public function validate(mixed $value, Constraint $constraint): void
     {
         if (null === $value) {
-            return true;
+            return;
         }
         if (strtotime($value) === false) {
             $this->context->buildViolation('grase.constraint.strtotime.invalid.%string%')

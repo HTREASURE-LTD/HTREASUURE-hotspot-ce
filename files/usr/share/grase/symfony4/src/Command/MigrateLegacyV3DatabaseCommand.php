@@ -5,6 +5,7 @@ namespace App\Command;
 use App\Util\GraseConsoleStyle;
 use App\Util\SqlFileImporter;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputArgument;
@@ -17,9 +18,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * overriding all current data. It then runs the required database migrations to take us to a V4
  * database structure *
  */
+#[AsCommand(name: 'grase:migrate-v3-backup')]
 class MigrateLegacyV3DatabaseCommand extends Command
 {
-    protected static $defaultName = 'grase:migrate-v3-backup';
 
     /** @var TranslatorInterface */
     private $translator;
@@ -46,7 +47,7 @@ class MigrateLegacyV3DatabaseCommand extends Command
     /**
      * {@inheritdoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setDescription('Imports V3 backup files overriding the current database')
@@ -72,7 +73,7 @@ class MigrateLegacyV3DatabaseCommand extends Command
      * @throws \Doctrine\DBAL\ConnectionException
      * @throws \Doctrine\DBAL\DBALException
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new GraseConsoleStyle($input, $output);
         $radiusFilename = $input->getArgument('radius_file');

@@ -1,0 +1,27 @@
+{# Sidebar navigation (AdminLTE 3 markup). Labels are escaped; group names are not translated. #}
+{% macro item(item, currentRoute) %}
+    {% if item.header %}
+        <li class="nav-header">{{ item.label|trans }}</li>
+    {% else %}
+        {% set href = item.route ? path(item.route, item.routeParams) : (item.link ?? '#') %}
+        {% set active = item.route and item.route == currentRoute %}
+        <li class="nav-item{{ item.collapsible ? ' has-treeview' }}{{ active ? ' menu-open' }}">
+            <a href="{{ href }}" class="nav-link{{ active ? ' active' }}">
+                {% if item.icon %}<i class="material-icons nav-icon">{{ item.icon }}</i>{% endif %}
+                <p>
+                    {{ item.translate ? item.label|trans : item.label }}
+                    {% if item.collapsible %}<i class="right fas fa-angle-left"></i>{% endif %}
+                </p>
+            </a>
+            {% if item.children|length %}
+                <ul class="nav nav-treeview">
+                    {% for child in item.children %}{{ _self.item(child, currentRoute) }}{% endfor %}
+                </ul>
+            {% endif %}
+        </li>
+    {% endif %}
+{% endmacro %}
+
+<ul id="sidebar_menu" class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+    {% for item in menu.children %}{{ _self.item(item, app.request.attributes.get('_route')) }}{% endfor %}
+</ul>

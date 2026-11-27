@@ -4,6 +4,7 @@ namespace App\Command;
 
 use App\Entity\Setting;
 use App\Util\SettingsUtils;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -13,9 +14,9 @@ use Twig\Environment;
  * This command renders out the dnsmasq network settings file, which is used by dnsmasq and
  * coova-chilli to get the settings from the Grase hotspot database
  */
+#[AsCommand(name: 'grase:dnsmasqNetworkSettingsConfig')]
 class DnsmasqNetworkSettingsCommand extends Command
 {
-    protected static $defaultName = 'grase:dnsmasqNetworkSettingsConfig';
 
     /** @var Environment */
     private $twig;
@@ -42,9 +43,9 @@ class DnsmasqNetworkSettingsCommand extends Command
      * @param InputInterface  $input
      * @param OutputInterface $output
      *
-     * @return void
+     * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $settingsUtils = $this->settingsUtils;
         $lanIP = $settingsUtils->getSettingValue(Setting::NETWORK_LAN_IP);
@@ -65,5 +66,7 @@ class DnsmasqNetworkSettingsCommand extends Command
                 'lastChangedTimestamp' => $settingsUtils->getSettingValue(Setting::NETWORK_LAST_CHANGED),
             ]
         ));
+
+        return Command::SUCCESS;
     }
 }

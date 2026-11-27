@@ -28,11 +28,12 @@
                 <p class="login-box-msg">Sign in to access the Admin area</p>
                 {% if error %}
                     <div class="alert alert-danger show" role="alert">
-                        {{ error.message }}
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
 
                     </div>
                 {% endif %}
                 <form action="{{ path("_grase_security_check") }}" method="post">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"/>
                     <div class="form-group has-feedback">
                         <input type="text" class="form-control" placeholder="Username" id="username" name="_username" value="{{ last_username }}" />
                         <span class="glyphicon glyphicon-envelope form-control-feedback"></span>

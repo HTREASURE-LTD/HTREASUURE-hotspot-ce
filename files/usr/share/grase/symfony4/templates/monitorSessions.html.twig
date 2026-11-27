@@ -35,8 +35,8 @@
                     {# @var activeSessions \App\Entity\Radius\Radacct[] #}
                     {% for session in activeSessions %}
                         <tr>
-                            <td>{{ session.acctstarttime|localizeddate('medium', 'short') }}</td>
-                            <td><a data-toggle="tooltip" title='{% trans with {'terminatecause': session.acctterminatecause} %}grase.session.tooltip.terminatecause{% endtrans %}'>{{ session.acctstoptime|localizeddate('medium', 'short') }}</a></td>
+                            <td>{{ session.acctstarttime|format_datetime('medium', 'short') }}</td>
+                            <td><a data-toggle="tooltip" title='{% trans with {'terminatecause': session.acctterminatecause} %}grase.session.tooltip.terminatecause{% endtrans %}'>{{ session.acctstoptime|format_datetime('medium', 'short') }}</a></td>
                             <td data-order="{{ session.acctsessiontime }}">{{ session.displayAccountSessionTime }}</td>
                             <td>{{ session.framedipaddress }}</td>
                             <td>{{ session.callingstationid }}</td>
