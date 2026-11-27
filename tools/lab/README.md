@@ -1,20 +1,29 @@
 # HT Hotspot CE: lab setup and test guide
 
-`setup-lab.sh` builds a complete test hotspot on **one Ubuntu 24.04 machine with two network interfaces**. Use a dedicated mini PC or a VM, **never a production server**: the script reconfigures networking.
+`setup-lab.sh` builds a complete test hotspot on **one Ubuntu 26.04 LTS machine with two network interfaces** (24.04 LTS also works). Use a dedicated mini PC or a VM, **never a production server**: the script reconfigures networking.
 
 ```
  Internet / router ── [WAN] HT Hotspot CE gateway [LAN] ── access point ── phones / laptops
-                         MariaDB · FreeRADIUS 3.2 · CoovaChilli 1.10 · Apache + PHP 8.3
+                         MariaDB 11.8 · FreeRADIUS 3.2 · CoovaChilli 1.10 · Apache + PHP 8.5
 ```
 
 ## What you need
 
-- A PC, mini PC or VM with **2 network ports** and Ubuntu Server 24.04 LTS, with SSH access through the **WAN** port.
+- A PC, mini PC or VM with **2 network ports** and Ubuntu Server 26.04 LTS (or 24.04 LTS), with SSH access through the **WAN** port.
 - A Wi-Fi **access point** (or a router in AP/bridge mode) with its **own DHCP turned off**, plugged into the **LAN** port.
 - A phone and a laptop to test with.
 - About 15 minutes. The script downloads packages and builds CoovaChilli from source.
 
 VM users: give the VM two NICs. The LAN NIC needs a bridged or internal network that the AP (or a second test VM) can reach.
+
+## Supported releases
+
+| Ubuntu | PHP | MariaDB | FreeRADIUS |
+|---|---|---|---|
+| **26.04 LTS** (recommended) | 8.5 | 11.8 | 3.2.8 |
+| 24.04 LTS | 8.3 | 10.11 | 3.2.5 |
+
+The script detects the release and picks the matching packages. Other releases are refused.
 
 ## Install
 
@@ -72,7 +81,7 @@ Record the results, and any errors with the diagnostics output below, in the rel
 ## Diagnostics
 
 ```bash
-systemctl status ht-hotspot-chilli freeradius apache2 php8.3-fpm
+systemctl status ht-hotspot-chilli freeradius apache2 php8.5-fpm   # php8.3-fpm on 24.04
 sudo journalctl -u ht-hotspot-chilli -f          # gateway log
 sudo chilli_query list                            # connected clients and their state
 sudo systemctl stop freeradius && sudo freeradius -X   # watch each RADIUS request, Ctrl-C then start the service again

@@ -1,7 +1,7 @@
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
-        # MariaDB on Ubuntu 24.04 / Debian 13; override in DATABASE_URL ?serverVersion=
+        # MariaDB 10.11 (Ubuntu 24.04 / Debian 13) or 11.8 (Ubuntu 26.04); override in DATABASE_URL ?serverVersion=
         server_version: '10.11.0-MariaDB'
         charset: utf8mb4
         # FreeRADIUS / legacy tables that are not mapped by the ORM. Excluding them

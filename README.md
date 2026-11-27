@@ -10,7 +10,7 @@ It is a maintained fork of [GRASE Hotspot](https://grasehotspot.org/) by Timothy
 
 | Line | Branch | Stack | Status |
 |---|---|---|---|
-| **4.x** | `v4/modernise` | PHP ≥ 8.3, Symfony 7.4 LTS, Doctrine 3, MariaDB 10.11, Ubuntu 24.04 / Debian 13 | `4.0.0-alpha.1`. See [UPGRADING-4.0](files/usr/share/grase/symfony4/UPGRADING-4.0.md) |
+| **4.x** | `v4/modernise` | PHP 8.3–8.5, Symfony 7.4 LTS, Doctrine 3, MariaDB 10.11–11.8, Ubuntu 26.04 LTS (recommended) / 24.04 LTS / Debian 13 | `4.0.0-alpha.1`. See [UPGRADING-4.0](files/usr/share/grase/symfony4/UPGRADING-4.0.md) |
 | **3.8.x** | `security/3.8.2` | PHP 7.2, Ubuntu 18.04 (end of life) | `3.8.2` security bridge release. See `SECURITY-3.8.2.md` on that branch |
 
 New installs should use 4.x. 3.8.2 is only for existing 3.x systems until they can migrate.

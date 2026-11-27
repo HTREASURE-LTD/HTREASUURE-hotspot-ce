@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 #
-# HT Hotspot CE - lab gateway setup for Ubuntu 24.04 LTS
+# HT Hotspot CE - lab gateway setup for Ubuntu 26.04 LTS (24.04 also supported)
 #
 # Builds a complete test hotspot on ONE machine with TWO network interfaces:
 #
 #   Internet/router --- [WAN if]  HT Hotspot CE gateway  [LAN if] --- access point --- clients
 #
-#   * MariaDB 10.11            database (radius + admin tables)
+#   * MariaDB                  database (radius + admin tables)
 #   * FreeRADIUS 3.2           authentication, accounting, GRASE quota engine
 #   * CoovaChilli 1.10         captive portal gateway, DHCP on the LAN side
-#   * Apache 2.4 + PHP 8.3     HT Hotspot CE admin + captive portal (/grase)
+#   * Apache 2.4 + PHP-FPM     HT Hotspot CE admin + captive portal (/grase)
+#                              (PHP 8.5 on 26.04, PHP 8.3 on 24.04)
 #
 # FOR LAB / TEST USE. It reconfigures networking on the LAN interface.
 # Run it on a dedicated machine or VM, never on a production server.
@@ -58,7 +59,7 @@ FR_DIR="/etc/freeradius/3.0"
 DB_NAME="grase"
 DB_USER="grase"
 DB_HOST="127.0.0.1"
-PHP_VERSION="8.3"
+PHP_VERSION=""   # set in preflight from the Ubuntu release
 LOG_FILE="/var/log/ht-hotspot-ce-setup.log"
 
 # For automated testing in containers without systemd (not for normal use)
@@ -100,6 +101,16 @@ random_secret() {
 }
 
 json_string() { printf '"%s"' "$1"; }
+
+write_file() {
+    # write_file <dest> [mode] < content
+    # (uutils install on Ubuntu 26.04 cannot overwrite a file from /dev/stdin)
+    local dest=$1 tmp
+    tmp="$(mktemp)"
+    cat > "$tmp"
+    install -m "${2:-0644}" "$tmp" "$dest"
+    rm -f "$tmp"
+}
 
 render() {
     # render <template> <dest> : replace @VAR@ placeholders from the environment
@@ -158,9 +169,14 @@ preflight() {
     if [[ -r /etc/os-release ]]; then
         # shellcheck disable=SC1091
         . /etc/os-release
-        if [[ "${ID:-}" != "ubuntu" || "${VERSION_ID:-}" != "24.04" ]]; then
-            warn "Tested on Ubuntu 24.04 only; this is ${PRETTY_NAME:-unknown}."
-        fi
+        [[ "${ID:-}" == "ubuntu" ]] || die "Ubuntu only; this is ${PRETTY_NAME:-unknown}."
+        case "${VERSION_ID:-}" in
+            26.04) PHP_VERSION="8.5" ;;
+            24.04) PHP_VERSION="8.3" ;;
+            *) die "Supported releases: Ubuntu 26.04 LTS and 24.04 LTS; this is ${PRETTY_NAME:-unknown}." ;;
+        esac
+    else
+        die "Cannot read /etc/os-release."
     fi
 
     [[ "$LAN_IP" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]] || die "--lan-ip must be an IPv4 address"
@@ -237,7 +253,7 @@ step_packages() {
         "php${PHP_VERSION}-intl" "php${PHP_VERSION}-xml" "php${PHP_VERSION}-mbstring" "php${PHP_VERSION}-curl" \
         composer nodejs npm \
         git build-essential autoconf automake libtool gengetopt libssl-dev libjson-c-dev pkg-config \
-        iptables sudo rsync curl
+        iptables net-tools sudo rsync curl
 }
 
 step_database() {
@@ -271,9 +287,13 @@ step_app() {
         "${APP_SRC}/" "${APP_ROOT}/"
 
     cd "$APP_DIR"
+    # Tell Doctrine the real server version (10.11 on 24.04, 11.8 on 26.04)
+    local db_version
+    db_version="$(mariadb -N -e 'SELECT VERSION()' | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')" \
+        || die "Cannot read the MariaDB version; is MariaDB running?"
     cat > .env.local <<EOF
 APP_ENV=prod
-DATABASE_URL="mysql://${DB_USER}:${DB_PASS}@${DB_HOST}:3306/${DB_NAME}?serverVersion=10.11.0-MariaDB&charset=utf8mb4"
+DATABASE_URL="mysql://${DB_USER}:${DB_PASS}@${DB_HOST}:3306/${DB_NAME}?serverVersion=${db_version}-MariaDB&charset=utf8mb4"
 EOF
     chmod 640 .env.local
 
@@ -388,7 +408,8 @@ step_chilli() {
             ./bootstrap
             ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
                 --enable-chilliquery --enable-json --enable-libjson --with-openssl
-            make -j"$(nproc)"
+            # Serial build: coova-chilli 1.10 races on cmdline.h under make -j
+            make
             make install
         )
         ldconfig
@@ -404,7 +425,7 @@ step_chilli() {
 
 step_network() {
     log "Configuring network: forwarding, NAT on ${WAN_IF}, LAN ${LAN_IF} without IP"
-    install -m 0644 /dev/stdin /etc/sysctl.d/60-ht-hotspot-ce.conf <<EOF
+    write_file /etc/sysctl.d/60-ht-hotspot-ce.conf 0644 <<EOF
 # HT Hotspot CE: route hotspot clients to the internet
 net.ipv4.ip_forward = 1
 EOF
@@ -451,7 +472,7 @@ step_web() {
     a2enconf -q "php${PHP_VERSION}-fpm" ht-hotspot-ce >/dev/null
 
     # The admin UI lists and disconnects hotspot sessions via chilli_query
-    install -m 0440 /dev/stdin /etc/sudoers.d/ht-hotspot-ce <<'EOF'
+    write_file /etc/sudoers.d/ht-hotspot-ce 0440 <<'EOF'
 # HT Hotspot CE: allow the web app to query/disconnect CoovaChilli sessions
 www-data ALL=(root) NOPASSWD: /usr/sbin/chilli_query
 EOF
