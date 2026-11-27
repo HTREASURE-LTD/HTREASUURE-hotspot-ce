@@ -12,3 +12,12 @@ ATTRIBUTE	Max-Daily-Session	3062	string
 ATTRIBUTE	Max-Weekly-Session	3063	string
 ATTRIBUTE	Max-Monthly-Session	3064	string
 ATTRIBUTE	GRASE-ExpireAfter	3065	string
+
+# The quota engine splits large octet limits into ChilliSpot-Max-*-Gigawords.
+# FreeRADIUS 3.2's dictionary.chillispot lacks these; codes match
+# CoovaChilli's doc/dictionary.coovachilli (vendor 14559, attributes 21-23).
+BEGIN-VENDOR	ChilliSpot
+ATTRIBUTE	ChilliSpot-Max-Input-Gigawords	21	integer
+ATTRIBUTE	ChilliSpot-Max-Output-Gigawords	22	integer
+ATTRIBUTE	ChilliSpot-Max-Total-Gigawords	23	integer
+END-VENDOR	ChilliSpot
