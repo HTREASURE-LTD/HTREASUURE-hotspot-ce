@@ -1,6 +1,6 @@
 {
-    "name": "grase/www-portal",
-    "description": "Hotspot administration portal (community continuation of GRASE Hotspot)",
+    "name": "htreasure/ht-hotspot-ce",
+    "description": "HT Hotspot CE - hotspot administration portal (Community Edition fork of GRASE Hotspot)",
     "type": "project",
     "license": "GPL-3.0-or-later",
     "minimum-stability": "stable",

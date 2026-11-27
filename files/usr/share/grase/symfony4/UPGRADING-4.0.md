@@ -1,7 +1,7 @@
-# GRASE Hotspot 4.0 (community continuation): modernised stack
+# HT Hotspot CE 4.0: modernised stack
 
 The unreleased upstream GRASE 4.0 work (Symfony 4.4, PHP 7.1, 2020) has been ported to a supported stack.
-Upstream GRASE Hotspot is in hiatus. This is a GPL-3.0-or-later community continuation; all original copyright belongs to Timothy White and the GRASE contributors.
+Upstream GRASE Hotspot is in hiatus. **HT Hotspot CE** is HTREASURE LTD's GPL-3.0-or-later Community Edition fork. Original copyright belongs to Timothy White and the GRASE contributors. HT Hotspot CE is not affiliated with or endorsed by the GRASE project.
 
 ## Platform
 
