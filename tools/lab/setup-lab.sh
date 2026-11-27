@@ -187,9 +187,10 @@ check_tun() {
     if [[ -n "$virt" && "$virt" != "none" ]]; then
         die "/dev/net/tun is not available in this ${virt} container, so CoovaChilli cannot run.
   On the HOST, load the module (modprobe tun) and pass the device into the container:
-    Proxmox CT : add to /etc/pve/lxc/<ID>.conf
+    Proxmox CT : pct set <CTID> -dev0 /dev/net/tun        (Proxmox VE 8.1+)
+                 or add to /etc/pve/lxc/<CTID>.conf:
                    lxc.cgroup2.devices.allow: c 10:200 rwm
-                   lxc.mount.entry: /dev/net dev/net none bind,create=dir
+                   lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
     LXD/Incus  : incus config device add <name> tun unix-char path=/dev/net/tun
   then restart the container and run this script again.
   To install everything except the gateway now: --steps packages,database,app,freeradius,web,cron"
