@@ -1,0 +1,42 @@
+%% HT Hotspot Manager — system architecture (editable Mermaid source)
+flowchart TB
+  subgraph CLOUD["HTREASURE Cloud (Model B / C)"]
+    ADMIN["Admin PWA + Customer self-service"]
+    API["Modular monolith: API · tenants · sites · products · vouchers · resellers · reports · billing"]
+    PC["Policy compiler (vendor VSAs)"]
+    REC["Accounting reconciler / CoA dispatcher"]
+    PAY["Payment connectors (operator-owned keys): Paystack · Flutterwave · M-Pesa · Stripe"]
+    UPD["Signed update & provisioning service"]
+    FR1["FreeRADIUS 3.2 (RadSec)"]
+    DB1[("PostgreSQL: ht · radius · sync · audit")]
+    Q["Valkey (cache/queues)"]
+    ADMIN --> API --> DB1
+    API --> PC --> DB1
+    REC --> DB1
+    PAY --> API
+    FR1 --> DB1
+    API --> Q
+  end
+  subgraph EDGE["Site edge (Model A on-prem / Model C hybrid)"]
+    EAPI["HT Edge agent: local admin · portal · sync"]
+    FR2["FreeRADIUS 3.2 (LAN only)"]
+    DB2[("PostgreSQL (same schema)")]
+    EAPI --> DB2
+    FR2 --> DB2
+  end
+  subgraph GW["Gateways via vendor adapters"]
+    MT["MikroTik RouterOS 7.22+"]
+    OW["OpenWrt 25.12 + uspot"]
+    OM["TP-Link Omada"]
+    UF["Ubiquiti UniFi"]
+  end
+  USERS["Hotspot users: vouchers · subscriptions · paid · free guest"]
+  EAPI <-->|"WireGuard + mTLS sync (store-and-forward)"| API
+  MT -->|"RADIUS UDP 1812/1813 (LAN)"| FR2
+  FR2 -->|"CoA/DM 3799"| MT
+  MT -.->|"RadSec TCP 2083 (cloud-only sites)"| FR1
+  OW --> FR2
+  OM -->|"External portal API"| EAPI
+  UF -->|"External portal API"| EAPI
+  USERS --> MT & OW & OM & UF
+  UPD -->|".rsc preview → approve"| MT

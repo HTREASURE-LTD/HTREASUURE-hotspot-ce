@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant U as Hotspot user
+  participant G as MikroTik gateway
+  participant E as HT Edge (FreeRADIUS+PG)
+  participant C as HT Cloud
+  Note over E,C: WAN or cloud outage begins
+  U->>G: Connect, redirected to portal (cached on edge)
+  U->>E: Enter voucher code
+  E->>E: Verify code hash or Ed25519 signature, offline_policy limits
+  E-->>G: Access-Accept (Session-Timeout, Mikrotik-Rate-Limit, Total-Limit)
+  G->>E: Accounting Start / Interim
+  E->>E: Write radacct + sync.outbox (ULID)
+  Note over E,C: Connectivity restored
+  E->>C: Push outbox batch (idempotent ULIDs)
+  C->>C: Merge: voucher state max, counters sum, payments cloud-authoritative
+  C-->>E: Ack + pull new products/vouchers/policies

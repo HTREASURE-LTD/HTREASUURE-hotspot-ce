@@ -1,0 +1,562 @@
+[
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "External portal",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "Custom login.html/redirect.html in html-directory redirects to external portal; portal POSTs to $(link-login-only); use login-by=http-pap or https for cleartext",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Login-by modes",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "mac, cookie, http-chap, http-pap, https, trial, mac-cookie; default cookie,http-chap",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "RADIUS auth PAP/CHAP/MAC",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "use-radius=yes in hotspot profile",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Accounting + interim",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "Acct-Interim-Interval honoured only if radius-interim-update=received",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7",
+    "capability": "CoA/Disconnect RFC5176",
+    "supported": "Partial",
+    "min_version": "6.x",
+    "method_notes": "/radius incoming accept=yes, UDP 3799; attribute changes via CoA (rate-limit) need testing",
+    "source_url": "https://wiki.mikrotik.com/RADIUS_Client",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Bandwidth VSA",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "Mikrotik-Rate-Limit (14988/8); WISPr-Bandwidth-Max-Up/Down lowest precedence",
+    "source_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Data quota",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "Mikrotik-Recv/Xmit-Limit(1/2), -Gigawords(14/15), Mikrotik-Total-Limit(17)/-Gigawords(18); enforced on router",
+    "source_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Session-Timeout/Idle-Timeout",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "Std attrs 27/28; Idle-Timeout reported not applied in one forum case",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7 Hotspot",
+    "capability": "Walled garden",
+    "supported": "Yes",
+    "min_version": "6.x",
+    "method_notes": "walled-garden (HTTP via embedded proxy) and walled-garden ip",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7",
+    "capability": "REST API",
+    "supported": "Yes",
+    "min_version": "7.1beta4 (7.9 for plain www)",
+    "method_notes": "JSON wrapper over console via www-ssl/www",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/developer-guides/rest-api",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7",
+    "capability": "RadSec",
+    "supported": "Yes",
+    "min_version": "7.x (exact unknown; recommend >=7.22)",
+    "method_notes": "protocol=radsec, TCP 2083, secret forced 'radsec'; 7.15 Message-Authenticator issues; 7.20beta7 cert verification fix",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7",
+    "capability": "WireGuard",
+    "supported": "Yes",
+    "min_version": "7.1 (beta2 per community)",
+    "method_notes": "Native interface",
+    "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/wireguard",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS v7",
+    "capability": "Controller requirement",
+    "supported": "No",
+    "min_version": "-",
+    "method_notes": "Standalone",
+    "source_url": "https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterBOARD hardware",
+    "capability": "Licence / hotspot users",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "L3=1, L4=200 ($45), L5=500 ($95), L6=unlimited ($250); preinstalled; no upgrades",
+    "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "CHR",
+    "capability": "Licence",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "Free 1Mbit, P1 1G $45, P10 10G $95, P-Unlimited $250; 60-day trial; no hotspot user cap",
+    "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "RouterOS",
+    "capability": "Current versions",
+    "supported": "Yes",
+    "min_version": "stable 7.25.1 / long-term 7.24.6",
+    "method_notes": "As of Nov 2026",
+    "source_url": "https://download.mikrotik.com/routeros/latest-long-term.rss",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "MikroTik",
+    "product": "Hardware",
+    "capability": "Warranty",
+    "supported": "Partial",
+    "min_version": "-",
+    "method_notes": "Claim via seller/distributor; 12-month term and exclusions from third parties only",
+    "source_url": "https://mikrotik.com/warranty",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "OpenWrt",
+    "capability": "Current release",
+    "supported": "Yes",
+    "min_version": "25.12.5",
+    "method_notes": "25.12.0 on 2026-03-05; 24.10 no security updates after Sept 2026",
+    "source_url": "https://openwrt.org/releases/25.12/notes-25.12.5",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "External portal (UAM)",
+    "supported": "Yes",
+    "min_version": "OpenWrt 23.05",
+    "method_notes": "CoovaChilli-compatible UAM, click, credentials, RADIUS MAC",
+    "source_url": "https://github.com/f00b4r0/uspot/blob/next/README.md",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "RADIUS auth",
+    "supported": "Yes",
+    "min_version": "OpenWrt 23.05",
+    "method_notes": "PAP credentials / MAC auth via built-in radius-client",
+    "source_url": "https://github.com/f00b4r0/uspot/blob/next/README.md",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "Accounting + interim",
+    "supported": "Yes",
+    "min_version": "2025 builds",
+    "method_notes": "Octets/packets/gigawords, configurable interim; verify installed version",
+    "source_url": "https://github.com/f00b4r0/uspot/blob/next/README.md",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "CoA/Disconnect",
+    "supported": "Partial",
+    "min_version": "2025 builds",
+    "method_notes": "uspot-das: Disconnect + CoA for Session-Timeout, Idle-Timeout, Acct-Interim-Interval; plain UDP",
+    "source_url": "https://github.com/f00b4r0/uspot/blob/next/README.md",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "Bandwidth",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "WISPr-Bandwidth-Max-Up/Down or ChilliSpot equivalents with ratelimit package",
+    "source_url": "https://github.com/f00b4r0/uspot/blob/next/README.md",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "Data quota",
+    "supported": "Partial",
+    "min_version": "2025 (GSoC)",
+    "method_notes": "Traffic quotas merged per OpenWISP GSoC 2025",
+    "source_url": "https://forum.openwrt.org/t/openwisp-gsoc-2025-improving-uspot-a-modern-captive-portal-for-openwrt/232715",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "RadSec",
+    "supported": "Unknown",
+    "min_version": "-",
+    "method_notes": "GSoC 2025 planned item",
+    "source_url": "https://forum.openwrt.org/t/openwisp-gsoc-2025-improving-uspot-a-modern-captive-portal-for-openwrt/232715",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "uspot",
+    "capability": "Packaging on 24.10",
+    "supported": "No",
+    "min_version": "-",
+    "method_notes": "Removed from 24.10 archive Feb 2026 (BPF build failure); use 25.12",
+    "source_url": "https://lists.infradead.org/pipermail/openwrt-devel/2026-February/044567.html",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "openNDS",
+    "capability": "External portal (FAS)",
+    "supported": "Yes",
+    "min_version": "v10",
+    "method_notes": "FAS levels; nftables-only in v10; GPL",
+    "source_url": "https://opennds.readthedocs.io/en/latest/faq.html",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "openNDS",
+    "capability": "RADIUS auth",
+    "supported": "No",
+    "min_version": "-",
+    "method_notes": "No native RADIUS; custom FAS/BinAuth script required; no CoA",
+    "source_url": "https://opennds.readthedocs.io/",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "coova-chilli",
+    "capability": "RADIUS NAS (UAM, CoA, accounting)",
+    "supported": "Yes",
+    "min_version": "1.8 (Jan 2026)",
+    "method_notes": "Maintained in packages feed; nftables compatibility on 25.12 to test",
+    "source_url": "https://git.openwrt.org/feed/packages/atom/net/coova-chilli?h=master",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "OpenWrt",
+    "product": "nodogsplash",
+    "capability": "Status",
+    "supported": "Partial",
+    "min_version": "5.0.0 (21.02)",
+    "method_notes": "Legacy; superseded by openNDS; no RADIUS",
+    "source_url": "https://openwrt.org/_export/xhtml/packages/pkgdata_owrt21_2/nodogsplash",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "External portal",
+    "supported": "Yes",
+    "min_version": "9.1.105 (API keys)",
+    "method_notes": "Portal calls POST /v1/sites/{siteId}/clients/{clientId}/actions AUTHORIZE_GUEST_ACCESS (time min, data MB, rate Kbps)",
+    "source_url": "https://help.ui.com/hc/en-us/articles/31228198640023",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "Legacy authorize-guest API",
+    "supported": "Yes",
+    "min_version": "legacy",
+    "method_notes": "/api/s/<site>/cmd/stamgr cmd=authorize-guest; unofficial",
+    "source_url": "https://gist.github.com/kishu27/65e73aa72534ff3784b845fba0639945",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "RADIUS hotspot auth",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "Hotspot auth option 'RADIUS (advanced)'",
+    "source_url": "https://help.ui.com/hc/articles/115000166827",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "Accounting + interim",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "RADIUS profile accounting, interim ~300 s recommended",
+    "source_url": "https://help.ui.com/hc/en-us/articles/360015268353",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "CoA/Disconnect",
+    "supported": "Partial",
+    "min_version": "-",
+    "method_notes": "Needs UDP 3799 + accounting; field reports of ACK without disconnect",
+    "source_url": "https://help.ui.com/hc/en-us/articles/360015268353",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "Bandwidth/quota via RADIUS",
+    "supported": "Unknown",
+    "min_version": "-",
+    "method_notes": "Not documented; use API rate/data fields",
+    "source_url": "https://help.ui.com/hc/en-us/articles/31228198640023",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "RadSec",
+    "supported": "Yes",
+    "min_version": "8.4",
+    "method_notes": "RADIUS profile RadSec",
+    "source_url": "https://help.ui.com/hc/en-us/articles/360015268353",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "product": "UniFi Network",
+    "capability": "Controller requirement",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "Network Application required",
+    "source_url": "https://help.ui.com/hc/en-us/articles/31228198640023",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "TP-Link",
+    "product": "Omada Controller",
+    "capability": "External portal",
+    "supported": "Yes",
+    "min_version": "6.2.10 (current API)",
+    "method_notes": "Hotspot Operator login -> CSRF token -> POST extPortal/auth with client/AP/SSID/radio/expiry",
+    "source_url": "https://support.omadanetworks.com/en/document/132060/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "TP-Link",
+    "product": "Omada Controller",
+    "capability": "RADIUS portal auth",
+    "supported": "Yes",
+    "min_version": "5.12 (CHAP)",
+    "method_notes": "PAP/CHAP; no RADIUS VLAN via portal; Message-Authenticator may break PAP/CHAP",
+    "source_url": "https://support.omadanetworks.com/en/document/111643/",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "TP-Link",
+    "product": "Omada",
+    "capability": "CoA/Disconnect",
+    "supported": "Partial",
+    "min_version": "-",
+    "method_notes": "Official DAS only for PPSK, MAC-auth, WPA-Ent, 802.1X; DM for RADIUS portal per community",
+    "source_url": "https://support.omadanetworks.com/en/document/13177/",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "TP-Link",
+    "product": "Omada",
+    "capability": "Accounting on portal",
+    "supported": "Unknown",
+    "min_version": "-",
+    "method_notes": "Documented for 802.1X only",
+    "source_url": "https://support.omadanetworks.com/en/document/111643/",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "TP-Link",
+    "product": "Omada Software Controller",
+    "capability": "Current version / controller requirement",
+    "supported": "Yes",
+    "min_version": "6.3.0.111",
+    "method_notes": "Controller required for portal; free software controller",
+    "source_url": "https://static.tp-link.com/upload/software/2026/202610/20261016/Release%20Note%20for%20Omada%20Software%20Controller%20v6.3.0.111.pdf",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Netgate",
+    "product": "pfSense CE/Plus",
+    "capability": "Captive portal RADIUS auth/accounting",
+    "supported": "Yes",
+    "min_version": "2.x",
+    "method_notes": "Session-Timeout, WISPr bandwidth, interim (~60 s)",
+    "source_url": "https://docs.netgate.com/pfsense/en/latest/captiveportal/captive-portal-configuration.html",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Netgate",
+    "product": "pfSense CE/Plus",
+    "capability": "CoA/Disconnect",
+    "supported": "No",
+    "min_version": "-",
+    "method_notes": "Open features #13625, #2573, #13844",
+    "source_url": "https://redmine.pfsense.org/issues/13625",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Netgate",
+    "product": "pfSense CE/Plus",
+    "capability": "Data quota",
+    "supported": "Partial",
+    "min_version": "-",
+    "method_notes": "Quota with interim not enforced until logout; >=4096MB issue #13843",
+    "source_url": "https://redmine.pfsense.org/issues/13844",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Netgate",
+    "product": "pfSense",
+    "capability": "Licensing",
+    "supported": "Partial",
+    "min_version": "26.10",
+    "method_notes": "CE and Plus merging at 26.10; last free upgrade CE 2.9->26.10",
+    "source_url": "https://cybernews.com/security/pfsense-merges-ce-plus-editions-and-announce-changes/",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "Deciso",
+    "product": "OPNsense",
+    "capability": "Captive portal RADIUS auth/accounting",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "Built-in; 'always send accounting' option",
+    "source_url": "https://docs.opnsense.org/manual/captiveportal.html",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Deciso",
+    "product": "OPNsense",
+    "capability": "CoA/Disconnect",
+    "supported": "Unknown",
+    "min_version": "-",
+    "method_notes": "No documentation found; assume No",
+    "source_url": "https://docs.opnsense.org/manual/captiveportal.html",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "Cambium",
+    "product": "cnPilot/cnMaestro",
+    "capability": "External portal + RADIUS + CoA",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "External Hotspot, Access Policy RADIUS, CoA 3799 needs Guest Access; cnMaestro CoA proxy",
+    "source_url": "https://community.cambiumnetworks.com/t/configuring-dynamic-authorization-coa-on-cnpilot-e-series-device-for-guest-enabled-ssid/51736",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "Ruckus",
+    "product": "Unleashed",
+    "capability": "WISPr external portal + RADIUS",
+    "supported": "Yes",
+    "min_version": "-",
+    "method_notes": "Hotspot (WISPr) like ZoneDirector",
+    "source_url": "https://support.ruckuswireless.com/articles/000014431",
+    "classification": "Partial"
+  },
+  {
+    "vendor": "HPE Aruba",
+    "product": "Instant On",
+    "capability": "RADIUS portal auth/accounting",
+    "supported": "No",
+    "min_version": "-",
+    "method_notes": "External portal only; no RADIUS (vendor claim)",
+    "source_url": "https://support.purple.ai/hc/en-gb/articles/7580771060381",
+    "classification": "Unverified/Requires testing"
+  },
+  {
+    "vendor": "Standards",
+    "product": "Apple iOS/macOS",
+    "capability": "RFC 8910 / 8908",
+    "supported": "Yes",
+    "min_version": "iOS 14 / macOS 11",
+    "method_notes": "Reads DHCP 114 / RA 37; first-join quirks",
+    "source_url": "https://developer.apple.com/news/?id=q78sq5rv",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Standards",
+    "product": "Android",
+    "capability": "RFC 8910 / 8908",
+    "supported": "Partial",
+    "min_version": "Android 11",
+    "method_notes": "DHCP 114 + API subset; RA later",
+    "source_url": "https://developer.android.com/about/versions/11/features/captive-portal",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Standards",
+    "product": "Apple iOS 18",
+    "capability": "Rotating MAC",
+    "supported": "Yes",
+    "min_version": "iOS 18",
+    "method_notes": "Rotates ~2 weeks, default on open/captive networks",
+    "source_url": "https://support.apple.com/en-nz/102509",
+    "classification": "Verified"
+  },
+  {
+    "vendor": "Standards",
+    "product": "Android",
+    "capability": "MAC randomisation",
+    "supported": "Yes",
+    "min_version": "Android 10 / 12",
+    "method_notes": "Persistent per-network (10/11); non-persistent cases 12+",
+    "source_url": "https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior",
+    "classification": "Verified"
+  }
+]
