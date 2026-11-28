@@ -97,4 +97,44 @@ class GroupController extends AbstractController
             ]
         );
     }
+
+    /**
+     * Create a new group
+     *
+     * @param Request      $request
+     * @param GroupManager $groupManager
+     *
+     * @return \Symfony\Component\HttpFoundation\RedirectResponse|Response
+     */
+    public function newGroupAction(Request $request, GroupManager $groupManager)
+    {
+        // @TODO Insert permissions check here for creating
+        $group = $groupManager->createGroup();
+
+        $form = $this->createForm(GroupType::class, $group);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $groupManager->saveGroup($group);
+
+            $this->addFlash(
+                'success',
+                $this->translator->trans(
+                    'grase.group.save_success.%groupname%',
+                    ['%groupname%' => $group->getName()]
+                )
+            );
+
+            return $this->redirectToRoute('grase_groups');
+        }
+
+        return $this->render(
+            'group_edit.html.twig',
+            [
+                'group'      => $group,
+                'group_form' => $form->createView(),
+                'is_new'     => true,
+            ]
+        );
+    }
 }

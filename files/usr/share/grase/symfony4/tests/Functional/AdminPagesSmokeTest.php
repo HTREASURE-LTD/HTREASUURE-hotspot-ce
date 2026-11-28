@@ -61,6 +61,7 @@ class AdminPagesSmokeTest extends WebTestCase
         yield 'new user' => ['/user/new'];
         yield 'edit user' => ['/user/' . self::HOTSPOT_USER . '/edit'];
         yield 'groups' => ['/groups/'];
+        yield 'new group' => ['/group/new'];
         yield 'sessions' => ['/session'];
         yield 'dhcp leases' => ['/leases'];
         yield 'audit log' => ['/audit'];

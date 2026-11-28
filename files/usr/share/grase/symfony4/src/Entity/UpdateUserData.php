@@ -7,7 +7,7 @@ use App\Entity\Radius\Group;
 use App\Entity\Radius\Reply;
 use App\Entity\Radius\User;
 use App\Entity\Radius\UserGroup;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
@@ -129,11 +129,20 @@ class UpdateUserData
     #[Assert\Callback]
     public function validateFields(ExecutionContextInterface $context)
     {
-        if (null !== $this->dataLimit['dataLimitDropdown'] && null !== $this->dataLimit['dataLimitCustom']) {
-            $context->addViolation('grase.form.user.datalimit.both_selected_error');
-        }
-        if (null !== $this->timeLimit['timeLimitDropdown'] && null !== $this->timeLimit['timeLimitCustom']) {
-            $context->addViolation('grase.form.user.timelimit.both_selected_error');
+        // The dropdown starts on "Inherit from Group"; typing a custom value
+        // without touching it means "use my custom value", not a conflict.
+        foreach (['dataLimit', 'timeLimit'] as $limit) {
+            $dropdown = $limit . 'Dropdown';
+            $custom = $limit . 'Custom';
+            if (($this->{$limit}[$dropdown] ?? null) === 'inherit' && null !== ($this->{$limit}[$custom] ?? null)) {
+                $this->{$limit}[$dropdown] = null;
+            }
+            if (null !== ($this->{$limit}[$dropdown] ?? null) && null !== ($this->{$limit}[$custom] ?? null)) {
+                // These messages live in the "messages" domain, not "validators"
+                $context->buildViolation('grase.form.user.' . strtolower($limit) . '.both_selected_error')
+                    ->setTranslationDomain('messages')
+                    ->addViolation();
+            }
         }
     }
 
@@ -186,7 +195,8 @@ class UpdateUserData
     private function dataLimitToBytes()
     {
         if ($this->dataLimit['dataLimitDropdown'] === 'inherit') {
-            return null;
+            // As in GRASE 3: a new user starts with the group's default limit (bytes)
+            return $this->primaryGroup?->getMaxOctets();
         }
         if ($this->dataLimit['dataLimitDropdown'] !== null) {
             return $this->dataLimit['dataLimitDropdown'];
@@ -306,7 +316,8 @@ class UpdateUserData
     private function timeLimitToSeconds()
     {
         if ($this->timeLimit['timeLimitDropdown'] === 'inherit') {
-            return null;
+            // As in GRASE 3: a new user starts with the group's default limit (seconds)
+            return $this->primaryGroup?->getMaxSeconds();
         }
         if ($this->timeLimit['timeLimitDropdown'] !== null) {
             return $this->timeLimit['timeLimitDropdown'];
@@ -406,7 +417,7 @@ class UpdateUserData
         $replyMessageReply = $user->getReplyMessageReply();
         $lockCheck = $user->getLockCheck();
 
-        if (trim($message) === '') {
+        if (trim((string) $message) === '') {
             $message = null;
         }
 
