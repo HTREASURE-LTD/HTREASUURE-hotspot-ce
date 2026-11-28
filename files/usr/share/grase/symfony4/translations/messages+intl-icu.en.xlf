@@ -959,5 +959,251 @@
            ]]></target>
       </segment>
     </unit>
+    <unit id="p5681390" name="portal.voucher.title">
+      <segment>
+        <source>portal.voucher.title</source>
+        <target>Log in with your voucher</target>
+      </segment>
+    </unit>
+    <unit id="pd6ae85b" name="portal.voucher.username">
+      <segment>
+        <source>portal.voucher.username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="p9ca5a83" name="portal.voucher.password">
+      <segment>
+        <source>portal.voucher.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="p6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="p72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Hide</target>
+      </segment>
+    </unit>
+    <unit id="p7aff9d5" name="portal.voucher.submit">
+      <segment>
+        <source>portal.voucher.submit</source>
+        <target>Connect</target>
+      </segment>
+    </unit>
+    <unit id="p013291b" name="portal.or">
+      <segment>
+        <source>portal.or</source>
+        <target>or</target>
+      </segment>
+    </unit>
+    <unit id="pbcd7d99" name="portal.free.title">
+      <segment>
+        <source>portal.free.title</source>
+        <target>Free access</target>
+      </segment>
+    </unit>
+    <unit id="p9d93c23" name="portal.free.submit">
+      <segment>
+        <source>portal.free.submit</source>
+        <target>Get free access</target>
+      </segment>
+    </unit>
+    <unit id="p17c6c54" name="portal.terms.read">
+      <segment>
+        <source>portal.terms.read</source>
+        <target>Terms of use</target>
+      </segment>
+    </unit>
+    <unit id="p62f7188" name="portal.terms.accept">
+      <segment>
+        <source>portal.terms.accept</source>
+        <target>I accept the terms of use</target>
+      </segment>
+    </unit>
+    <unit id="p37b36dd" name="portal.loading">
+      <segment>
+        <source>portal.loading</source>
+        <target>Connecting…</target>
+      </segment>
+    </unit>
+    <unit id="p51600c9" name="portal.status.title">
+      <segment>
+        <source>portal.status.title</source>
+        <target>You're online</target>
+      </segment>
+    </unit>
+    <unit id="pa5a3c7e" name="portal.status.time">
+      <segment>
+        <source>portal.status.time</source>
+        <target>Time</target>
+      </segment>
+    </unit>
+    <unit id="p174ad66" name="portal.status.data">
+      <segment>
+        <source>portal.status.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="pfe565fd" name="portal.status.unlimited">
+      <segment>
+        <source>portal.status.unlimited</source>
+        <target>No time or data limit on this session.</target>
+      </segment>
+    </unit>
+    <unit id="pc9ea469" name="portal.status.continue">
+      <segment>
+        <source>portal.status.continue</source>
+        <target>Continue to your page</target>
+      </segment>
+    </unit>
+    <unit id="pe852c9e" name="portal.status.logout">
+      <segment>
+        <source>portal.status.logout</source>
+        <target>Disconnect</target>
+      </segment>
+    </unit>
+    <unit id="p2a54dc3" name="portal.footer.help">
+      <segment>
+        <source>portal.footer.help</source>
+        <target>Help</target>
+      </segment>
+    </unit>
+    <unit id="p5d5eb05" name="portal.footer.admin">
+      <segment>
+        <source>portal.footer.admin</source>
+        <target>Admin</target>
+      </segment>
+    </unit>
+    <unit id="p5ff2325" name="portal.footer.powered">
+      <segment>
+        <source>portal.footer.powered</source>
+        <target>Powered by HT Hotspot CE</target>
+      </segment>
+    </unit>
+    <unit id="p3935840" name="grase.menu.settings.portal">
+      <segment>
+        <source>grase.menu.settings.portal</source>
+        <target>Portal</target>
+      </segment>
+    </unit>
+    <unit id="pfc1e0c9" name="grase.form.portal.title">
+      <segment>
+        <source>grase.form.portal.title</source>
+        <target>Captive portal</target>
+      </segment>
+    </unit>
+    <unit id="p651adf1" name="grase.form.portal.information">
+      <segment>
+        <source>grase.form.portal.information</source>
+        <target>How the login page looks to your customers. Changes show in the preview after saving.</target>
+      </segment>
+    </unit>
+    <unit id="p8a51864" name="grase.form.portal.business-name">
+      <segment>
+        <source>grase.form.portal.business-name</source>
+        <target>Business name</target>
+      </segment>
+    </unit>
+    <unit id="pbe5987b" name="grase.form.portal.business-name.help">
+      <segment>
+        <source>grase.form.portal.business-name.help</source>
+        <target>Shown at the top of the login page and as the page title.</target>
+      </segment>
+    </unit>
+    <unit id="p5a9fecc" name="grase.form.portal.welcome">
+      <segment>
+        <source>grase.form.portal.welcome</source>
+        <target>Welcome message</target>
+      </segment>
+    </unit>
+    <unit id="p185fb50" name="grase.form.portal.accent">
+      <segment>
+        <source>grase.form.portal.accent</source>
+        <target>Accent colour</target>
+      </segment>
+    </unit>
+    <unit id="p0d760d4" name="grase.form.portal.accent.help">
+      <segment>
+        <source>grase.form.portal.accent.help</source>
+        <target>Used for buttons, links and the header. Text colour is chosen automatically for contrast.</target>
+      </segment>
+    </unit>
+    <unit id="p068835a" name="grase.form.portal.logo">
+      <segment>
+        <source>grase.form.portal.logo</source>
+        <target>Logo</target>
+      </segment>
+    </unit>
+    <unit id="p8f49030" name="grase.form.portal.logo.help">
+      <segment>
+        <source>grase.form.portal.logo.help</source>
+        <target>PNG, JPEG or WebP, up to 1 MB. Shown above the business name.</target>
+      </segment>
+    </unit>
+    <unit id="pad74dc6" name="grase.form.portal.remove-logo">
+      <segment>
+        <source>grase.form.portal.remove-logo</source>
+        <target>Remove the current logo</target>
+      </segment>
+    </unit>
+    <unit id="p84dbad0" name="grase.form.portal.terms">
+      <segment>
+        <source>grase.form.portal.terms</source>
+        <target>Terms of use</target>
+      </segment>
+    </unit>
+    <unit id="p2b4d7ab" name="grase.form.portal.terms.help">
+      <segment>
+        <source>grase.form.portal.terms.help</source>
+        <target>If set, customers must accept these before using free access. Plain text.</target>
+      </segment>
+    </unit>
+    <unit id="pb56094f" name="grase.form.portal.show-admin-link">
+      <segment>
+        <source>grase.form.portal.show-admin-link</source>
+        <target>Show an "Admin" link on the login page</target>
+      </segment>
+    </unit>
+    <unit id="pf30c2f1" name="grase.form.portal.save">
+      <segment>
+        <source>grase.form.portal.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="p794fec3" name="grase.form.portal.saved">
+      <segment>
+        <source>grase.form.portal.saved</source>
+        <target>Portal settings saved</target>
+      </segment>
+    </unit>
+    <unit id="pd9fc09a" name="grase.form.portal.preview">
+      <segment>
+        <source>grase.form.portal.preview</source>
+        <target>Preview</target>
+      </segment>
+    </unit>
+    <unit id="p2128539" name="grase.form.portal.support-name">
+      <segment>
+        <source>grase.form.portal.support-name</source>
+        <target>Help contact name</target>
+      </segment>
+    </unit>
+    <unit id="p2601437" name="grase.form.portal.support-link">
+      <segment>
+        <source>grase.form.portal.support-link</source>
+        <target>Help contact link</target>
+      </segment>
+    </unit>
+    <unit id="p5202856" name="grase.form.portal.support-link.help">
+      <segment>
+        <source>grase.form.portal.support-link.help</source>
+        <target>Shown as "Help" at the bottom of the login page. Use https://, mailto: or tel:. Leave empty to hide.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

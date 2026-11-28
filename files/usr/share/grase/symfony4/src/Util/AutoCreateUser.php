@@ -132,6 +132,14 @@ class AutoCreateUser
      */
     private function latestMacFromIP($ipAddress, EntityManagerInterface $em)
     {
+        // Ask CoovaChilli which device holds this IP right now. Authoritative and
+        // not spoofable by the client, and it works without CoovaChilli "macauth"
+        // (which is what fills radpostauth with MAC usernames below).
+        $mac = self::macFromChilliLeases(GraseUtil::getChilliLeases(), (string) $ipAddress);
+        if (null !== $mac) {
+            return $mac;
+        }
+
         // We limit the selection to a machine that has connected in the last
         // hour, (this may need to be updated in the future with
         // CallingStationId for multiple APs)
@@ -154,6 +162,26 @@ class AutoCreateUser
 
         // @TODO check this is a MAC address, verify it against the CallingStationID?
         return $lastPostAuth->getUsername();
+    }
+
+    /**
+     * Find the MAC address CoovaChilli has for a client IP in `chilli_query -json list` output
+     *
+     * @param array|false|null $leases
+     */
+    public static function macFromChilliLeases($leases, string $ipAddress): ?string
+    {
+        if (!is_array($leases) || !isset($leases['sessions']) || !is_array($leases['sessions'])) {
+            return null;
+        }
+        foreach ($leases['sessions'] as $session) {
+            if (($session['ipAddress'] ?? null) === $ipAddress
+                && preg_match('/^([0-9A-F]{2}-){5}[0-9A-F]{2}$/i', (string) ($session['macAddress'] ?? ''))) {
+                return strtoupper($session['macAddress']);
+            }
+        }
+
+        return null;
     }
 
     /**

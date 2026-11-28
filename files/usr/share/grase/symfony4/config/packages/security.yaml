@@ -45,6 +45,7 @@ security:
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/uam$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/toslogin$, roles: PUBLIC_ACCESS }
+        - { path: ^/uam/logo$, roles: PUBLIC_ACCESS }
         - { path: ^/groups, roles: ROLE_ADMIN }
         - { path: ^/$, roles: ROLE_USER }
         - { path: ^/, roles: ROLE_SUPERADMIN }

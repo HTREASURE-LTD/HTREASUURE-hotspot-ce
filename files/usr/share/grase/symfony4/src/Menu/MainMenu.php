@@ -67,6 +67,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_network_settings', 'grase.menu.settings.network', 1))
             ->setRoute('grase_settings_network')
             ->setIcon('settings_ethernet');
+        $settings->addChild(new MenuItem('nav_config_portal_settings', 'grase.menu.settings.portal', 1))
+            ->setRoute('grase_settings_portal')
+            ->setIcon('palette');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings_application');
