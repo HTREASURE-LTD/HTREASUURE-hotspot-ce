@@ -57,6 +57,10 @@ class MainMenu
             ->setRoute('grase_session')
             ->setIcon('compare_arrows');
 
+        $menu->addChild(new MenuItem('nav_reports', 'reports.menu', 16))
+            ->setRoute('grase_reports')
+            ->setIcon('bar_chart');
+
         $menu->addChild(new MenuItem('nav_report_dhcp_leases', 'grase.menu.dhcp_leases', 16))
             ->setRoute('grase_dhcp_leases')
             ->setIcon('dns');

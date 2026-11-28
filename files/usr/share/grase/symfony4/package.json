@@ -15,6 +15,7 @@
     "@popperjs/core": "^2.11.8",
     "admin-lte": "^4.10.2",
     "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.2",
     "datatables.net-bs5": "^3.1.6",
     "intl-messageformat": "^10.7.18",
     "jquery": "^3.7.1",

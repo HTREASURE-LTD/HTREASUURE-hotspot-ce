@@ -1,0 +1,142 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}reports.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans with {from: from|date('j M Y'), to: 'now'|date('j M Y')} %}reports.subtitle{% endtrans %}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('reports') }}
+{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <div class="btn-group" role="group" aria-label="{% trans %}reports.range{% endtrans %}">
+            {% for range in ranges %}
+                <a href="{{ path('grase_reports', {days: range}) }}" class="btn btn-sm {{ range == days ? 'btn-primary' : 'btn-outline-primary' }}"{% if range == days %} aria-current="page"{% endif %}>
+                    {% trans with {days: range} %}reports.range.days{% endtrans %}
+                </a>
+            {% endfor %}
+        </div>
+        <a href="{{ path('grase_reports_csv', {days: days}) }}" class="btn btn-sm btn-outline-secondary ms-auto">
+            <span class="material-symbols-outlined">download</span> {% trans %}reports.csv{% endtrans %}
+        </a>
+    </div>
+
+    <div class="row g-3 mb-3">
+        {% for tile in [
+            {label: 'reports.kpi.download'|trans, value: totals.download|format_bytes, icon: 'download', colour: 'primary'},
+            {label: 'reports.kpi.upload'|trans, value: totals.upload|format_bytes, icon: 'upload', colour: 'info'},
+            {label: 'reports.kpi.sessions'|trans, value: totals.sessions|number_format, icon: 'wifi', colour: 'success', sub: 'reports.kpi.avg'|trans({time: (totals.avg_seconds // 60) ~ ' min'})},
+            {label: 'reports.kpi.users'|trans, value: totals.users|number_format, icon: 'group', colour: 'warning', sub: 'reports.kpi.devices'|trans({count: totals.devices})},
+        ] %}
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="info-box mb-0 h-100">
+                    <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                    <span class="info-box-content">
+                        <span class="info-box-text">{{ tile.label }}</span>
+                        <span class="info-box-number fs-4">{{ tile.value }}</span>
+                        {% if tile.sub is defined %}<span class="small text-body-secondary">{{ tile.sub }}</span>{% endif %}
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-xl-8">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">{% trans %}reports.chart.daily{% endtrans %}</h3></div>
+                <div class="card-body"><div class="report-chart"><canvas id="chart-daily" role="img" aria-label="{% trans %}reports.chart.daily{% endtrans %}"></canvas></div></div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">{% trans %}reports.chart.hourly{% endtrans %}</h3></div>
+                <div class="card-body"><div class="report-chart"><canvas id="chart-hourly" role="img" aria-label="{% trans %}reports.chart.hourly{% endtrans %}"></canvas></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">{% trans %}reports.top_users{% endtrans %}</h3></div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>{% trans %}reports.col.user{% endtrans %}</th>
+                            <th class="d-none d-sm-table-cell">{% trans %}reports.col.group{% endtrans %}</th>
+                            <th class="text-end">{% trans %}reports.col.sessions{% endtrans %}</th>
+                            <th class="text-end">{% trans %}reports.col.download{% endtrans %}</th>
+                            <th class="text-end d-none d-md-table-cell">{% trans %}reports.col.upload{% endtrans %}</th>
+                            <th class="text-end d-none d-md-table-cell">{% trans %}reports.col.time{% endtrans %}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for u in topUsers %}
+                            <tr>
+                                <td><a href="{{ path('grase_user_edit', {id: u.username}) }}">{{ u.username }}</a></td>
+                                <td class="d-none d-sm-table-cell">{{ u.group_name }}</td>
+                                <td class="text-end">{{ u.sessions }}</td>
+                                <td class="text-end text-nowrap">{{ u.download|format_bytes }}</td>
+                                <td class="text-end d-none d-md-table-cell">{{ u.upload|format_bytes }}</td>
+                                <td class="text-end text-nowrap d-none d-md-table-cell">{{ (u.seconds // 3600) }} h {{ (u.seconds % 3600) // 60 }} min</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="6" class="text-center text-body-secondary py-4">{% trans %}reports.none{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">{% trans %}reports.by_group{% endtrans %}</h3></div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>{% trans %}reports.col.group{% endtrans %}</th>
+                            <th class="text-end d-none d-sm-table-cell">{% trans %}reports.col.users{% endtrans %}</th>
+                            <th class="text-end">{% trans %}reports.col.sessions{% endtrans %}</th>
+                            <th class="text-end">{% trans %}reports.col.data{% endtrans %}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for g in groups %}
+                            <tr>
+                                <td>{{ g.group_name ?: 'reports.no_group'|trans }}</td>
+                                <td class="text-end d-none d-sm-table-cell">{{ g.users }}</td>
+                                <td class="text-end">{{ g.sessions }}</td>
+                                <td class="text-end text-nowrap">{{ (g.download + g.upload)|format_bytes }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-center text-body-secondary py-4">{% trans %}reports.none{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="application/json" id="report-data">{{ {
+        days: daily|map(d => d.day|date('j M')),
+        download: daily|map(d => d.download),
+        upload: daily|map(d => d.upload),
+        sessions: daily|map(d => d.sessions),
+        hourly: hourly,
+        labels: {
+            download: 'reports.col.download'|trans,
+            upload: 'reports.col.upload'|trans,
+            sessions: 'reports.col.sessions'|trans,
+        },
+    }|json_encode|raw }}</script>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('reports') }}
+{% endblock %}

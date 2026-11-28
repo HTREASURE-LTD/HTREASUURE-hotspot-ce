@@ -48,6 +48,7 @@ security:
         - { path: ^/uam/logo$, roles: PUBLIC_ACCESS }
         - { path: ^/groups, roles: ROLE_ADMIN }
         - { path: ^/vouchers, roles: ROLE_ADMIN }
+        - { path: ^/reports, roles: ROLE_ADMIN }
         - { path: ^/$, roles: ROLE_USER }
         - { path: ^/, roles: ROLE_SUPERADMIN }
 
