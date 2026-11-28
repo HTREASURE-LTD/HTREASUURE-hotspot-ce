@@ -268,6 +268,7 @@ EOF
     run_setup
     restart_services
     if health_check; then
+        printf '%s\n' "$commit" > "${STATE_DIR}/installed-commit"
         log "Restore complete. The checkout is on ${commit:0:12} (detached); run upgrade.sh again to upgrade later."
     else
         die "Restored, but some checks failed (see above and ${LOG_FILE})."
@@ -308,8 +309,16 @@ if [[ -n "$(git_repo status --porcelain --untracked-files=no)" ]]; then
 fi
 
 load_network
+# The version last applied successfully, not the checkout: a failed upgrade or a
+# manual "git pull" moves the checkout without installing anything
+APPLIED_FILE="${STATE_DIR}/installed-commit"
+APPLIED_KNOWN=0
 OLD_COMMIT="$(git_repo rev-parse HEAD)"
-TARGET_COMMIT="$OLD_COMMIT"
+if [[ -r "$APPLIED_FILE" ]] && applied="$(git_repo rev-parse --verify --quiet "$(tr -dc '0-9a-f' < "$APPLIED_FILE")^{commit}")"; then
+    OLD_COMMIT="$applied"
+    APPLIED_KNOWN=1
+fi
+TARGET_COMMIT="$(git_repo rev-parse HEAD)"
 TARGET_DESC="current checkout"
 BRANCH=""
 
@@ -337,7 +346,7 @@ fi
 cat <<EOF
 
 HT Hotspot CE upgrade
-  Installed : ${OLD_COMMIT:0:12}  $(git_repo log -1 --format='%s' "$OLD_COMMIT")
+  Installed : $([[ "$APPLIED_KNOWN" == "1" ]] && echo "${OLD_COMMIT:0:12}  $(git_repo log -1 --format='%s' "$OLD_COMMIT")" || echo "unknown (checkout is at ${OLD_COMMIT:0:12})")
   Target    : ${TARGET_COMMIT:0:12}  ${TARGET_DESC}
   Network   : WAN ${WAN_IF}, LAN ${LAN_IF}, gateway ${LAN_IP}, DNS ${DNS_SERVERS}
   Steps     : ${STEPS:-all}
@@ -345,9 +354,12 @@ HT Hotspot CE upgrade
 
 EOF
 
-if [[ "$OLD_COMMIT" == "$TARGET_COMMIT" && "$FORCE" != "1" ]]; then
+if [[ "$OLD_COMMIT" == "$TARGET_COMMIT" && "$APPLIED_KNOWN" == "1" && "$FORCE" != "1" ]]; then
     log "Already up to date. Use --force to re-apply anyway."
     exit 0
+fi
+if [[ "$APPLIED_KNOWN" != "1" ]]; then
+    warn "No record of the last completed upgrade (${APPLIED_FILE}); applying the target to be sure."
 fi
 if [[ "$OLD_COMMIT" != "$TARGET_COMMIT" ]]; then
     if git_repo merge-base --is-ancestor "$OLD_COMMIT" "$TARGET_COMMIT"; then
@@ -363,7 +375,7 @@ fi
 confirm "Back up and upgrade now?"
 make_backup
 
-if [[ "$OLD_COMMIT" != "$TARGET_COMMIT" ]]; then
+if [[ "$(git_repo rev-parse HEAD)" != "$TARGET_COMMIT" ]]; then
     if [[ -n "$BRANCH" ]]; then
         log "Updating ${BRANCH} to ${TARGET_COMMIT:0:12}"
         git_repo checkout "$BRANCH"
@@ -380,4 +392,5 @@ if ! health_check; then
     false   # triggers the ERR trap with the restore command
 fi
 
+git_repo rev-parse HEAD > "$APPLIED_FILE"
 log "Upgrade complete: ${OLD_COMMIT:0:12} -> $(git_repo rev-parse --short=12 HEAD). Backup: ${BACKUP_DIR}"
