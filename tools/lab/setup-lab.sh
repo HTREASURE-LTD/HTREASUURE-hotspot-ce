@@ -60,6 +60,8 @@ DB_NAME="grase"
 DB_USER="grase"
 DB_HOST="127.0.0.1"
 PHP_VERSION=""   # set in preflight from the Ubuntu release
+CONTAINER="$(systemd-detect-virt --container 2>/dev/null || true)"
+[[ "$CONTAINER" == "none" ]] && CONTAINER=""
 LOG_FILE="/var/log/ht-hotspot-ce-setup.log"
 
 # For automated testing in containers without systemd (not for normal use)
@@ -177,14 +179,13 @@ done
 check_tun() {
     # CoovaChilli needs the TUN device. Containers cannot load kernel modules or
     # create the device themselves; the host has to pass it in.
-    local virt
-    virt="$(systemd-detect-virt --container 2>/dev/null || true)"
-    if [[ -n "$virt" && "$virt" != "none" ]]; then
+    local virt="$CONTAINER"
+    if [[ -n "$virt" ]]; then
         warn "Running inside a container (${virt}). A VM or bare metal is recommended for the lab."
     fi
     [[ -c /dev/net/tun ]] && return 0
     modprobe tun 2>/dev/null && [[ -c /dev/net/tun ]] && return 0
-    if [[ -n "$virt" && "$virt" != "none" ]]; then
+    if [[ -n "$virt" ]]; then
         die "/dev/net/tun is not available in this ${virt} container, so CoovaChilli cannot run.
   On the HOST, load the module (modprobe tun) and pass the device into the container:
     Proxmox CT : pct set <CTID> -dev0 /dev/net/tun        (Proxmox VE 8.1+)
@@ -481,7 +482,12 @@ EOF
     render "${SCRIPT_DIR}/chilli/ht-hotspot-nat.service" /etc/systemd/system/ht-hotspot-nat.service 0644
 
     # LAN interface: up, no addresses (CoovaChilli serves DHCP and owns the gateway IP)
-    if [[ -d /etc/netplan ]]; then
+    if [[ -n "$CONTAINER" ]]; then
+        # Containers have no udev and the host owns their interfaces (Proxmox
+        # rewrites them at every start), so netplan cannot and must not manage them.
+        rm -f /etc/netplan/60-ht-hotspot-lan.yaml
+        log "Container (${CONTAINER}): leaving ${LAN_IF} to the host's config. Keep it without an IP there (Proxmox: no ip= on that netN)."
+    elif [[ -d /etc/netplan ]]; then
         umask 077
         cat > /etc/netplan/60-ht-hotspot-lan.yaml <<EOF
 # HT Hotspot CE: hotspot LAN interface, managed by CoovaChilli
