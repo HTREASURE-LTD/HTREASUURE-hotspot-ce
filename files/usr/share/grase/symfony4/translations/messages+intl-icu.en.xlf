@@ -25,6 +25,24 @@
         <target>Advanced</target>
       </segment>
     </unit>
+    <unit id="ht.menuGrpNew" name="grase.menu.groups.new">
+      <segment>
+        <source>grase.menu.groups.new</source>
+        <target>New Group</target>
+      </segment>
+    </unit>
+    <unit id="ht.grpDefData" name="grase.form.defaultDataLimit">
+      <segment>
+        <source>grase.form.defaultDataLimit</source>
+        <target>Default data limit for new users (MiB)</target>
+      </segment>
+    </unit>
+    <unit id="ht.grpDefTime" name="grase.form.defaultTimeLimit">
+      <segment>
+        <source>grase.form.defaultTimeLimit</source>
+        <target>Default time limit for new users (minutes)</target>
+      </segment>
+    </unit>
     <unit id="42CzBpW" name="grase.menu.groups">
       <segment>
         <source>grase.menu.groups</source>
@@ -215,6 +233,12 @@
       <segment>
         <source>grase.form.user.datalimit.both_selected_error</source>
         <target>You can't select both a data limit and write your own custom limit</target>
+      </segment>
+    </unit>
+    <unit id="ht.tlBothSel" name="grase.form.user.timelimit.both_selected_error">
+      <segment>
+        <source>grase.form.user.timelimit.both_selected_error</source>
+        <target>You can't select both a time limit and write your own custom limit</target>
       </segment>
     </unit>
     <unit id="DIbGzgG" name="time.hours">

@@ -42,6 +42,10 @@ class MainMenu
             ->setRoute('grase_groups')
             ->setIcon('people_outline');
 
+        $menu->addChild(new MenuItem('nav_create_group', 'grase.menu.groups.new', 11))
+            ->setRoute('grase_group_new')
+            ->setIcon('group_add');
+
         $menu->addChild(new MenuItem('nav_header_sessions', 'grase.menu.sessions.header', 15))
             ->setHeader();
 

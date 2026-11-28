@@ -1,7 +1,7 @@
 {% extends "layout.html.twig" %}
 
 {% block page_title %}
-    {% trans %}Edit Group{% endtrans %}
+    {% if is_new|default(false) %}{% trans %}New Group{% endtrans %}{% else %}{% trans %}Edit Group{% endtrans %}{% endif %}
 {% endblock page_title %}
 
 {% block page_subtitle %}
@@ -13,7 +13,7 @@
     <div class="col-xs-12">
         <div class="box">
             <div class="box-header">
-                <h3 class="box-title">{% trans %}Edit Group{% endtrans %}</h3>
+                <h3 class="box-title">{% if is_new|default(false) %}{% trans %}New Group{% endtrans %}{% else %}{% trans %}Edit Group{% endtrans %}{% endif %}</h3>
             </div>
             <div class="box-body">
                 {{ form_start(group_form) }}
