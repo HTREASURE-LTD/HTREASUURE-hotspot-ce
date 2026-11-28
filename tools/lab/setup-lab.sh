@@ -623,6 +623,14 @@ main() {
     has_step web        && step_web
     has_step cron       && step_cron
 
+    # Record the installed version for upgrade.sh (a full install from a git checkout)
+    # (upgrade.sh records it itself, after its health check)
+    if [[ -z "${HT_UPGRADE_COPY:-}" ]] && has_step app && has_step web && git -C "${REPO_ROOT}" rev-parse HEAD > "${STATE_DIR}/installed-commit.tmp" 2>/dev/null; then
+        mv "${STATE_DIR}/installed-commit.tmp" "${STATE_DIR}/installed-commit"
+    else
+        rm -f "${STATE_DIR}/installed-commit.tmp"
+    fi
+
     summary
 }
 
