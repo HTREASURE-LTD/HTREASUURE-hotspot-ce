@@ -14,12 +14,10 @@
         return '<a href="'+ Routing.generate("grase_settings_advanced_edit", {setting: data }) +'">'+data+'</a>';
     }
 
-    function pageJs($) {
+    function pageJs($, DataTable) {
 
-        $('#advancedSettings').DataTable(
+        new DataTable('#advancedSettings',
             {
-                //retrieve: true,
-                destroy: true,
                 "columnDefs": [{
                     "render": render_link,
                     "targets": 0
@@ -32,7 +30,7 @@
 
 {% block content %}
 
-    <div class="col-xs-12">
+    <div class="col-12">
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">{% trans %}Advanced Settings{% endtrans %}</h3>
@@ -43,7 +41,7 @@
                     <strong>{% trans %}grase.advancedSettings.warning.caution{% endtrans %}</strong><br/>
                 </div>
 
-                <table id="advancedSettings" class="table table-bordered table-hover dataTable"
+                <table id="advancedSettings" data-manual-init class="table table-bordered table-hover dataTable"
                        data-paging="true" data-page-length="10" data-searching="true"
                        data-ordering="true" data-info="true" data-autowidth="true"
                        data-ajax='{"url": "{{ path('grase_settings_advanced_data') }}", "dataSrc": ""}'

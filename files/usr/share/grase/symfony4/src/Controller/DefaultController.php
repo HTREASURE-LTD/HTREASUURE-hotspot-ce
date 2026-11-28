@@ -47,9 +47,30 @@ class DefaultController extends AbstractController
             'index.html.twig',
             [
                 'systemInfo'     => $systemInformation,
+                'stats'          => $this->dashboardStats(),
                 'netdataEnabled' => false, // TODO make this pull from the database settings
             ]
         );
+    }
+
+    /**
+     * Headline numbers for the dashboard tiles (plain DBAL: cheap aggregate queries)
+     */
+    private function dashboardStats(): array
+    {
+        $db = $this->doctrine->getConnection();
+        $today = (new \DateTimeImmutable('today'))->format('Y-m-d H:i:s');
+
+        return [
+            'online'    => (int) $db->fetchOne('SELECT COUNT(*) FROM radacct WHERE AcctStopTime IS NULL'),
+            'users'     => (int) $db->fetchOne('SELECT COUNT(*) FROM users'),
+            'groups'    => (int) $db->fetchOne('SELECT COUNT(*) FROM `groups`'),
+            'dataToday' => (int) $db->fetchOne(
+                'SELECT COALESCE(SUM(AcctInputOctets + AcctOutputOctets), 0) FROM radacct
+                 WHERE AcctStartTime >= ? OR AcctStopTime IS NULL OR AcctStopTime >= ?',
+                [$today, $today]
+            ),
+        ];
     }
 
     /**

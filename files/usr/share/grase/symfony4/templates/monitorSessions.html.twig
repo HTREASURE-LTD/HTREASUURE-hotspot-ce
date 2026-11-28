@@ -10,12 +10,12 @@
 
 {% block content %}
 
-    <div class="col-xs-12">
-        <div class="box">
-            <div class="box-header">
-                <h3 class="box-title">{% trans %}Active Sessions{% endtrans %}</h3>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">{% trans %}Active Sessions{% endtrans %}</h3>
             </div>
-            <div class="box-body">
+            <div class="card-body">
                 <table id="groupsTable" class="dataTable table table-bordered table-hover"
                        data-paging="true" data-page-length="10" data-searching="true"
                        data-ordering="true" data-info="true" data-autowidth="true">
@@ -36,7 +36,7 @@
                     {% for session in activeSessions %}
                         <tr>
                             <td>{{ session.acctstarttime|format_datetime('medium', 'short') }}</td>
-                            <td><a data-toggle="tooltip" title='{% trans with {'terminatecause': session.acctterminatecause} %}grase.session.tooltip.terminatecause{% endtrans %}'>{{ session.acctstoptime|format_datetime('medium', 'short') }}</a></td>
+                            <td><a data-bs-toggle="tooltip" title='{% trans with {'terminatecause': session.acctterminatecause} %}grase.session.tooltip.terminatecause{% endtrans %}'>{{ session.acctstoptime|format_datetime('medium', 'short') }}</a></td>
                             <td data-order="{{ session.acctsessiontime }}">{{ session.displayAccountSessionTime }}</td>
                             <td>{{ session.framedipaddress }}</td>
                             <td>{{ session.callingstationid }}</td>
@@ -54,7 +54,7 @@
 
                             </td>
                             <td>
-                                <a data-toggle="tooltip" data-html="true" title="&#x2193;{{ session.acctinputoctets|format_bytes }}<br/> &#x2191;{{ session.acctoutputoctets|format_bytes }}">{{ session.acctTotalOctets | format_bytes}}</a>
+                                <a data-bs-toggle="tooltip" data-bs-html="true" title="&#x2193;{{ session.acctinputoctets|format_bytes }}<br/> &#x2191;{{ session.acctoutputoctets|format_bytes }}">{{ session.acctTotalOctets | format_bytes}}</a>
 
 
                             </td>

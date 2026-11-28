@@ -1,16 +1,21 @@
-{# Sidebar navigation (AdminLTE 3 markup). Labels are escaped; group names are not translated. #}
+{# Sidebar navigation (AdminLTE 4 markup). Labels are escaped; group names are not translated. #}
+{% macro isActive(item, currentRoute) %}{% apply spaceless %}
+    {% if item.route and item.route == currentRoute %}1{% else %}{% for child in item.children %}{{ _self.isActive(child, currentRoute) }}{% endfor %}{% endif %}
+{% endapply %}{% endmacro %}
+
 {% macro item(item, currentRoute) %}
     {% if item.header %}
         <li class="nav-header">{{ item.label|trans }}</li>
     {% else %}
         {% set href = item.route ? path(item.route, item.routeParams) : (item.link ?? '#') %}
-        {% set active = item.route and item.route == currentRoute %}
-        <li class="nav-item{{ item.collapsible ? ' has-treeview' }}{{ active ? ' menu-open' }}">
-            <a href="{{ href }}" class="nav-link{{ active ? ' active' }}">
-                {% if item.icon %}<i class="material-icons nav-icon">{{ item.icon }}</i>{% endif %}
+        {% set selfActive = item.route and item.route == currentRoute %}
+        {% set open = item.children|length and _self.isActive(item, currentRoute)|trim != '' %}
+        <li class="nav-item{{ open ? ' menu-open' }}">
+            <a href="{{ href }}" class="nav-link{{ selfActive or open ? ' active' }}"{{ selfActive ? ' aria-current="page"' }}>
+                {% if item.icon %}<span class="nav-icon material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>{% endif %}
                 <p>
                     {{ item.translate ? item.label|trans : item.label }}
-                    {% if item.collapsible %}<i class="right fas fa-angle-left"></i>{% endif %}
+                    {% if item.children|length %}<span class="nav-arrow material-symbols-outlined" aria-hidden="true">chevron_right</span>{% endif %}
                 </p>
             </a>
             {% if item.children|length %}
@@ -22,6 +27,6 @@
     {% endif %}
 {% endmacro %}
 
-<ul id="sidebar_menu" class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+<ul id="sidebar_menu" class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation" aria-label="{{ 'admin.menu.label'|trans }}" data-accordion="false">
     {% for item in menu.children %}{{ _self.item(item, app.request.attributes.get('_route')) }}{% endfor %}
 </ul>

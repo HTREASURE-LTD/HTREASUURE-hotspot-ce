@@ -730,25 +730,25 @@
     <unit id="xMxllMW" name="grase.searchResults.title">
       <segment>
         <source>grase.searchResults.title</source>
-        <target>__grase.searchResults.title</target>
+        <target>Search results</target>
       </segment>
     </unit>
     <unit id="4LUCYvy" name="grase.searchResults.title.users">
       <segment>
         <source>grase.searchResults.title.users</source>
-        <target>__grase.searchResults.title.users</target>
+        <target>Matching users</target>
       </segment>
     </unit>
     <unit id="kq8jGYd" name="grase.table.header.username">
       <segment>
         <source>grase.table.header.username</source>
-        <target>__grase.table.header.username</target>
+        <target>Username</target>
       </segment>
     </unit>
     <unit id="7jcGESV" name="grase.searchResults.title.groups">
       <segment>
         <source>grase.searchResults.title.groups</source>
-        <target>__grase.searchResults.title.groups</target>
+        <target>Matching groups</target>
       </segment>
     </unit>
     <unit id="1reAlIu" name="grase.command.first-run.skipping">
@@ -1203,6 +1203,204 @@
       <segment>
         <source>grase.form.portal.support-link.help</source>
         <target>Shown as "Help" at the bottom of the login page. Use https://, mailto: or tel:. Leave empty to hide.</target>
+      </segment>
+    </unit>
+    <unit id="aba6eb99" name="admin.menu.toggle">
+      <segment>
+        <source>admin.menu.toggle</source>
+        <target>Show or hide the menu</target>
+      </segment>
+    </unit>
+    <unit id="a04bc85d" name="admin.menu.label">
+      <segment>
+        <source>admin.menu.label</source>
+        <target>Main menu</target>
+      </segment>
+    </unit>
+    <unit id="a45c1d36" name="admin.nav.home">
+      <segment>
+        <source>admin.nav.home</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="ae440b66" name="admin.nav.search">
+      <segment>
+        <source>admin.nav.search</source>
+        <target>Search users and groups</target>
+      </segment>
+    </unit>
+    <unit id="a19a14be" name="admin.nav.theme">
+      <segment>
+        <source>admin.nav.theme</source>
+        <target>Switch light or dark mode</target>
+      </segment>
+    </unit>
+    <unit id="a574aba1" name="admin.nav.logout">
+      <segment>
+        <source>admin.nav.logout</source>
+        <target>Log out</target>
+      </segment>
+    </unit>
+    <unit id="ac8d543c" name="admin.close">
+      <segment>
+        <source>admin.close</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="a412ce1a" name="admin.login.title">
+      <segment>
+        <source>admin.login.title</source>
+        <target>Admin login</target>
+      </segment>
+    </unit>
+    <unit id="a1a4602e" name="admin.login.intro">
+      <segment>
+        <source>admin.login.intro</source>
+        <target>Sign in to manage the hotspot</target>
+      </segment>
+    </unit>
+    <unit id="acb92ce3" name="admin.login.username">
+      <segment>
+        <source>admin.login.username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="a4fe98c5" name="admin.login.password">
+      <segment>
+        <source>admin.login.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="a7c257c8" name="admin.login.submit">
+      <segment>
+        <source>admin.login.submit</source>
+        <target>Sign in</target>
+      </segment>
+    </unit>
+    <unit id="a747079b" name="admin.dashboard.online">
+      <segment>
+        <source>admin.dashboard.online</source>
+        <target>Online now</target>
+      </segment>
+    </unit>
+    <unit id="a332c14b" name="admin.dashboard.users">
+      <segment>
+        <source>admin.dashboard.users</source>
+        <target>User accounts</target>
+      </segment>
+    </unit>
+    <unit id="a52d7bae" name="admin.dashboard.groups">
+      <segment>
+        <source>admin.dashboard.groups</source>
+        <target>Groups</target>
+      </segment>
+    </unit>
+    <unit id="a93b8ccc" name="admin.dashboard.data_today">
+      <segment>
+        <source>admin.dashboard.data_today</source>
+        <target>Data used today</target>
+      </segment>
+    </unit>
+    <unit id="g3f37a18" name="grase.form.NoExpiry">
+      <segment>
+        <source>grase.form.NoExpiry</source>
+        <target>No expiry</target>
+      </segment>
+    </unit>
+    <unit id="g7de0247" name="grase.form.expiry">
+      <segment>
+        <source>grase.form.expiry</source>
+        <target>Expiry date</target>
+      </segment>
+    </unit>
+    <unit id="g1fb2990" name="grase.form.network-settings.bogus-nx-domains">
+      <segment>
+        <source>grase.form.network-settings.bogus-nx-domains</source>
+        <target>Bogus NXDOMAIN addresses</target>
+      </segment>
+    </unit>
+    <unit id="gbe455ab" name="grase.form.network-settings.dns-servers">
+      <segment>
+        <source>grase.form.network-settings.dns-servers</source>
+        <target>DNS servers for clients</target>
+      </segment>
+    </unit>
+    <unit id="gb471cf5" name="grase.form.network-settings.lan-ip-address">
+      <segment>
+        <source>grase.form.network-settings.lan-ip-address</source>
+        <target>LAN IP address</target>
+      </segment>
+    </unit>
+    <unit id="gb72eec0" name="grase.form.network-settings.lan-netmask">
+      <segment>
+        <source>grase.form.network-settings.lan-netmask</source>
+        <target>LAN netmask</target>
+      </segment>
+    </unit>
+    <unit id="g827960c" name="grase.form.network-settings.lan-nic">
+      <segment>
+        <source>grase.form.network-settings.lan-nic</source>
+        <target>LAN interface</target>
+      </segment>
+    </unit>
+    <unit id="gacaf57b" name="grase.form.network-settings.wan-nic">
+      <segment>
+        <source>grase.form.network-settings.wan-nic</source>
+        <target>WAN interface</target>
+      </segment>
+    </unit>
+    <unit id="g3cbd7ab" name="grase.form.user.datalimit.custom.label">
+      <segment>
+        <source>grase.form.user.datalimit.custom.label</source>
+        <target>Custom data limit (MiB)</target>
+      </segment>
+    </unit>
+    <unit id="ge9de84a" name="grase.form.user.datalimit.dropdown.label">
+      <segment>
+        <source>grase.form.user.datalimit.dropdown.label</source>
+        <target>Data limit</target>
+      </segment>
+    </unit>
+    <unit id="gd8b62c7" name="grase.form.user.datalimit.title">
+      <segment>
+        <source>grase.form.user.datalimit.title</source>
+        <target>Data limit</target>
+      </segment>
+    </unit>
+    <unit id="g4168845" name="grase.form.user.timelimit.custom.label">
+      <segment>
+        <source>grase.form.user.timelimit.custom.label</source>
+        <target>Custom time limit (minutes)</target>
+      </segment>
+    </unit>
+    <unit id="gb23d84b" name="grase.form.user.timelimit.dropdown.label">
+      <segment>
+        <source>grase.form.user.timelimit.dropdown.label</source>
+        <target>Time limit</target>
+      </segment>
+    </unit>
+    <unit id="g813da7c" name="grase.form.user.timelimit.title">
+      <segment>
+        <source>grase.form.user.timelimit.title</source>
+        <target>Time limit</target>
+      </segment>
+    </unit>
+    <unit id="gf05b515" name="grase.group.save">
+      <segment>
+        <source>grase.group.save</source>
+        <target>Save group</target>
+      </segment>
+    </unit>
+    <unit id="g446511d" name="grase.group.save_success.%groupname%">
+      <segment>
+        <source>grase.group.save_success.%groupname%</source>
+        <target>Group {groupname} saved</target>
+      </segment>
+    </unit>
+    <unit id="a2607d85" name="admin.menu.settings">
+      <segment>
+        <source>admin.menu.settings</source>
+        <target>Settings</target>
       </segment>
     </unit>
   </file>

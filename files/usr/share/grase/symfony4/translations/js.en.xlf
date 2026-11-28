@@ -271,5 +271,17 @@
         <target>Free access</target>
       </segment>
     </unit>
+    <unit id="j6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="j72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Hide</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

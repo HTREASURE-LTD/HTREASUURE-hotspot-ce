@@ -3,4 +3,4 @@ twig:
     strict_variables: '%kernel.debug%'
     globals:
         applicationName: '%env(APPLICATION_NAME)%'
-    form_themes: ['bootstrap_4_layout.html.twig']
+    form_themes: ['bootstrap_5_layout.html.twig']
