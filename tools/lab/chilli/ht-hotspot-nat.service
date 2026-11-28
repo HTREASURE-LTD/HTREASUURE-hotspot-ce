@@ -1,13 +1,14 @@
 [Unit]
-Description=HT Hotspot CE NAT for hotspot clients via @WAN_IF@
+Description=HT Hotspot CE firewall: NAT via @WAN_IF@, hotspot LAN @LAN_IF@ only through CoovaChilli
 After=network-online.target
 Wants=network-online.target
+Before=ht-hotspot-chilli.service
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c 'iptables -t nat -C POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE 2>/dev/null || iptables -t nat -A POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE'
-ExecStop=/bin/sh -c 'iptables -t nat -D POSTROUTING -s @LAN_NET@/24 -o @WAN_IF@ -j MASQUERADE 2>/dev/null || true'
+ExecStart=/usr/local/sbin/ht-hotspot-firewall start
+ExecStop=/usr/local/sbin/ht-hotspot-firewall stop
 
 [Install]
 WantedBy=multi-user.target

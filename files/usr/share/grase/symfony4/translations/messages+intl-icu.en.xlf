@@ -1667,5 +1667,35 @@
         <target>Printed on voucher tickets so customers know which network to join.</target>
       </segment>
     </unit>
+    <unit id="g38a9a9b" name="grase.group.speed">
+      <segment>
+        <source>grase.group.speed</source>
+        <target>Speed limit</target>
+      </segment>
+    </unit>
+    <unit id="gd0ec7b9" name="grase.form.group.bandwidth-down">
+      <segment>
+        <source>grase.form.group.bandwidth-down</source>
+        <target>Download speed limit (kbps)</target>
+      </segment>
+    </unit>
+    <unit id="g075df78" name="grase.form.group.bandwidth-up">
+      <segment>
+        <source>grase.form.group.bandwidth-up</source>
+        <target>Upload speed limit (kbps)</target>
+      </segment>
+    </unit>
+    <unit id="g86a1318" name="grase.form.group.bandwidth.help">
+      <segment>
+        <source>grase.form.group.bandwidth.help</source>
+        <target>Per device, in kilobits per second: 1000 kbps = 1 Mbps. Leave empty for no limit. Applies from the next login.</target>
+      </segment>
+    </unit>
+    <unit id="ge192a17" name="grase.form.group.bandwidth.unlimited">
+      <segment>
+        <source>grase.form.group.bandwidth.unlimited</source>
+        <target>No limit</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

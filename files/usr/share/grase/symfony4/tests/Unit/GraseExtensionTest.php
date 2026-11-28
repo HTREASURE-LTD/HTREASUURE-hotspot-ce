@@ -31,4 +31,14 @@ class GraseExtensionTest extends TestCase
         self::assertSame('ñññ...', GraseExtension::truncate('ññññññ', 3));
         self::assertSame('', GraseExtension::truncate(null));
     }
+
+    public function testFormatKbps(): void
+    {
+        self::assertSame('', GraseExtension::formatKbps(null));
+        self::assertSame('', GraseExtension::formatKbps(0));
+        self::assertSame('512 kbps', GraseExtension::formatKbps(512));
+        self::assertSame('1 Mbps', GraseExtension::formatKbps(1000));
+        self::assertSame('2.5 Mbps', GraseExtension::formatKbps(2500));
+        self::assertSame('1.5 Gbps', GraseExtension::formatKbps(1500000));
+    }
 }

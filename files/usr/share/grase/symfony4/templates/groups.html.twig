@@ -25,6 +25,7 @@
                         <th>{% trans %}Name{% endtrans %}</th>
                         <th>{% trans %}Data Limit{% endtrans %}</th>
                         <th>{% trans %}Time Limit{% endtrans %}</th>
+                        <th>{% trans %}grase.group.speed{% endtrans %}</th>
                         <th>{% trans %}Expiry{% endtrans %}</th>
                         <th>{% trans %}Expire After{% endtrans %}</th>
                         <th>{% trans %}Comment{% endtrans %}</th>
@@ -36,6 +37,14 @@
                             <td><a href="{{ path('grase_users', {'group': group.name}) }}">{{ group.name }}</a> <a href="{{ path('grase_group_edit', {'id': group.id} ) }}"><i class="fas fa-edit float-end"></i></a></td>
                             <td>{{ group.maxOctets|format_bytes }}</td>
                             <td>{{ group.maxSeconds }}</td>
+                            <td class="text-nowrap">
+                                {%- if group.bandwidthDown or group.bandwidthUp -%}
+                                    <span title="{% trans %}grase.form.group.bandwidth-down{% endtrans %}">↓ {{ group.bandwidthDown ? group.bandwidthDown|format_kbps : '∞' }}</span>
+                                    <span class="text-body-secondary ms-1" title="{% trans %}grase.form.group.bandwidth-up{% endtrans %}">↑ {{ group.bandwidthUp ? group.bandwidthUp|format_kbps : '∞' }}</span>
+                                {%- else -%}
+                                    <span class="text-body-secondary">{% trans %}grase.form.group.bandwidth.unlimited{% endtrans %}</span>
+                                {%- endif -%}
+                            </td>
                             <td>{{ group.expiry }}</td>
                             <td>{{ group.expireAfter }}</td>
                             <td>{{ group.comment }}</td>

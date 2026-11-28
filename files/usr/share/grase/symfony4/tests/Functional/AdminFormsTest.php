@@ -148,6 +148,48 @@ class AdminFormsTest extends WebTestCase
         self::assertSame('600', $check('Max-All-Session'));
     }
 
+    public function testGroupSpeedLimitsGoToRadius(): void
+    {
+        $crawler = $this->client->request('GET', '/group/new');
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[name]'] = self::NEW_GROUP;
+        $form['group[bandwidthDown]'] = '2000';  // kbps
+        $form['group[bandwidthUp]'] = '512';
+        $this->client->submit($form);
+        self::assertResponseRedirects('/groups/');
+
+        $groupId = (string) $this->db->fetchOne('SELECT id FROM `groups` WHERE name = ?', [self::NEW_GROUP]);
+        $reply = fn () => $this->db->fetchAllKeyValue(
+            'SELECT Attribute, Value FROM radgroupreply WHERE GroupName = ? ORDER BY Attribute',
+            [$groupId]
+        );
+        self::assertSame(['WISPr-Bandwidth-Max-Down' => '2000000', 'WISPr-Bandwidth-Max-Up' => '512000'], $reply());
+
+        $this->client->request('GET', '/groups/');
+        self::assertSelectorTextContains('#groupsTable', '↓ 2 Mbps');
+        self::assertSelectorTextContains('#groupsTable', '↑ 512 kbps');
+
+        // Clearing the upload limit removes only that attribute; other replies stay
+        $this->db->insert('radgroupreply', ['GroupName' => $groupId, 'Attribute' => 'Session-Timeout', 'op' => ':=', 'Value' => '3600']);
+        $this->db->insert('radgroupreply', ['GroupName' => $groupId, 'Attribute' => 'ChilliSpot-Bandwidth-Max-Up', 'op' => '=', 'Value' => '256']);
+        $crawler = $this->client->request('GET', "/group/$groupId/edit");
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[bandwidthUp]'] = '';
+        $this->client->submit($form);
+        self::assertResponseRedirects('/groups/');
+        self::assertSame(['Session-Timeout' => '3600', 'WISPr-Bandwidth-Max-Down' => '2000000'], $reply());
+    }
+
+    public function testGroupSpeedLimitIsValidated(): void
+    {
+        $crawler = $this->client->request('GET', '/group/new');
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[name]'] = self::NEW_GROUP;
+        $form['group[bandwidthDown]'] = '2';
+        $this->client->submit($form);
+        self::assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM `groups` WHERE name = ?', [self::NEW_GROUP]));
+    }
+
     public function testEditGroupThroughForm(): void
     {
         $groupId = $this->db->fetchOne('SELECT id FROM `groups` ORDER BY id LIMIT 1');

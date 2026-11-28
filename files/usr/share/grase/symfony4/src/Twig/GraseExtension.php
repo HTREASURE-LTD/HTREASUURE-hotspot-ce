@@ -16,6 +16,7 @@ class GraseExtension extends AbstractExtension
         return [
             new TwigFilter('format_bytes', [self::class, 'formatBytes']),
             new TwigFilter('truncate', [self::class, 'truncate']),
+            new TwigFilter('format_kbps', [self::class, 'formatKbps']),
         ];
     }
 
@@ -33,6 +34,24 @@ class GraseExtension extends AbstractExtension
         $value = $bytes / (1024 ** $power);
 
         return ($power === 0 ? (string) (int) $value : number_format($value, $precision)) . ' ' . $units[$power];
+    }
+
+    /**
+     * Line speed from kbit/s using decimal units, e.g. 512 kbps, 2 Mbps, 1.5 Gbps.
+     */
+    public static function formatKbps(int|float|string|null $kbps): string
+    {
+        if ($kbps === null || $kbps === '' || (float) $kbps <= 0) {
+            return '';
+        }
+        $kbps = (float) $kbps;
+        foreach ([[1_000_000, 'Gbps'], [1000, 'Mbps']] as [$size, $unit]) {
+            if ($kbps >= $size) {
+                return rtrim(rtrim(number_format($kbps / $size, 1, '.', ''), '0'), '.') . ' ' . $unit;
+            }
+        }
+
+        return (int) round($kbps) . ' kbps';
     }
 
     /**
