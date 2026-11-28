@@ -46,6 +46,14 @@ class Setting
 
     public const FIRST_RUN_WIZARD_VERSION = 'firstRunWizard';
 
+    // Captive portal branding (Settings > Portal)
+    public const PORTAL_BUSINESS_NAME = 'portalBusinessName';
+    public const PORTAL_WELCOME_MESSAGE = 'portalWelcomeMessage';
+    public const PORTAL_ACCENT_COLOUR = 'portalAccentColour';
+    public const PORTAL_LOGO = 'portalLogo';
+    public const PORTAL_TERMS = 'portalTerms';
+    public const PORTAL_SHOW_ADMIN_LINK = 'portalShowAdminLink';
+
     public const BOOLEAN_SETTINGS = [
     ];
 

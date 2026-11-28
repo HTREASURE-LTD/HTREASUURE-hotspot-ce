@@ -4,6 +4,9 @@ namespace App\Controller;
 
 use Doctrine\Persistence\ManagerRegistry;
 use App\Data\NetworkSettingsData;
+use App\Data\PortalSettingsData;
+use App\Form\PortalSettingsType;
+use App\Util\PortalBranding;
 use App\Entity\Setting;
 use App\Form\NetworkSettings;
 use App\Form\SettingType;
@@ -83,6 +86,30 @@ class SettingController extends AbstractController
                 'networkSettingsForm' => $form->createView(),
             ]
         );
+    }
+
+    /**
+     * Captive portal branding: name, welcome text, colour, logo, terms
+     */
+    #[Route('/portal', name: 'portal')]
+    #[IsGranted('ROLE_SUPERADMIN')]
+    public function portalSettingsAction(Request $request, PortalBranding $branding): Response
+    {
+        $data = PortalSettingsData::load($this->settingsUtils, $branding);
+        $form = $this->createForm(PortalSettingsType::class, $data);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data->save($branding);
+            $this->addFlash('success', $this->translator->trans('grase.form.portal.saved'));
+
+            return $this->redirectToRoute('grase_settings_portal');
+        }
+
+        return $this->render('portal_settings.html.twig', [
+            'portalSettingsForm' => $form->createView(),
+            'portal'             => $branding->forPortal(),
+        ]);
     }
 
     /**

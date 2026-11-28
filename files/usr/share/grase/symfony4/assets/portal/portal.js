@@ -1,0 +1,309 @@
+/*
+ * HT Hotspot CE captive portal.
+ *
+ * Talks to CoovaChilli's JSON interface on the hotspot gateway (JSONP, as the
+ * portal page and CoovaChilli are on different ports). Passwords never leave the
+ * phone in clear: the CHAP response is computed here from CoovaChilli's challenge.
+ * No jQuery or framework: this page is loaded by phones before they are online.
+ */
+import './portal.scss';
+import ChilliMD5 from '../js/chilliMD5';
+
+const STATE = { UNKNOWN: -1, NOT_AUTH: 0, AUTH: 1, AUTH_PENDING: 2, AUTH_SPLASH: 3 };
+const STATUS_REFRESH_MS = 10000;
+const REQUEST_TIMEOUT_MS = 5000;
+
+const i18n = JSON.parse(document.getElementById('portal-i18n').textContent);
+const preview = document.body.dataset.preview === '1';
+const chilliRoot = `http://${window.location.hostname}:3990/json/`;
+
+const $ = (id) => document.getElementById(id);
+const views = { login: $('view-login'), loading: $('view-loading'), status: $('view-status') };
+
+let challenge = null;
+let clientState = STATE.UNKNOWN;
+let pending = false;
+let refreshTimer = null;
+let jsonpCounter = 0;
+
+/* ---------------------------------------------------------------- helpers */
+
+function t(key, params = {}) {
+    let text = i18n[key] || key;
+    for (const [name, value] of Object.entries(params)) {
+        text = text.split(`{${name}}`).join(value);
+    }
+    return text;
+}
+
+function show(name) {
+    for (const [key, el] of Object.entries(views)) {
+        el.hidden = key !== name;
+    }
+}
+
+function message(text, kind = 'info') {
+    const box = $('messages');
+    box.textContent = '';
+    if (!text) return;
+    const div = document.createElement('div');
+    div.className = `alert alert--${kind}`;
+    div.textContent = text;
+    box.appendChild(div);
+}
+
+function jsonp(url, params = {}) {
+    return new Promise((resolve, reject) => {
+        const callback = `htPortalCb${Date.now()}${jsonpCounter++}`;
+        const query = new URLSearchParams({ ...params, callback });
+        const script = document.createElement('script');
+        const timer = setTimeout(() => finish(new Error('timeout')), REQUEST_TIMEOUT_MS);
+
+        function finish(error, data) {
+            clearTimeout(timer);
+            delete window[callback];
+            script.remove();
+            error ? reject(error) : resolve(data);
+        }
+
+        window[callback] = (data) => finish(null, data);
+        script.onerror = () => finish(new Error('network'));
+        script.src = `${url}${url.includes('?') ? '&' : '?'}${query}`;
+        document.head.appendChild(script);
+    });
+}
+
+const chilli = (command, params) => jsonp(chilliRoot + command, params);
+
+function formatDuration(seconds) {
+    seconds = Math.max(0, Math.floor(seconds));
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (h > 0) return `${h} h ${String(m).padStart(2, '0')} min`;
+    if (m > 0) return `${m} min ${String(s).padStart(2, '0')} s`;
+    return `${s} s`;
+}
+
+function formatBytes(bytes) {
+    bytes = Math.max(0, bytes);
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0;
+    while (bytes >= 1024 && i < units.length - 1) {
+        bytes /= 1024;
+        i++;
+    }
+    return `${bytes >= 100 || i === 0 ? Math.round(bytes) : bytes.toFixed(1)} ${units[i]}`;
+}
+
+function setMeter(id, remaining, total, text) {
+    const meter = $(id);
+    meter.hidden = false;
+    $(`${id}-value`).textContent = t('left', { amount: text });
+    const percent = total > 0 ? Math.max(0, Math.min(100, (remaining / total) * 100)) : 0;
+    const bar = meter.querySelector('.meter__bar');
+    bar.setAttribute('aria-valuenow', String(Math.round(percent)));
+    bar.querySelector('span').style.width = `${percent}%`;
+    meter.classList.toggle('meter--low', percent < 15);
+}
+
+/** The page the customer originally wanted, unless it was a logout/probe URL */
+function userUrl() {
+    const raw = new URLSearchParams(window.location.search).get('userurl');
+    if (!raw || raw === 'http://logout/' || raw === 'http://1.0.0.0/') return null;
+    try {
+        const url = new URL(raw);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    } catch {
+        return null;
+    }
+}
+
+/* ------------------------------------------------------------ chilli flow */
+
+function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshStatus, STATUS_REFRESH_MS);
+}
+
+async function refreshStatus() {
+    try {
+        handleReply(await chilli('status'));
+    } catch {
+        if (clientState === STATE.UNKNOWN) {
+            // First check failed (e.g. page opened from outside the hotspot)
+            show('login');
+            message(t('error_server'), 'error');
+        }
+        scheduleRefresh();
+    }
+}
+
+function handleReply(resp) {
+    if (typeof resp.challenge === 'string') {
+        challenge = resp.challenge;
+    }
+    if (typeof resp.message === 'string' && resp.clientState !== STATE.AUTH) {
+        message(resp.message, 'error');
+    }
+
+    switch (resp.clientState) {
+        case STATE.AUTH:
+            if (pending) {
+                message(t('success'), 'success');
+            }
+            pending = false;
+            renderStatus(resp);
+            break;
+        case STATE.AUTH_PENDING:
+            show('loading');
+            break;
+        case STATE.NOT_AUTH:
+        case STATE.AUTH_SPLASH:
+            if (pending) {
+                pending = false;
+                if (typeof resp.message !== 'string') message(t('error_login'), 'error');
+            }
+            show('login');
+            break;
+        default:
+            show('login');
+    }
+    clientState = resp.clientState;
+    scheduleRefresh();
+}
+
+function renderStatus(resp) {
+    const session = resp.session || {};
+    const accounting = resp.accounting || {};
+
+    if (session.userName) {
+        // Free-access accounts are named after the device (12 hex digits); that
+        // means nothing to the customer, so say "Free access" instead
+        const user = $('status-user');
+        user.hidden = false;
+        user.textContent = /^[0-9a-f]{12}$/.test(session.userName)
+            ? t('free_access')
+            : t('logged_in_as', { username: session.userName });
+    }
+
+    let limited = false;
+    if (session.sessionTimeout > 0) {
+        const remaining = session.sessionTimeout - (accounting.sessionTime || 0);
+        setMeter('meter-time', remaining, session.sessionTimeout, formatDuration(remaining));
+        limited = true;
+    } else {
+        $('meter-time').hidden = true;
+    }
+    if (session.maxTotalOctets > 0) {
+        const used = (accounting.inputOctets || 0) + (accounting.outputOctets || 0)
+            + ((accounting.inputGigawords || 0) + (accounting.outputGigawords || 0)) * 4294967296;
+        const remaining = session.maxTotalOctets - used;
+        setMeter('meter-data', remaining, session.maxTotalOctets, formatBytes(remaining));
+        limited = true;
+    } else {
+        $('meter-data').hidden = true;
+    }
+    $('status-unlimited').hidden = limited;
+
+    const url = userUrl();
+    const link = $('continue-link');
+    link.hidden = !url;
+    if (url) link.href = url;
+
+    show('status');
+}
+
+async function getChallenge() {
+    const resp = await chilli('status');
+    if (resp.clientState === STATE.AUTH) {
+        message(t('already'), 'info');
+        handleReply(resp);
+        return null;
+    }
+    if (typeof resp.challenge !== 'string') {
+        throw new Error('challenge');
+    }
+    return resp.challenge;
+}
+
+async function voucherLogin(event) {
+    event.preventDefault();
+    const username = $('username').value.trim();
+    const password = $('password').value;
+    if (!username || !password) {
+        message(t('error_both_needed'), 'error');
+        return;
+    }
+    await login(async (chal) => ({
+        username,
+        response: new ChilliMD5().chap('00', password, chal),
+    }));
+}
+
+async function freeLogin(event) {
+    event.preventDefault();
+    const terms = $('accept-terms');
+    if (terms && !terms.checked) {
+        message(t('error_terms'), 'error');
+        terms.focus();
+        return;
+    }
+    await login(async (chal) => {
+        // The gateway computes the response, so the free-login password never reaches the phone
+        const resp = await jsonp(i18n.toslogin_url, { challenge: chal });
+        if (!resp || resp.success !== true || typeof resp.username !== 'string' || typeof resp.response !== 'string') {
+            throw new Error('free');
+        }
+        return { username: resp.username, response: resp.response };
+    });
+}
+
+async function login(credentialsFor) {
+    message('');
+    show('loading');
+    try {
+        const chal = await getChallenge();
+        if (chal === null) return;
+        const creds = await credentialsFor(chal);
+        pending = true;
+        $('password').value = '';
+        handleReply(await chilli('logon', creds));
+    } catch (error) {
+        pending = false;
+        show('login');
+        const key = { challenge: 'error_challenge', free: 'error_free' }[error.message] || 'error_server';
+        message(t(key), 'error');
+    }
+}
+
+async function logout() {
+    if (!window.confirm(t('confirm_logout'))) return;
+    try {
+        handleReply(await chilli('logoff'));
+        message('');
+    } catch {
+        message(t('error_logoff'), 'error');
+    }
+}
+
+/* ------------------------------------------------------------------ setup */
+
+$('voucher-form').addEventListener('submit', voucherLogin);
+$('free-form')?.addEventListener('submit', freeLogin);
+$('logout').addEventListener('click', logout);
+$('toggle-password').addEventListener('click', (event) => {
+    const input = $('password');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    event.currentTarget.textContent = showing ? t('show') : t('hide');
+    event.currentTarget.setAttribute('aria-pressed', String(!showing));
+});
+
+if (preview) {
+    // Settings > Portal preview: show the login screen, never contact the gateway
+    show('login');
+} else {
+    show('loading');
+    refreshStatus();
+}

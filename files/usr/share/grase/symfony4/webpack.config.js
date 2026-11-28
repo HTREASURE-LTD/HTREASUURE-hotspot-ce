@@ -16,8 +16,8 @@ Encore
     // will create public/build/app.js and public/build/app.css
     .addEntry('app', './assets/js/app.js')
 
-    // will create public/build/uam.js and public/build/uam.css
-    .addEntry('uam', './assets/js/uam.js')
+    // Captive portal (self-contained; no Bootstrap/AdminLTE/jQuery)
+    .addEntry('uam', './assets/portal/portal.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()

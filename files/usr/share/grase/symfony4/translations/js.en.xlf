@@ -193,5 +193,83 @@
         <target>You have reached your monthly time limit</target>
       </segment>
     </unit>
+    <unit id="j39ca646" name="portal.js.error_server">
+      <segment>
+        <source>portal.js.error_server</source>
+        <target>Can't reach the hotspot. Check you're connected to its Wi-Fi and try again.</target>
+      </segment>
+    </unit>
+    <unit id="jbbdf19d" name="portal.js.error_both_needed">
+      <segment>
+        <source>portal.js.error_both_needed</source>
+        <target>Enter both your username and password.</target>
+      </segment>
+    </unit>
+    <unit id="jace37ad" name="portal.js.error_challenge">
+      <segment>
+        <source>portal.js.error_challenge</source>
+        <target>The hotspot didn't respond securely. Please try again.</target>
+      </segment>
+    </unit>
+    <unit id="jb06c8f8" name="portal.js.error_login">
+      <segment>
+        <source>portal.js.error_login</source>
+        <target>Login failed. Check your username and password.</target>
+      </segment>
+    </unit>
+    <unit id="j3ccf5d4" name="portal.js.error_free">
+      <segment>
+        <source>portal.js.error_free</source>
+        <target>Free access isn't available right now. Please ask staff for a voucher.</target>
+      </segment>
+    </unit>
+    <unit id="j3e98400" name="portal.js.error_terms">
+      <segment>
+        <source>portal.js.error_terms</source>
+        <target>Please accept the terms of use first.</target>
+      </segment>
+    </unit>
+    <unit id="j467bfa1" name="portal.js.error_logoff">
+      <segment>
+        <source>portal.js.error_logoff</source>
+        <target>Couldn't disconnect. Please try again.</target>
+      </segment>
+    </unit>
+    <unit id="j21db945" name="portal.js.already">
+      <segment>
+        <source>portal.js.already</source>
+        <target>You're already connected.</target>
+      </segment>
+    </unit>
+    <unit id="j9a36fe9" name="portal.js.success">
+      <segment>
+        <source>portal.js.success</source>
+        <target>You're connected. Enjoy!</target>
+      </segment>
+    </unit>
+    <unit id="j6df91f1" name="portal.js.logged_in_as">
+      <segment>
+        <source>portal.js.logged_in_as</source>
+        <target>Logged in as {username}</target>
+      </segment>
+    </unit>
+    <unit id="j8c4851d" name="portal.js.left">
+      <segment>
+        <source>portal.js.left</source>
+        <target>{amount} left</target>
+      </segment>
+    </unit>
+    <unit id="jfb7cd07" name="portal.js.confirm_logout">
+      <segment>
+        <source>portal.js.confirm_logout</source>
+        <target>Disconnect now? You will need to log in again to get back online.</target>
+      </segment>
+    </unit>
+    <unit id="jfreeacc" name="portal.js.free_access">
+      <segment>
+        <source>portal.js.free_access</source>
+        <target>Free access</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -4,12 +4,15 @@ namespace App\Controller;
 
 use App\Entity\Setting;
 use App\Util\AutoCreateUser;
+use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -49,7 +52,7 @@ class UamController extends AbstractController
      *
      * @return RedirectResponse|\Symfony\Component\HttpFoundation\Response
      */
-    public function uamAction(Request $request)
+    public function uamAction(Request $request, PortalBranding $branding)
     {
         $result = $request->query->get('res');
         $userUrl = $this->cleanUserUrl($request->query->get('userurl'));
@@ -67,16 +70,44 @@ class UamController extends AbstractController
             return new RedirectResponse('http://' . $lanIp . ':3990/prelogin');
         }
 
-        $freeLoginEnabled = strlen($this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
+        return $this->renderPortal($branding, false);
+    }
 
-        return $this->render(
-            'uamLogin.html.twig',
-            [
-                'supportContactLink' => $this->settingsUtils->getSettingValue(Setting::SUPPORT_CONTACT_LINK),
-                'supportContactName' => $this->settingsUtils->getSettingValue(Setting::SUPPORT_CONTACT_NAME),
-                'freeLoginEnabled'   => $freeLoginEnabled,
-            ]
-        );
+    /**
+     * Admin-only preview of the portal (Settings > Portal), never talks to CoovaChilli
+     */
+    public function previewAction(PortalBranding $branding): Response
+    {
+        return $this->renderPortal($branding, true);
+    }
+
+    /**
+     * The portal logo. Public: clients see it before they log in.
+     */
+    public function logoAction(PortalBranding $branding): Response
+    {
+        $path = $branding->logoPath();
+        if (null === $path) {
+            throw $this->createNotFoundException();
+        }
+        $response = new BinaryFileResponse($path);
+        $response->headers->set('Content-Type', (string) $branding->logoMimeType());
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        $response->setPublic();
+        $response->setMaxAge(300);
+
+        return $response;
+    }
+
+    private function renderPortal(PortalBranding $branding, bool $preview): Response
+    {
+        $freeLoginEnabled = strlen((string) $this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
+
+        return $this->render('portal/login.html.twig', [
+            'portal'           => $branding->forPortal(),
+            'freeLoginEnabled' => $freeLoginEnabled,
+            'preview'          => $preview,
+        ]);
     }
 
     /**

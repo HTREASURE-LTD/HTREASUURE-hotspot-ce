@@ -1,0 +1,51 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}
+    {% trans %}grase.form.portal.title{% endtrans %}
+{% endblock page_title %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 col-lg-7">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">{% trans %}grase.form.portal.title{% endtrans %}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">{% trans %}grase.form.portal.information{% endtrans %}</p>
+                    {{ form_start(portalSettingsForm) }}
+                    {{ form_errors(portalSettingsForm) }}
+                    {{ form_row(portalSettingsForm.businessName) }}
+                    {{ form_row(portalSettingsForm.welcomeMessage) }}
+                    {{ form_row(portalSettingsForm.accentColour) }}
+                    {{ form_row(portalSettingsForm.logo) }}
+                    {% if portal.hasLogo %}
+                        <div class="mb-3">
+                            <img src="{{ path('grase_uam_logo') }}" alt="" style="max-height: 64px; max-width: 200px">
+                        </div>
+                        {{ form_row(portalSettingsForm.removeLogo) }}
+                    {% else %}
+                        {% do portalSettingsForm.removeLogo.setRendered() %}
+                    {% endif %}
+                    {{ form_row(portalSettingsForm.terms) }}
+                    {{ form_row(portalSettingsForm.supportName) }}
+                    {{ form_row(portalSettingsForm.supportLink) }}
+                    {{ form_row(portalSettingsForm.showAdminLink) }}
+                    {{ form_rest(portalSettingsForm) }}
+                    {{ form_end(portalSettingsForm) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-5">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">{% trans %}grase.form.portal.preview{% endtrans %}</h3>
+                </div>
+                <div class="card-body p-0">
+                    <iframe src="{{ path('grase_uam_preview') }}" title="{% trans %}grase.form.portal.preview{% endtrans %}"
+                            style="width: 100%; height: 640px; border: 0; display: block"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
