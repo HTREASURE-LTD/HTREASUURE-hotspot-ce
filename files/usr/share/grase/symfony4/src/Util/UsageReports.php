@@ -6,8 +6,9 @@ use Doctrine\DBAL\Connection;
 
 /**
  * Usage reports from RADIUS accounting (radacct). Sessions count on the day and
- * hour they started. Octets are as the NAS sees them: input = uploaded by the
- * customer, output = downloaded. The monthly cron condenses sessions older than
+ * hour they started. CoovaChilli counts octets from the customer's side:
+ * Acct-Input-Octets is what the customer downloaded, Acct-Output-Octets what
+ * they uploaded (as GRASE's session list has always shown them). The monthly cron condenses sessions older than
  * two months, so ranges are limited to RANGES days.
  */
 class UsageReports
@@ -39,8 +40,8 @@ class UsageReports
             SELECT COUNT(*) AS sessions,
                    COUNT(DISTINCT UserName) AS users,
                    COUNT(DISTINCT NULLIF(CallingStationId, '')) AS devices,
-                   COALESCE(SUM(AcctOutputOctets), 0) AS download,
-                   COALESCE(SUM(AcctInputOctets), 0) AS upload,
+                   COALESCE(SUM(AcctInputOctets), 0) AS download,
+                   COALESCE(SUM(AcctOutputOctets), 0) AS upload,
                    COALESCE(AVG(AcctSessionTime), 0) AS avg_seconds
             FROM radacct WHERE AcctStartTime >= ?
             SQL, [$from->format('Y-m-d H:i:s')]);
@@ -57,8 +58,8 @@ class UsageReports
             SELECT DATE(AcctStartTime) AS day,
                    COUNT(*) AS sessions,
                    COUNT(DISTINCT UserName) AS users,
-                   COALESCE(SUM(AcctOutputOctets), 0) AS download,
-                   COALESCE(SUM(AcctInputOctets), 0) AS upload,
+                   COALESCE(SUM(AcctInputOctets), 0) AS download,
+                   COALESCE(SUM(AcctOutputOctets), 0) AS upload,
                    COALESCE(SUM(AcctSessionTime), 0) AS seconds
             FROM radacct WHERE AcctStartTime >= ?
             GROUP BY DATE(AcctStartTime)
@@ -110,8 +111,8 @@ class UsageReports
                    (SELECT g.name FROM radusergroup ug JOIN `groups` g ON g.id = ug.GroupName
                      WHERE ug.UserName = a.UserName ORDER BY ug.priority LIMIT 1) AS group_name,
                    COUNT(*) AS sessions,
-                   COALESCE(SUM(a.AcctOutputOctets), 0) AS download,
-                   COALESCE(SUM(a.AcctInputOctets), 0) AS upload,
+                   COALESCE(SUM(a.AcctInputOctets), 0) AS download,
+                   COALESCE(SUM(a.AcctOutputOctets), 0) AS upload,
                    COALESCE(SUM(a.AcctOutputOctets), 0) + COALESCE(SUM(a.AcctInputOctets), 0) AS total,
                    COALESCE(SUM(a.AcctSessionTime), 0) AS seconds
             FROM radacct a WHERE a.AcctStartTime >= ?
@@ -134,7 +135,7 @@ class UsageReports
                 SELECT a.UserName,
                        (SELECT g.name FROM radusergroup ug JOIN `groups` g ON g.id = ug.GroupName
                          WHERE ug.UserName = a.UserName ORDER BY ug.priority LIMIT 1) AS group_name,
-                       COALESCE(a.AcctOutputOctets, 0) AS download, COALESCE(a.AcctInputOctets, 0) AS upload
+                       COALESCE(a.AcctInputOctets, 0) AS download, COALESCE(a.AcctOutputOctets, 0) AS upload
                 FROM radacct a WHERE a.AcctStartTime >= ?
             ) t
             GROUP BY t.group_name
