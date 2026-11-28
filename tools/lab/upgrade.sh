@@ -346,7 +346,7 @@ fi
 cat <<EOF
 
 HT Hotspot CE upgrade
-  Installed : ${OLD_COMMIT:0:12}  $(git_repo log -1 --format='%s' "$OLD_COMMIT")
+  Installed : $([[ "$APPLIED_KNOWN" == "1" ]] && echo "${OLD_COMMIT:0:12}  $(git_repo log -1 --format='%s' "$OLD_COMMIT")" || echo "unknown (checkout is at ${OLD_COMMIT:0:12})")
   Target    : ${TARGET_COMMIT:0:12}  ${TARGET_DESC}
   Network   : WAN ${WAN_IF}, LAN ${LAN_IF}, gateway ${LAN_IP}, DNS ${DNS_SERVERS}
   Steps     : ${STEPS:-all}
