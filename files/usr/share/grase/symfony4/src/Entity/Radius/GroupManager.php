@@ -64,7 +64,39 @@ class GroupManager
     {
         $this->em->persist($group);
         $this->em->flush();
+        $this->syncRadiusReply($group);
         // And then we can dispatch an event if we desire
         //$this->dispatcher->dispatch('grase.group.save', new GroupEvent($group));
+    }
+
+    public const ATTR_DOWN = 'WISPr-Bandwidth-Max-Down';
+    public const ATTR_UP = 'WISPr-Bandwidth-Max-Up';
+    /** GRASE 3's attributes (kbit/s): replaced on save so the NAS never gets two limits */
+    private const LEGACY_ATTRS = ['ChilliSpot-Bandwidth-Max-Down', 'ChilliSpot-Bandwidth-Max-Up'];
+
+    /**
+     * Write the group's speed limits to radgroupreply (GroupName is the group id,
+     * as in radusergroup). CoovaChilli applies them from the next login.
+     */
+    public function syncRadiusReply(Group $group): void
+    {
+        $db = $this->em->getConnection();
+        $groupName = (string) $group->getId();
+        $db->transactional(static function ($db) use ($group, $groupName): void {
+            $db->executeStatement(
+                'DELETE FROM radgroupreply WHERE GroupName = ? AND Attribute IN (?, ?, ?, ?)',
+                [$groupName, self::ATTR_DOWN, self::ATTR_UP, ...self::LEGACY_ATTRS]
+            );
+            foreach ([self::ATTR_DOWN => $group->getBandwidthDown(), self::ATTR_UP => $group->getBandwidthUp()] as $attribute => $kbps) {
+                if ($kbps) {
+                    $db->insert('radgroupreply', [
+                        'GroupName' => $groupName,
+                        'Attribute' => $attribute,
+                        'op'        => ':=',
+                        'Value'     => (string) ($kbps * 1000), // WISPr values are bit/s
+                    ]);
+                }
+            }
+        });
     }
 }

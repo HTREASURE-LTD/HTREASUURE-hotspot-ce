@@ -4,6 +4,7 @@ namespace App\Entity\Radius;
 
 use App\Validator\Constraints as GraseAssert;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Group
@@ -51,6 +52,20 @@ class Group
      */
     #[ORM\Column(name: 'MaxSeconds', type: 'integer', nullable: true)]
     private $maxSeconds;
+
+    /**
+     * Download speed limit in kbit/s (null = unlimited); sent to the NAS as WISPr-Bandwidth-Max-Down
+     */
+    #[ORM\Column(name: 'BandwidthDown', type: 'integer', nullable: true)]
+    #[Assert\Range(min: 8, max: 10000000)]
+    private ?int $bandwidthDown = null;
+
+    /**
+     * Upload speed limit in kbit/s (null = unlimited); sent to the NAS as WISPr-Bandwidth-Max-Up
+     */
+    #[ORM\Column(name: 'BandwidthUp', type: 'integer', nullable: true)]
+    #[Assert\Range(min: 8, max: 10000000)]
+    private ?int $bandwidthUp = null;
 
     /**
      * @var string
@@ -286,5 +301,29 @@ class Group
     public function getLastUpdated()
     {
         return $this->lastUpdated;
+    }
+
+    public function getBandwidthDown(): ?int
+    {
+        return $this->bandwidthDown;
+    }
+
+    public function setBandwidthDown(?int $kbps): self
+    {
+        $this->bandwidthDown = $kbps ?: null;
+
+        return $this;
+    }
+
+    public function getBandwidthUp(): ?int
+    {
+        return $this->bandwidthUp;
+    }
+
+    public function setBandwidthUp(?int $kbps): self
+    {
+        $this->bandwidthUp = $kbps ?: null;
+
+        return $this;
     }
 }
