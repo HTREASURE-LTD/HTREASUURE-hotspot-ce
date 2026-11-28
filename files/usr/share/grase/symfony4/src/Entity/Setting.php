@@ -53,6 +53,7 @@ class Setting
     public const PORTAL_LOGO = 'portalLogo';
     public const PORTAL_TERMS = 'portalTerms';
     public const PORTAL_SHOW_ADMIN_LINK = 'portalShowAdminLink';
+    public const PORTAL_WIFI_NAME = 'portalWifiName';
 
     public const BOOLEAN_SETTINGS = [
     ];

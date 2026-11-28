@@ -34,6 +34,10 @@ class MainMenu
             ->setIcon('group');
         $this->buildUserGroupsItems($usersMenu);
 
+        $menu->addChild(new MenuItem('nav_vouchers', 'vouchers.menu', 5))
+            ->setRoute('grase_vouchers')
+            ->setIcon('confirmation_number');
+
         $menu->addChild(new MenuItem('nav_create_user', 'grase.menu.users.new', 6))
             ->setRoute('grase_user_new')
             ->setIcon('person_add');

@@ -1,0 +1,59 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}vouchers.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header d-flex align-items-center">
+            <h3 class="card-title mb-0">{% trans %}vouchers.batches{% endtrans %}</h3>
+            <a href="{{ path('grase_vouchers_new') }}" class="btn btn-primary btn-sm ms-auto">
+                <span class="material-symbols-outlined">add</span> {% trans %}vouchers.new{% endtrans %}
+            </a>
+        </div>
+        <div class="card-body">
+            {% if batches is empty %}
+                <p class="text-body-secondary mb-0">{% trans %}vouchers.none{% endtrans %}</p>
+            {% else %}
+                <table class="table table-hover align-middle dataTable" data-order='[]'>
+                    <thead>
+                    <tr>
+                        <th>{% trans %}vouchers.col.name{% endtrans %}</th>
+                        <th>{% trans %}vouchers.col.group{% endtrans %}</th>
+                        <th>{% trans %}vouchers.col.created{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.vouchers{% endtrans %}</th>
+                        <th>{% trans %}vouchers.col.used{% endtrans %}</th>
+                        <th class="text-end" data-orderable="false">{% trans %}vouchers.col.actions{% endtrans %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for batch in batches %}
+                        {% set pct = batch.total > 0 ? (batch.used / batch.total * 100)|round : 0 %}
+                        <tr>
+                            <td><a href="{{ path('grase_vouchers_show', {id: batch.id}) }}">{{ batch.name }}</a></td>
+                            <td>{{ batch.group_name ?? '—' }}</td>
+                            <td data-order="{{ batch.created_at ?? '' }}">{{ batch.created_at ? batch.created_at|date('j M Y, H:i') : '—' }}{% if batch.created_by %}<div class="small text-body-secondary">{{ batch.created_by }}</div>{% endif %}</td>
+                            <td class="text-end">{{ batch.total }}</td>
+                            <td style="min-width: 160px">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress flex-grow-1" role="progressbar" aria-label="{% trans %}vouchers.col.used{% endtrans %}" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+                                        <div class="progress-bar" style="width: {{ pct }}%"></div>
+                                    </div>
+                                    <span class="small text-nowrap">{{ batch.used }} / {{ batch.total }}</span>
+                                </div>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_vouchers_print', {id: batch.id}) }}" target="_blank" rel="noopener">
+                                    <span class="material-symbols-outlined">print</span> {% trans %}vouchers.print{% endtrans %}
+                                </a>
+                                <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_vouchers_csv', {id: batch.id}) }}">
+                                    <span class="material-symbols-outlined">download</span> CSV
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

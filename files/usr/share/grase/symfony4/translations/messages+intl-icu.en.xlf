@@ -1403,5 +1403,269 @@
         <target>Settings</target>
       </segment>
     </unit>
+    <unit id="vd1c6221" name="vouchers.menu">
+      <segment>
+        <source>vouchers.menu</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="vcb7586d" name="vouchers.title">
+      <segment>
+        <source>vouchers.title</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="vfea48c4" name="vouchers.batches">
+      <segment>
+        <source>vouchers.batches</source>
+        <target>Voucher batches</target>
+      </segment>
+    </unit>
+    <unit id="vab8ea66" name="vouchers.new">
+      <segment>
+        <source>vouchers.new</source>
+        <target>New batch</target>
+      </segment>
+    </unit>
+    <unit id="vcbef34c" name="vouchers.none">
+      <segment>
+        <source>vouchers.none</source>
+        <target>No voucher batches yet. Create one to print tickets.</target>
+      </segment>
+    </unit>
+    <unit id="v8177709" name="vouchers.col.name">
+      <segment>
+        <source>vouchers.col.name</source>
+        <target>Batch</target>
+      </segment>
+    </unit>
+    <unit id="v6bf56a3" name="vouchers.col.group">
+      <segment>
+        <source>vouchers.col.group</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="vb34e633" name="vouchers.col.created">
+      <segment>
+        <source>vouchers.col.created</source>
+        <target>Created</target>
+      </segment>
+    </unit>
+    <unit id="vba14ba5" name="vouchers.col.vouchers">
+      <segment>
+        <source>vouchers.col.vouchers</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="v63f8f80" name="vouchers.col.used">
+      <segment>
+        <source>vouchers.col.used</source>
+        <target>Used</target>
+      </segment>
+    </unit>
+    <unit id="v0405532" name="vouchers.col.actions">
+      <segment>
+        <source>vouchers.col.actions</source>
+        <target>Actions</target>
+      </segment>
+    </unit>
+    <unit id="v025825f" name="vouchers.col.username">
+      <segment>
+        <source>vouchers.col.username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="v65e2bbb" name="vouchers.col.password">
+      <segment>
+        <source>vouchers.col.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="v5169e37" name="vouchers.col.data">
+      <segment>
+        <source>vouchers.col.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="vdfcdf49" name="vouchers.col.time">
+      <segment>
+        <source>vouchers.col.time</source>
+        <target>Time</target>
+      </segment>
+    </unit>
+    <unit id="v3c1f0eb" name="vouchers.col.status">
+      <segment>
+        <source>vouchers.col.status</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="v9d4f5df" name="vouchers.created">
+      <segment>
+        <source>vouchers.created</source>
+        <target>{count, plural, one {# voucher created} other {# vouchers created}}</target>
+      </segment>
+    </unit>
+    <unit id="v3424716" name="vouchers.form.name">
+      <segment>
+        <source>vouchers.form.name</source>
+        <target>Batch name</target>
+      </segment>
+    </unit>
+    <unit id="v6c3fa80" name="vouchers.form.name.default">
+      <segment>
+        <source>vouchers.form.name.default</source>
+        <target>Vouchers {date}</target>
+      </segment>
+    </unit>
+    <unit id="v1cd10e4" name="vouchers.form.name.help">
+      <segment>
+        <source>vouchers.form.name.help</source>
+        <target>Shown in the batch list and saved as the comment on each account.</target>
+      </segment>
+    </unit>
+    <unit id="v5e2cf26" name="vouchers.form.name.placeholder">
+      <segment>
+        <source>vouchers.form.name.placeholder</source>
+        <target>e.g. Weekend 1 GB</target>
+      </segment>
+    </unit>
+    <unit id="v9b4cec4" name="vouchers.form.group">
+      <segment>
+        <source>vouchers.form.group</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="v22b3731" name="vouchers.form.group.help">
+      <segment>
+        <source>vouchers.form.group.help</source>
+        <target>Vouchers take the data and time limits of this group.</target>
+      </segment>
+    </unit>
+    <unit id="vd369ab6" name="vouchers.form.quantity">
+      <segment>
+        <source>vouchers.form.quantity</source>
+        <target>How many</target>
+      </segment>
+    </unit>
+    <unit id="v147c866" name="vouchers.form.prefix">
+      <segment>
+        <source>vouchers.form.prefix</source>
+        <target>Username prefix</target>
+      </segment>
+    </unit>
+    <unit id="vf380047" name="vouchers.form.prefix.help">
+      <segment>
+        <source>vouchers.form.prefix.help</source>
+        <target>Optional, letters and digits only, e.g. "wk" gives wk7h3kq.</target>
+      </segment>
+    </unit>
+    <unit id="vbf93e0a" name="vouchers.form.username-length">
+      <segment>
+        <source>vouchers.form.username-length</source>
+        <target>Username length</target>
+      </segment>
+    </unit>
+    <unit id="v18292fb" name="vouchers.form.password-length">
+      <segment>
+        <source>vouchers.form.password-length</source>
+        <target>Password length</target>
+      </segment>
+    </unit>
+    <unit id="ve4c5da8" name="vouchers.form.create">
+      <segment>
+        <source>vouchers.form.create</source>
+        <target>Create vouchers</target>
+      </segment>
+    </unit>
+    <unit id="vefd6af4" name="vouchers.help.title">
+      <segment>
+        <source>vouchers.help.title</source>
+        <target>How vouchers work</target>
+      </segment>
+    </unit>
+    <unit id="vb5f24ff" name="vouchers.help.body">
+      <segment>
+        <source>vouchers.help.body</source>
+        <target>Each voucher is a hotspot account in the chosen group. Print the tickets and hand them out: customers type the username and password on the login page, or scan the QR code while connected to the Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="v01a0f66" name="vouchers.show.summary">
+      <segment>
+        <source>vouchers.show.summary</source>
+        <target>{count, plural, one {# voucher} other {# vouchers}}, {used} used</target>
+      </segment>
+    </unit>
+    <unit id="v8f12e87" name="vouchers.print">
+      <segment>
+        <source>vouchers.print</source>
+        <target>Print</target>
+      </segment>
+    </unit>
+    <unit id="vea9873f" name="vouchers.print.all">
+      <segment>
+        <source>vouchers.print.all</source>
+        <target>Print tickets</target>
+      </segment>
+    </unit>
+    <unit id="v38dd722" name="vouchers.print.unused">
+      <segment>
+        <source>vouchers.print.unused</source>
+        <target>Print unused only</target>
+      </segment>
+    </unit>
+    <unit id="v13b308f" name="vouchers.print.title">
+      <segment>
+        <source>vouchers.print.title</source>
+        <target>Tickets</target>
+      </segment>
+    </unit>
+    <unit id="v3838648" name="vouchers.print.count">
+      <segment>
+        <source>vouchers.print.count</source>
+        <target>{count, plural, one {# ticket} other {# tickets}}</target>
+      </segment>
+    </unit>
+    <unit id="vf2cca0e" name="vouchers.print.hint">
+      <segment>
+        <source>vouchers.print.hint</source>
+        <target>A4, 21 tickets per page. Cut along the dashed lines.</target>
+      </segment>
+    </unit>
+    <unit id="v7b5f28c" name="vouchers.print.wifi">
+      <segment>
+        <source>vouchers.print.wifi</source>
+        <target>Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="v163ed86" name="vouchers.print.scan">
+      <segment>
+        <source>vouchers.print.scan</source>
+        <target>Scan to log in</target>
+      </segment>
+    </unit>
+    <unit id="v349867f" name="vouchers.status.used">
+      <segment>
+        <source>vouchers.status.used</source>
+        <target>Used</target>
+      </segment>
+    </unit>
+    <unit id="vee8e57f" name="vouchers.status.unused">
+      <segment>
+        <source>vouchers.status.unused</source>
+        <target>Unused</target>
+      </segment>
+    </unit>
+    <unit id="v6f6b42a" name="grase.form.portal.wifi-name">
+      <segment>
+        <source>grase.form.portal.wifi-name</source>
+        <target>Wi-Fi name (SSID)</target>
+      </segment>
+    </unit>
+    <unit id="vd9f9372" name="grase.form.portal.wifi-name.help">
+      <segment>
+        <source>grase.form.portal.wifi-name.help</source>
+        <target>Printed on voucher tickets so customers know which network to join.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

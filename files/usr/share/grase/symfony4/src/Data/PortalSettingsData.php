@@ -40,6 +40,9 @@ class PortalSettingsData
 
     public bool $showAdminLink = false;
 
+    #[Assert\Length(max: 32)]
+    public ?string $wifiName = null;
+
     #[Assert\Length(max: 60)]
     public ?string $supportName = null;
 
@@ -56,6 +59,7 @@ class PortalSettingsData
         $data->accentColour = $portal['accent'];
         $data->terms = $portal['terms'];
         $data->showAdminLink = $portal['showAdminLink'];
+        $data->wifiName = $settingsUtils->getSettingValue(Setting::PORTAL_WIFI_NAME);
         $data->supportName = $branding->supportName();
         $data->supportLink = $branding->supportLink();
 
@@ -69,6 +73,7 @@ class PortalSettingsData
         $branding->setValue(Setting::PORTAL_ACCENT_COLOUR, strtolower((string) $this->accentColour));
         $branding->setValue(Setting::PORTAL_TERMS, trim((string) $this->terms));
         $branding->setValue(Setting::PORTAL_SHOW_ADMIN_LINK, $this->showAdminLink);
+        $branding->setValue(Setting::PORTAL_WIFI_NAME, trim((string) $this->wifiName));
         $branding->setValue(Setting::SUPPORT_CONTACT_NAME, trim((string) $this->supportName));
         $branding->setValue(Setting::SUPPORT_CONTACT_LINK, trim((string) $this->supportLink));
         if ($this->logo instanceof UploadedFile) {

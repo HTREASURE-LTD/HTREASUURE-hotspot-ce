@@ -68,6 +68,9 @@ class AdminPagesSmokeTest extends WebTestCase
         yield 'network settings' => ['/settings/network'];
         yield 'advanced settings' => ['/settings/advanced'];
         yield 'advanced settings data' => ['/settings/advanced/data'];
+        yield 'vouchers' => ['/vouchers'];
+        yield 'new voucher batch' => ['/vouchers/new'];
+        yield 'portal settings' => ['/settings/portal'];
         yield 'js routing' => ['/js/routing.json'];
     }
 
@@ -85,7 +88,7 @@ class AdminPagesSmokeTest extends WebTestCase
                 static fn ($body) => preg_replace('#<script\b.*?</script>#is', '', $body->html())
             )[0] ?? '';
             $text = strip_tags($text);
-            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
+            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login|vouchers)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
             self::assertStringNotContainsString('__grase', $text, "$url shows a translation placeholder");
         }
     }
