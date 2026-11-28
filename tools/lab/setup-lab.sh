@@ -508,13 +508,14 @@ step_chilli() {
 }
 
 step_network() {
-    log "Configuring network: forwarding, NAT on ${WAN_IF}, LAN ${LAN_IF} without IP"
+    log "Configuring network: forwarding, firewall + NAT on ${WAN_IF}, LAN ${LAN_IF} without IP"
     write_file /etc/sysctl.d/60-ht-hotspot-ce.conf 0644 <<EOF
 # HT Hotspot CE: route hotspot clients to the internet
 net.ipv4.ip_forward = 1
 EOF
     sysctl -q -p /etc/sysctl.d/60-ht-hotspot-ce.conf || warn "Could not apply sysctl now; it applies at boot"
 
+    render "${SCRIPT_DIR}/chilli/ht-hotspot-firewall" /usr/local/sbin/ht-hotspot-firewall 0755
     render "${SCRIPT_DIR}/chilli/ht-hotspot-nat.service" /etc/systemd/system/ht-hotspot-nat.service 0644
 
     # LAN interface: up, no addresses (CoovaChilli serves DHCP and owns the gateway IP)
@@ -550,7 +551,10 @@ EOF
     ip link set "$LAN_IF" up
 
     svc daemon-reload
-    svc enable --now ht-hotspot-nat
+    svc enable ht-hotspot-nat
+    # restart, not --now: re-runs and upgrades must apply the current firewall rules
+    svc restart ht-hotspot-nat
+    [[ "$NO_SYSTEMD" == "1" ]] && /usr/local/sbin/ht-hotspot-firewall start
     svc restart ht-hotspot-chilli
 }
 

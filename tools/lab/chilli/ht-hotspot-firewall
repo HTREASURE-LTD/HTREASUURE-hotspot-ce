@@ -1,0 +1,37 @@
+#!/bin/sh
+# HT Hotspot CE gateway firewall (installed by tools/lab/setup-lab.sh).
+#
+# Hotspot clients must only reach the network through CoovaChilli, which reads
+# the LAN interface (@LAN_IF@) directly and hands traffic to the kernel on tun0.
+# Without these rules the kernel also routes packets that arrive on @LAN_IF@
+# itself, so uploads would skip the portal, speed limits and data accounting
+# (CoovaChilli's own up.sh adds the same rules). Then NAT out of @WAN_IF@.
+set -u
+LAN_IF='@LAN_IF@'
+WAN_IF='@WAN_IF@'
+LAN_NET='@LAN_NET@/24'
+
+rule() { # rule <iptables|ip6tables> <table> <chain> <spec...>: add once (start) or delete (stop)
+    cmd=$1 table=$2 chain=$3; shift 3
+    command -v "$cmd" >/dev/null 2>&1 || return 0
+    if [ "$ACTION" = start ]; then
+        "$cmd" -t "$table" -C "$chain" "$@" 2>/dev/null || "$cmd" -t "$table" -I "$chain" "$@"
+    else
+        while "$cmd" -t "$table" -D "$chain" "$@" 2>/dev/null; do :; done
+    fi
+}
+
+ACTION=${1:-start}
+case "$ACTION" in start|stop) ;; *) echo "usage: $0 start|stop" >&2; exit 2 ;; esac
+
+for ipt in iptables ip6tables; do
+    rule "$ipt" filter INPUT -i "$LAN_IF" -j DROP
+    rule "$ipt" filter FORWARD -i "$LAN_IF" -j DROP
+    rule "$ipt" filter FORWARD -o "$LAN_IF" -j DROP
+done
+if [ "$ACTION" = start ]; then
+    iptables -t nat -C POSTROUTING -s "$LAN_NET" -o "$WAN_IF" -j MASQUERADE 2>/dev/null \
+        || iptables -t nat -A POSTROUTING -s "$LAN_NET" -o "$WAN_IF" -j MASQUERADE
+else
+    while iptables -t nat -D POSTROUTING -s "$LAN_NET" -o "$WAN_IF" -j MASQUERADE 2>/dev/null; do :; done
+fi

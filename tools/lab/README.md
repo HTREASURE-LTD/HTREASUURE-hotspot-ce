@@ -79,7 +79,7 @@ The first time, if your checkout predates `upgrade.sh`, run `git pull` once by h
 | App | `/usr/share/grase/symfony4`, `APP_ENV=prod`, unique `APP_SECRET`, assets built with Encore |
 | FreeRADIUS 3.2 | Site `hotspot` on **127.0.0.1 only**, SQL module, GRASE Perl quota engine, attempted passwords **not** logged |
 | CoovaChilli 1.10 | Built from source, `/etc/chilli.conf`, systemd unit `ht-hotspot-chilli`, DHCP on the LAN |
-| Network | IP forwarding, NAT unit `ht-hotspot-nat`, LAN interface with no IP (netplan `60-ht-hotspot-lan.yaml`) |
+| Network | IP forwarding, firewall + NAT unit `ht-hotspot-nat` (`/usr/local/sbin/ht-hotspot-firewall`: hotspot LAN traffic only through CoovaChilli), LAN interface with no IP (netplan `60-ht-hotspot-lan.yaml`) |
 | Apache + PHP-FPM | App at `/grase`, `/` redirects there; `www-data` may run `chilli_query` via sudo |
 | Cron | `grase:cron:runner` every 5 minutes |
 

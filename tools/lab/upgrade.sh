@@ -142,6 +142,9 @@ load_network() {
         LAN_IP="$(awk '$1=="uamlisten"{print $2; exit}' /etc/chilli.conf)"
         DNS_SERVERS="$(awk '$1=="dns1"||$1=="dns2"{printf "%s ", $2}' /etc/chilli.conf | sed 's/ $//')"
     fi
+    if [[ -z "$WAN_IF" && -r /usr/local/sbin/ht-hotspot-firewall ]]; then
+        WAN_IF="$(sed -n "s/^WAN_IF='\(.*\)'$/\1/p" /usr/local/sbin/ht-hotspot-firewall | head -1)"
+    fi
     if [[ -z "$WAN_IF" && -r /etc/systemd/system/ht-hotspot-nat.service ]]; then
         WAN_IF="$(grep -m1 -oE -- '-o [^ ]+' /etc/systemd/system/ht-hotspot-nat.service | awk '{print $2}')"
     fi
@@ -203,7 +206,7 @@ make_backup() {
     local paths=() p
     for p in "$STATE_DIR" /etc/chilli.conf /etc/freeradius/3.0 /etc/grase "${APP_DIR}/.env.local" \
              /etc/cron.d/ht-hotspot-ce /etc/apache2/conf-available/ht-hotspot-ce.conf \
-             /etc/systemd/system/ht-hotspot-chilli.service /etc/systemd/system/ht-hotspot-nat.service \
+             /etc/systemd/system/ht-hotspot-chilli.service /etc/systemd/system/ht-hotspot-nat.service /usr/local/sbin/ht-hotspot-firewall \
              /etc/sysctl.d/60-ht-hotspot-ce.conf /etc/sudoers.d/ht-hotspot-ce /etc/netplan/60-ht-hotspot-lan.yaml; do
         [[ -e "$p" ]] && paths+=("${p#/}")
     done
