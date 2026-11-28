@@ -154,6 +154,26 @@ Common problems:
 - **Login fails, "Reject" in `freeradius -X`.** Check the user's limits or expiry, and that FreeRADIUS reads the user from SQL.
 - **No internet after login.** Check `sysctl net.ipv4.ip_forward` is 1 and `sudo iptables -t nat -S POSTROUTING` shows the MASQUERADE rule on the WAN interface.
 
+### Proxmox: clients that are VMs on the same host
+
+A VM (or another container) on the same Proxmox host used as a hotspot client
+gets an IP address, shows as `dnat` in `chilli_query list`, and is never sent
+to the login page. Its virtual network card leaves TCP/UDP checksums for the
+receiver to fill in; CoovaChilli copies packets as they are, so the gateway
+drops them (`nstat -az | grep TcpInCsumErrors` keeps going up). Phones on Wi-Fi
+through a physical access point are not affected.
+
+Fix: on the **Proxmox host**, turn off TX checksum offload on the CT's veth
+interfaces. To test once: `ethtool -K veth<CTID>i1 tx off`. To keep it across
+restarts, install the hookscript (100 = your CT ID):
+
+```
+mkdir -p /var/lib/vz/snippets
+cp tools/lab/proxmox/ht-hotspot-hook.sh /var/lib/vz/snippets/
+chmod 755 /var/lib/vz/snippets/ht-hotspot-hook.sh
+pct set 100 --hookscript local:snippets/ht-hotspot-hook.sh
+```
+
 ## Limitations (lab only)
 
 - The admin and portal use plain HTTP. Add TLS before any real deployment.

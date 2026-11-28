@@ -524,6 +524,7 @@ EOF
         # rewrites them at every start), so netplan cannot and must not manage them.
         rm -f /etc/netplan/60-ht-hotspot-lan.yaml
         log "Container (${CONTAINER}): leaving ${LAN_IF} to the host's config. Keep it without an IP there (Proxmox: no ip= on that netN)."
+        log "Testing with VM clients on the same host? Install tools/lab/proxmox/ht-hotspot-hook.sh on the host (see tools/lab/README.md)."
     elif [[ -d /etc/netplan ]]; then
         umask 077
         cat > /etc/netplan/60-ht-hotspot-lan.yaml <<EOF
