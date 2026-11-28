@@ -65,7 +65,8 @@ Before you start, in the admin (`http://<gateway WAN IP>/grase/`):
 
 | # | Test | How | Pass if |
 |---|---|---|---|
-| 1 | Portal redirect | Join the AP's Wi-Fi with a phone, open any `http://` site | Lands on the HT Hotspot CE login page |
+| 1 | Portal redirect | Join the AP's Wi-Fi with a phone | The phone shows **"Sign in to network"** by itself and opens the login page. Opening any `http://` site also lands there |
+| 1b | HTTPS redirect | Before logging in, open an `https://` site that is not in the browser's HSTS list (e.g. `https://example.com`) | Certificate warning, then the login page after accepting it (see *HTTPS and captive portals* below) |
 | 2 | Login | Log in with the 10-minute user | Internet works; user appears on **Sessions** |
 | 3 | Time limit | Wait 10 minutes | Disconnected; logging in again is refused with a time-limit message |
 | 4 | Data limit | Log in as the 50 MB user, download about 60 MB | Cut off around 50 MB |
@@ -77,6 +78,16 @@ Before you start, in the admin (`http://<gateway WAN IP>/grase/`):
 | 10 | Upgrade | Restore a real GRASE 4.0-dev/3.x database dump, run `grase:db:upgrade-migration-metadata` then `doctrine:migrations:migrate` | Users and history intact; old admin passwords work and are re-hashed |
 
 Record the results, and any errors with the diagnostics output below, in the release issue.
+
+## HTTPS and captive portals
+
+No captive portal can redirect an `https://` page invisibly. HTTPS exists to stop exactly that. HT Hotspot CE handles HTTPS the same way commercial hotspots do:
+
+1. **Automatic sign-in (main path).** When a phone joins the Wi-Fi it checks a plain-HTTP address (Android `connectivitycheck.gstatic.com`, Apple `captive.apple.com`, Windows `msftconnecttest.com`). CoovaChilli redirects that check, and the phone pops up **"Sign in to network"** with the login page. Users never need to type an address.
+2. **HTTPS interception (`redirssl`).** If someone opens an `https://` site before logging in, CoovaChilli answers with the certificate in `/etc/ht-hotspot-ce/tls/` and redirects to the login page. The browser first shows a certificate warning. Sites with HSTS (Google, Facebook, banks) cannot be clicked through. Their page fails, and the phone's own sign-in prompt is the way in.
+3. **Captive Portal API (RFC 8910/8908), not yet enabled.** Newer Android and iOS can read the login address straight from the DHCP lease, avoiding both problems. CoovaChilli 1.10 supports it (`captiveportalapi_uri`), but phones only accept it with a **valid HTTPS certificate on a real hostname** (for example `portal.<your-domain>`). This needs a domain name and a certificate, so it is left for deployment.
+
+Users with Android "Private DNS" or iCloud Private Relay turned on may not get the sign-in prompt until they log in.
 
 ## Diagnostics
 

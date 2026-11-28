@@ -291,7 +291,7 @@ step_packages() {
         "php${PHP_VERSION}-intl" "php${PHP_VERSION}-xml" "php${PHP_VERSION}-mbstring" "php${PHP_VERSION}-curl" \
         composer nodejs npm \
         git build-essential autoconf automake libtool gengetopt libssl-dev libjson-c-dev pkg-config \
-        iptables net-tools sudo rsync curl
+        iptables net-tools openssl sudo rsync curl
 }
 
 step_database() {
@@ -461,6 +461,18 @@ step_chilli() {
             make install
         )
         ldconfig
+    fi
+
+    # Certificate CoovaChilli presents when it redirects HTTPS requests (redirssl).
+    # Self-signed for the lab; replace with a real one for a named portal host.
+    local tls_dir="${STATE_DIR}/tls"
+    if [[ ! -s "${tls_dir}/portal.crt" || ! -s "${tls_dir}/portal.key" ]]; then
+        log "Creating a self-signed certificate for ${LAN_IP} (HTTPS redirect)"
+        install -d -m 0700 "$tls_dir"
+        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
+            -subj "/CN=HT Hotspot CE ${LAN_IP}" -addext "subjectAltName=IP:${LAN_IP}" \
+            -keyout "${tls_dir}/portal.key" -out "${tls_dir}/portal.crt" 2>/dev/null
+        chmod 600 "${tls_dir}/portal.key"
     fi
 
     log "Writing /etc/chilli.conf"
