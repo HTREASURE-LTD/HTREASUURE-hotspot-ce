@@ -99,7 +99,10 @@ class SystemUtils
             if (strstr($sysNetworkInterfaceName, '/docker')) {
                 continue;
             }
-            echo "$sysNetworkInterfaceName\n";
+            // Skip entries that are not interfaces (e.g. the bonding_masters file)
+            if (!is_dir($sysNetworkInterfaceName) || !is_readable($sysNetworkInterfaceName . '/address')) {
+                continue;
+            }
             $networkInterface = $this->getInterfaceDetails($sysNetworkInterfaceName);
             $networkInterfaces[] = $networkInterface;
         }
