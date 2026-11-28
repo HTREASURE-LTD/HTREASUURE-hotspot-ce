@@ -160,4 +160,21 @@ class AdminFormsTest extends WebTestCase
         $status = $this->client->getResponse()->getStatusCode();
         self::assertLessThan(500, $status, "Saving group $groupId returned $status");
     }
+
+    public function testSaveNetworkSettings(): void
+    {
+        $crawler = $this->client->request('GET', '/settings/network');
+        self::assertResponseIsSuccessful();
+
+        $form = $crawler->filter('form[name="network_settings"]')->form();
+        $this->client->submit($form);
+        self::assertLessThan(500, $this->client->getResponse()->getStatusCode(), 'saving unchanged network settings');
+
+        $crawler = $this->client->request('GET', '/settings/network');
+        $form = $crawler->filter('form[name="network_settings"]')->form();
+        $values = $form->getPhpValues();
+        $values['network_settings']['dnsServers'] = ['9.9.9.9', '149.112.112.112'];
+        $this->client->request('POST', '/settings/network', $values);
+        self::assertLessThan(500, $this->client->getResponse()->getStatusCode(), 'saving changed DNS servers');
+    }
 }
