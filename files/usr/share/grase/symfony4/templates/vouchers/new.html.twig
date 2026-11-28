@@ -1,0 +1,32 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}vouchers.new{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    {{ form_errors(form) }}
+                    <div class="row g-3">
+                        <div class="col-md-8">{{ form_row(form.name) }}</div>
+                        <div class="col-md-4">{{ form_row(form.quantity) }}</div>
+                        <div class="col-12">{{ form_row(form.group) }}</div>
+                        <div class="col-md-4">{{ form_row(form.prefix) }}</div>
+                        <div class="col-md-4">{{ form_row(form.usernameLength) }}</div>
+                        <div class="col-md-4">{{ form_row(form.passwordLength) }}</div>
+                    </div>
+                    {{ form_rest(form) }}
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}vouchers.help.title{% endtrans %}</h2>
+                <p class="mb-0 small">{% trans %}vouchers.help.body{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

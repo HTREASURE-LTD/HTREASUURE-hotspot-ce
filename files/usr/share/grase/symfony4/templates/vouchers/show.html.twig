@@ -1,0 +1,55 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{{ batch.name }}{% endblock %}
+{% block page_subtitle %}{{ batch.group_name ?? '' }}{% if batch.created_at %} · {{ batch.created_at|date('j M Y, H:i') }}{% endif %}{% endblock %}
+
+{% block content %}
+    {% set used = vouchers|filter(v => v.used)|length %}
+    <div class="card">
+        <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <h3 class="card-title mb-0">{% trans with {count: vouchers|length, used: used} %}vouchers.show.summary{% endtrans %}</h3>
+            <div class="ms-auto d-flex gap-2">
+                <a class="btn btn-primary btn-sm" href="{{ path('grase_vouchers_print', {id: batch.id}) }}" target="_blank" rel="noopener">
+                    <span class="material-symbols-outlined">print</span> {% trans %}vouchers.print.all{% endtrans %}
+                </a>
+                {% if used > 0 and used < vouchers|length %}
+                    <a class="btn btn-outline-primary btn-sm" href="{{ path('grase_vouchers_print', {id: batch.id, unused: 1}) }}" target="_blank" rel="noopener">
+                        <span class="material-symbols-outlined">print</span> {% trans %}vouchers.print.unused{% endtrans %}
+                    </a>
+                {% endif %}
+                <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_vouchers_csv', {id: batch.id}) }}">
+                    <span class="material-symbols-outlined">download</span> CSV
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle dataTable">
+                <thead>
+                <tr>
+                    <th>{% trans %}vouchers.col.username{% endtrans %}</th>
+                    <th>{% trans %}vouchers.col.password{% endtrans %}</th>
+                    <th>{% trans %}vouchers.col.group{% endtrans %}</th>
+                    <th class="text-end">{% trans %}vouchers.col.data{% endtrans %}</th>
+                    <th class="text-end">{% trans %}vouchers.col.time{% endtrans %}</th>
+                    <th>{% trans %}vouchers.col.status{% endtrans %}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for v in vouchers %}
+                    <tr>
+                        <td><a href="{{ path('grase_user_edit', {id: v.username}) }}" class="font-monospace">{{ v.username }}</a></td>
+                        <td class="font-monospace">{{ v.password }}</td>
+                        <td>{{ v.group_name }}</td>
+                        <td class="text-end">{{ v.max_octets ? v.max_octets|format_bytes : '∞' }}</td>
+                        <td class="text-end">{{ v.max_seconds ? (v.max_seconds // 60) ~ ' min' : '∞' }}</td>
+                        <td>
+                            {% if v.used %}<span class="badge text-bg-secondary">{% trans %}vouchers.status.used{% endtrans %}</span>
+                            {% else %}<span class="badge text-bg-success">{% trans %}vouchers.status.unused{% endtrans %}</span>{% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

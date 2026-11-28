@@ -300,6 +300,23 @@ $('toggle-password').addEventListener('click', (event) => {
     event.currentTarget.setAttribute('aria-pressed', String(!showing));
 });
 
+/* Printed vouchers carry a QR code: http://<gateway>/grase/uam#u=<user>&p=<pass>.
+   The fragment is never sent to a server; fill in the form and drop it from the
+   address bar and history. The customer still taps Log in. */
+function prefillFromHash() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    const user = params.get('u');
+    const pass = params.get('p');
+    if (user === null && pass === null) return;
+    if (user !== null) $('username').value = user.slice(0, 64);
+    if (pass !== null) $('password').value = pass.slice(0, 64);
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+prefillFromHash();
+
 if (preview) {
     // Settings > Portal preview: show the login screen, never contact the gateway
     show('login');

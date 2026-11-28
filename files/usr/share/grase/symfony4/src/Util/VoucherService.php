@@ -1,0 +1,158 @@
+<?php
+
+namespace App\Util;
+
+use App\Entity\Radius\Group;
+use App\Entity\Radius\User;
+use App\Entity\UpdateUserData;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * Batches of vouchers: hotspot accounts created together for one group, to be
+ * printed as tickets and handed out. Batch details are in voucher_batch; the
+ * members are in the GRASE 3 `batch` table (batchID, UserName), so batches
+ * from an upgraded GRASE 3 install are listed too.
+ */
+class VoucherService
+{
+    public const MAX_PER_BATCH = 500;
+
+    /** No look-alike characters (0/o, 1/l/i): tickets are typed in by hand */
+    private const USERNAME_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+    private const PASSWORD_ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
+
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+        private readonly Connection $db,
+    ) {
+    }
+
+    /**
+     * Create a batch of vouchers in a group; limits come from the group, as for
+     * a new user left on "Inherit from Group".
+     *
+     * @return int the batch id
+     */
+    public function createBatch(
+        string $name,
+        Group $group,
+        int $quantity,
+        string $prefix = '',
+        int $usernameLength = 6,
+        int $passwordLength = 6,
+        ?string $createdBy = null,
+    ): int {
+        if ($quantity < 1 || $quantity > self::MAX_PER_BATCH) {
+            throw new \InvalidArgumentException('Quantity must be between 1 and ' . self::MAX_PER_BATCH);
+        }
+        $prefix = strtolower(trim($prefix));
+        if ('' !== $prefix && !preg_match('/^[a-z0-9]{1,10}$/', $prefix)) {
+            throw new \InvalidArgumentException('Prefix may only use letters and digits (up to 10)');
+        }
+
+        $this->db->insert('voucher_batch', [
+            'name'       => $name,
+            'group_name' => $group->getName(),
+            'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
+            'created_by' => $createdBy,
+        ]);
+        $batchId = (int) $this->db->lastInsertId();
+
+        $taken = [];
+        for ($i = 0; $i < $quantity; $i++) {
+            $username = $this->uniqueUsername($prefix, $usernameLength, $taken);
+            $taken[$username] = true;
+
+            $user = new User();
+            $user->setUsername($username);
+            $data = new UpdateUserData();
+            $data->username = $username;
+            $data->comment = $name;
+            $data->password = self::randomString(self::PASSWORD_ALPHABET, $passwordLength);
+            $data->primaryGroup = $group;
+            $data->updateUser($user, $this->em, true);
+
+            $this->db->insert('batch', ['batchID' => $batchId, 'UserName' => $username]);
+        }
+
+        return $batchId;
+    }
+
+    /**
+     * All batches, newest first, with how many vouchers have been used
+     */
+    public function listBatches(): array
+    {
+        return $this->db->fetchAllAssociative(<<<'SQL'
+            SELECT b.batchID AS id,
+                   COALESCE(v.name, CONCAT('Batch ', b.batchID)) AS name,
+                   v.group_name, v.created_at, v.created_by,
+                   COUNT(*) AS total,
+                   SUM(EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = b.UserName)) AS used
+            FROM batch b
+            LEFT JOIN voucher_batch v ON v.id = b.batchID
+            GROUP BY b.batchID, v.name, v.group_name, v.created_at, v.created_by
+            ORDER BY COALESCE(v.created_at, '1970-01-01') DESC, b.batchID DESC
+            SQL);
+    }
+
+    public function getBatch(int $id): ?array
+    {
+        $batch = $this->db->fetchAssociative(
+            'SELECT id, name, group_name, created_at, created_by FROM voucher_batch WHERE id = ?',
+            [$id]
+        );
+        if (false === $batch) {
+            // GRASE 3 batch without details
+            if (!$this->db->fetchOne('SELECT 1 FROM batch WHERE batchID = ? LIMIT 1', [$id])) {
+                return null;
+            }
+            $batch = ['id' => $id, 'name' => 'Batch ' . $id, 'group_name' => null, 'created_at' => null, 'created_by' => null];
+        }
+
+        return $batch;
+    }
+
+    /**
+     * Vouchers in a batch with their password, group, limits and whether used
+     */
+    public function getVouchers(int $batchId): array
+    {
+        return $this->db->fetchAllAssociative(<<<'SQL'
+            SELECT b.UserName AS username,
+                   (SELECT c.Value FROM radcheck c WHERE c.UserName = b.UserName AND c.Attribute = 'Cleartext-Password' LIMIT 1) AS password,
+                   (SELECT c.Value FROM radcheck c WHERE c.UserName = b.UserName AND c.Attribute = 'Max-Octets' LIMIT 1) AS max_octets,
+                   (SELECT c.Value FROM radcheck c WHERE c.UserName = b.UserName AND c.Attribute = 'Max-All-Session' LIMIT 1) AS max_seconds,
+                   (SELECT g.name FROM radusergroup ug JOIN `groups` g ON g.id = ug.GroupName WHERE ug.UserName = b.UserName ORDER BY ug.priority LIMIT 1) AS group_name,
+                   EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = b.UserName) AS used
+            FROM batch b
+            WHERE b.batchID = ?
+            ORDER BY b.UserName
+            SQL, [$batchId]);
+    }
+
+    private function uniqueUsername(string $prefix, int $length, array $taken): string
+    {
+        for ($attempt = 0; $attempt < 50; $attempt++) {
+            $candidate = $prefix . self::randomString(self::USERNAME_ALPHABET, $length);
+            if (!isset($taken[$candidate])
+                && !$this->db->fetchOne('SELECT 1 FROM users WHERE UserName = ?', [$candidate])) {
+                return $candidate;
+            }
+        }
+        throw new \RuntimeException('Could not find a free username; use a longer username length');
+    }
+
+    /** Cryptographically random string (vouchers are bearer credentials) */
+    public static function randomString(string $alphabet, int $length): string
+    {
+        $max = strlen($alphabet) - 1;
+        $out = '';
+        for ($i = 0; $i < $length; $i++) {
+            $out .= $alphabet[random_int(0, $max)];
+        }
+
+        return $out;
+    }
+}

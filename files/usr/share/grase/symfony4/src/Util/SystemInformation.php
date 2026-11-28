@@ -206,8 +206,9 @@ class SystemInformation
     {
         $uptime = trim((string) @file_get_contents('/proc/uptime'));
         $uptime = explode(' ', $uptime);
-        $idletime = $uptime[1];
-        $uptime = $uptime[0];
+        // /proc may be unreadable (some containers): show zero rather than fail the dashboard
+        $idletime = (float) ($uptime[1] ?? 0);
+        $uptime = (float) ($uptime[0] ?? 0);
 
         $day = 86400;
         $days = floor($uptime / $day);

@@ -47,6 +47,11 @@ class PortalSettingsType extends AbstractType
                 'required' => false,
                 'attr'     => ['rows' => 5],
             ])
+            ->add('wifiName', TextType::class, [
+                'label'    => 'grase.form.portal.wifi-name',
+                'help'     => 'grase.form.portal.wifi-name.help',
+                'required' => false,
+            ])
             ->add('supportName', TextType::class, [
                 'label'    => 'grase.form.portal.support-name',
                 'required' => false,
