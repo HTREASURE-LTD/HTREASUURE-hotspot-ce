@@ -259,6 +259,18 @@ RADIUS_SECRET=${RADIUS_SECRET}
 EOF
     umask 022
 
+    # Remember the network choices so tools/lab/upgrade.sh can re-run with them
+    if [[ -n "${WAN_IF:-}" && -n "${LAN_IF:-}" ]]; then
+        cat > "${STATE_DIR}/network.env" <<EOF
+# HT Hotspot CE network choices (written by setup-lab.sh, read by upgrade.sh)
+WAN_IF=${WAN_IF}
+LAN_IF=${LAN_IF}
+LAN_IP=${LAN_IP}
+DNS_SERVERS="${DNS_SERVERS}"
+EOF
+        chmod 600 "${STATE_DIR}/network.env"
+    fi
+
     cat <<EOF
 
 HT Hotspot CE lab setup
@@ -329,10 +341,19 @@ step_app() {
     local db_version
     db_version="$(mariadb -N -e 'SELECT VERSION()' | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')" \
         || die "Cannot read the MariaDB version; is MariaDB running?"
+    # Keep the per-install APP_SECRET across re-runs and upgrades; replacing it
+    # would log out every admin and invalidate remember-me cookies.
+    local app_secret_line=""
+    if [[ -f .env.local ]]; then
+        app_secret_line="$(grep -m1 -E '^APP_SECRET=' .env.local || true)"
+    fi
     cat > .env.local <<EOF
 APP_ENV=prod
 DATABASE_URL="mysql://${DB_USER}:${DB_PASS}@${DB_HOST}:3306/${DB_NAME}?serverVersion=${db_version}-MariaDB&charset=utf8mb4"
 EOF
+    if [[ -n "$app_secret_line" ]]; then
+        printf '%s\n' "$app_secret_line" >> .env.local
+    fi
     chmod 640 .env.local
 
     log "Installing PHP dependencies (composer)"

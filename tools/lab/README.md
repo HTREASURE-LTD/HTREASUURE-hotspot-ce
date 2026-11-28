@@ -40,9 +40,36 @@ Options:
 - `--dns "1.1.1.3 1.0.0.3"` sets the client DNS servers.
 - `--steps app,freeradius` re-runs individual steps.
 
-Re-running is safe. Secrets are kept in `/etc/ht-hotspot-ce/lab.env` and the log is at `/var/log/ht-hotspot-ce-setup.log`.
+Re-running is safe. Secrets are kept in `/etc/ht-hotspot-ce/lab.env` and the log is at `/var/log/ht-hotspot-ce-setup.log`. To upgrade later, use `upgrade.sh` (see *Upgrading*).
 
 **Safety checks.** The script refuses to use the interface carrying the default route, or the one your SSH session uses, as the LAN.
+
+## Upgrading
+
+```bash
+cd ~/ht-hotspot-ce
+sudo ./tools/lab/upgrade.sh                  # latest version of this branch
+sudo ./tools/lab/upgrade.sh --ref <tag>      # a specific release, branch or commit
+```
+
+The script:
+1. Refuses to run if the checkout has local changes.
+2. Backs up the database and all HT Hotspot CE configuration to `/var/backups/ht-hotspot-ce/<date-time>/`. It keeps the last 5 backups (`--keep N` to change).
+3. Shows the list of changes and asks before going on.
+4. Updates the checkout and re-runs `setup-lab.sh` with the same network settings (saved in `/etc/ht-hotspot-ce/network.env`). Database migrations run. Users, groups, history, secrets and the admin login are kept.
+5. Restarts the services and checks them: services running, database schema up to date, admin page answering.
+
+If anything fails, it prints the command that puts everything back:
+
+```bash
+sudo ./tools/lab/upgrade.sh --restore /var/backups/ht-hotspot-ce/<date-time>
+```
+
+A restore **replaces** the database with the backup, so anything recorded after it (new users, sessions) is lost. On Proxmox, also take a snapshot before big upgrades: `pct snapshot <CTID> pre-upgrade`.
+
+Other options: `--steps app` re-applies only part of the install, `--no-pull --force` re-applies the current code, `--yes` skips the questions.
+
+The first time, if your checkout predates `upgrade.sh`, run `git pull` once by hand. Then run `sudo ./tools/lab/upgrade.sh --force`.
 
 ## What it sets up
 
