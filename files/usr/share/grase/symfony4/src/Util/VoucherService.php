@@ -61,22 +61,42 @@ class VoucherService
 
         $taken = [];
         for ($i = 0; $i < $quantity; $i++) {
-            $username = $this->uniqueUsername($prefix, $usernameLength, $taken);
+            [$username] = $this->createAccount($group, $name, $prefix, $usernameLength, $passwordLength, $taken);
             $taken[$username] = true;
-
-            $user = new User();
-            $user->setUsername($username);
-            $data = new UpdateUserData();
-            $data->username = $username;
-            $data->comment = $name;
-            $data->password = self::randomString(self::PASSWORD_ALPHABET, $passwordLength);
-            $data->primaryGroup = $group;
-            $data->updateUser($user, $this->em, true);
 
             $this->db->insert('batch', ['batchID' => $batchId, 'UserName' => $username]);
         }
 
         return $batchId;
+    }
+
+    /**
+     * Create one hotspot account in a group with a random username and password;
+     * limits come from the group, as for a new user left on "Inherit from Group".
+     *
+     * @return array{0: string, 1: string} username and password
+     */
+    public function createAccount(
+        Group $group,
+        string $comment,
+        string $prefix = '',
+        int $usernameLength = 6,
+        int $passwordLength = 6,
+        array $taken = [],
+    ): array {
+        $username = $this->uniqueUsername(strtolower($prefix), $usernameLength, $taken);
+        $password = self::randomString(self::PASSWORD_ALPHABET, $passwordLength);
+
+        $user = new User();
+        $user->setUsername($username);
+        $data = new UpdateUserData();
+        $data->username = $username;
+        $data->comment = $comment;
+        $data->password = $password;
+        $data->primaryGroup = $group;
+        $data->updateUser($user, $this->em, true);
+
+        return [$username, $password];
     }
 
     /**

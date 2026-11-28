@@ -153,10 +153,30 @@ class SettingsUtils
         $setting->setValue($value);
         $this->em->persist($setting);
         $this->changedSettings[$setting->getName()] = true;
+        $secret = Setting::isSecret((string) $setting->getName());
         $this->auditLogger->info(
             'settings.util.updated_setting',
-            ['setting' => $setting->getName(), 'value' => $value, 'oldValue' => $oldValue]
+            ['setting' => $setting->getName(), 'value' => $secret ? '(hidden)' : $value, 'oldValue' => $secret ? '(hidden)' : $oldValue]
         );
+    }
+
+    /**
+     * Create or update a setting (updateSettingByName requires it to exist)
+     */
+    public function setSettingValue(string $settingName, mixed $value): void
+    {
+        $setting = $this->getSetting($settingName);
+        if (null === $setting) {
+            $setting = new Setting($settingName);
+            $setting->setValue($value);
+            $this->em->persist($setting);
+            $this->changedSettings[$settingName] = true;
+            $secret = Setting::isSecret($settingName);
+            $this->auditLogger->info('settings.util.updated_setting', ['setting' => $settingName, 'value' => $secret ? '(hidden)' : $value, 'oldValue' => null]);
+
+            return;
+        }
+        $this->updateSetting($setting, $value);
     }
 
     /**

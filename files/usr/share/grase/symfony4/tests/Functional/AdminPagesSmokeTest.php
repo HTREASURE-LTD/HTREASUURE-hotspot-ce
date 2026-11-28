@@ -71,6 +71,10 @@ class AdminPagesSmokeTest extends WebTestCase
         yield 'vouchers' => ['/vouchers'];
         yield 'new voucher batch' => ['/vouchers/new'];
         yield 'reports' => ['/reports'];
+        yield 'payments' => ['/payments'];
+        yield 'payment plans' => ['/payments/plans'];
+        yield 'new payment plan' => ['/payments/plans/new'];
+        yield 'payment settings' => ['/settings/payments'];
         yield 'reports 7 days' => ['/reports?days=7'];
         yield 'portal settings' => ['/settings/portal'];
         yield 'js routing' => ['/js/routing.json'];
@@ -90,7 +94,7 @@ class AdminPagesSmokeTest extends WebTestCase
                 static fn ($body) => preg_replace('#<script\b.*?</script>#is', '', $body->html())
             )[0] ?? '';
             $text = strip_tags($text);
-            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login|vouchers|reports)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
+            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login|vouchers|reports|payments)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
             self::assertStringNotContainsString('__grase', $text, "$url shows a translation placeholder");
         }
     }

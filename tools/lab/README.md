@@ -116,6 +116,26 @@ No captive portal can redirect an `https://` page invisibly. HTTPS exists to sto
 
 Users with Android "Private DNS" or iCloud Private Relay turned on may not get the sign-in prompt until they log in.
 
+## Paid access (Paystack / Flutterwave)
+
+Customers can buy a plan on the login page and pay in naira; they get a voucher
+and are logged in once the provider confirms the full amount.
+
+1. **Settings > Payments**: switch it on and paste a secret key. Start with a
+   **test** key (`sk_test_…` for Paystack, `FLWSECK_TEST-…` for Flutterwave);
+   the page shows "Test mode" until you use live keys. Keys are never shown
+   again, logged, or listed under Advanced settings.
+2. **Payments > Plans for sale**: add plans (name, price in ₦, group). The
+   group sets the voucher's time, data and speed limits.
+3. Test with the provider's test cards from a phone on the hotspot.
+
+`chilli.conf` lets customers reach `.paystack.com`, `.paystack.co` and
+`.flutterwave.com` before logging in. Some banks show a one-time-password page
+on their own domain; if a card payment stops there, bank transfer or USSD on
+the checkout page still works. Webhooks are optional and need the gateway to
+be reachable from the internet (HTTPS); the customer's return to the portal
+confirms payments without them.
+
 ## Diagnostics
 
 ```bash

@@ -1,0 +1,32 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{{ (isNew ? 'payments.plan.new' : 'payments.plan.edit')|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    {{ form_errors(form) }}
+                    <div class="row g-3">
+                        <div class="col-md-8">{{ form_row(form.name) }}</div>
+                        <div class="col-md-4">{{ form_row(form.price) }}</div>
+                        <div class="col-12">{{ form_row(form.group) }}</div>
+                        <div class="col-12">{{ form_row(form.description) }}</div>
+                        <div class="col-md-4">{{ form_row(form.sortOrder) }}</div>
+                        <div class="col-md-8 d-flex align-items-end">{{ form_row(form.active) }}</div>
+                    </div>
+                    {{ form_rest(form) }}
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}payments.plan.help.title{% endtrans %}</h2>
+                <p class="mb-0 small">{% trans %}payments.plan.help.body{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

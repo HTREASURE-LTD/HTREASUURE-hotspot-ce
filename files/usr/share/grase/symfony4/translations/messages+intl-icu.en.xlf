@@ -1853,5 +1853,545 @@
         <target>(no group)</target>
       </segment>
     </unit>
+    <unit id="yb3e6e85" name="payments.menu">
+      <segment>
+        <source>payments.menu</source>
+        <target>Payments</target>
+      </segment>
+    </unit>
+    <unit id="y6708106" name="payments.title">
+      <segment>
+        <source>payments.title</source>
+        <target>Payments</target>
+      </segment>
+    </unit>
+    <unit id="y56fc494" name="payments.list">
+      <segment>
+        <source>payments.list</source>
+        <target>Payments received</target>
+      </segment>
+    </unit>
+    <unit id="y84299ee" name="payments.providers">
+      <segment>
+        <source>payments.providers</source>
+        <target>Providers</target>
+      </segment>
+    </unit>
+    <unit id="y087718e" name="payments.mode.test">
+      <segment>
+        <source>payments.mode.test</source>
+        <target>Test mode</target>
+      </segment>
+    </unit>
+    <unit id="ybdbcc61" name="payments.mode.live">
+      <segment>
+        <source>payments.mode.live</source>
+        <target>Live</target>
+      </segment>
+    </unit>
+    <unit id="y2d867aa" name="payments.mode.off">
+      <segment>
+        <source>payments.mode.off</source>
+        <target>Not set up</target>
+      </segment>
+    </unit>
+    <unit id="y10aa771" name="payments.off.title">
+      <segment>
+        <source>payments.off.title</source>
+        <target>Paid access is off</target>
+      </segment>
+    </unit>
+    <unit id="ya2b097b" name="payments.off.body">
+      <segment>
+        <source>payments.off.body</source>
+        <target>Customers cannot buy access on the portal until a provider key is saved and payments are switched on in</target>
+      </segment>
+    </unit>
+    <unit id="y29dce7b" name="payments.no_plans">
+      <segment>
+        <source>payments.no_plans</source>
+        <target>No plans for sale yet. Customers see the "Buy access" option once there is at least one.</target>
+      </segment>
+    </unit>
+    <unit id="y72fb133" name="payments.kpi.today">
+      <segment>
+        <source>payments.kpi.today</source>
+        <target>Paid today</target>
+      </segment>
+    </unit>
+    <unit id="y0da38fd" name="payments.kpi.month">
+      <segment>
+        <source>payments.kpi.month</source>
+        <target>Paid in the last 30 days</target>
+      </segment>
+    </unit>
+    <unit id="yf224b26" name="payments.kpi.month_count">
+      <segment>
+        <source>payments.kpi.month_count</source>
+        <target>{count, plural, one {# payment} other {# payments}}</target>
+      </segment>
+    </unit>
+    <unit id="y6c6ac28" name="payments.col.date">
+      <segment>
+        <source>payments.col.date</source>
+        <target>Date</target>
+      </segment>
+    </unit>
+    <unit id="yf84cd47" name="payments.col.plan">
+      <segment>
+        <source>payments.col.plan</source>
+        <target>Plan</target>
+      </segment>
+    </unit>
+    <unit id="yc238410" name="payments.col.amount">
+      <segment>
+        <source>payments.col.amount</source>
+        <target>Amount</target>
+      </segment>
+    </unit>
+    <unit id="y3c8a760" name="payments.col.status">
+      <segment>
+        <source>payments.col.status</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="yd7980a8" name="payments.col.provider">
+      <segment>
+        <source>payments.col.provider</source>
+        <target>Provider</target>
+      </segment>
+    </unit>
+    <unit id="y27bd3a5" name="payments.col.email">
+      <segment>
+        <source>payments.col.email</source>
+        <target>Email</target>
+      </segment>
+    </unit>
+    <unit id="ycf0615f" name="payments.col.voucher">
+      <segment>
+        <source>payments.col.voucher</source>
+        <target>Voucher</target>
+      </segment>
+    </unit>
+    <unit id="y01176a3" name="payments.col.reference">
+      <segment>
+        <source>payments.col.reference</source>
+        <target>Reference</target>
+      </segment>
+    </unit>
+    <unit id="y0a63381" name="payments.status.paid">
+      <segment>
+        <source>payments.status.paid</source>
+        <target>Paid</target>
+      </segment>
+    </unit>
+    <unit id="y9b20e6b" name="payments.status.pending">
+      <segment>
+        <source>payments.status.pending</source>
+        <target>Pending</target>
+      </segment>
+    </unit>
+    <unit id="y4c719ee" name="payments.status.failed">
+      <segment>
+        <source>payments.status.failed</source>
+        <target>Failed</target>
+      </segment>
+    </unit>
+    <unit id="y3833808" name="payments.plans">
+      <segment>
+        <source>payments.plans</source>
+        <target>Plans for sale</target>
+      </segment>
+    </unit>
+    <unit id="ya2bd905" name="payments.plans.subtitle">
+      <segment>
+        <source>payments.plans.subtitle</source>
+        <target>What customers can buy on the login page</target>
+      </segment>
+    </unit>
+    <unit id="yf580b01" name="payments.plan.new">
+      <segment>
+        <source>payments.plan.new</source>
+        <target>New plan</target>
+      </segment>
+    </unit>
+    <unit id="y3c6fc10" name="payments.plan.edit">
+      <segment>
+        <source>payments.plan.edit</source>
+        <target>Edit plan</target>
+      </segment>
+    </unit>
+    <unit id="y2ac91b7" name="payments.plan.name">
+      <segment>
+        <source>payments.plan.name</source>
+        <target>Plan name</target>
+      </segment>
+    </unit>
+    <unit id="yf34ec1b" name="payments.plan.name.placeholder">
+      <segment>
+        <source>payments.plan.name.placeholder</source>
+        <target>e.g. 1 hour, 1 GB day pass</target>
+      </segment>
+    </unit>
+    <unit id="y17462ff" name="payments.plan.price">
+      <segment>
+        <source>payments.plan.price</source>
+        <target>Price</target>
+      </segment>
+    </unit>
+    <unit id="y72201d0" name="payments.plan.group">
+      <segment>
+        <source>payments.plan.group</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="y035471a" name="payments.plan.group.help">
+      <segment>
+        <source>payments.plan.group.help</source>
+        <target>The voucher a customer gets is a user in this group, with its data, time and speed limits.</target>
+      </segment>
+    </unit>
+    <unit id="y32e8c92" name="payments.plan.description">
+      <segment>
+        <source>payments.plan.description</source>
+        <target>Description</target>
+      </segment>
+    </unit>
+    <unit id="y8d2e914" name="payments.plan.description.help">
+      <segment>
+        <source>payments.plan.description.help</source>
+        <target>Optional, shown under the plan name, e.g. "Valid for 24 hours".</target>
+      </segment>
+    </unit>
+    <unit id="y1ee4a95" name="payments.plan.sort">
+      <segment>
+        <source>payments.plan.sort</source>
+        <target>Order on the page</target>
+      </segment>
+    </unit>
+    <unit id="y8384e49" name="payments.plan.active">
+      <segment>
+        <source>payments.plan.active</source>
+        <target>On sale</target>
+      </segment>
+    </unit>
+    <unit id="y339647f" name="payments.plan.save">
+      <segment>
+        <source>payments.plan.save</source>
+        <target>Save plan</target>
+      </segment>
+    </unit>
+    <unit id="y8530536" name="payments.plan.saved">
+      <segment>
+        <source>payments.plan.saved</source>
+        <target>Plan {name} saved</target>
+      </segment>
+    </unit>
+    <unit id="y41d78ee" name="payments.plan.limits">
+      <segment>
+        <source>payments.plan.limits</source>
+        <target>Limits</target>
+      </segment>
+    </unit>
+    <unit id="y5aa16be" name="payments.plan.on_sale">
+      <segment>
+        <source>payments.plan.on_sale</source>
+        <target>On sale</target>
+      </segment>
+    </unit>
+    <unit id="yea463c3" name="payments.plan.hidden">
+      <segment>
+        <source>payments.plan.hidden</source>
+        <target>Hidden</target>
+      </segment>
+    </unit>
+    <unit id="y0399d46" name="payments.plan.no_group">
+      <segment>
+        <source>payments.plan.no_group</source>
+        <target>Group deleted</target>
+      </segment>
+    </unit>
+    <unit id="yddbed17" name="payments.plan.help.title">
+      <segment>
+        <source>payments.plan.help.title</source>
+        <target>How plans work</target>
+      </segment>
+    </unit>
+    <unit id="y0398ec1" name="payments.plan.help.body">
+      <segment>
+        <source>payments.plan.help.body</source>
+        <target>Customers pick a plan on the login page and pay with Paystack or Flutterwave. Once the provider confirms the full amount, they get a voucher in the plan's group and are logged in. Set the limits on the group.</target>
+      </segment>
+    </unit>
+    <unit id="y6af5460" name="grase.menu.settings.payments">
+      <segment>
+        <source>grase.menu.settings.payments</source>
+        <target>Payments</target>
+      </segment>
+    </unit>
+    <unit id="ybc26a89" name="grase.form.payments.enabled">
+      <segment>
+        <source>grase.form.payments.enabled</source>
+        <target>Sell access on the login page</target>
+      </segment>
+    </unit>
+    <unit id="y7335336" name="grase.form.payments.enabled.help">
+      <segment>
+        <source>grase.form.payments.enabled.help</source>
+        <target>Customers see a "Buy access" option with your plans when this is on and at least one provider has a key.</target>
+      </segment>
+    </unit>
+    <unit id="ye7583b7" name="grase.form.payments.keep">
+      <segment>
+        <source>grase.form.payments.keep</source>
+        <target>Leave empty to keep the saved key</target>
+      </segment>
+    </unit>
+    <unit id="yc51d8ab" name="grase.form.payments.saved_key">
+      <segment>
+        <source>grase.form.payments.saved_key</source>
+        <target>Saved: {key}</target>
+      </segment>
+    </unit>
+    <unit id="y6b01761" name="grase.form.payments.remove">
+      <segment>
+        <source>grase.form.payments.remove</source>
+        <target>Remove the saved keys</target>
+      </segment>
+    </unit>
+    <unit id="y43c583a" name="grase.form.payments.paystack-secret">
+      <segment>
+        <source>grase.form.payments.paystack-secret</source>
+        <target>Secret key</target>
+      </segment>
+    </unit>
+    <unit id="yc5668b5" name="grase.form.payments.paystack-secret.help">
+      <segment>
+        <source>grase.form.payments.paystack-secret.help</source>
+        <target>From the Paystack dashboard, Settings &gt; API Keys. Starts with sk_test_ (test mode) or sk_live_.</target>
+      </segment>
+    </unit>
+    <unit id="yd1c9b81" name="grase.form.payments.paystack-secret.invalid">
+      <segment>
+        <source>grase.form.payments.paystack-secret.invalid</source>
+        <target>This does not look like a Paystack secret key (sk_test_… or sk_live_…).</target>
+      </segment>
+    </unit>
+    <unit id="y7ddb520" name="grase.form.payments.flutterwave-secret">
+      <segment>
+        <source>grase.form.payments.flutterwave-secret</source>
+        <target>Secret key</target>
+      </segment>
+    </unit>
+    <unit id="y28ce039" name="grase.form.payments.flutterwave-secret.help">
+      <segment>
+        <source>grase.form.payments.flutterwave-secret.help</source>
+        <target>From the Flutterwave dashboard, Settings &gt; API keys. Starts with FLWSECK_TEST- (test mode) or FLWSECK-.</target>
+      </segment>
+    </unit>
+    <unit id="ydeb17bd" name="grase.form.payments.flutterwave-secret.invalid">
+      <segment>
+        <source>grase.form.payments.flutterwave-secret.invalid</source>
+        <target>This does not look like a Flutterwave secret key (FLWSECK_TEST-…-X or FLWSECK-…-X).</target>
+      </segment>
+    </unit>
+    <unit id="y069c8e8" name="grase.form.payments.flutterwave-hash">
+      <segment>
+        <source>grase.form.payments.flutterwave-hash</source>
+        <target>Webhook secret hash</target>
+      </segment>
+    </unit>
+    <unit id="yb96c0d1" name="grase.form.payments.flutterwave-hash.help">
+      <segment>
+        <source>grase.form.payments.flutterwave-hash.help</source>
+        <target>Optional. Only needed if you set a webhook in Flutterwave (Settings &gt; Webhooks); use the same value there.</target>
+      </segment>
+    </unit>
+    <unit id="y9ca1202" name="grase.form.payments.webhook">
+      <segment>
+        <source>grase.form.payments.webhook</source>
+        <target>Webhook (optional, needs a public address):</target>
+      </segment>
+    </unit>
+    <unit id="y92d6664" name="grase.form.payments.saved">
+      <segment>
+        <source>grase.form.payments.saved</source>
+        <target>Payment settings saved</target>
+      </segment>
+    </unit>
+    <unit id="y6f5cbfd" name="grase.form.payments.how.title">
+      <segment>
+        <source>grase.form.payments.how.title</source>
+        <target>How customers pay</target>
+      </segment>
+    </unit>
+    <unit id="yf7493ef" name="grase.form.payments.how.body">
+      <segment>
+        <source>grase.form.payments.how.body</source>
+        <target>The customer picks a plan, enters an email and pays on the provider's secure page. They come back to the hotspot, the payment is checked with the provider and a voucher is created and logged in. Webhooks are optional: they only help when a customer closes the page before coming back.</target>
+      </segment>
+    </unit>
+    <unit id="y6e0c38d" name="grase.form.payments.test.title">
+      <segment>
+        <source>grase.form.payments.test.title</source>
+        <target>Test first</target>
+      </segment>
+    </unit>
+    <unit id="y0957f14" name="grase.form.payments.test.body">
+      <segment>
+        <source>grase.form.payments.test.body</source>
+        <target>Start with test keys and the providers' test cards. Nothing is charged, and payments show "Test mode" here. Switch to live keys only when you are ready to take money.</target>
+      </segment>
+    </unit>
+    <unit id="y2ee081f" name="grase.form.payments.garden.title">
+      <segment>
+        <source>grase.form.payments.garden.title</source>
+        <target>Payment pages before login</target>
+      </segment>
+    </unit>
+    <unit id="y693da33" name="grase.form.payments.garden.body">
+      <segment>
+        <source>grase.form.payments.garden.body</source>
+        <target>Customers pay before they are online, so the hotspot lets everyone reach the Paystack and Flutterwave domains. Some banks show their own one-time-password page on another domain; if a card payment stops there, the customer can pay by bank transfer or USSD instead.</target>
+      </segment>
+    </unit>
+    <unit id="ybef748e" name="portal.pay.title">
+      <segment>
+        <source>portal.pay.title</source>
+        <target>Buy access</target>
+      </segment>
+    </unit>
+    <unit id="y0ce190e" name="portal.pay.choose">
+      <segment>
+        <source>portal.pay.choose</source>
+        <target>Choose a plan</target>
+      </segment>
+    </unit>
+    <unit id="yc89bea6" name="portal.pay.email">
+      <segment>
+        <source>portal.pay.email</source>
+        <target>Email</target>
+      </segment>
+    </unit>
+    <unit id="y11d190c" name="portal.pay.email.help">
+      <segment>
+        <source>portal.pay.email.help</source>
+        <target>For your receipt from the payment provider.</target>
+      </segment>
+    </unit>
+    <unit id="ya1f52fe" name="portal.pay.provider">
+      <segment>
+        <source>portal.pay.provider</source>
+        <target>Pay with</target>
+      </segment>
+    </unit>
+    <unit id="y49aff51" name="portal.pay.submit">
+      <segment>
+        <source>portal.pay.submit</source>
+        <target>Continue to payment</target>
+      </segment>
+    </unit>
+    <unit id="ybeca1c4" name="portal.pay.secure">
+      <segment>
+        <source>portal.pay.secure</source>
+        <target>You pay on {provider}'s secure page. Card details never reach this hotspot.</target>
+      </segment>
+    </unit>
+    <unit id="y8d30ac5" name="portal.pay.paid.title">
+      <segment>
+        <source>portal.pay.paid.title</source>
+        <target>Payment received</target>
+      </segment>
+    </unit>
+    <unit id="yed1ad4c" name="portal.pay.paid.keep">
+      <segment>
+        <source>portal.pay.paid.keep</source>
+        <target>This is your voucher. Write it down or take a screenshot to log in again later.</target>
+      </segment>
+    </unit>
+    <unit id="y20321ac" name="portal.pay.paid.connect">
+      <segment>
+        <source>portal.pay.paid.connect</source>
+        <target>Connect now</target>
+      </segment>
+    </unit>
+    <unit id="yd009b95" name="portal.pay.pending.title">
+      <segment>
+        <source>portal.pay.pending.title</source>
+        <target>Checking your payment</target>
+      </segment>
+    </unit>
+    <unit id="y08acaac" name="portal.pay.pending.body">
+      <segment>
+        <source>portal.pay.pending.body</source>
+        <target>The payment has not been confirmed yet. If you have paid, wait a moment and check again.</target>
+      </segment>
+    </unit>
+    <unit id="y481e2ac" name="portal.pay.pending.check">
+      <segment>
+        <source>portal.pay.pending.check</source>
+        <target>Check again</target>
+      </segment>
+    </unit>
+    <unit id="yea3a9a8" name="portal.pay.failed.title">
+      <segment>
+        <source>portal.pay.failed.title</source>
+        <target>Payment not completed</target>
+      </segment>
+    </unit>
+    <unit id="yd2e37f6" name="portal.pay.failed.body">
+      <segment>
+        <source>portal.pay.failed.body</source>
+        <target>The payment did not go through and you have not been charged by this hotspot. You can try again.</target>
+      </segment>
+    </unit>
+    <unit id="y9442e29" name="portal.pay.back">
+      <segment>
+        <source>portal.pay.back</source>
+        <target>Back to the login page</target>
+      </segment>
+    </unit>
+    <unit id="y80c4e0c" name="portal.pay.reference">
+      <segment>
+        <source>portal.pay.reference</source>
+        <target>Reference</target>
+      </segment>
+    </unit>
+    <unit id="y9239d94" name="portal.pay.error_expired">
+      <segment>
+        <source>portal.pay.error_expired</source>
+        <target>The page expired. Go back and try again.</target>
+      </segment>
+    </unit>
+    <unit id="y76417f1" name="portal.pay.error_too_many">
+      <segment>
+        <source>portal.pay.error_too_many</source>
+        <target>Too many attempts. Please wait a few minutes and try again.</target>
+      </segment>
+    </unit>
+    <unit id="y55c2cf3" name="portal.pay.error_unavailable">
+      <segment>
+        <source>portal.pay.error_unavailable</source>
+        <target>Buying access is not available right now.</target>
+      </segment>
+    </unit>
+    <unit id="y96f9446" name="portal.pay.error_choose_plan">
+      <segment>
+        <source>portal.pay.error_choose_plan</source>
+        <target>Please choose a plan.</target>
+      </segment>
+    </unit>
+    <unit id="yff2e812" name="portal.pay.error_email">
+      <segment>
+        <source>portal.pay.error_email</source>
+        <target>Please enter a valid email address.</target>
+      </segment>
+    </unit>
+    <unit id="y5e44312" name="portal.pay.error_start">
+      <segment>
+        <source>portal.pay.error_start</source>
+        <target>The payment provider could not be reached. Please try again, or ask staff for help.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

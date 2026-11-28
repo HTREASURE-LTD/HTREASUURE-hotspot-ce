@@ -13,5 +13,17 @@
         <target>Expiry can not be in the past</target>
       </segment>
     </unit>
+    <unit id="vd1c9b81" name="grase.form.payments.paystack-secret.invalid">
+      <segment>
+        <source>grase.form.payments.paystack-secret.invalid</source>
+        <target>This does not look like a Paystack secret key (sk_test_… or sk_live_…).</target>
+      </segment>
+    </unit>
+    <unit id="vdeb17bd" name="grase.form.payments.flutterwave-secret.invalid">
+      <segment>
+        <source>grase.form.payments.flutterwave-secret.invalid</source>
+        <target>This does not look like a Flutterwave secret key (FLWSECK_TEST-…-X or FLWSECK-…-X).</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
