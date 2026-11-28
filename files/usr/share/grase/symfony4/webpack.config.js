@@ -18,6 +18,8 @@ Encore
 
     // Captive portal (self-contained; no Bootstrap/AdminLTE/jQuery)
     .addEntry('uam', './assets/portal/portal.js')
+    // Charts for Reports only, so other admin pages do not load Chart.js
+    .addEntry('reports', './assets/reports/reports.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()

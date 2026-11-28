@@ -1697,5 +1697,161 @@
         <target>No limit</target>
       </segment>
     </unit>
+    <unit id="r257928d" name="reports.menu">
+      <segment>
+        <source>reports.menu</source>
+        <target>Reports</target>
+      </segment>
+    </unit>
+    <unit id="r181ee65" name="reports.title">
+      <segment>
+        <source>reports.title</source>
+        <target>Usage reports</target>
+      </segment>
+    </unit>
+    <unit id="ra8aab22" name="reports.subtitle">
+      <segment>
+        <source>reports.subtitle</source>
+        <target>{from} to {to}</target>
+      </segment>
+    </unit>
+    <unit id="r495095f" name="reports.range">
+      <segment>
+        <source>reports.range</source>
+        <target>Period</target>
+      </segment>
+    </unit>
+    <unit id="r50aa45f" name="reports.range.days">
+      <segment>
+        <source>reports.range.days</source>
+        <target>Last {days} days</target>
+      </segment>
+    </unit>
+    <unit id="rec7ecd0" name="reports.csv">
+      <segment>
+        <source>reports.csv</source>
+        <target>Daily CSV</target>
+      </segment>
+    </unit>
+    <unit id="r2d2e62d" name="reports.kpi.download">
+      <segment>
+        <source>reports.kpi.download</source>
+        <target>Downloaded</target>
+      </segment>
+    </unit>
+    <unit id="re1939ff" name="reports.kpi.upload">
+      <segment>
+        <source>reports.kpi.upload</source>
+        <target>Uploaded</target>
+      </segment>
+    </unit>
+    <unit id="rac9d92c" name="reports.kpi.sessions">
+      <segment>
+        <source>reports.kpi.sessions</source>
+        <target>Sessions</target>
+      </segment>
+    </unit>
+    <unit id="r6ca4e55" name="reports.kpi.avg">
+      <segment>
+        <source>reports.kpi.avg</source>
+        <target>Average {time}</target>
+      </segment>
+    </unit>
+    <unit id="ra1ec925" name="reports.kpi.users">
+      <segment>
+        <source>reports.kpi.users</source>
+        <target>Users</target>
+      </segment>
+    </unit>
+    <unit id="r2c41875" name="reports.kpi.devices">
+      <segment>
+        <source>reports.kpi.devices</source>
+        <target>{count, plural, one {# device} other {# devices}}</target>
+      </segment>
+    </unit>
+    <unit id="rca52ef1" name="reports.chart.daily">
+      <segment>
+        <source>reports.chart.daily</source>
+        <target>Data and sessions per day</target>
+      </segment>
+    </unit>
+    <unit id="r6c26f05" name="reports.chart.hourly">
+      <segment>
+        <source>reports.chart.hourly</source>
+        <target>Busiest hours (sessions started)</target>
+      </segment>
+    </unit>
+    <unit id="rcceb3cc" name="reports.top_users">
+      <segment>
+        <source>reports.top_users</source>
+        <target>Top users by data</target>
+      </segment>
+    </unit>
+    <unit id="r94e2bad" name="reports.by_group">
+      <segment>
+        <source>reports.by_group</source>
+        <target>Usage by group</target>
+      </segment>
+    </unit>
+    <unit id="rbe59cac" name="reports.col.user">
+      <segment>
+        <source>reports.col.user</source>
+        <target>User</target>
+      </segment>
+    </unit>
+    <unit id="r0cc78c5" name="reports.col.group">
+      <segment>
+        <source>reports.col.group</source>
+        <target>Group</target>
+      </segment>
+    </unit>
+    <unit id="r90b9e71" name="reports.col.users">
+      <segment>
+        <source>reports.col.users</source>
+        <target>Users</target>
+      </segment>
+    </unit>
+    <unit id="r21a619c" name="reports.col.sessions">
+      <segment>
+        <source>reports.col.sessions</source>
+        <target>Sessions</target>
+      </segment>
+    </unit>
+    <unit id="r5a18684" name="reports.col.download">
+      <segment>
+        <source>reports.col.download</source>
+        <target>Download</target>
+      </segment>
+    </unit>
+    <unit id="r2182abb" name="reports.col.upload">
+      <segment>
+        <source>reports.col.upload</source>
+        <target>Upload</target>
+      </segment>
+    </unit>
+    <unit id="r06994be" name="reports.col.data">
+      <segment>
+        <source>reports.col.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="r0311752" name="reports.col.time">
+      <segment>
+        <source>reports.col.time</source>
+        <target>Time online</target>
+      </segment>
+    </unit>
+    <unit id="r1d7273c" name="reports.none">
+      <segment>
+        <source>reports.none</source>
+        <target>No sessions in this period.</target>
+      </segment>
+    </unit>
+    <unit id="r924edae" name="reports.no_group">
+      <segment>
+        <source>reports.no_group</source>
+        <target>(no group)</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
