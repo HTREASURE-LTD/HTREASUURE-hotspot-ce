@@ -393,7 +393,7 @@ class GraseFirstRunCommand extends Command
     {
         $errors = [];
         $validator = Validation::createValidator();
-        $violations = $validator->validate($password1, [new NotBlank(), new Length(['min' => 8, 'max' => 4096]), new NotCompromisedPassword()]);
+        $violations = $validator->validate($password1, [new NotBlank(), new Length(['min' => 8, 'max' => 4096]), new NotCompromisedPassword(skipOnError: true)]);
         foreach ($violations as $violation) {
             $errors[] = $violation->getMessage();
         }

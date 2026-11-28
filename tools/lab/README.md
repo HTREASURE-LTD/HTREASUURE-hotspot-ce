@@ -90,6 +90,8 @@ radtest <user> <password> 127.0.0.1 0 "$(sudo grep RADIUS_SECRET /etc/ht-hotspot
 ```
 
 Common problems:
+- **Running in a container (LXC/LXD/Incus, Proxmox CT).** Use a VM or bare metal if you can. In a container, the host must pass in `/dev/net/tun`, or CoovaChilli cannot start; the script stops and prints the exact host settings. `npm WARN tar TAR_ENTRY_ERROR EINVAL ... fchown` came from npm running as root in an unprivileged container; the asset build now runs as `www-data`, which avoids it.
+- **Script shows `[1]+ Stopped`.** The job was suspended (Ctrl+Z), not failed. Type `fg` to resume it, or `kill %1` and run it again. To stop it, use Ctrl+C.
 - **No portal redirect.** Check that the AP's DHCP is off (clients must get a `10.1.0.x` address) and that `chilli_query list` shows the client.
 - **Login fails, "Reject" in `freeradius -X`.** Check the user's limits or expiry, and that FreeRADIUS reads the user from SQL.
 - **No internet after login.** Check `sysctl net.ipv4.ip_forward` is 1 and `sudo iptables -t nat -S POSTROUTING` shows the MASQUERADE rule on the WAN interface.

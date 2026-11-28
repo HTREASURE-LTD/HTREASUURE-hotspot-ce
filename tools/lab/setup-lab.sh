@@ -60,6 +60,8 @@ DB_NAME="grase"
 DB_USER="grase"
 DB_HOST="127.0.0.1"
 PHP_VERSION=""   # set in preflight from the Ubuntu release
+CONTAINER="$(systemd-detect-virt --container 2>/dev/null || true)"
+[[ "$CONTAINER" == "none" ]] && CONTAINER=""
 LOG_FILE="/var/log/ht-hotspot-ce-setup.log"
 
 # For automated testing in containers without systemd (not for normal use)
@@ -145,14 +147,26 @@ backup_once() {
 # ----------------------------------------------------------------------------
 # Arguments
 # ----------------------------------------------------------------------------
+need_value() {
+    # need_value <option> <next-arg>: options that take a value must get one
+    [[ -n "${2:-}" && "${2:0:2}" != "--" ]] && return 0
+    case "$1" in
+        --steps) die "--steps needs a list, e.g. --steps packages,database,app,freeradius,web,cron" ;;
+        --wan|--lan) die "$1 needs an interface name (see: ip -br link)" ;;
+        *) die "$1 needs a value (see --help)" ;;
+    esac
+}
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --wan) WAN_IF="${2:-}"; shift 2 ;;
-        --lan) LAN_IF="${2:-}"; shift 2 ;;
-        --lan-ip) LAN_IP="${2:-}"; shift 2 ;;
-        --dns) DNS_SERVERS="${2:-}"; shift 2 ;;
-        --steps) STEPS="${2:-}"; shift 2 ;;
-        --chilli-version) CHILLI_VERSION="${2:-}"; shift 2 ;;
+        --wan|--lan|--lan-ip|--dns|--steps|--chilli-version) need_value "$1" "${2:-}" ;;
+    esac
+    case "$1" in
+        --wan) WAN_IF="$2"; shift 2 ;;
+        --lan) LAN_IF="$2"; shift 2 ;;
+        --lan-ip) LAN_IP="$2"; shift 2 ;;
+        --dns) DNS_SERVERS="$2"; shift 2 ;;
+        --steps) STEPS="$2"; shift 2 ;;
+        --chilli-version) CHILLI_VERSION="$2"; shift 2 ;;
         --yes|-y) ASSUME_YES=1; shift ;;
         -h|--help) usage 0 ;;
         *) warn "Unknown option: $1"; usage 1 ;;
@@ -162,6 +176,29 @@ done
 # ----------------------------------------------------------------------------
 # Preflight
 # ----------------------------------------------------------------------------
+check_tun() {
+    # CoovaChilli needs the TUN device. Containers cannot load kernel modules or
+    # create the device themselves; the host has to pass it in.
+    local virt="$CONTAINER"
+    if [[ -n "$virt" ]]; then
+        warn "Running inside a container (${virt}). A VM or bare metal is recommended for the lab."
+    fi
+    [[ -c /dev/net/tun ]] && return 0
+    modprobe tun 2>/dev/null && [[ -c /dev/net/tun ]] && return 0
+    if [[ -n "$virt" ]]; then
+        die "/dev/net/tun is not available in this ${virt} container, so CoovaChilli cannot run.
+  On the HOST, load the module (modprobe tun) and pass the device into the container:
+    Proxmox CT : pct set <CTID> -dev0 /dev/net/tun        (Proxmox VE 8.1+)
+                 or add to /etc/pve/lxc/<CTID>.conf:
+                   lxc.cgroup2.devices.allow: c 10:200 rwm
+                   lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
+    LXD/Incus  : incus config device add <name> tun unix-char path=/dev/net/tun
+  then restart the container and run this script again.
+  To install everything except the gateway now: --steps packages,database,app,freeradius,web,cron"
+    fi
+    die "/dev/net/tun is not available and 'modprobe tun' failed; CoovaChilli cannot run."
+}
+
 preflight() {
     [[ $EUID -eq 0 ]] || die "Run as root (sudo)."
     [[ -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh)."
@@ -192,6 +229,7 @@ preflight() {
         [[ "$LAN_IF" =~ ^[A-Za-z0-9_.:@-]{1,15}$ && "$WAN_IF" =~ ^[A-Za-z0-9_.:@-]{1,15}$ ]] || die "Invalid interface name"
         ip link show "$WAN_IF" >/dev/null 2>&1 || die "WAN interface '$WAN_IF' does not exist (see: ip -br link)"
         ip link show "$LAN_IF" >/dev/null 2>&1 || die "LAN interface '$LAN_IF' does not exist (see: ip -br link)"
+        check_tun
 
         # Safety: never take over the interface carrying the default route or this SSH session
         if ip route show default 2>/dev/null | grep -qw "dev ${LAN_IF}"; then
@@ -300,9 +338,19 @@ EOF
     log "Installing PHP dependencies (composer)"
     COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts
 
-    log "Building front-end assets (npm + Encore)"
-    npm ci --ignore-scripts --no-audit --no-fund
-    npx encore production
+    # Build as www-data, not root: npm running as root tries to restore the file
+    # owners recorded in package tarballs, which fails with "fchown EINVAL" in
+    # unprivileged containers (LXC/LXD/Incus/Proxmox CT) where those IDs are unmapped.
+    log "Building front-end assets (npm + Encore) as www-data"
+    local build_home="/var/cache/ht-hotspot-ce/build"
+    install -d -o www-data -g www-data -m 0750 "$build_home"
+    chown -R www-data:www-data "$APP_DIR"
+    as_builder() {
+        runuser -u www-data -- env HOME="$build_home" npm_config_cache="${build_home}/npm" \
+            npm_config_update_notifier=false "$@"
+    }
+    as_builder npm ci --ignore-scripts --no-audit --no-fund
+    as_builder npx encore production
 
     log "Preparing database and cache"
     php bin/console grase:generate-secret
@@ -434,7 +482,12 @@ EOF
     render "${SCRIPT_DIR}/chilli/ht-hotspot-nat.service" /etc/systemd/system/ht-hotspot-nat.service 0644
 
     # LAN interface: up, no addresses (CoovaChilli serves DHCP and owns the gateway IP)
-    if [[ -d /etc/netplan ]]; then
+    if [[ -n "$CONTAINER" ]]; then
+        # Containers have no udev and the host owns their interfaces (Proxmox
+        # rewrites them at every start), so netplan cannot and must not manage them.
+        rm -f /etc/netplan/60-ht-hotspot-lan.yaml
+        log "Container (${CONTAINER}): leaving ${LAN_IF} to the host's config. Keep it without an IP there (Proxmox: no ip= on that netN)."
+    elif [[ -d /etc/netplan ]]; then
         umask 077
         cat > /etc/netplan/60-ht-hotspot-lan.yaml <<EOF
 # HT Hotspot CE: hotspot LAN interface, managed by CoovaChilli
