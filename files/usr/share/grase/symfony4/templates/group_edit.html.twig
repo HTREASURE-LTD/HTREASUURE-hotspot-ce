@@ -10,12 +10,12 @@
 
 {% block content %}
 
-    <div class="col-xs-12">
-        <div class="box">
-            <div class="box-header">
-                <h3 class="box-title">{% if is_new|default(false) %}{% trans %}New Group{% endtrans %}{% else %}{% trans %}Edit Group{% endtrans %}{% endif %}</h3>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">{% if is_new|default(false) %}{% trans %}New Group{% endtrans %}{% else %}{% trans %}Edit Group{% endtrans %}{% endif %}</h3>
             </div>
-            <div class="box-body">
+            <div class="card-body">
                 {{ form_start(group_form) }}
                 {{ form_widget(group_form) }}
                 {{ form_end(group_form) }}

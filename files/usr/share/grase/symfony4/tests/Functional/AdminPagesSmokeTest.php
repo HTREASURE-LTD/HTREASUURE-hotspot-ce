@@ -78,6 +78,16 @@ class AdminPagesSmokeTest extends WebTestCase
         $status = $this->client->getResponse()->getStatusCode();
         self::assertLessThan(500, $status, "$url returned $status: " . $this->client->getResponse()->headers->get('X-Debug-Exception'));
         self::assertTrue($this->client->getResponse()->isSuccessful(), "$url returned $status");
+
+        // No untranslated message keys or extractor placeholders visible on the page
+        if (str_contains((string) $this->client->getResponse()->headers->get('Content-Type'), 'html')) {
+            $text = $this->client->getCrawler()->filter('body')->each(
+                static fn ($body) => preg_replace('#<script\b.*?</script>#is', '', $body->html())
+            )[0] ?? '';
+            $text = strip_tags($text);
+            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
+            self::assertStringNotContainsString('__grase', $text, "$url shows a translation placeholder");
+        }
     }
 
     public function testGroupEditPageRenders(): void

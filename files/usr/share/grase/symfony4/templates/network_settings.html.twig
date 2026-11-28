@@ -7,7 +7,7 @@
 
 {% block content %}
 
-    <div class="col-xs-12">
+    <div class="col-12">
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">{% trans %}grase.network-settings.title{% endtrans %}</h3>
@@ -21,14 +21,14 @@
                     {{ form_errors(networkSettingsForm) }}
                 </div>
 
-                <div class="form-row">
-                    <div class="col-xs-12 col-lg-6">
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
                         {{ form_row(networkSettingsForm.lanIpAddress) }}
                         {{ form_row(networkSettingsForm.lanNetworkMask) }}
                         {{ form_row(networkSettingsForm.lanNetworkInterface) }}
                         {{ form_row(networkSettingsForm.wanNetworkInterface) }}
                     </div>
-                    <div class="col-xs-12 col-lg-6">
+                    <div class="col-12 col-lg-6">
                         {{ form_row(networkSettingsForm.dnsServers) }}
                         {{ form_row(networkSettingsForm.bogusNxDomains) }}
                     </div>
@@ -52,7 +52,7 @@
                 var $collectionHolder;
 
                 // setup an "add a tag" link
-                var $addNewButton = $('<a class="add_dnsServers_button"><i class="material-icons">add_circle</i></a>');
+                var $addNewButton = $('<a class="add_dnsServers_button"><i class="material-symbols-outlined">add_circle</i></a>');
                 var $newLinkDiv = $('<div></div>').append($addNewButton);
 
                 // Get the div that holds the collection and add the add buttont
@@ -73,7 +73,7 @@
                 var $collectionHolder;
 
                 // setup an "add a tag" link
-                var $addNewButton = $('<a class="add_bogusNxDomains_button"><i class="material-icons">add_circle</i></a>');
+                var $addNewButton = $('<a class="add_bogusNxDomains_button"><i class="material-symbols-outlined">add_circle</i></a>');
                 var $newLinkDiv = $('<div></div>').append($addNewButton);
 
                 // Get the div that holds the collection and add the add buttont

@@ -1,71 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title 'Grase' %}
+{% block title %}{{ block('page_title') is defined ? block('page_title')|striptags|trim ~ ' · ' : '' }}HT Hotspot CE{% endblock %}
 
 {% block sidebar %}
-    <!-- Main Sidebar Container -->
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
-        <!-- Brand Logo -->
-        <a href="{{ path('grase_radmin_homepage') }}" class="brand-link">
-            <img src="{{ asset('build/images/grase_512.png') }}" alt="Grase Logo" class="brand-image img-circle elevation-3"
-                 style="opacity: .8">
-            <span class="brand-text font-weight-light">HT Hotspot CE <span class="text-muted small">v{{ shivas_app_version }}</span></span>
-        </a>
-
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <!-- Sidebar user panel (optional) -->
-            {% if app.user %}
-            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-
-                <div class="image">
-                    {# TODO Decide if we want to use ui-avatars or something else #}
-                    <img src="https://ui-avatars.com/api/?background=0D8ABC&color=fff&size=160&name={{ app.user.username | first }}" class="img-circle elevation-2" alt="User Image">
-                </div>
-                <div class="info">
-                    <a class="d-block"> {{ app.user.username }}</a>
-                </div>
-            </div>
-            {% endif %}
-
-            <!-- Sidebar Menu -->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <div class="sidebar-brand">
+            <a href="{{ path('grase_radmin_homepage') }}" class="brand-link">
+                <img src="{{ asset('build/images/grase_512.png') }}" alt="" class="brand-image opacity-75 shadow">
+                <span class="brand-text fw-light">HT Hotspot CE</span>
+            </a>
+        </div>
+        <div class="sidebar-wrapper">
             <nav class="mt-2">
                 {% include 'menu.html.twig' with {'menu': main_menu()} only %}
             </nav>
-            <!-- /.sidebar-menu -->
         </div>
-        <!-- /.sidebar -->
     </aside>
-
-
-
-
 {% endblock %}
 
 {% block page_content_wrapper %}
-
-    {% block flash_messages %}
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-            {% endfor %}
-        {% endfor %}
-    {% endblock %}
-
-    <!-- Content Header (Page header) -->
-    <div class="content-header">
-        {% block content_header %}{% endblock %}
+    <div class="app-content-header">
+        <div class="container-fluid">
+            {% block content_header %}
+                <h1 class="h3 mb-0">{% block page_title %}{% endblock %}</h1>
+                {% set subtitle = block('page_subtitle') is defined ? block('page_subtitle')|trim : '' %}
+                {% if subtitle %}<div class="text-body-secondary">{% block page_subtitle %}{% endblock %}</div>{% endif %}
+            {% endblock %}
+        </div>
     </div>
 
+    <div class="app-content">
+        <div class="container-fluid">
+            {% block flash_messages %}
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans %}admin.close{% endtrans %}"></button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            {% endblock %}
 
-    <!-- Content -->
-    <div class="content">
-        {% block content %}{% endblock %}
+            {% block content %}{% endblock %}
+        </div>
     </div>
-
 {% endblock %}

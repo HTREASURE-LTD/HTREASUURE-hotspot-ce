@@ -10,7 +10,7 @@
 
 {% block content %}
 
-    <div class="col-xs-12">
+    <div class="col-12">
         <div class="card card-danger">
             <div class="card-header">
                 <h3 class="card-title">{% trans %}grase.advancedSettings.edit.title{% endtrans %}</h3>
@@ -21,8 +21,8 @@
                     {% trans %}grase.advancedSettings.warning{% endtrans %}
 
                 </div>
-                <div class="form-row">
-                    <div class="col-xs-12 col-lg-6">
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
                         {{ form(settingForm) }}
                     </div>
                 </div>

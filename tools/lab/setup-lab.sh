@@ -358,6 +358,9 @@ EOF
 
     log "Installing PHP dependencies (composer)"
     COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts
+    # --no-scripts skips Symfony's assets:install, so publish bundle assets (e.g. the
+    # JS router used by the admin) here; without them Routing.generate() is undefined
+    php bin/console assets:install public --no-interaction --quiet
 
     # Build as www-data, not root: npm running as root tries to restore the file
     # owners recorded in package tarballs, which fails with "fchown EINVAL" in

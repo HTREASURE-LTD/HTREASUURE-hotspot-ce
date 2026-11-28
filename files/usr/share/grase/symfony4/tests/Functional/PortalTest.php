@@ -118,6 +118,8 @@ class PortalTest extends WebTestCase
         self::assertStringNotContainsString('build/app.', $this->client->getResponse()->getContent());
         $i18n = json_decode($crawler->filter('#portal-i18n')->text(), true);
         self::assertSame('{amount} left', $i18n['left']);
+        self::assertSame('Show', $i18n['show']);
+        self::assertSame('Hide', $i18n['hide']);
     }
 
     public function testNoChallengeRedirectsToPrelogin(): void

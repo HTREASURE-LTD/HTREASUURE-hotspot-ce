@@ -28,10 +28,10 @@ class MainMenu
         $usersMenu = $menu->addChild(new MenuItem('nav_config_users', 'grase.menu.users', 5))
             ->setLink('#')
             ->setCollapsible()
-            ->setIcon('people');
+            ->setIcon('group');
         $usersMenu->addChild(new MenuItem('nav_config_users-all', 'grase.menu.users.allusers'))
             ->setRoute('grase_users')
-            ->setIcon('people');
+            ->setIcon('group');
         $this->buildUserGroupsItems($usersMenu);
 
         $menu->addChild(new MenuItem('nav_create_user', 'grase.menu.users.new', 6))
@@ -40,7 +40,7 @@ class MainMenu
 
         $menu->addChild(new MenuItem('nav_config_groups', 'grase.menu.groups', 10))
             ->setRoute('grase_groups')
-            ->setIcon('people_outline');
+            ->setIcon('groups');
 
         $menu->addChild(new MenuItem('nav_create_group', 'grase.menu.groups.new', 11))
             ->setRoute('grase_group_new')
@@ -60,10 +60,10 @@ class MainMenu
         $menu->addChild(new MenuItem('nav_header_settings', 'grase.menu.settings.header', 30))
             ->setHeader();
 
-        $settings = $menu->addChild(new MenuItem('nav_config_settings', 'grase.menu.settings.header', 30))
+        $settings = $menu->addChild(new MenuItem('nav_config_settings', 'admin.menu.settings', 30))
             ->setLink('#')
             ->setCollapsible()
-            ->setIcon('settings_application');
+            ->setIcon('settings');
         $settings->addChild(new MenuItem('nav_config_network_settings', 'grase.menu.settings.network', 1))
             ->setRoute('grase_settings_network')
             ->setIcon('settings_ethernet');
@@ -72,7 +72,7 @@ class MainMenu
             ->setIcon('palette');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
-            ->setIcon('settings_application');
+            ->setIcon('settings');
 
         $menu->addChild(new MenuItem('nav_header_admin', 'grase.menu.admin.header', 40))
             ->setHeader();
@@ -100,7 +100,7 @@ class MainMenu
                 // Group names are user data: never translated, always escaped by Twig.
                 $usersMenu->addChild(new MenuItem('nav_config_users_' . $group->getId(), $group->getName()))
                     ->setRoute('grase_users', ['group' => $group->getName()])
-                    ->setIcon('people')
+                    ->setIcon('group')
                     ->setTranslate(false);
             }
         }

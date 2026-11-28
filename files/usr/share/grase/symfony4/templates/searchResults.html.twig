@@ -12,7 +12,7 @@
     <h2>{% trans %}grase.searchResults.title{% endtrans %}</h2>
     <div class="row">
 
-        <div class="col-xs-12 col-lg-6">
+        <div class="col-12 col-lg-6">
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">{% trans %}grase.searchResults.title.users{% endtrans %}</h3>
@@ -32,7 +32,7 @@
                         <tbody>
                         {% for user in users %}
                             <tr>
-                                <td>{{ user.username }}<span class="float-right"><a href="{{ path('grase_user_edit', {id: user.username}) }}"><i class="fas fa-user-edit"></i></a> <a data-toggle="popover" tabindex="0" data-trigger="focus" title="{% trans %}Password{% endtrans %}" data-content="{{ user.password }}"><i class="material-icons md-18 md-dark">lock</i></a></span></td>
+                                <td>{{ user.username }}<span class="float-end"><a href="{{ path('grase_user_edit', {id: user.username}) }}"><i class="fas fa-user-edit"></i></a> <a data-bs-toggle="popover" tabindex="0" data-trigger="focus" title="{% trans %}Password{% endtrans %}" data-content="{{ user.password }}"><i class="material-symbols-outlined md-18 md-dark">lock</i></a></span></td>
                                 <td data-order="{{ user.lastLogout ? user.lastLogout | date('U') }}">{% if user.lastLogout %}{{ user.lastLogout |format_datetime('medium', 'short') }}{% endif %}</td>
                                 <td>{{ user.allUserGroupsNames }}</td>
                                 <td>{{ user.comment }}</td>
@@ -45,7 +45,7 @@
             </div>
         </div>
 
-        <div class="col-xs-12 col-lg-6">
+        <div class="col-12 col-lg-6">
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">{% trans %}grase.searchResults.title.groups{% endtrans %}</h3>
@@ -63,7 +63,7 @@
                         <tbody>
                         {% for group in groups %}
                             <tr>
-                                <td><a href="{{ path('grase_users', {'group': group.name}) }}">{{ group.name }}</a> <a href="{{ path('grase_group_edit', {'id': group.id} ) }}"><i class="fas fa-edit float-right"></i></a></td>
+                                <td><a href="{{ path('grase_users', {'group': group.name}) }}">{{ group.name }}</a> <a href="{{ path('grase_group_edit', {'id': group.id} ) }}"><i class="fas fa-edit float-end"></i></a></td>
                                 <td>{{ group.comment }}</td>
                             </tr>
                         {% endfor %}

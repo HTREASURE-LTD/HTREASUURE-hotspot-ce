@@ -20,12 +20,26 @@
 {% endblock stylesheets %}
 
 
-{% block content_header %}
-    <h1>{% trans %}grase.status.title{% endtrans %}</h1>
-{% endblock %}
-
 {% block content %}
-    <div class="container-fluid">
+    <div class="row g-3 mb-3">
+        {% for tile in [
+            {label: 'admin.dashboard.online'|trans, value: stats.online, icon: 'wifi', colour: 'success', href: path('grase_session')},
+            {label: 'admin.dashboard.users'|trans, value: stats.users, icon: 'group', colour: 'primary', href: path('grase_users')},
+            {label: 'admin.dashboard.groups'|trans, value: stats.groups, icon: 'diversity_3', colour: 'warning', href: path('grase_groups')},
+            {label: 'admin.dashboard.data_today'|trans, value: stats.dataToday|format_bytes, icon: 'data_usage', colour: 'info', href: path('grase_session')},
+        ] %}
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ tile.href }}" class="info-box text-reset text-decoration-none mb-0 h-100">
+                    <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                    <span class="info-box-content">
+                        <span class="info-box-text">{{ tile.label }}</span>
+                        <span class="info-box-number fs-4">{{ tile.value }}</span>
+                    </span>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
         <div class="row">
             <div class="col-lg-6">
                 <div class="card">
@@ -40,7 +54,6 @@
             </div>
             {% endif %}
         </div>
-    </div>
 
 {% endblock %}
 
@@ -49,10 +62,10 @@
         <h3 class="card-title">{% trans %}grase.status.card.systeminfo.title{% endtrans %}</h3>
     </div>
     <div class="card-body p-0">
-    <table id="groupsTable" class="table table-bordered table-hover">
+    <table id="statusTable" class="table table-hover mb-0">
         <tbody>
         <tr>
-            <th class="header" colspan="3">{% trans %}grase.status.card.header.device_information{% endtrans %}</th>
+            <th class="header table-active" colspan="3">{% trans %}grase.status.card.header.device_information{% endtrans %}</th>
         </tr>
         <tr>
             <td class="title">{% trans %}grase.status.card.model_name{% endtrans %}</td>
@@ -98,7 +111,7 @@
 
 
         <tr>
-            <th class="header" colspan="3">{% trans %}grase.status.card.header.lan{% endtrans %}</th>
+            <th class="header table-active" colspan="3">{% trans %}grase.status.card.header.lan{% endtrans %}</th>
         </tr>
         <tr>
             <td class="title">{% trans %}grase.status.card.ipaddress{% endtrans %}</td>
@@ -118,7 +131,7 @@
         </tr>
 
         <tr>
-            <th class="header" colspan="3">{% trans %}grase.status.card.header.wan{% endtrans %}</th>
+            <th class="header table-active" colspan="3">{% trans %}grase.status.card.header.wan{% endtrans %}</th>
         </tr>
         <tr>
             <td class="title">{% trans %}grase.status.card.ipaddress{% endtrans %}</td>

@@ -1,85 +1,62 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}{% trans %}admin.login.title{% endtrans %} · HT Hotspot CE{% endblock %}
 
-{% block navbar %}{% endblock %}
-
-{% block bodyclass %}hold-transition login-page{% endblock %}
+{% block bodyclass %}login-page bg-body-secondary{% endblock %}
 
 {% block body %}
     <div class="login-box">
-        <div class="login-logo">
-            <a href=""><b>HT Hotspot</b> CE</a>
-        </div><!-- /.login-logo -->
-
-        {% if firstRunWizardNeeded  %}
-            <!-- First run wizard warning -->
-            <div class="card card-danger width">
-                <div class="card-header">
-                    <h5><i class="material-icons">warning</i>{% trans %}login.first-run-wizard.warning.title{% endtrans %}</h5>
-                </div>
-                <div class="card-body">
-                    {% trans %}login.first-run-wizard.warning.body{% endtrans %}
-                </div>
+        {% if firstRunWizardNeeded %}
+            <div class="alert alert-danger" role="alert">
+                <h2 class="h5 alert-heading d-flex align-items-center gap-2">
+                    <span class="material-symbols-outlined">warning</span>{% trans %}login.first-run-wizard.warning.title{% endtrans %}
+                </h2>
+                {% trans %}login.first-run-wizard.warning.body{% endtrans %}
             </div>
         {% endif %}
 
-        <div class="card">
-            <div class="login-box-body card-body">
-                <p class="login-box-msg">Sign in to access the Admin area</p>
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="{{ path('grase_radmin_homepage') }}" class="link-dark link-underline-opacity-0 d-inline-flex align-items-center gap-2">
+                    <img src="{{ asset('build/images/grase.svg') }}" alt="" width="40" height="40">
+                    <span class="h3 mb-0"><b>HT Hotspot</b> CE</span>
+                </a>
+            </div>
+            <div class="card-body login-card-body">
+                <p class="login-box-msg">{% trans %}admin.login.intro{% endtrans %}</p>
                 {% if error %}
-                    <div class="alert alert-danger show" role="alert">
+                    <div class="alert alert-danger" role="alert">
                         {{ error.messageKey|trans(error.messageData, 'security') }}
-
                     </div>
                 {% endif %}
                 <form action="{{ path("_grase_security_check") }}" method="post">
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}"/>
-                    <div class="form-group has-feedback">
-                        <input type="text" class="form-control" placeholder="Username" id="username" name="_username" value="{{ last_username }}" />
-                        <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">{% trans %}admin.login.username{% endtrans %}</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="username" name="_username" value="{{ last_username }}"
+                                   autocomplete="username" autocapitalize="none" required autofocus>
+                            <span class="input-group-text"><span class="material-symbols-outlined">person</span></span>
+                        </div>
                     </div>
-                    <div class="form-group has-feedback">
-                        <input type="password" class="form-control" placeholder="Password"  id="password" name="_password"/>
-                        <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">{% trans %}admin.login.password{% endtrans %}</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" name="_password"
+                                   autocomplete="current-password" required>
+                            <span class="input-group-text"><span class="material-symbols-outlined">lock</span></span>
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block btn-flat">Sign In</button>
-
+                    <button type="submit" class="btn btn-primary w-100">{% trans %}admin.login.submit{% endtrans %}</button>
                 </form>
-                {#
-
-                <div class="social-auth-links text-center">
-                    <p>- OR -</p>
-                    <a href="#" class="btn btn-block btn-social btn-facebook btn-flat"><i class="fa fa-facebook"></i> Sign in using Facebook</a>
-                    <a href="#" class="btn btn-block btn-social btn-google-plus btn-flat"><i class="fa fa-google-plus"></i> Sign in using Google+</a>
-                </div><!-- /.social-auth-links -->
-
-                <a href="#">I forgot my password</a><br>
-                <a href="register.html" class="text-center">Register a new membership</a>
-                #}
-
-            </div><!-- /.login-box-body -->
+            </div>
         </div>
+
+        <p class="text-center text-body-secondary small mt-3 mb-0">
+            HT Hotspot CE {{ shivas_app_version }} &middot; based on <a href="https://grasehotspot.org">GRASE Hotspot</a> &middot;
+            <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>
+        </p>
     </div>
 
-    <div style="width: 100%">
-    {% block footer %}{{ parent() }}{% endblock %}
-    </div>
-{% endblock %}
-
-{% block stylesheets %}
-    {{ parent() }}
-    <style>
-        .main-footer {
-            margin-left: 0 !important;
-            flex-shrink: 0 !important;
-            padding-bottom: 24px !important;
-
-        }
-        .login-box {
-            flex: 1 0 auto;
-        }
-        html, body {
-            height: 100%;
-        }
-    </style>
+    {{ block('javascripts') }}
 {% endblock %}
