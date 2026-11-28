@@ -53,7 +53,8 @@ class ReportsTest extends WebTestCase
         $this->db->insert('radacct', [
             'AcctSessionId' => substr(md5(uniqid('', true)), 0, 16), 'AcctUniqueId' => md5(uniqid('', true)),
             'UserName' => $user, 'NASIPAddress' => '127.0.0.1', 'AcctStartTime' => $start,
-            'AcctSessionTime' => $seconds, 'AcctOutputOctets' => $downMiB * self::MIB, 'AcctInputOctets' => $upMiB * self::MIB,
+            // CoovaChilli counts from the customer's side: input = downloaded, output = uploaded
+            'AcctSessionTime' => $seconds, 'AcctInputOctets' => $downMiB * self::MIB, 'AcctOutputOctets' => $upMiB * self::MIB,
             'CalledStationId' => '', 'CallingStationId' => $mac, 'FramedIPAddress' => '10.1.0.9',
         ]);
     }
