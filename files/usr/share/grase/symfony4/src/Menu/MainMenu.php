@@ -38,6 +38,10 @@ class MainMenu
             ->setRoute('grase_vouchers')
             ->setIcon('confirmation_number');
 
+        $menu->addChild(new MenuItem('nav_payments', 'payments.menu', 5))
+            ->setRoute('grase_payments')
+            ->setIcon('payments');
+
         $menu->addChild(new MenuItem('nav_create_user', 'grase.menu.users.new', 6))
             ->setRoute('grase_user_new')
             ->setIcon('person_add');
@@ -78,6 +82,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_portal_settings', 'grase.menu.settings.portal', 1))
             ->setRoute('grase_settings_portal')
             ->setIcon('palette');
+        $settings->addChild(new MenuItem('nav_config_payment_settings', 'grase.menu.settings.payments', 1))
+            ->setRoute('grase_settings_payments')
+            ->setIcon('credit_card');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings');

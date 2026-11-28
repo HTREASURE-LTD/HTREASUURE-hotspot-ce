@@ -322,3 +322,87 @@ body.portal {
 }
 
 .portal__powered { opacity: .8; }
+
+/* ---------------------------------------------------------- buy access */
+
+.field__help {
+    display: block;
+    margin-top: 6px;
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+.plans, .providers {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+}
+
+.plan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    input { accent-color: var(--accent); width: 20px; height: 20px; flex: 0 0 auto; }
+    &:has(input:checked) {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 8%, var(--card));
+    }
+}
+
+.plan__body { flex: 1; min-width: 0; }
+.plan__name { display: block; font-weight: 650; }
+.plan__desc { display: block; font-size: .85rem; color: var(--muted); }
+.plan__price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+
+.provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+    input { accent-color: var(--accent); width: 18px; height: 18px; }
+}
+
+.pay__secure { text-align: center; }
+
+.payment {
+    text-align: center;
+    .status__head { text-align: left; }
+    p { color: var(--muted); }
+    &--failed .card__title, &--error .card__title { color: var(--danger); }
+}
+
+.voucher {
+    display: grid;
+    gap: 10px;
+    margin: 6px 0 12px;
+    padding: 14px;
+    text-align: left;
+    background: color-mix(in srgb, var(--accent) 8%, var(--card));
+    border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 10px;
+}
+
+.voucher__label {
+    display: block;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+}
+
+.voucher__value {
+    font: 700 1.35rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    letter-spacing: .05em;
+    user-select: all;
+}
+
+.payment__ref {
+    margin: 14px 0 0;
+    font-size: .8rem;
+    code { font-size: .8rem; }
+}

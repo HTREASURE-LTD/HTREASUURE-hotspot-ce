@@ -1,0 +1,92 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}payments.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% if not enabled %}
+        <div class="callout callout-warning">
+            <h2 class="h6">{% trans %}payments.off.title{% endtrans %}</h2>
+            <p class="mb-0">{% trans %}payments.off.body{% endtrans %}
+                {% if is_granted('ROLE_SUPERADMIN') %}<a href="{{ path('grase_settings_payments') }}">{% trans %}grase.menu.settings.payments{% endtrans %}</a>{% endif %}</p>
+        </div>
+    {% elseif planCount == 0 %}
+        <div class="callout callout-warning">
+            <p class="mb-0">{% trans %}payments.no_plans{% endtrans %} <a href="{{ path('grase_payment_plan_new') }}">{% trans %}payments.plan.new{% endtrans %}</a></p>
+        </div>
+    {% endif %}
+
+    <div class="row g-3 mb-3">
+        {% for tile in [
+            {label: 'payments.kpi.today'|trans, value: '₦' ~ (revenue.today / 100)|number_format(0), icon: 'today', colour: 'success'},
+            {label: 'payments.kpi.month'|trans, value: '₦' ~ (revenue.month / 100)|number_format(0), icon: 'payments', colour: 'primary', sub: 'payments.kpi.month_count'|trans({count: revenue.month_count})},
+        ] %}
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="info-box mb-0 h-100">
+                    <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                    <span class="info-box-content">
+                        <span class="info-box-text">{{ tile.label }}</span>
+                        <span class="info-box-number fs-4">{{ tile.value }}</span>
+                        {% if tile.sub is defined %}<span class="small text-body-secondary">{{ tile.sub }}</span>{% endif %}
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+        <div class="col-12 col-xl-4">
+            <div class="info-box mb-0 h-100">
+                <span class="info-box-icon text-bg-secondary shadow-sm"><span class="material-symbols-outlined fs-2">storefront</span></span>
+                <span class="info-box-content">
+                    <span class="info-box-text">{% trans %}payments.providers{% endtrans %}</span>
+                    <span class="d-flex flex-wrap gap-1 mt-1">
+                        {% for gateway in gateways %}
+                            {% if gateway.configured %}
+                                <span class="badge {{ gateway.testMode ? 'text-bg-warning' : 'text-bg-success' }}">{{ gateway.label }} · {{ (gateway.testMode ? 'payments.mode.test' : 'payments.mode.live')|trans }}</span>
+                            {% else %}
+                                <span class="badge text-bg-light border">{{ gateway.label }} · {% trans %}payments.mode.off{% endtrans %}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <h3 class="card-title mb-0">{% trans %}payments.list{% endtrans %}</h3>
+            <a class="btn btn-outline-primary btn-sm ms-auto" href="{{ path('grase_payment_plans') }}"><span class="material-symbols-outlined">sell</span> {% trans %}payments.plans{% endtrans %}</a>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle dataTable" data-order='[[0, "desc"]]'>
+                <thead>
+                <tr>
+                    <th>{% trans %}payments.col.date{% endtrans %}</th>
+                    <th>{% trans %}payments.col.plan{% endtrans %}</th>
+                    <th class="text-end">{% trans %}payments.col.amount{% endtrans %}</th>
+                    <th>{% trans %}payments.col.status{% endtrans %}</th>
+                    <th>{% trans %}payments.col.provider{% endtrans %}</th>
+                    <th>{% trans %}payments.col.email{% endtrans %}</th>
+                    <th>{% trans %}payments.col.voucher{% endtrans %}</th>
+                    <th>{% trans %}payments.col.reference{% endtrans %}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for p in payments %}
+                    <tr>
+                        <td data-order="{{ p.created_at }}" class="text-nowrap">{{ p.created_at|date('j M Y, H:i') }}</td>
+                        <td>{{ p.plan_name }}</td>
+                        <td class="text-end text-nowrap" data-order="{{ p.amount_kobo }}">₦{{ (p.amount_kobo / 100)|number_format(p.amount_kobo % 100 ? 2 : 0) }}</td>
+                        <td>
+                            <span class="badge {{ {paid: 'text-bg-success', pending: 'text-bg-warning', failed: 'text-bg-danger'}[p.status] ?? 'text-bg-secondary' }}"{% if p.message %} title="{{ p.message }}"{% endif %}>{{ ('payments.status.' ~ p.status)|trans }}</span>
+                            {% if p.status == 'failed' and p.message %}<div class="small text-body-secondary">{{ p.message|truncate(60) }}</div>{% endif %}
+                        </td>
+                        <td>{{ p.provider|capitalize }}</td>
+                        <td>{{ p.email }}</td>
+                        <td>{% if p.username %}<a class="font-monospace" href="{{ path('grase_user_edit', {id: p.username}) }}">{{ p.username }}</a>{% endif %}</td>
+                        <td class="font-monospace small">{{ p.reference }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

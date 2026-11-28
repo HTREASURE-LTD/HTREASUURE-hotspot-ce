@@ -1,0 +1,15 @@
+framework:
+    rate_limiter:
+        # Portal "Buy access": payments started per client IP
+        portal_payment:
+            policy: sliding_window
+            limit: 10
+            interval: '10 minutes'
+
+when@test:
+    framework:
+        rate_limiter:
+            portal_payment:
+                policy: sliding_window
+                limit: 1000
+                interval: '1 minute'

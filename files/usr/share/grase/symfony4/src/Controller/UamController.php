@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Setting;
+use App\Payment\PaymentService;
 use App\Util\AutoCreateUser;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
@@ -52,7 +53,7 @@ class UamController extends AbstractController
      *
      * @return RedirectResponse|\Symfony\Component\HttpFoundation\Response
      */
-    public function uamAction(Request $request, PortalBranding $branding)
+    public function uamAction(Request $request, PortalBranding $branding, PaymentService $payments)
     {
         $result = $request->query->get('res');
         $userUrl = $this->cleanUserUrl($request->query->get('userurl'));
@@ -70,15 +71,15 @@ class UamController extends AbstractController
             return new RedirectResponse('http://' . $lanIp . ':3990/prelogin');
         }
 
-        return $this->renderPortal($branding, false);
+        return $this->renderPortal($branding, false, $payments, $request);
     }
 
     /**
      * Admin-only preview of the portal (Settings > Portal), never talks to CoovaChilli
      */
-    public function previewAction(PortalBranding $branding): Response
+    public function previewAction(PortalBranding $branding, PaymentService $payments): Response
     {
-        return $this->renderPortal($branding, true);
+        return $this->renderPortal($branding, true, $payments);
     }
 
     /**
@@ -99,14 +100,19 @@ class UamController extends AbstractController
         return $response;
     }
 
-    private function renderPortal(PortalBranding $branding, bool $preview): Response
+    private function renderPortal(PortalBranding $branding, bool $preview, PaymentService $payments, ?Request $request = null): Response
     {
         $freeLoginEnabled = strlen((string) $this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
+        $plans = $payments->isEnabled() ? $payments->plans(true) : [];
 
         return $this->render('portal/login.html.twig', [
             'portal'           => $branding->forPortal(),
             'freeLoginEnabled' => $freeLoginEnabled,
             'preview'          => $preview,
+            'plans'            => $plans,
+            'gateways'         => $plans ? $payments->availableGateways() : [],
+            // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment
+            'client'           => ['mac' => (string) $request?->query->get('mac'), 'ip' => (string) $request?->query->get('ip')],
         ]);
     }
 

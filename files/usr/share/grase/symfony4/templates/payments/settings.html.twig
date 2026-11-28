@@ -1,0 +1,54 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}grase.menu.settings.payments{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            {{ form_start(form) }}
+            {{ form_errors(form) }}
+            <div class="card mb-3">
+                <div class="card-body">
+                    {{ form_row(form.enabled) }}
+                    <p class="small text-body-secondary mb-0">{% trans %}grase.form.payments.enabled.help{% endtrans %}</p>
+                </div>
+            </div>
+            {% for id, fields in {paystack: ['paystackSecret'], flutterwave: ['flutterwaveSecret', 'flutterwaveHash']} %}
+                {% set gateway = gateways[id] %}
+                <div class="card mb-3">
+                    <div class="card-header d-flex align-items-center gap-2">
+                        <h3 class="card-title mb-0">{{ gateway.label }}</h3>
+                        {% if gateway.configured %}
+                            <span class="badge {{ gateway.testMode ? 'text-bg-warning' : 'text-bg-success' }} ms-auto">{{ (gateway.testMode ? 'payments.mode.test' : 'payments.mode.live')|trans }}</span>
+                        {% else %}
+                            <span class="badge text-bg-light border ms-auto">{% trans %}payments.mode.off{% endtrans %}</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        {% for field in fields %}
+                            {% set savedKey = field == 'flutterwaveHash' ? 'flutterwaveHash' : id %}
+                            {{ form_row(attribute(form, field)) }}
+                            {% if saved[savedKey] %}<p class="small mt-n2">{% trans with {key: saved[savedKey]} %}grase.form.payments.saved_key{% endtrans %}</p>{% endif %}
+                        {% endfor %}
+                        <p class="small text-body-secondary">{% trans %}grase.form.payments.webhook{% endtrans %} <code>https://&lt;your-public-address&gt;{{ webhooks[id] }}</code></p>
+                        {% if gateway.configured %}{{ form_row(attribute(form, id == 'paystack' ? 'removePaystack' : 'removeFlutterwave')) }}{% else %}{% do attribute(form, id == 'paystack' ? 'removePaystack' : 'removeFlutterwave').setRendered() %}{% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+            {{ form_rest(form) }}
+            {{ form_end(form) }}
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}grase.form.payments.how.title{% endtrans %}</h2>
+                <p class="small">{% trans %}grase.form.payments.how.body{% endtrans %}</p>
+                <h2 class="h6">{% trans %}grase.form.payments.test.title{% endtrans %}</h2>
+                <p class="small mb-0">{% trans %}grase.form.payments.test.body{% endtrans %}</p>
+            </div>
+            <div class="callout callout-warning">
+                <h2 class="h6">{% trans %}grase.form.payments.garden.title{% endtrans %}</h2>
+                <p class="small mb-0">{% trans %}grase.form.payments.garden.body{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

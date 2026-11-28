@@ -1,0 +1,50 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}payments.plans{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}payments.plans.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_payments') }}"><span class="material-symbols-outlined">arrow_back</span> {% trans %}payments.title{% endtrans %}</a>
+            <a class="btn btn-primary btn-sm ms-auto" href="{{ path('grase_payment_plan_new') }}"><span class="material-symbols-outlined">add</span> {% trans %}payments.plan.new{% endtrans %}</a>
+        </div>
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>{% trans %}payments.plan.name{% endtrans %}</th>
+                    <th class="text-end">{% trans %}payments.plan.price{% endtrans %}</th>
+                    <th>{% trans %}payments.plan.group{% endtrans %}</th>
+                    <th>{% trans %}payments.plan.limits{% endtrans %}</th>
+                    <th>{% trans %}payments.col.status{% endtrans %}</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for plan in plans %}
+                    <tr>
+                        <td><strong>{{ plan.name }}</strong>{% if plan.description %}<div class="small text-body-secondary">{{ plan.description }}</div>{% endif %}</td>
+                        <td class="text-end text-nowrap">₦{{ (plan.price_kobo / 100)|number_format(plan.price_kobo % 100 ? 2 : 0) }}</td>
+                        <td>{{ plan.group_name ?? '—' }}</td>
+                        <td class="text-nowrap">
+                            {%- if plan.max_seconds %}{{ plan.max_seconds >= 3600 ? (plan.max_seconds / 3600)|round(1, 'floor') ~ ' h' : (plan.max_seconds // 60) ~ ' min' }}{% endif -%}
+                            {%- if plan.max_seconds and plan.max_octets %} · {% endif -%}
+                            {%- if plan.max_octets %}{{ plan.max_octets|format_bytes }}{% endif -%}
+                            {%- if not plan.max_seconds and not plan.max_octets %}<span class="text-body-secondary">{% trans %}grase.form.group.bandwidth.unlimited{% endtrans %}</span>{% endif -%}
+                        </td>
+                        <td>
+                            {% if plan.group_name is null %}<span class="badge text-bg-danger">{% trans %}payments.plan.no_group{% endtrans %}</span>
+                            {% elseif plan.active %}<span class="badge text-bg-success">{% trans %}payments.plan.on_sale{% endtrans %}</span>
+                            {% else %}<span class="badge text-bg-secondary">{% trans %}payments.plan.hidden{% endtrans %}</span>{% endif %}
+                        </td>
+                        <td class="text-end"><a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_payment_plan_edit', {id: plan.id}) }}"><span class="material-symbols-outlined">edit</span></a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-body-secondary py-4">{% trans %}payments.no_plans{% endtrans %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

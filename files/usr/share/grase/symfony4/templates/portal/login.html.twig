@@ -45,6 +45,46 @@
             <button type="submit" class="btn btn--primary">{% trans %}portal.voucher.submit{% endtrans %}</button>
         </form>
 
+        {% if plans %}
+            <div class="portal__or" aria-hidden="true"><span>{% trans %}portal.or{% endtrans %}</span></div>
+            <form id="pay-form" class="card" method="post" action="{{ path('grase_uam_pay') }}">
+                <h2 class="card__title">{% trans %}portal.pay.title{% endtrans %}</h2>
+                <fieldset class="plans">
+                    <legend class="field__label">{% trans %}portal.pay.choose{% endtrans %}</legend>
+                    {% for plan in plans %}
+                        <label class="plan">
+                            <input type="radio" name="plan" value="{{ plan.id }}" required{% if loop.first %} checked{% endif %}>
+                            <span class="plan__body">
+                                <span class="plan__name">{{ plan.name }}</span>
+                                {% if plan.description %}<span class="plan__desc">{{ plan.description }}</span>{% endif %}
+                            </span>
+                            <span class="plan__price">₦{{ (plan.price_kobo / 100)|number_format(plan.price_kobo % 100 ? 2 : 0) }}</span>
+                        </label>
+                    {% endfor %}
+                </fieldset>
+                <label class="field">
+                    <span class="field__label">{% trans %}portal.pay.email{% endtrans %}</span>
+                    <input class="field__input" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
+                    <span class="field__help">{% trans %}portal.pay.email.help{% endtrans %}</span>
+                </label>
+                {% if gateways|length > 1 %}
+                    <fieldset class="providers">
+                        <legend class="field__label">{% trans %}portal.pay.provider{% endtrans %}</legend>
+                        {% for id, gateway in gateways %}
+                            <label class="provider"><input type="radio" name="provider" value="{{ id }}"{% if loop.first %} checked{% endif %}> {{ gateway.label }}</label>
+                        {% endfor %}
+                    </fieldset>
+                {% else %}
+                    <input type="hidden" name="provider" value="{{ gateways|keys|first }}">
+                {% endif %}
+                <input type="hidden" name="mac" value="{{ client.mac }}">
+                <input type="hidden" name="ip" value="{{ client.ip }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('portal-pay') }}">
+                <button type="submit" class="btn btn--primary"{% if preview %} disabled{% endif %}>{% trans %}portal.pay.submit{% endtrans %}</button>
+                <p class="field__help pay__secure">{% trans with {provider: gateways|map(g => g.label)|join(' / ')} %}portal.pay.secure{% endtrans %}</p>
+            </form>
+        {% endif %}
+
         {% if freeLoginEnabled %}
             <div class="portal__or" aria-hidden="true"><span>{% trans %}portal.or{% endtrans %}</span></div>
             <form id="free-form" class="card" novalidate>

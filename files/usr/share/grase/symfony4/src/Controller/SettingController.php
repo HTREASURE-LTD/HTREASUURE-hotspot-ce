@@ -138,7 +138,10 @@ class SettingController extends AbstractController
 
         return new JsonResponse(array_map(static fn (Setting $setting) => [
             'name'  => htmlspecialchars((string) $setting->getName(), ENT_QUOTES, 'UTF-8'),
-            'value' => htmlspecialchars((string) $setting->getRawValue(), ENT_QUOTES, 'UTF-8'),
+            // Payment keys are never shown here; they are set in Settings > Payments
+            'value' => Setting::isSecret((string) $setting->getName())
+                ? '(hidden)'
+                : htmlspecialchars((string) $setting->getRawValue(), ENT_QUOTES, 'UTF-8'),
         ], $settings));
     }
 
@@ -153,6 +156,9 @@ class SettingController extends AbstractController
     public function editAdvancedSettingAction(Setting $setting, Request $request)
     {
         $this->denyAccessUnlessGranted('ROLE_SUPERADMIN');
+        if (Setting::isSecret((string) $setting->getName())) {
+            throw $this->createNotFoundException();
+        }
 
         $form = $this->createForm(SettingType::class, $setting);
 

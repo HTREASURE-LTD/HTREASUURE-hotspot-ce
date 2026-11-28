@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|split('_')[0] }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ portal.accent }}">
+    <meta name="robots" content="noindex">
+    <title>{{ portal.name }}</title>
+    {{ encore_entry_link_tags('uam') }}
+    <style>
+        :root { --accent: {{ portal.accent }}; --accent-contrast: {{ portal.accentContrast }}; }
+    </style>
+</head>
+<body class="portal">
+<main class="portal__main">
+    <header class="portal__brand">
+        {% if portal.hasLogo %}
+            <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">
+        {% else %}
+            <div class="portal__monogram" aria-hidden="true">{{ portal.name|slice(0, 1)|upper }}</div>
+        {% endif %}
+        <h1 class="portal__name">{{ portal.name }}</h1>
+    </header>
+
+    {% set status = payment.status ?? 'error' %}
+    <section class="card payment payment--{{ error ? 'error' : status }}">
+        {% if not error and status == 'paid' and password %}
+            <div class="status__head">
+                <div class="status__tick" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                </div>
+                <div>
+                    <h2 class="card__title">{% trans %}portal.pay.paid.title{% endtrans %}</h2>
+                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}</p>
+                </div>
+            </div>
+            <div class="voucher">
+                <div><span class="voucher__label">{% trans %}portal.voucher.username{% endtrans %}</span><span class="voucher__value" id="paid-username">{{ payment.username }}</span></div>
+                <div><span class="voucher__label">{% trans %}portal.voucher.password{% endtrans %}</span><span class="voucher__value" id="paid-password">{{ password }}</span></div>
+            </div>
+            <p class="field__help">{% trans %}portal.pay.paid.keep{% endtrans %}</p>
+            <a class="btn btn--primary" id="connect-now"
+               href="{{ path('grase_uam_login') }}#u={{ payment.username|url_encode }}&amp;p={{ password|url_encode }}&amp;go=1">{% trans %}portal.pay.paid.connect{% endtrans %}</a>
+        {% elseif not error and status == 'pending' %}
+            <div class="spinner" aria-hidden="true"></div>
+            <h2 class="card__title">{% trans %}portal.pay.pending.title{% endtrans %}</h2>
+            <p>{% trans %}portal.pay.pending.body{% endtrans %}</p>
+            <a class="btn btn--primary" href="{{ path('grase_uam_pay_return', {reference: payment.reference}) }}">{% trans %}portal.pay.pending.check{% endtrans %}</a>
+            <a class="btn btn--ghost" href="{{ path('grase_uam_login') }}">{% trans %}portal.pay.back{% endtrans %}</a>
+        {% else %}
+            <h2 class="card__title">{% trans %}portal.pay.failed.title{% endtrans %}</h2>
+            <p>{{ ('portal.pay.' ~ (error ?? 'failed.body'))|trans }}</p>
+            <a class="btn btn--primary" href="{{ path('grase_uam_login') }}">{% trans %}portal.pay.back{% endtrans %}</a>
+        {% endif %}
+        {% if payment %}
+            <p class="payment__ref">{% trans %}portal.pay.reference{% endtrans %}: <code>{{ payment.reference }}</code></p>
+        {% endif %}
+    </section>
+</main>
+<footer class="portal__footer">
+    {% if portal.supportName and portal.supportLink %}
+        <a href="{{ portal.supportLink }}" rel="noopener">{% trans %}portal.footer.help{% endtrans %}: {{ portal.supportName }}</a>
+    {% endif %}
+    <span class="portal__powered">{% trans %}portal.footer.powered{% endtrans %}</span>
+</footer>
+</body>
+</html>

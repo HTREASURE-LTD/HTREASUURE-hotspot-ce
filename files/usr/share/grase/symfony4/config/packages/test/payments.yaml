@@ -1,0 +1,8 @@
+# Tests never call Paystack or Flutterwave: every HTTP request goes to MockPaymentApi
+services:
+    App\Tests\Payment\MockPaymentApi:
+        public: true
+
+framework:
+    http_client:
+        mock_response_factory: App\Tests\Payment\MockPaymentApi
