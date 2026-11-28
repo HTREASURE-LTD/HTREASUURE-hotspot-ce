@@ -146,9 +146,15 @@ load_network() {
         WAN_IF="$(sed -n "s/^WAN_IF='\(.*\)'$/\1/p" /usr/local/sbin/ht-hotspot-firewall | head -1)"
     fi
     if [[ -z "$WAN_IF" && -r /etc/systemd/system/ht-hotspot-nat.service ]]; then
-        WAN_IF="$(grep -m1 -oE -- '-o [^ ]+' /etc/systemd/system/ht-hotspot-nat.service | awk '{print $2}')"
+        # The old unit names the WAN interface twice on one line (-C check, then -A add): take the first
+        WAN_IF="$(grep -m1 -oE -- '-o [^ ]+' /etc/systemd/system/ht-hotspot-nat.service | awk '{print $2; exit}')"
     fi
     [[ -n "$WAN_IF" && -n "$LAN_IF" ]] || die "Cannot find the WAN/LAN interfaces of this install. Was it set up with tools/lab/setup-lab.sh?"
+    local name
+    for name in "$WAN_IF" "$LAN_IF"; do
+        [[ "$name" =~ ^[A-Za-z0-9_.:@-]{1,15}$ ]] \
+            || die "Read an invalid interface name '${name}' from this install. Put the right ones in ${STATE_DIR}/network.env (WAN_IF=..., LAN_IF=...) and run again."
+    done
     LAN_IP="${LAN_IP:-10.1.0.1}"
     DNS_SERVERS="${DNS_SERVERS:-1.1.1.3 1.0.0.3}"
 }
