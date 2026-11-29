@@ -1,0 +1,86 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}backups.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}backups.subtitle{% endtrans %}{% endblock %}
+
+{% macro size(b) %}{{ b >= 1048576 ? (b / 1048576)|number_format(1) ~ ' MB' : (b / 1024)|number_format(0) ~ ' KB' }}{% endmacro %}
+{% import _self as m %}
+
+{% block content %}
+    {% set token = csrf_token('backups') %}
+    {% if status %}
+        <div class="alert alert-{{ status.level == 'ok' ? 'success' : (status.level == 'danger' ? 'danger' : 'warning') }} d-flex flex-wrap align-items-center gap-2" id="backup-status">
+            <span class="material-symbols-outlined" aria-hidden="true">{{ status.level == 'ok' ? 'check_circle' : 'error' }}</span>
+            <span class="me-auto">{{ status.key|trans(status.params) }}</span>
+        </div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}backups.list.title{% endtrans %}</h3>
+                    <form method="post" action="{{ path('grase_backups_run') }}" class="ms-auto" id="backup-now-form">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <button class="btn btn-primary btn-sm" id="backup-now" onclick="this.disabled = true; this.form.submit();">
+                            <span class="material-symbols-outlined" aria-hidden="true">backup</span> {% trans %}backups.run.button{% endtrans %}</button>
+                    </form>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    {% if backups is null %}
+                        <div class="alert alert-danger m-3" id="backups-unavailable">{% trans %}backups.list.unavailable{% endtrans %}</div>
+                    {% else %}
+                    <table class="table table-hover align-middle mb-0" id="backups-table">
+                        <thead>
+                        <tr>
+                            <th>{% trans %}backups.col.date{% endtrans %}</th>
+                            <th>{% trans %}backups.col.kind{% endtrans %}</th>
+                            <th class="text-end">{% trans %}backups.col.size{% endtrans %}</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for b in backups %}
+                            <tr>
+                                <td class="text-nowrap">{{ b.time|date('D j M Y, H:i') }}</td>
+                                <td>
+                                    {{ ('backups.kind.' ~ b.kind)|trans }}
+                                    {% if not b.restorable %}<span class="badge text-bg-light border ms-1" title="{{ 'backups.not_restorable.help'|trans }}">{% trans %}backups.not_restorable{% endtrans %}</span>{% endif %}
+                                </td>
+                                <td class="text-end text-nowrap">{{ m.size(b.bytes) }}</td>
+                                <td class="text-end">
+                                    <form method="post" action="{{ path('grase_backups_download') }}" class="d-inline">
+                                        <input type="hidden" name="_token" value="{{ token }}">
+                                        <input type="hidden" name="kind" value="{{ b.kind }}">
+                                        <input type="hidden" name="name" value="{{ b.name }}">
+                                        <button class="btn btn-outline-primary btn-sm" aria-label="{{ 'backups.download.label'|trans({date: b.time|date('j M Y, H:i')}) }}">
+                                            <span class="material-symbols-outlined" aria-hidden="true">download</span> {% trans %}backups.download{% endtrans %}</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-body-secondary text-center py-4">{% trans %}backups.list.empty{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-warning small">
+                <h2 class="h6">{% trans %}backups.secret.title{% endtrans %}</h2>
+                <p class="mb-0">{% trans %}backups.secret.text{% endtrans %}</p>
+            </div>
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}backups.about.title{% endtrans %}</h2>
+                <p>{% trans %}backups.about.text{% endtrans %}</p>
+                <h2 class="h6 mt-3">{% trans %}backups.restore.title{% endtrans %}</h2>
+                <p class="mb-1">{% trans %}backups.restore.text{% endtrans %}</p>
+                <pre class="small bg-body p-2 rounded border mb-0 user-select-all" style="white-space: pre-wrap; word-break: break-all">sudo mkdir -p /var/backups/ht-hotspot-ce/restore
+sudo tar -xf ht-hotspot-backup-YYYYMMDD-HHMMSS.tar -C /var/backups/ht-hotspot-ce/restore
+cd ~/ht-hotspot-ce
+sudo ./tools/lab/upgrade.sh --restore /var/backups/ht-hotspot-ce/restore</pre>
+            </div>
+        </div>
+    </div>
+{% endblock %}

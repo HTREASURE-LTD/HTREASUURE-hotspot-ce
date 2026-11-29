@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="pcm">
+  <file id="messages.pcm">
+    <unit id="h5681390" name="portal.voucher.title">
+      <segment>
+        <source>portal.voucher.title</source>
+        <target>Use your voucher log in</target>
+      </segment>
+    </unit>
+    <unit id="hd6ae85b" name="portal.voucher.username">
+      <segment>
+        <source>portal.voucher.username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="h9ca5a83" name="portal.voucher.password">
+      <segment>
+        <source>portal.voucher.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Hide</target>
+      </segment>
+    </unit>
+    <unit id="h7aff9d5" name="portal.voucher.submit">
+      <segment>
+        <source>portal.voucher.submit</source>
+        <target>Connect</target>
+      </segment>
+    </unit>
+    <unit id="h013291b" name="portal.or">
+      <segment>
+        <source>portal.or</source>
+        <target>or</target>
+      </segment>
+    </unit>
+    <unit id="hbcd7d99" name="portal.free.title">
+      <segment>
+        <source>portal.free.title</source>
+        <target>Free access</target>
+      </segment>
+    </unit>
+    <unit id="h9d93c23" name="portal.free.submit">
+      <segment>
+        <source>portal.free.submit</source>
+        <target>Collect free access</target>
+      </segment>
+    </unit>
+    <unit id="h17c6c54" name="portal.terms.read">
+      <segment>
+        <source>portal.terms.read</source>
+        <target>Terms of use</target>
+      </segment>
+    </unit>
+    <unit id="h62f7188" name="portal.terms.accept">
+      <segment>
+        <source>portal.terms.accept</source>
+        <target>I agree with the terms of use</target>
+      </segment>
+    </unit>
+    <unit id="h37b36dd" name="portal.loading">
+      <segment>
+        <source>portal.loading</source>
+        <target>E dey connect…</target>
+      </segment>
+    </unit>
+    <unit id="h51600c9" name="portal.status.title">
+      <segment>
+        <source>portal.status.title</source>
+        <target>You don dey online</target>
+      </segment>
+    </unit>
+    <unit id="ha5a3c7e" name="portal.status.time">
+      <segment>
+        <source>portal.status.time</source>
+        <target>Time</target>
+      </segment>
+    </unit>
+    <unit id="h174ad66" name="portal.status.data">
+      <segment>
+        <source>portal.status.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="hfe565fd" name="portal.status.unlimited">
+      <segment>
+        <source>portal.status.unlimited</source>
+        <target>This session no get time or data limit.</target>
+      </segment>
+    </unit>
+    <unit id="hc9ea469" name="portal.status.continue">
+      <segment>
+        <source>portal.status.continue</source>
+        <target>Go your page</target>
+      </segment>
+    </unit>
+    <unit id="he852c9e" name="portal.status.logout">
+      <segment>
+        <source>portal.status.logout</source>
+        <target>Disconnect</target>
+      </segment>
+    </unit>
+    <unit id="h2a54dc3" name="portal.footer.help">
+      <segment>
+        <source>portal.footer.help</source>
+        <target>Help</target>
+      </segment>
+    </unit>
+    <unit id="h5d5eb05" name="portal.footer.admin">
+      <segment>
+        <source>portal.footer.admin</source>
+        <target>Admin</target>
+      </segment>
+    </unit>
+    <unit id="h5ff2325" name="portal.footer.powered">
+      <segment>
+        <source>portal.footer.powered</source>
+        <target>Na HT Hotspot CE dey run am</target>
+      </segment>
+    </unit>
+    <unit id="hbef748e" name="portal.pay.title">
+      <segment>
+        <source>portal.pay.title</source>
+        <target>Buy access</target>
+      </segment>
+    </unit>
+    <unit id="h0ce190e" name="portal.pay.choose">
+      <segment>
+        <source>portal.pay.choose</source>
+        <target>Choose plan</target>
+      </segment>
+    </unit>
+    <unit id="hc89bea6" name="portal.pay.email">
+      <segment>
+        <source>portal.pay.email</source>
+        <target>Email</target>
+      </segment>
+    </unit>
+    <unit id="h11d190c" name="portal.pay.email.help">
+      <segment>
+        <source>portal.pay.email.help</source>
+        <target>Na for your receipt from the payment company.</target>
+      </segment>
+    </unit>
+    <unit id="ha1f52fe" name="portal.pay.provider">
+      <segment>
+        <source>portal.pay.provider</source>
+        <target>Pay with</target>
+      </segment>
+    </unit>
+    <unit id="h49aff51" name="portal.pay.submit">
+      <segment>
+        <source>portal.pay.submit</source>
+        <target>Go pay</target>
+      </segment>
+    </unit>
+    <unit id="hbeca1c4" name="portal.pay.secure">
+      <segment>
+        <source>portal.pay.secure</source>
+        <target>You go pay for {provider} secure page. Your card details no go reach this hotspot.</target>
+      </segment>
+    </unit>
+    <unit id="h8d30ac5" name="portal.pay.paid.title">
+      <segment>
+        <source>portal.pay.paid.title</source>
+        <target>We don receive your money</target>
+      </segment>
+    </unit>
+    <unit id="hed1ad4c" name="portal.pay.paid.keep">
+      <segment>
+        <source>portal.pay.paid.keep</source>
+        <target>Na your voucher be this. Write am down or screenshot am, so you fit log in again later.</target>
+      </segment>
+    </unit>
+    <unit id="h20321ac" name="portal.pay.paid.connect">
+      <segment>
+        <source>portal.pay.paid.connect</source>
+        <target>Connect now</target>
+      </segment>
+    </unit>
+    <unit id="hd009b95" name="portal.pay.pending.title">
+      <segment>
+        <source>portal.pay.pending.title</source>
+        <target>We dey check your payment</target>
+      </segment>
+    </unit>
+    <unit id="h08acaac" name="portal.pay.pending.body">
+      <segment>
+        <source>portal.pay.pending.body</source>
+        <target>Payment never confirm. If you don pay, wait small, then check again.</target>
+      </segment>
+    </unit>
+    <unit id="h481e2ac" name="portal.pay.pending.check">
+      <segment>
+        <source>portal.pay.pending.check</source>
+        <target>Check again</target>
+      </segment>
+    </unit>
+    <unit id="hea3a9a8" name="portal.pay.failed.title">
+      <segment>
+        <source>portal.pay.failed.title</source>
+        <target>Payment no complete</target>
+      </segment>
+    </unit>
+    <unit id="hd2e37f6" name="portal.pay.failed.body">
+      <segment>
+        <source>portal.pay.failed.body</source>
+        <target>The payment no go through, and this hotspot no collect your money. You fit try again.</target>
+      </segment>
+    </unit>
+    <unit id="h9442e29" name="portal.pay.back">
+      <segment>
+        <source>portal.pay.back</source>
+        <target>Go back to login page</target>
+      </segment>
+    </unit>
+    <unit id="h80c4e0c" name="portal.pay.reference">
+      <segment>
+        <source>portal.pay.reference</source>
+        <target>Reference</target>
+      </segment>
+    </unit>
+    <unit id="h9239d94" name="portal.pay.error_expired">
+      <segment>
+        <source>portal.pay.error_expired</source>
+        <target>This page don expire. Go back try again.</target>
+      </segment>
+    </unit>
+    <unit id="h76417f1" name="portal.pay.error_too_many">
+      <segment>
+        <source>portal.pay.error_too_many</source>
+        <target>You don try too many times. Wait small, then try again.</target>
+      </segment>
+    </unit>
+    <unit id="h55c2cf3" name="portal.pay.error_unavailable">
+      <segment>
+        <source>portal.pay.error_unavailable</source>
+        <target>You no fit buy access now.</target>
+      </segment>
+    </unit>
+    <unit id="h96f9446" name="portal.pay.error_choose_plan">
+      <segment>
+        <source>portal.pay.error_choose_plan</source>
+        <target>Abeg choose plan.</target>
+      </segment>
+    </unit>
+    <unit id="hff2e812" name="portal.pay.error_email">
+      <segment>
+        <source>portal.pay.error_email</source>
+        <target>Abeg put correct email address.</target>
+      </segment>
+    </unit>
+    <unit id="h5e44312" name="portal.pay.error_start">
+      <segment>
+        <source>portal.pay.error_start</source>
+        <target>We no fit reach the payment company. Try again, or ask staff make dem help you.</target>
+      </segment>
+    </unit>
+    <unit id="h691c636" name="portal.topup.summary">
+      <segment>
+        <source>portal.topup.summary</source>
+        <target>Add am to the voucher wey I get already</target>
+      </segment>
+    </unit>
+    <unit id="h92a324d" name="portal.topup.label">
+      <segment>
+        <source>portal.topup.label</source>
+        <target>Your voucher username</target>
+      </segment>
+    </unit>
+    <unit id="h8524804" name="portal.topup.help">
+      <segment>
+        <source>portal.topup.help</source>
+        <target>We go add the plan time and data to this voucher. Leave am empty if you want new voucher.</target>
+      </segment>
+    </unit>
+    <unit id="haec1ace" name="portal.topup.start">
+      <segment>
+        <source>portal.topup.start</source>
+        <target>Buy more time or data</target>
+      </segment>
+    </unit>
+    <unit id="h1d1cb4b" name="portal.topup.done.title">
+      <segment>
+        <source>portal.topup.done.title</source>
+        <target>We don top up your voucher</target>
+      </segment>
+    </unit>
+    <unit id="hd3f4ce6" name="portal.topup.done.body">
+      <segment>
+        <source>portal.topup.done.body</source>
+        <target>We don add the plan to voucher {voucher}. Log in with am like before.</target>
+      </segment>
+    </unit>
+    <unit id="h0b7af6c" name="portal.topup.done.continue">
+      <segment>
+        <source>portal.topup.done.continue</source>
+        <target>Continue</target>
+      </segment>
+    </unit>
+    <unit id="h22a7493" name="portal.pay.error_topup_voucher">
+      <segment>
+        <source>portal.pay.error_topup_voucher</source>
+        <target>We no see that voucher. Check the username, or leave am empty make you get new voucher.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Remember this phone</target>
+      </segment>
+    </unit>
+    <unit id="hcd970a4" name="portal.remember.forget">
+      <segment>
+        <source>portal.remember.forget</source>
+        <target>Forget this phone</target>
+      </segment>
+    </unit>
+    <unit id="hc699d25" name="portal.footer.site_visits">
+      <segment>
+        <source>portal.footer.site_visits</source>
+        <target>This Wi-Fi dey keep record of the websites wey people visit, for {days} days.</target>
+      </segment>
+    </unit>
+    <unit id="he862796" name="portal.balance.summary">
+      <segment>
+        <source>portal.balance.summary</source>
+        <target>Check wetin remain for voucher</target>
+      </segment>
+    </unit>
+    <unit id="h0670648" name="portal.balance.check">
+      <segment>
+        <source>portal.balance.check</source>
+        <target>Check</target>
+      </segment>
+    </unit>
+    <unit id="h9cb135a" name="blocked_sites.page.title">
+      <segment>
+        <source>blocked_sites.page.title</source>
+        <target>Dem don block this site</target>
+      </segment>
+    </unit>
+    <unit id="hec27736" name="blocked_sites.page.site">
+      <segment>
+        <source>blocked_sites.page.site</source>
+        <target>Dem block {site} for this Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="hc293f8c" name="blocked_sites.page.text">
+      <segment>
+        <source>blocked_sites.page.text</source>
+        <target>Dem block the site wey you wan open for this Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="h28f902b" name="blocked_sites.page.hint">
+      <segment>
+        <source>blocked_sites.page.hint</source>
+        <target>Other sites dey work as normal.</target>
+      </segment>
+    </unit>
+    <unit id="h73fa351" name="portal.hours.today">
+      <segment>
+        <source>portal.hours.today</source>
+        <target>We open today {hours}</target>
+      </segment>
+    </unit>
+    <unit id="h7774ba1" name="portal.hours.closed_today">
+      <segment>
+        <source>portal.hours.closed_today</source>
+        <target>Wi-Fi no open today</target>
+      </segment>
+    </unit>
+    <unit id="h4f40920" name="portal.trial.title">
+      <segment>
+        <source>portal.trial.title</source>
+        <target>Try am free for {minutes} minutes</target>
+      </segment>
+    </unit>
+    <unit id="hf818326" name="portal.trial.hint">
+      <segment>
+        <source>portal.trial.hint</source>
+        <target>Once a day for each phone. You want more? Use voucher or buy access.</target>
+      </segment>
+    </unit>
+    <unit id="hbd31ba9" name="portal.trial.submit">
+      <segment>
+        <source>portal.trial.submit</source>
+        <target>Start free trial</target>
+      </segment>
+    </unit>
+    <unit id="ha98cf54" name="portal.pay.phone">
+      <segment>
+        <source>portal.pay.phone</source>
+        <target>Phone number (if you like)</target>
+      </segment>
+    </unit>
+    <unit id="he7dfac2" name="portal.pay.phone.help">
+      <segment>
+        <source>portal.pay.phone.help</source>
+        <target>We go send the voucher to your phone too.</target>
+      </segment>
+    </unit>
+    <unit id="h60c1aa4" name="portal.pay.error_phone">
+      <segment>
+        <source>portal.pay.error_phone</source>
+        <target>Put Nigerian phone number like 0803 123 4567, or leave the phone number empty.</target>
+      </segment>
+    </unit>
+    <unit id="h756a606" name="portal.pay.sms_sent">
+      <segment>
+        <source>portal.pay.sms_sent</source>
+        <target>We don also send am by SMS to {phone}.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -57,7 +57,10 @@
     <div class="card">
         <div class="card-header d-flex align-items-center">
             <h3 class="card-title mb-0">{% trans %}vouchers.batches{% endtrans %}</h3>
-            <a href="{{ path('grase_vouchers_new') }}" class="btn btn-primary btn-sm ms-auto">
+            <a href="{{ path('grase_vouchers_eod') }}" class="btn btn-outline-secondary btn-sm ms-auto me-2" id="eod-link">
+                <span class="material-symbols-outlined">point_of_sale</span> {% trans %}eod.menu{% endtrans %}
+            </a>
+            <a href="{{ path('grase_vouchers_new') }}" class="btn btn-primary btn-sm">
                 <span class="material-symbols-outlined">add</span> {% trans %}vouchers.new{% endtrans %}
             </a>
         </div>

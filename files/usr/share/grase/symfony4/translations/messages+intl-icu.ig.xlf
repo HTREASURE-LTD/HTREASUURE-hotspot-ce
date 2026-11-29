@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ig">
+  <file id="messages.ig">
+    <unit id="h5681390" name="portal.voucher.title">
+      <segment>
+        <source>portal.voucher.title</source>
+        <target>Jiri voucher gị banye</target>
+      </segment>
+    </unit>
+    <unit id="hd6ae85b" name="portal.voucher.username">
+      <segment>
+        <source>portal.voucher.username</source>
+        <target>Aha njirimara</target>
+      </segment>
+    </unit>
+    <unit id="h9ca5a83" name="portal.voucher.password">
+      <segment>
+        <source>portal.voucher.password</source>
+        <target>Okwuntughe</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Gosi</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Zoo</target>
+      </segment>
+    </unit>
+    <unit id="h7aff9d5" name="portal.voucher.submit">
+      <segment>
+        <source>portal.voucher.submit</source>
+        <target>Jikọọ</target>
+      </segment>
+    </unit>
+    <unit id="h013291b" name="portal.or">
+      <segment>
+        <source>portal.or</source>
+        <target>ma ọ bụ</target>
+      </segment>
+    </unit>
+    <unit id="hbcd7d99" name="portal.free.title">
+      <segment>
+        <source>portal.free.title</source>
+        <target>Ohere n’efu</target>
+      </segment>
+    </unit>
+    <unit id="h9d93c23" name="portal.free.submit">
+      <segment>
+        <source>portal.free.submit</source>
+        <target>Nweta ohere n’efu</target>
+      </segment>
+    </unit>
+    <unit id="h17c6c54" name="portal.terms.read">
+      <segment>
+        <source>portal.terms.read</source>
+        <target>Usoro ojiji</target>
+      </segment>
+    </unit>
+    <unit id="h62f7188" name="portal.terms.accept">
+      <segment>
+        <source>portal.terms.accept</source>
+        <target>Ekwenyere m na usoro ojiji</target>
+      </segment>
+    </unit>
+    <unit id="h37b36dd" name="portal.loading">
+      <segment>
+        <source>portal.loading</source>
+        <target>Ọ na-ejikọ…</target>
+      </segment>
+    </unit>
+    <unit id="h51600c9" name="portal.status.title">
+      <segment>
+        <source>portal.status.title</source>
+        <target>Ị nọ n’ịntanetị</target>
+      </segment>
+    </unit>
+    <unit id="ha5a3c7e" name="portal.status.time">
+      <segment>
+        <source>portal.status.time</source>
+        <target>Oge</target>
+      </segment>
+    </unit>
+    <unit id="h174ad66" name="portal.status.data">
+      <segment>
+        <source>portal.status.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="hfe565fd" name="portal.status.unlimited">
+      <segment>
+        <source>portal.status.unlimited</source>
+        <target>Enweghị oke oge ma ọ bụ data maka oge a.</target>
+      </segment>
+    </unit>
+    <unit id="hc9ea469" name="portal.status.continue">
+      <segment>
+        <source>portal.status.continue</source>
+        <target>Gaa n’ibe gị</target>
+      </segment>
+    </unit>
+    <unit id="he852c9e" name="portal.status.logout">
+      <segment>
+        <source>portal.status.logout</source>
+        <target>Kwụsị njikọ</target>
+      </segment>
+    </unit>
+    <unit id="h2a54dc3" name="portal.footer.help">
+      <segment>
+        <source>portal.footer.help</source>
+        <target>Enyemaka</target>
+      </segment>
+    </unit>
+    <unit id="h5d5eb05" name="portal.footer.admin">
+      <segment>
+        <source>portal.footer.admin</source>
+        <target>Onye nchịkwa</target>
+      </segment>
+    </unit>
+    <unit id="h5ff2325" name="portal.footer.powered">
+      <segment>
+        <source>portal.footer.powered</source>
+        <target>Ọ bụ HT Hotspot CE na-arụ ya</target>
+      </segment>
+    </unit>
+    <unit id="hbef748e" name="portal.pay.title">
+      <segment>
+        <source>portal.pay.title</source>
+        <target>Zụta ohere</target>
+      </segment>
+    </unit>
+    <unit id="h0ce190e" name="portal.pay.choose">
+      <segment>
+        <source>portal.pay.choose</source>
+        <target>Họrọ atụmatụ</target>
+      </segment>
+    </unit>
+    <unit id="hc89bea6" name="portal.pay.email">
+      <segment>
+        <source>portal.pay.email</source>
+        <target>Email</target>
+      </segment>
+    </unit>
+    <unit id="h11d190c" name="portal.pay.email.help">
+      <segment>
+        <source>portal.pay.email.help</source>
+        <target>Maka akwụkwọ nnata ego gị site n’ụlọ ọrụ ịkwụ ụgwọ.</target>
+      </segment>
+    </unit>
+    <unit id="ha1f52fe" name="portal.pay.provider">
+      <segment>
+        <source>portal.pay.provider</source>
+        <target>Kwụọ site na</target>
+      </segment>
+    </unit>
+    <unit id="h49aff51" name="portal.pay.submit">
+      <segment>
+        <source>portal.pay.submit</source>
+        <target>Gaa n’ịkwụ ụgwọ</target>
+      </segment>
+    </unit>
+    <unit id="hbeca1c4" name="portal.pay.secure">
+      <segment>
+        <source>portal.pay.secure</source>
+        <target>Ị ga-akwụ ụgwọ n’ibe nchekwa nke {provider}. Nkọwa kaadị gị agaghị eru hotspot a.</target>
+      </segment>
+    </unit>
+    <unit id="h8d30ac5" name="portal.pay.paid.title">
+      <segment>
+        <source>portal.pay.paid.title</source>
+        <target>Anatala ego gị</target>
+      </segment>
+    </unit>
+    <unit id="hed1ad4c" name="portal.pay.paid.keep">
+      <segment>
+        <source>portal.pay.paid.keep</source>
+        <target>Nke a bụ voucher gị. Dee ya ma ọ bụ see foto ihuenyo, ka ị nwee ike ịbanye ọzọ emesịa.</target>
+      </segment>
+    </unit>
+    <unit id="h20321ac" name="portal.pay.paid.connect">
+      <segment>
+        <source>portal.pay.paid.connect</source>
+        <target>Jikọọ ugbu a</target>
+      </segment>
+    </unit>
+    <unit id="hd009b95" name="portal.pay.pending.title">
+      <segment>
+        <source>portal.pay.pending.title</source>
+        <target>Anyị na-enyocha ụgwọ gị</target>
+      </segment>
+    </unit>
+    <unit id="h08acaac" name="portal.pay.pending.body">
+      <segment>
+        <source>portal.pay.pending.body</source>
+        <target>Akwadobeghị ụgwọ ahụ. Ọ bụrụ na ị kwụọla, chere ntakịrị ma nyochaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h481e2ac" name="portal.pay.pending.check">
+      <segment>
+        <source>portal.pay.pending.check</source>
+        <target>Nyochaa ọzọ</target>
+      </segment>
+    </unit>
+    <unit id="hea3a9a8" name="portal.pay.failed.title">
+      <segment>
+        <source>portal.pay.failed.title</source>
+        <target>Ụgwọ emezughị</target>
+      </segment>
+    </unit>
+    <unit id="hd2e37f6" name="portal.pay.failed.body">
+      <segment>
+        <source>portal.pay.failed.body</source>
+        <target>Ụgwọ ahụ agaghị, hotspot a ewepụtaghịkwa ego gị. Ị nwere ike ịnwa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h9442e29" name="portal.pay.back">
+      <segment>
+        <source>portal.pay.back</source>
+        <target>Laghachi n’ibe nbanye</target>
+      </segment>
+    </unit>
+    <unit id="h80c4e0c" name="portal.pay.reference">
+      <segment>
+        <source>portal.pay.reference</source>
+        <target>Nọmba ntụaka</target>
+      </segment>
+    </unit>
+    <unit id="h9239d94" name="portal.pay.error_expired">
+      <segment>
+        <source>portal.pay.error_expired</source>
+        <target>Ibe a agwụla. Laghachi ma nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h76417f1" name="portal.pay.error_too_many">
+      <segment>
+        <source>portal.pay.error_too_many</source>
+        <target>Ọtụtụ mgbalị. Biko chere nkeji ole na ole ma nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h55c2cf3" name="portal.pay.error_unavailable">
+      <segment>
+        <source>portal.pay.error_unavailable</source>
+        <target>Enweghị ike ịzụta ohere ugbu a.</target>
+      </segment>
+    </unit>
+    <unit id="h96f9446" name="portal.pay.error_choose_plan">
+      <segment>
+        <source>portal.pay.error_choose_plan</source>
+        <target>Biko họrọ atụmatụ.</target>
+      </segment>
+    </unit>
+    <unit id="hff2e812" name="portal.pay.error_email">
+      <segment>
+        <source>portal.pay.error_email</source>
+        <target>Biko tinye adreesị email ziri ezi.</target>
+      </segment>
+    </unit>
+    <unit id="h5e44312" name="portal.pay.error_start">
+      <segment>
+        <source>portal.pay.error_start</source>
+        <target>Enweghị ike iru ụlọ ọrụ ịkwụ ụgwọ. Biko nwaa ọzọ, ma ọ bụ jụọ ndị ọrụ maka enyemaka.</target>
+      </segment>
+    </unit>
+    <unit id="h691c636" name="portal.topup.summary">
+      <segment>
+        <source>portal.topup.summary</source>
+        <target>Tinye ya na voucher m nwere ugbu a</target>
+      </segment>
+    </unit>
+    <unit id="h92a324d" name="portal.topup.label">
+      <segment>
+        <source>portal.topup.label</source>
+        <target>Aha njirimara voucher gị</target>
+      </segment>
+    </unit>
+    <unit id="h8524804" name="portal.topup.help">
+      <segment>
+        <source>portal.topup.help</source>
+        <target>A ga-agbakwunye oge na data nke atụmatụ ahụ na voucher a. Hapụ ya efu ka ị nweta voucher ọhụrụ.</target>
+      </segment>
+    </unit>
+    <unit id="haec1ace" name="portal.topup.start">
+      <segment>
+        <source>portal.topup.start</source>
+        <target>Zụta oge ma ọ bụ data ọzọ</target>
+      </segment>
+    </unit>
+    <unit id="h1d1cb4b" name="portal.topup.done.title">
+      <segment>
+        <source>portal.topup.done.title</source>
+        <target>Agbakwunyela na voucher gị</target>
+      </segment>
+    </unit>
+    <unit id="hd3f4ce6" name="portal.topup.done.body">
+      <segment>
+        <source>portal.topup.done.body</source>
+        <target>Agbakwunyela atụmatụ ahụ na voucher {voucher}. Jiri ya banye dị ka ọ na-adị.</target>
+      </segment>
+    </unit>
+    <unit id="h0b7af6c" name="portal.topup.done.continue">
+      <segment>
+        <source>portal.topup.done.continue</source>
+        <target>Gaa n’ihu</target>
+      </segment>
+    </unit>
+    <unit id="h22a7493" name="portal.pay.error_topup_voucher">
+      <segment>
+        <source>portal.pay.error_topup_voucher</source>
+        <target>Anyị ahụghị voucher ahụ. Nyochaa aha njirimara, ma ọ bụ hapụ ya efu ka ị nweta voucher ọhụrụ.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Cheta ngwaọrụ a</target>
+      </segment>
+    </unit>
+    <unit id="hcd970a4" name="portal.remember.forget">
+      <segment>
+        <source>portal.remember.forget</source>
+        <target>Chefuo ngwaọrụ a</target>
+      </segment>
+    </unit>
+    <unit id="hc699d25" name="portal.footer.site_visits">
+      <segment>
+        <source>portal.footer.site_visits</source>
+        <target>Wi-Fi a na-edekọ weebụsaịtị ndị a gara, ruo ụbọchị {days}.</target>
+      </segment>
+    </unit>
+    <unit id="he862796" name="portal.balance.summary">
+      <segment>
+        <source>portal.balance.summary</source>
+        <target>Lelee ihe fọdụrụ na voucher</target>
+      </segment>
+    </unit>
+    <unit id="h0670648" name="portal.balance.check">
+      <segment>
+        <source>portal.balance.check</source>
+        <target>Lelee</target>
+      </segment>
+    </unit>
+    <unit id="h9cb135a" name="blocked_sites.page.title">
+      <segment>
+        <source>blocked_sites.page.title</source>
+        <target>Egbochiri saịtị a</target>
+      </segment>
+    </unit>
+    <unit id="hec27736" name="blocked_sites.page.site">
+      <segment>
+        <source>blocked_sites.page.site</source>
+        <target>Egbochiri {site} na Wi-Fi a.</target>
+      </segment>
+    </unit>
+    <unit id="hc293f8c" name="blocked_sites.page.text">
+      <segment>
+        <source>blocked_sites.page.text</source>
+        <target>Egbochiri saịtị ị chọrọ imepe na Wi-Fi a.</target>
+      </segment>
+    </unit>
+    <unit id="h28f902b" name="blocked_sites.page.hint">
+      <segment>
+        <source>blocked_sites.page.hint</source>
+        <target>Saịtị ndị ọzọ na-arụ ọrụ dị ka ọ na-adị.</target>
+      </segment>
+    </unit>
+    <unit id="h73fa351" name="portal.hours.today">
+      <segment>
+        <source>portal.hours.today</source>
+        <target>Anyị mepere taa {hours}</target>
+      </segment>
+    </unit>
+    <unit id="h7774ba1" name="portal.hours.closed_today">
+      <segment>
+        <source>portal.hours.closed_today</source>
+        <target>Wi-Fi emechiri taa</target>
+      </segment>
+    </unit>
+    <unit id="h4f40920" name="portal.trial.title">
+      <segment>
+        <source>portal.trial.title</source>
+        <target>Nwalee n’efu maka nkeji {minutes}</target>
+      </segment>
+    </unit>
+    <unit id="hf818326" name="portal.trial.hint">
+      <segment>
+        <source>portal.trial.hint</source>
+        <target>Otu ugboro kwa ụbọchị maka ekwentị ọ bụla. Ị chọrọ karịa? Jiri voucher ma ọ bụ zụta ohere.</target>
+      </segment>
+    </unit>
+    <unit id="hbd31ba9" name="portal.trial.submit">
+      <segment>
+        <source>portal.trial.submit</source>
+        <target>Malite nnwale n’efu</target>
+      </segment>
+    </unit>
+    <unit id="ha98cf54" name="portal.pay.phone">
+      <segment>
+        <source>portal.pay.phone</source>
+        <target>Nọmba ekwentị (ọ bụghị iwu)</target>
+      </segment>
+    </unit>
+    <unit id="he7dfac2" name="portal.pay.phone.help">
+      <segment>
+        <source>portal.pay.phone.help</source>
+        <target>Anyị ga-ezitekwa gị voucher site na SMS.</target>
+      </segment>
+    </unit>
+    <unit id="h60c1aa4" name="portal.pay.error_phone">
+      <segment>
+        <source>portal.pay.error_phone</source>
+        <target>Tinye nọmba ekwentị Naịjirịa, dịka 0803 123 4567, ma ọ bụ hapụ nọmba ekwentị efu.</target>
+      </segment>
+    </unit>
+    <unit id="h756a606" name="portal.pay.sms_sent">
+      <segment>
+        <source>portal.pay.sms_sent</source>
+        <target>Anyị ezigakwala ya site na SMS na {phone}.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

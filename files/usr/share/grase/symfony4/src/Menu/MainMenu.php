@@ -142,6 +142,11 @@ class MainMenu
             ->setRoute('grase_staff')
             ->setIcon('badge');
 
+        $menu->addChild(new MenuItem('nav_admin_backups', 'backups.menu', 40))
+            ->setRole('ROLE_SUPERADMIN')
+            ->setRoute('grase_backups')
+            ->setIcon('backup');
+
         $menu->addChild(new MenuItem('nav_logout', 'grase.menu.logout', 100))
             ->setRoute('_grase_logout')
             ->setIcon('exit_to_app');

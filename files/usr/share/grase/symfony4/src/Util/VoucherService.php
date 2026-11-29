@@ -150,6 +150,56 @@ class VoucherService
         ], $rows);
     }
 
+    /**
+     * End of day: the batches each staff account made on one day, for counting
+     * the cash drawer. Only batches with a price add to the cash total.
+     *
+     * @return list<array{created_by: string, batches: list<array{id: int, name: string, group_name: ?string, created_at: string, vouchers: int, price_kobo: ?int, value_kobo: int, used: int}>, vouchers: int, value_kobo: int, unpriced: int, used: int}>
+     */
+    public function endOfDay(\DateTimeImmutable $day, ?string $createdBy = null): array
+    {
+        $from = $day->setTime(0, 0)->format('Y-m-d H:i:s');
+        $to = $day->setTime(0, 0)->modify('+1 day')->format('Y-m-d H:i:s');
+        $params = [$from, $to];
+        if (null !== $createdBy) {
+            $params[] = $createdBy;
+        }
+        $rows = $this->db->fetchAllAssociative(sprintf(<<<'SQL'
+            SELECT v.id, v.name, v.group_name, v.created_at, COALESCE(v.created_by, '') AS created_by, v.price_kobo,
+                   COUNT(b.UserName) AS vouchers,
+                   SUM(EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = b.UserName)) AS used
+            FROM voucher_batch v
+            JOIN batch b ON b.batchID = v.id
+            WHERE v.created_at >= ? AND v.created_at < ? %s
+            GROUP BY v.id, v.name, v.group_name, v.created_at, v.created_by, v.price_kobo
+            ORDER BY created_by, v.created_at, v.id
+            SQL, null === $createdBy ? '' : 'AND v.created_by = ?'), $params);
+
+        $staff = [];
+        foreach ($rows as $r) {
+            $who = (string) $r['created_by'];
+            $count = (int) $r['vouchers'];
+            $price = null === $r['price_kobo'] ? null : (int) $r['price_kobo'];
+            $staff[$who] ??= ['created_by' => $who, 'batches' => [], 'vouchers' => 0, 'value_kobo' => 0, 'unpriced' => 0, 'used' => 0];
+            $staff[$who]['batches'][] = [
+                'id' => (int) $r['id'], 'name' => (string) $r['name'], 'group_name' => $r['group_name'], 'created_at' => (string) $r['created_at'],
+                'vouchers' => $count, 'price_kobo' => $price, 'value_kobo' => null === $price ? 0 : $price * $count, 'used' => (int) $r['used'],
+            ];
+            $staff[$who]['vouchers'] += $count;
+            $staff[$who]['value_kobo'] += null === $price ? 0 : $price * $count;
+            $staff[$who]['unpriced'] += null === $price ? $count : 0;
+            $staff[$who]['used'] += (int) $r['used'];
+        }
+
+        return array_values($staff);
+    }
+
+    /** Staff accounts that can make vouchers, for choosing whose report to see */
+    public function staffNames(): array
+    {
+        return array_map('strval', $this->db->fetchFirstColumn('SELECT username FROM auth ORDER BY username'));
+    }
+
     public function getBatch(int $id): ?array
     {
         $batch = $this->db->fetchAssociative(

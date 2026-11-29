@@ -4944,5 +4944,329 @@ another-site.com</target>
         <target>Use it for offers ("Weekend 2 GB now ₦800"), news ("New faster Wi-Fi upstairs") or notices ("Wi-Fi off on Sunday for repairs"). It sits under your name and welcome message on the login page and stays there while customers are online.</target>
       </segment>
     </unit>
+    <unit id="h8ad7a21" name="eod.menu">
+      <segment>
+        <source>eod.menu</source>
+        <target>End of day</target>
+      </segment>
+    </unit>
+    <unit id="heed14d8" name="eod.title">
+      <segment>
+        <source>eod.title</source>
+        <target>End-of-day report</target>
+      </segment>
+    </unit>
+    <unit id="h6dc5674" name="eod.date">
+      <segment>
+        <source>eod.date</source>
+        <target>Day</target>
+      </segment>
+    </unit>
+    <unit id="hbe3b024" name="eod.cashier">
+      <segment>
+        <source>eod.cashier</source>
+        <target>Cashier</target>
+      </segment>
+    </unit>
+    <unit id="habc44fe" name="eod.cashier.all">
+      <segment>
+        <source>eod.cashier.all</source>
+        <target>Everyone</target>
+      </segment>
+    </unit>
+    <unit id="he33dc99" name="eod.show">
+      <segment>
+        <source>eod.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="h6bb72df" name="eod.print">
+      <segment>
+        <source>eod.print</source>
+        <target>Print</target>
+      </segment>
+    </unit>
+    <unit id="h947fa5c" name="eod.kpi.cash">
+      <segment>
+        <source>eod.kpi.cash</source>
+        <target>Cash expected</target>
+      </segment>
+    </unit>
+    <unit id="hfd71dd9" name="eod.kpi.vouchers">
+      <segment>
+        <source>eod.kpi.vouchers</source>
+        <target>Vouchers made</target>
+      </segment>
+    </unit>
+    <unit id="hcfc5733" name="eod.kpi.staff">
+      <segment>
+        <source>eod.kpi.staff</source>
+        <target>Staff who sold</target>
+      </segment>
+    </unit>
+    <unit id="h3cde394" name="eod.unpriced">
+      <segment>
+        <source>eod.unpriced</source>
+        <target>{count, plural, one {# voucher has} other {# vouchers have}} no price, so {count, plural, one {it is} other {they are}} not in the cash total. Give batches a price when you make them.</target>
+      </segment>
+    </unit>
+    <unit id="h3eaba21" name="eod.unknown">
+      <segment>
+        <source>eod.unknown</source>
+        <target>(unknown)</target>
+      </segment>
+    </unit>
+    <unit id="h1a7b346" name="eod.staff_total">
+      <segment>
+        <source>eod.staff_total</source>
+        <target>{vouchers, plural, one {# voucher} other {# vouchers}} · {total}</target>
+      </segment>
+    </unit>
+    <unit id="h0ecaa03" name="eod.col.time">
+      <segment>
+        <source>eod.col.time</source>
+        <target>Time</target>
+      </segment>
+    </unit>
+    <unit id="h29f6a71" name="eod.col.batch">
+      <segment>
+        <source>eod.col.batch</source>
+        <target>Batch</target>
+      </segment>
+    </unit>
+    <unit id="h2adf6fd" name="eod.col.group">
+      <segment>
+        <source>eod.col.group</source>
+        <target>Plan</target>
+      </segment>
+    </unit>
+    <unit id="hdc03e2f" name="eod.col.vouchers">
+      <segment>
+        <source>eod.col.vouchers</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h1e690fd" name="eod.col.price">
+      <segment>
+        <source>eod.col.price</source>
+        <target>Price each</target>
+      </segment>
+    </unit>
+    <unit id="hba702ad" name="eod.col.value">
+      <segment>
+        <source>eod.col.value</source>
+        <target>Value</target>
+      </segment>
+    </unit>
+    <unit id="hf6b6d56" name="eod.col.used">
+      <segment>
+        <source>eod.col.used</source>
+        <target>Used so far</target>
+      </segment>
+    </unit>
+    <unit id="h1ee77f5" name="eod.empty">
+      <segment>
+        <source>eod.empty</source>
+        <target>No vouchers were made on this day.</target>
+      </segment>
+    </unit>
+    <unit id="hd20a5ac" name="eod.note">
+      <segment>
+        <source>eod.note</source>
+        <target>Cash expected is the price of every voucher made that day, as set when the batch was made. Online payments (Paystack, Flutterwave) are not cash and are on the Payments page.</target>
+      </segment>
+    </unit>
+    <unit id="hd3a5526" name="eod.expected">
+      <segment>
+        <source>eod.expected</source>
+        <target>Cash expected</target>
+      </segment>
+    </unit>
+    <unit id="h6d45a43" name="eod.sheet.counted">
+      <segment>
+        <source>eod.sheet.counted</source>
+        <target>Cash counted ₦</target>
+      </segment>
+    </unit>
+    <unit id="hac19598" name="eod.sheet.difference">
+      <segment>
+        <source>eod.sheet.difference</source>
+        <target>Difference ₦</target>
+      </segment>
+    </unit>
+    <unit id="hc851f06" name="eod.sheet.cashier_sign">
+      <segment>
+        <source>eod.sheet.cashier_sign</source>
+        <target>Cashier signature</target>
+      </segment>
+    </unit>
+    <unit id="h50a6ee8" name="eod.sheet.manager_sign">
+      <segment>
+        <source>eod.sheet.manager_sign</source>
+        <target>Manager signature</target>
+      </segment>
+    </unit>
+    <unit id="h3c3667d" name="eod.sheet.printed">
+      <segment>
+        <source>eod.sheet.printed</source>
+        <target>Printed by {who} on {when}.</target>
+      </segment>
+    </unit>
+    <unit id="h6dc26b6" name="backups.menu">
+      <segment>
+        <source>backups.menu</source>
+        <target>Backups</target>
+      </segment>
+    </unit>
+    <unit id="hdbc51c4" name="backups.title">
+      <segment>
+        <source>backups.title</source>
+        <target>Backups</target>
+      </segment>
+    </unit>
+    <unit id="h8e9d157" name="backups.subtitle">
+      <segment>
+        <source>backups.subtitle</source>
+        <target>Nightly backups of the database and settings</target>
+      </segment>
+    </unit>
+    <unit id="hb5eb3f9" name="backups.list.title">
+      <segment>
+        <source>backups.list.title</source>
+        <target>Backups on this hotspot</target>
+      </segment>
+    </unit>
+    <unit id="he906851" name="backups.list.empty">
+      <segment>
+        <source>backups.list.empty</source>
+        <target>No backups yet. Click "Back up now".</target>
+      </segment>
+    </unit>
+    <unit id="h126b4d2" name="backups.list.unavailable">
+      <segment>
+        <source>backups.list.unavailable</source>
+        <target>The backups could not be read. Run sudo ./tools/lab/upgrade.sh to install the backup helper.</target>
+      </segment>
+    </unit>
+    <unit id="h5c41add" name="backups.col.date">
+      <segment>
+        <source>backups.col.date</source>
+        <target>Made</target>
+      </segment>
+    </unit>
+    <unit id="h24cd563" name="backups.col.kind">
+      <segment>
+        <source>backups.col.kind</source>
+        <target>Type</target>
+      </segment>
+    </unit>
+    <unit id="h40cb4c2" name="backups.col.size">
+      <segment>
+        <source>backups.col.size</source>
+        <target>Size</target>
+      </segment>
+    </unit>
+    <unit id="h18fef13" name="backups.kind.nightly">
+      <segment>
+        <source>backups.kind.nightly</source>
+        <target>Nightly</target>
+      </segment>
+    </unit>
+    <unit id="h6e575d5" name="backups.kind.upgrade">
+      <segment>
+        <source>backups.kind.upgrade</source>
+        <target>Before an upgrade</target>
+      </segment>
+    </unit>
+    <unit id="hd6c4812" name="backups.not_restorable">
+      <segment>
+        <source>backups.not_restorable</source>
+        <target>older format</target>
+      </segment>
+    </unit>
+    <unit id="h60951a5" name="backups.not_restorable.help">
+      <segment>
+        <source>backups.not_restorable.help</source>
+        <target>Made before backups recorded the software version, so upgrade.sh --restore will not take it as it is. The database and settings inside are complete.</target>
+      </segment>
+    </unit>
+    <unit id="hd01c0a2" name="backups.run.button">
+      <segment>
+        <source>backups.run.button</source>
+        <target>Back up now</target>
+      </segment>
+    </unit>
+    <unit id="h88ad0be" name="backups.run.done">
+      <segment>
+        <source>backups.run.done</source>
+        <target>Backup made.</target>
+      </segment>
+    </unit>
+    <unit id="h1d10a90" name="backups.run.failed">
+      <segment>
+        <source>backups.run.failed</source>
+        <target>The backup failed: {error}</target>
+      </segment>
+    </unit>
+    <unit id="h17eb302" name="backups.run_audit">
+      <segment>
+        <source>backups.run_audit</source>
+        <target>Backup made from the admin page</target>
+      </segment>
+    </unit>
+    <unit id="he767567" name="backups.download">
+      <segment>
+        <source>backups.download</source>
+        <target>Download</target>
+      </segment>
+    </unit>
+    <unit id="h0334e8c" name="backups.download.label">
+      <segment>
+        <source>backups.download.label</source>
+        <target>Download the backup of {date}</target>
+      </segment>
+    </unit>
+    <unit id="h1bffd60" name="backups.download_audit">
+      <segment>
+        <source>backups.download_audit</source>
+        <target>Backup downloaded</target>
+      </segment>
+    </unit>
+    <unit id="h524feb6" name="backups.secret.title">
+      <segment>
+        <source>backups.secret.title</source>
+        <target>Keep downloaded backups safe</target>
+      </segment>
+    </unit>
+    <unit id="h9b1393f" name="backups.secret.text">
+      <segment>
+        <source>backups.secret.text</source>
+        <target>A backup holds everything: customers, vouchers and passwords, payment, SMS and email keys, and the hotspot's own passwords. Keep the file somewhere only you can open, such as an encrypted USB stick or your own cloud storage, and never send it to anyone.</target>
+      </segment>
+    </unit>
+    <unit id="h2e2da11" name="backups.about.title">
+      <segment>
+        <source>backups.about.title</source>
+        <target>How backups work</target>
+      </segment>
+    </unit>
+    <unit id="h62d5c9c" name="backups.about.text">
+      <segment>
+        <source>backups.about.text</source>
+        <target>Every night at 02:17 the hotspot saves its database and settings and keeps the newest 14. upgrade.sh also makes one before every upgrade. They are kept on this machine, so if its disk fails they are lost too: download one now and then and keep it somewhere else.</target>
+      </segment>
+    </unit>
+    <unit id="he7cf41d" name="backups.restore.title">
+      <segment>
+        <source>backups.restore.title</source>
+        <target>Restoring</target>
+      </segment>
+    </unit>
+    <unit id="h4f55c95" name="backups.restore.text">
+      <segment>
+        <source>backups.restore.text</source>
+        <target>Restoring replaces everything since the backup. Copy the downloaded file to the hotspot (or a new machine set up with setup-lab.sh), then run:</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

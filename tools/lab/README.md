@@ -294,6 +294,42 @@ enough disk space), and the same line goes to the system log (`journalctl -t ht-
 A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
 and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
 
+**Admin > Backups** lists the nightly backups and those upgrade.sh made, has a "Back up now"
+button, and downloads any backup as one `.tar` file (database, settings and the software
+version). Keep downloads safe: they hold every password and key. To restore a downloaded
+backup (on this machine, or a new one set up with setup-lab.sh):
+
+```
+sudo mkdir -p /var/backups/ht-hotspot-ce/restore
+sudo tar -xf ht-hotspot-backup-YYYYMMDD-HHMMSS.tar -C /var/backups/ht-hotspot-ce/restore
+sudo ./tools/lab/upgrade.sh --restore /var/backups/ht-hotspot-ce/restore
+```
+
+Nightly backups made before this version have no `commit` file, so upgrade.sh will not
+restore them as they are (the page marks them "older format").
+
+## Cashier end-of-day report
+
+**Vouchers > End of day** shows, for a day, every voucher batch each staff account made:
+time, plan, how many, price each and value, and how many have been used. The total per
+cashier is the cash they should hand over. Cashiers see only their own; admins see everyone
+or pick one cashier. **Print** opens an A4 sheet per cashier with the batches, the cash
+expected, and lines for the cash counted, the difference and two signatures. Batches made
+without a price are listed but not counted; online payments are on the Payments page.
+
+## Portal languages
+
+The captive portal (login, payment and blocked-site pages) is in English, Nigerian Pidgin,
+Yoruba, Hausa and Igbo. Customers pick a language at the top of the page; the choice is
+remembered on their phone for a year. Without a choice, the phone's own language is used
+when it is one of these, else English. Your own text (business name, welcome message, plan
+names, terms) is shown as you wrote it. Admin pages stay in English.
+
+The Pidgin, Yoruba, Hausa and Igbo wording has not yet been checked by native speakers:
+`docs/portal-translations-review.csv` lists every message with the English and the four
+translations, for a reviewer to correct. The texts are in
+`files/usr/share/grase/symfony4/translations/{messages+intl-icu,js}.<pcm|yo|ha|ig>.xlf`.
+
 ## Portal announcement
 
 **Settings > Announcement** puts a short message (up to 280 characters) under your name and

@@ -13,6 +13,7 @@
 </head>
 <body class="portal">
 <main class="portal__main">
+    {% include 'portal/_languages.html.twig' %}
     <header class="portal__brand">
         {% if portal.headerStyle != 'welcome' and portal.hasLogo %}
             <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">

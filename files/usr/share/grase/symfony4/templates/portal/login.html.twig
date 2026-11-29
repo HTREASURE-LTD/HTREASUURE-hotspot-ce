@@ -12,6 +12,7 @@
 </head>
 <body class="portal{{ preview ? ' portal--preview' : '' }}" data-preview="{{ preview ? '1' : '0' }}">
 <main class="portal__main">
+    {% include 'portal/_languages.html.twig' %}
     {% if portal.headerStyle == 'welcome' %}
         {# The welcome message replaces the logo #}
         <header class="portal__brand portal__brand--welcome">
