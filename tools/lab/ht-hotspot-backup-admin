@@ -1,0 +1,57 @@
+#!/bin/bash
+# HT Hotspot CE backups for the admin page (installed by tools/lab/setup-lab.sh).
+# Admin > Backups runs this through sudo as www-data.
+#
+#   ht-hotspot-backup-admin list                 one line per backup, newest first:
+#                                                <kind> <name> <bytes> <restorable 0|1>
+#   ht-hotspot-backup-admin run                  make a nightly-style backup now
+#   ht-hotspot-backup-admin download KIND NAME   the backup as a tar archive on stdout
+#
+# KIND is "nightly" (/var/backups/ht-hotspot-ce/nightly/NAME) or "upgrade"
+# (/var/backups/ht-hotspot-ce/NAME, made by upgrade.sh); NAME is YYYYMMDD-HHMMSS.
+# Nothing else is ever read.
+set -euo pipefail
+readonly ROOT=/var/backups/ht-hotspot-ce
+
+die() { echo "ht-hotspot-backup-admin: $*" >&2; exit 1; }
+
+dir_of() { # dir_of KIND NAME
+    [[ "$2" =~ ^20[0-9]{6}-[0-9]{6}$ ]] || die "invalid backup name"
+    case "$1" in
+        nightly) printf '%s/nightly/%s' "$ROOT" "$2" ;;
+        upgrade) printf '%s/%s' "$ROOT" "$2" ;;
+        *) die "invalid backup kind" ;;
+    esac
+}
+
+case "${1:-}" in
+    list)
+        for kind in nightly upgrade; do
+            base="$ROOT"; [[ "$kind" == nightly ]] && base="$ROOT/nightly"
+            [[ -d "$base" ]] || continue
+            find "$base" -mindepth 1 -maxdepth 1 -type d -name '20*' -printf '%f\n' 2>/dev/null | while IFS= read -r name; do
+                [[ "$name" =~ ^20[0-9]{6}-[0-9]{6}$ ]] || continue
+                d="$base/$name"
+                [[ -f "$d/grase.sql.gz" ]] || continue
+                bytes="$(du -sb "$d" | cut -f1)"
+                restorable=0; [[ -f "$d/config.tgz" && -f "$d/commit" ]] && restorable=1
+                printf '%s %s %s %s\n' "$kind" "$name" "$bytes" "$restorable"
+            done
+        done | sort -k2,2r
+        ;;
+    run)
+        exec /usr/local/sbin/ht-hotspot-backup
+        ;;
+    download)
+        [[ $# -eq 3 ]] || die "usage: download KIND NAME"
+        d="$(dir_of "$2" "$3")"
+        [[ -d "$d" && -f "$d/grase.sql.gz" ]] || die "no such backup"
+        files=()
+        for f in grase.sql.gz config.tgz commit; do [[ -f "$d/$f" ]] && files+=("$f"); done
+        exec tar -C "$d" -cf - "${files[@]}"
+        ;;
+    *)
+        echo "usage: $0 list|run|download KIND NAME" >&2
+        exit 2
+        ;;
+esac

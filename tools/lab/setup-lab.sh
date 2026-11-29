@@ -146,6 +146,7 @@ render() {
         -e "s|@DNS1@|${DNS1}|g" \
         -e "s|@DNS2@|${DNS2}|g" \
         -e "s|@APP_DIR@|${APP_DIR}|g" \
+        -e "s|@REPO_ROOT@|${REPO_ROOT}|g" \
         -e "s|@PHP_VERSION@|${PHP_VERSION}|g" \
         -e "s|@DNS_USER@|${DNS_USER:-nobody}|g" \
         "$src" > "$tmp"
@@ -916,6 +917,8 @@ www-data ALL=(root) NOPASSWD: /usr/sbin/chilli_query
 www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-walled-garden
 # ... and the blocked sites (the script validates every domain)
 www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-blocklist
+# ... and to list, run and download backups (Admin > Backups; names are validated)
+www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-backup-admin
 EOF
     visudo -cf /etc/sudoers.d/ht-hotspot-ce >/dev/null || die "sudoers file failed validation"
 
@@ -928,6 +931,8 @@ EOF
 step_cron() {
     log "Installing maintenance cron job and nightly backup"
     render "${SCRIPT_DIR}/ht-hotspot-backup" /usr/local/sbin/ht-hotspot-backup 0755
+    # Settings > Backups lists, runs and downloads backups through this (sudo, see step_web)
+    install -m 0755 "${SCRIPT_DIR}/ht-hotspot-backup-admin" /usr/local/sbin/ht-hotspot-backup-admin
     render "${SCRIPT_DIR}/cron/ht-hotspot-ce" /etc/cron.d/ht-hotspot-ce 0644
     # A first backup now, so the dashboard has one to show (and a broken backup shows up at once)
     /usr/local/sbin/ht-hotspot-backup || warn "The first backup failed; see the dashboard's System health panel"

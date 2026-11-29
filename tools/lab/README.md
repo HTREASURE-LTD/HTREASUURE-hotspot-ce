@@ -294,6 +294,20 @@ enough disk space), and the same line goes to the system log (`journalctl -t ht-
 A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
 and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
 
+**Admin > Backups** lists the nightly backups and those upgrade.sh made, has a "Back up now"
+button, and downloads any backup as one `.tar` file (database, settings and the software
+version). Keep downloads safe: they hold every password and key. To restore a downloaded
+backup (on this machine, or a new one set up with setup-lab.sh):
+
+```
+sudo mkdir -p /var/backups/ht-hotspot-ce/restore
+sudo tar -xf ht-hotspot-backup-YYYYMMDD-HHMMSS.tar -C /var/backups/ht-hotspot-ce/restore
+sudo ./tools/lab/upgrade.sh --restore /var/backups/ht-hotspot-ce/restore
+```
+
+Nightly backups made before this version have no `commit` file, so upgrade.sh will not
+restore them as they are (the page marks them "older format").
+
 ## Cashier end-of-day report
 
 **Vouchers > End of day** shows, for a day, every voucher batch each staff account made:
