@@ -25,7 +25,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * Voucher batches: create many accounts at once and print them as tickets
  */
 #[Route('/vouchers', name: 'grase_vouchers')]
-#[IsGranted('ROLE_ADMIN')]
+#[IsGranted('ROLE_CASHIER')]
 class VoucherController extends AbstractController
 {
     public function __construct(
@@ -38,7 +38,14 @@ class VoucherController extends AbstractController
     #[Route('', name: '')]
     public function listAction(): Response
     {
-        return $this->render('vouchers/list.html.twig', ['batches' => $this->vouchers->listBatches()]);
+        // Admins see every batch; cashiers only the ones they made
+        $owner = $this->ownerFilter();
+
+        return $this->render('vouchers/list.html.twig', [
+            'batches'  => $this->vouchers->listBatches($owner),
+            'sales'    => $this->vouchers->todaysSales($owner),
+            'allStaff' => null === $owner,
+        ]);
     }
 
     #[Route('/new', name: '_new')]
@@ -60,6 +67,7 @@ class VoucherController extends AbstractController
                 $data->usernameLength,
                 $data->passwordLength,
                 $this->getUser()?->getUserIdentifier(),
+                null === $data->price ? null : (int) round($data->price * 100),
             );
             $this->addFlash('success', $this->translator->trans('vouchers.created', ['count' => $data->quantity]));
 
@@ -145,8 +153,21 @@ class VoucherController extends AbstractController
         return $response;
     }
 
+    /** null for admins (all batches), otherwise the cashier's username */
+    private function ownerFilter(): ?string
+    {
+        return $this->isGranted('ROLE_ADMIN') ? null : (string) $this->getUser()?->getUserIdentifier();
+    }
+
     private function batchOr404(int $id): array
     {
-        return $this->vouchers->getBatch($id) ?? throw $this->createNotFoundException();
+        $batch = $this->vouchers->getBatch($id) ?? throw $this->createNotFoundException();
+        // A cashier cannot open (or print) another staff member's vouchers
+        $owner = $this->ownerFilter();
+        if (null !== $owner && $batch['created_by'] !== $owner) {
+            throw $this->createNotFoundException();
+        }
+
+        return $batch;
     }
 }

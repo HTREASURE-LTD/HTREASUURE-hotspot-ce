@@ -8,6 +8,7 @@ use App\Util\VoucherService;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -32,6 +33,14 @@ class VoucherBatchType extends AbstractType
             ->add('quantity', IntegerType::class, [
                 'label' => 'vouchers.form.quantity',
                 'attr'  => ['min' => 1, 'max' => VoucherService::MAX_PER_BATCH],
+            ])
+            ->add('price', MoneyType::class, [
+                'label'    => 'vouchers.form.price',
+                'help'     => 'vouchers.form.price.help',
+                'currency' => 'NGN',
+                'required' => false,
+                'html5'    => true,
+                'attr'     => ['min' => 0, 'step' => '0.01'],
             ])
             ->add('prefix', TextType::class, [
                 'label'    => 'vouchers.form.prefix',
