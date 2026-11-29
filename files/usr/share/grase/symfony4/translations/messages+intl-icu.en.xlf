@@ -2837,6 +2837,234 @@
         <target>Today by staff member</target>
       </segment>
     </unit>
+    <unit id="h9c309b1" name="site_visits.menu">
+      <segment>
+        <source>site_visits.menu</source>
+        <target>Site visits</target>
+      </segment>
+    </unit>
+    <unit id="ha92aab5" name="site_visits.title">
+      <segment>
+        <source>site_visits.title</source>
+        <target>Site visits</target>
+      </segment>
+    </unit>
+    <unit id="hdffb8c2" name="site_visits.subtitle">
+      <segment>
+        <source>site_visits.subtitle</source>
+        <target>Which sites logged-in customers opened</target>
+      </segment>
+    </unit>
+    <unit id="hdded127" name="site_visits.off">
+      <segment>
+        <source>site_visits.off</source>
+        <target>Recording is switched off. Visits recorded earlier are kept until they expire.</target>
+      </segment>
+    </unit>
+    <unit id="hdec8df0" name="site_visits.filter.user">
+      <segment>
+        <source>site_visits.filter.user</source>
+        <target>Voucher / user</target>
+      </segment>
+    </unit>
+    <unit id="h4d06ab5" name="site_visits.filter.site">
+      <segment>
+        <source>site_visits.filter.site</source>
+        <target>Site</target>
+      </segment>
+    </unit>
+    <unit id="ha6236d4" name="site_visits.filter.site_placeholder">
+      <segment>
+        <source>site_visits.filter.site_placeholder</source>
+        <target>e.g. facebook</target>
+      </segment>
+    </unit>
+    <unit id="h8e76f99" name="site_visits.filter.from">
+      <segment>
+        <source>site_visits.filter.from</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="h43af573" name="site_visits.filter.to">
+      <segment>
+        <source>site_visits.filter.to</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="hde12178" name="site_visits.filter.show">
+      <segment>
+        <source>site_visits.filter.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="hc1b1da3" name="site_visits.csv">
+      <segment>
+        <source>site_visits.csv</source>
+        <target>Download as CSV</target>
+      </segment>
+    </unit>
+    <unit id="h9cb483c" name="site_visits.list.title">
+      <segment>
+        <source>site_visits.list.title</source>
+        <target>Visits</target>
+      </segment>
+    </unit>
+    <unit id="h67b2170" name="site_visits.list.count">
+      <segment>
+        <source>site_visits.list.count</source>
+        <target>{count, plural, one {# entry} other {# entries}}</target>
+      </segment>
+    </unit>
+    <unit id="h9742d8c" name="site_visits.list.empty">
+      <segment>
+        <source>site_visits.list.empty</source>
+        <target>No site visits recorded for this selection.</target>
+      </segment>
+    </unit>
+    <unit id="h7dc5398" name="site_visits.list.empty_short">
+      <segment>
+        <source>site_visits.list.empty_short</source>
+        <target>Nothing recorded yet.</target>
+      </segment>
+    </unit>
+    <unit id="h6ec2133" name="site_visits.col.time">
+      <segment>
+        <source>site_visits.col.time</source>
+        <target>Last seen</target>
+      </segment>
+    </unit>
+    <unit id="h37f4782" name="site_visits.col.since">
+      <segment>
+        <source>site_visits.col.since</source>
+        <target>since</target>
+      </segment>
+    </unit>
+    <unit id="h0166883" name="site_visits.col.user">
+      <segment>
+        <source>site_visits.col.user</source>
+        <target>Voucher / device</target>
+      </segment>
+    </unit>
+    <unit id="hcf8c04a" name="site_visits.col.site">
+      <segment>
+        <source>site_visits.col.site</source>
+        <target>Site</target>
+      </segment>
+    </unit>
+    <unit id="h57d67d1" name="site_visits.col.hits">
+      <segment>
+        <source>site_visits.col.hits</source>
+        <target>Lookups</target>
+      </segment>
+    </unit>
+    <unit id="h29ebf90" name="site_visits.prev">
+      <segment>
+        <source>site_visits.prev</source>
+        <target>Newer</target>
+      </segment>
+    </unit>
+    <unit id="h75f354b" name="site_visits.next">
+      <segment>
+        <source>site_visits.next</source>
+        <target>Older</target>
+      </segment>
+    </unit>
+    <unit id="he5e1a11" name="site_visits.page">
+      <segment>
+        <source>site_visits.page</source>
+        <target>Page {page} of {pages}</target>
+      </segment>
+    </unit>
+    <unit id="h9dc76a9" name="site_visits.top.title">
+      <segment>
+        <source>site_visits.top.title</source>
+        <target>Most visited</target>
+      </segment>
+    </unit>
+    <unit id="h3535c2f" name="site_visits.top.users">
+      <segment>
+        <source>site_visits.top.users</source>
+        <target>{count, plural, one {# user} other {# users}}</target>
+      </segment>
+    </unit>
+    <unit id="h44b8b74" name="site_visits.about.title">
+      <segment>
+        <source>site_visits.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="h2443027" name="site_visits.about.text">
+      <segment>
+        <source>site_visits.about.text</source>
+        <target>The hotspot's DNS server records every site name a logged-in customer's device looks up, with the voucher it is logged in with. Most sites use HTTPS, so you see the site (facebook.com), not the pages. Phones also look up sites in the background (updates, notifications), so not every entry is something the customer opened. A device using its own encrypted DNS (a VPN, or a browser's own secure DNS set to a fixed provider) is not recorded.</target>
+      </segment>
+    </unit>
+    <unit id="h370acca" name="site_visits.about.notice">
+      <segment>
+        <source>site_visits.about.notice</source>
+        <target>Customers see this on the login page: “This Wi-Fi keeps a record of the websites visited, for {days} days.” Check what the law requires of you (in Nigeria, the NDPA 2023).</target>
+      </segment>
+    </unit>
+    <unit id="hc63b121" name="site_visits.settings.title">
+      <segment>
+        <source>site_visits.settings.title</source>
+        <target>Recording</target>
+      </segment>
+    </unit>
+    <unit id="h3db8893" name="site_visits.settings.enabled">
+      <segment>
+        <source>site_visits.settings.enabled</source>
+        <target>Record site visits</target>
+      </segment>
+    </unit>
+    <unit id="h23e5aca" name="site_visits.settings.days">
+      <segment>
+        <source>site_visits.settings.days</source>
+        <target>Keep records for</target>
+      </segment>
+    </unit>
+    <unit id="h2f220cb" name="site_visits.settings.days_unit">
+      <segment>
+        <source>site_visits.settings.days_unit</source>
+        <target>days</target>
+      </segment>
+    </unit>
+    <unit id="h534c5aa" name="site_visits.settings.days_help">
+      <segment>
+        <source>site_visits.settings.days_help</source>
+        <target>Older records are deleted automatically.</target>
+      </segment>
+    </unit>
+    <unit id="h86290a7" name="site_visits.settings.save">
+      <segment>
+        <source>site_visits.settings.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h2a8c7a4" name="site_visits.settings.saved">
+      <segment>
+        <source>site_visits.settings.saved</source>
+        <target>Site visit settings saved.</target>
+      </segment>
+    </unit>
+    <unit id="h062ecf6" name="site_visits.settings.saved_audit">
+      <segment>
+        <source>site_visits.settings.saved_audit</source>
+        <target>Site visit recording: {enabled}, kept {days} days</target>
+      </segment>
+    </unit>
+    <unit id="h571fcb2" name="site_visits.settings.days_invalid">
+      <segment>
+        <source>site_visits.settings.days_invalid</source>
+        <target>Keep records for 1 to {max} days.</target>
+      </segment>
+    </unit>
+    <unit id="hc699d25" name="portal.footer.site_visits">
+      <segment>
+        <source>portal.footer.site_visits</source>
+        <target>This Wi-Fi keeps a record of the websites visited, for {days} days.</target>
+      </segment>
+    </unit>
     <unit id="h69eb20c" name="grase.form.portal.header-style">
       <segment>
         <source>grase.form.portal.header-style</source>

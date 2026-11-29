@@ -1,0 +1,11 @@
+# HT Hotspot CE: hotspot DNS query log (read every minute into the database by
+# /usr/local/sbin/ht-hotspot-site-visits, which also reads the rest of dns.log.1)
+/var/log/ht-hotspot-ce/dns.log {
+    daily
+    rotate 2
+    missingok
+    notifempty
+    copytruncate
+    delaycompress
+    compress
+}

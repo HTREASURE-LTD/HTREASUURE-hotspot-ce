@@ -58,6 +58,10 @@ class Setting
     /** 'logo' (logo + business name) or 'welcome' (the welcome message replaces the logo) */
     public const PORTAL_HEADER_STYLE = 'portalHeaderStyle';
     // Paid access (Settings > Payments). A provider is on when its secret key is set.
+    /** Record the sites logged-in customers visit (Sessions > Site visits) */
+    public const SITE_VISITS_ENABLED = 'siteVisitsEnabled';
+    public const SITE_VISITS_DAYS = 'siteVisitsDays';
+
     /** Sites reachable before login (managed in Settings > Walled garden) */
     public const WALLED_GARDEN = 'walledGarden';
     public const WALLED_GARDEN_RESTART_PENDING = 'walledGardenRestartPending';

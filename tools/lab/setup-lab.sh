@@ -147,6 +147,7 @@ render() {
         -e "s|@DNS2@|${DNS2}|g" \
         -e "s|@APP_DIR@|${APP_DIR}|g" \
         -e "s|@PHP_VERSION@|${PHP_VERSION}|g" \
+        -e "s|@DNS_USER@|${DNS_USER:-nobody}|g" \
         "$src" > "$tmp"
     install -m "${3:-0644}" "$tmp" "$dest"
     rm -f "$tmp"
@@ -604,7 +605,7 @@ step_packages() {
         "php${PHP_VERSION}-intl" "php${PHP_VERSION}-xml" "php${PHP_VERSION}-mbstring" "php${PHP_VERSION}-curl" \
         composer nodejs npm \
         git build-essential autoconf automake libtool gengetopt libssl-dev libjson-c-dev pkg-config \
-        iptables net-tools openssl sudo rsync curl
+        iptables net-tools openssl sudo rsync curl dnsmasq-base
 }
 
 step_database() {
@@ -820,6 +821,16 @@ EOF
     sysctl -q -p /etc/sysctl.d/60-ht-hotspot-ce.conf || warn "Could not apply sysctl now; it applies at boot"
 
     render "${SCRIPT_DIR}/chilli/ht-hotspot-firewall" /usr/local/sbin/ht-hotspot-firewall 0755
+
+    # Hotspot DNS (dnsmasq on tun0): forwards to the chosen servers and logs
+    # queries for Sessions > Site visits
+    command -v dnsmasq >/dev/null 2>&1 || apt_install dnsmasq-base
+    DNS_USER="$(id -un dnsmasq 2>/dev/null || echo nobody)"
+    install -d -m 0750 -o root -g adm /var/log/ht-hotspot-ce
+    render "${SCRIPT_DIR}/dns/dnsmasq.conf" "${STATE_DIR}/dnsmasq.conf" 0644
+    render "${SCRIPT_DIR}/dns/ht-hotspot-dns.service" /etc/systemd/system/ht-hotspot-dns.service 0644
+    install -m 0644 "${SCRIPT_DIR}/dns/ht-hotspot-dns.logrotate" /etc/logrotate.d/ht-hotspot-dns
+    render "${SCRIPT_DIR}/dns/ht-hotspot-site-visits" /usr/local/sbin/ht-hotspot-site-visits 0755
     render "${SCRIPT_DIR}/chilli/ht-hotspot-nat.service" /etc/systemd/system/ht-hotspot-nat.service 0644
 
     # LAN interface: up, no addresses (CoovaChilli serves DHCP and owns the gateway IP)
@@ -868,6 +879,12 @@ EOF
     # restart, not --now: re-runs and upgrades must apply the current firewall rules
     svc restart ht-hotspot-nat
     [[ "$NO_SYSTEMD" == "1" ]] && /usr/local/sbin/ht-hotspot-firewall start
+    svc enable ht-hotspot-dns
+    svc restart ht-hotspot-dns
+    if [[ "$NO_SYSTEMD" == "1" ]]; then
+        pkill -x dnsmasq 2>/dev/null || true
+        dnsmasq --conf-file="${STATE_DIR}/dnsmasq.conf" --pid-file= --user="$DNS_USER"
+    fi
     svc restart ht-hotspot-chilli
 }
 

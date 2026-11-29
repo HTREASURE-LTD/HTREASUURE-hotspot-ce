@@ -103,6 +103,14 @@ body.portal {
     color: var(--muted);
 }
 
+/* Site visits are recorded: say so (Sessions > Site visits) */
+.portal__privacy {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
 /* Settings > Portal: "Welcome message instead of the logo" */
 .portal__brand--welcome {
     margin: 16px 0 24px;

@@ -163,6 +163,23 @@ sudo ./setup-lab.sh --wan wlp1s0 --lan wlx7cc2c60b633e --ap-ssid "HT Hotspot" --
 
 A wired LAN port to a separate access point usually gives better range and speed.
 
+## Site visits
+
+**Sessions > Site visits** shows which sites logged-in customers opened: voucher, device
+(MAC), site name, when and how often. Filter by voucher, site and dates; download as CSV.
+
+- The gateway runs its own DNS resolver for hotspot clients (`ht-hotspot-dns`, dnsmasq on
+  `tun0`), forwarding to the DNS servers you chose. The firewall sends every hotspot DNS
+  query there, whatever server a device asks, and refuses DNS over TLS (port 853).
+- `/usr/local/sbin/ht-hotspot-site-visits` (cron, every minute) reads new lines of
+  `/var/log/ht-hotspot-ce/dns.log` and files each query under the session that had that IP.
+  Queries before login are not kept. One row per voucher, site and hour.
+- Most sites use HTTPS: you see the site (`facebook.com`), not the pages. Phones also look up
+  sites in the background. A VPN, or a browser's own secure DNS set to a fixed provider, is
+  not recorded.
+- Superadmins can switch recording off and set how long records are kept (default 90 days).
+  While it is on, the login page says: "This Wi-Fi keeps a record of the websites visited,
+  for N days." Check what the law requires of you (in Nigeria, the NDPA 2023).
 ## Walled garden
 
 **Settings > Walled garden** lists sites customers can open before they log in (your
