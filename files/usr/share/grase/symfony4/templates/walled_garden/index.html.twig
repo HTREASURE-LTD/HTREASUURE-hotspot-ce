@@ -1,0 +1,94 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}walled_garden.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}walled_garden.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('walled-garden') %}
+    {% if restartPending %}
+        <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2" id="restart-pending" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+            <span class="me-auto">{% trans %}walled_garden.restart.pending{% endtrans %}</span>
+            <form method="post" action="{{ path('grase_walled_garden_restart') }}"
+                  onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'walled_garden.restart.confirm'|trans }}">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <button class="btn btn-warning btn-sm" id="restart-gateway">{% trans %}walled_garden.restart.button{% endtrans %}</button>
+            </form>
+        </div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}walled_garden.add.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <form method="post" action="{{ path('grase_walled_garden_add') }}" class="row g-2 align-items-start" id="walled-garden-add">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <div class="col-12 col-md">
+                            <label class="visually-hidden" for="wg-entry">{% trans %}walled_garden.add.label{% endtrans %}</label>
+                            <input class="form-control" id="wg-entry" name="entry" required maxlength="260" autocomplete="off"
+                                   placeholder="{{ 'walled_garden.add.placeholder'|trans }}" {{ entries|length >= max ? 'disabled' }}>
+                            <div class="form-text">{% trans %}walled_garden.add.help{% endtrans %}</div>
+                        </div>
+                        <div class="col-12 col-md-auto">
+                            <button class="btn btn-primary" {{ entries|length >= max ? 'disabled' }}>
+                                <span class="material-symbols-outlined" aria-hidden="true">add</span> {% trans %}walled_garden.add.button{% endtrans %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}walled_garden.list.title{% endtrans %}</h3>
+                    <span class="ms-auto small text-body-secondary">{{ 'walled_garden.list.count'|trans({count: entries|length, max: max}) }}</span>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="walled-garden-table">
+                        <tbody>
+                        {% for entry in entries %}
+                            <tr>
+                                <td>
+                                    <span class="material-symbols-outlined text-body-secondary align-middle me-1" aria-hidden="true">{{ entry matches '/^[0-9.\\/]+$/' ? 'lan' : 'language' }}</span>
+                                    <strong>{{ entry }}</strong>
+                                    {% if entry matches '/^[0-9.\\/]+$/' %}
+                                        <span class="small text-body-secondary ms-1">{% trans %}walled_garden.list.address{% endtrans %}</span>
+                                    {% else %}
+                                        <span class="small text-body-secondary ms-1">{{ 'walled_garden.list.subdomains'|trans({entry: entry}) }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <form method="post" action="{{ path('grase_walled_garden_remove') }}" class="d-inline"
+                                          onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'walled_garden.remove.confirm'|trans({entry: entry}) }}">
+                                        <input type="hidden" name="_token" value="{{ token }}">
+                                        <input type="hidden" name="entry" value="{{ entry }}">
+                                        <button class="btn btn-outline-danger btn-sm" aria-label="{{ 'walled_garden.remove.label'|trans({entry: entry}) }}"><span class="material-symbols-outlined">delete</span></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td class="text-body-secondary py-4 text-center">{% trans %}walled_garden.list.empty{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}walled_garden.about.title{% endtrans %}</h2>
+                <p class="small">{% trans %}walled_garden.about.text{% endtrans %}</p>
+                <p class="small mb-0">{% trans %}walled_garden.about.https{% endtrans %}</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}walled_garden.builtin.title{% endtrans %}</h3></div>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item d-flex"><span>{% trans %}walled_garden.builtin.portal{% endtrans %}</span><span class="ms-auto text-body-secondary">{% trans %}walled_garden.builtin.always{% endtrans %}</span></li>
+                    {% for entry, purpose in builtIn %}
+                        <li class="list-group-item d-flex"><span>{{ entry }}</span><span class="ms-auto text-body-secondary">{{ purpose|trans }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -163,6 +163,21 @@ sudo ./setup-lab.sh --wan wlp1s0 --lan wlx7cc2c60b633e --ap-ssid "HT Hotspot" --
 
 A wired LAN port to a separate access point usually gives better range and speed.
 
+## Walled garden
+
+**Settings > Walled garden** lists sites customers can open before they log in (your
+website, a menu, a bank's payment page). Enter a domain (it includes its subdomains), a
+link, an IPv4 address or an IPv4 network.
+
+- An added site works at once; nobody is logged out (CoovaChilli reloads its settings).
+- A removed site keeps working until CoovaChilli restarts. The page shows a
+  **Restart gateway now** button for that, which logs everyone out (their time and data
+  are kept; remembered devices reconnect by themselves).
+- Up to 25 sites. The list is kept in `/etc/ht-hotspot-ce/walled-garden.list` and in the
+  database, and re-applied by setup and upgrades.
+- The web app applies changes through `/usr/local/sbin/ht-hotspot-walled-garden` (allowed
+  in `/etc/sudoers.d/ht-hotspot-ce`), which checks every entry again.
+
 ## Diagnostics
 
 ```bash
