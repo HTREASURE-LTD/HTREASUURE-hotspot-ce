@@ -54,6 +54,7 @@ class Setting
     public const PORTAL_TERMS = 'portalTerms';
     public const PORTAL_SHOW_ADMIN_LINK = 'portalShowAdminLink';
     public const PORTAL_WIFI_NAME = 'portalWifiName';
+    public const PORTAL_REMEMBER_DEVICES = 'portalRememberDevices';
     // Paid access (Settings > Payments). A provider is on when its secret key is set.
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';

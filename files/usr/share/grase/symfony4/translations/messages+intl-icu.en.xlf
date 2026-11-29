@@ -2393,6 +2393,30 @@
         <target>The payment provider could not be reached. Please try again, or ask staff for help.</target>
       </segment>
     </unit>
+    <unit id="d873affc" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Remember this device</target>
+      </segment>
+    </unit>
+    <unit id="d382c0b8" name="portal.remember.forget">
+      <segment>
+        <source>portal.remember.forget</source>
+        <target>Forget this device</target>
+      </segment>
+    </unit>
+    <unit id="d61deb49" name="grase.form.portal.remember-devices">
+      <segment>
+        <source>grase.form.portal.remember-devices</source>
+        <target>Let customers stay logged in on their device</target>
+      </segment>
+    </unit>
+    <unit id="d3d8150b" name="grase.form.portal.remember-devices.help">
+      <segment>
+        <source>grase.form.portal.remember-devices.help</source>
+        <target>Shows "Remember this device" on the login page. A remembered phone reconnects by itself (for up to 30 days) until its voucher runs out.</target>
+      </segment>
+    </unit>
     <unit id="h60438e6" name="health.title">
       <segment>
         <source>health.title</source>

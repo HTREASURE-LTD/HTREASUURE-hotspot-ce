@@ -6,7 +6,7 @@ doctrine:
         charset: utf8mb4
         # FreeRADIUS / legacy tables that are not mapped by the ORM. Excluding them
         # stops schema tooling from ever proposing to DROP them.
-        schema_filter: ~^(?!(nas|radgroupcheck|radgroupreply|batch|batches|templates|vouchers|voucher_batch|payment_plan|payment)$)~
+        schema_filter: ~^(?!(nas|radgroupcheck|radgroupreply|batch|batches|templates|vouchers|voucher_batch|payment_plan|payment|remembered_device)$)~
         default_table_options:
             charset: utf8mb4
             collate: utf8mb4_unicode_ci
