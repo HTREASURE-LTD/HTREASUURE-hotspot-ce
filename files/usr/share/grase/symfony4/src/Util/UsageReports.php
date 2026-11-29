@@ -32,6 +32,34 @@ class UsageReports
     }
 
     /**
+     * Data used today (download + upload). Sessions that started today count in
+     * full; a session that crossed midnight counts in proportion to the time it
+     * ran today (radacct only keeps running totals); a session left open with
+     * no update since before today (e.g. the gateway restarted) counts nothing.
+     */
+    public function dataToday(?\DateTimeImmutable $today = null): int
+    {
+        $today = ($today ?? new \DateTimeImmutable('today'))->setTime(0, 0)->format('Y-m-d H:i:s');
+
+        return (int) round((float) $this->db->fetchOne(<<<'SQL'
+            SELECT COALESCE(SUM(
+                (COALESCE(t.AcctInputOctets, 0) + COALESCE(t.AcctOutputOctets, 0)) *
+                CASE WHEN t.AcctStartTime >= :today THEN 1
+                     ELSE TIMESTAMPDIFF(SECOND, :today, t.last_seen) / GREATEST(1, TIMESTAMPDIFF(SECOND, t.AcctStartTime, t.last_seen))
+                END
+            ), 0)
+            FROM (
+                SELECT AcctStartTime, AcctInputOctets, AcctOutputOctets,
+                       COALESCE(AcctStopTime, GREATEST(COALESCE(acctupdatetime, AcctStartTime), AcctStartTime)) AS last_seen
+                FROM radacct
+                WHERE AcctStartTime >= :today OR AcctStopTime >= :today
+                   OR (AcctStopTime IS NULL AND acctupdatetime >= :today)
+            ) t
+            WHERE t.AcctStartTime >= :today OR t.last_seen > :today
+            SQL, ['today' => $today]));
+    }
+
+    /**
      * Totals for the range: sessions, users, devices, downloaded, uploaded, average session seconds
      */
     public function totals(\DateTimeImmutable $from): array
