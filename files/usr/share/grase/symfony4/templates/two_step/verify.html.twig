@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% trans %}two_step.verify.title{% endtrans %} · HT Hotspot CE{% endblock %}
+
+{% block bodyclass %}login-page bg-body-secondary{% endblock %}
+
+{% block body %}
+    <div class="login-box">
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <img src="{{ asset('build/images/grase.svg') }}" alt="" width="40" height="40">
+                    <span class="h3 mb-0"><b>HT Hotspot</b> CE</span>
+                </span>
+            </div>
+            <div class="card-body login-card-body">
+                <p class="login-box-msg">{{ 'two_step.verify.intro'|trans({username: app.user.userIdentifier}) }}</p>
+                {% if error %}
+                    <div class="alert alert-danger" role="alert" id="two-step-error">{{ error }}</div>
+                {% endif %}
+                <form method="post" id="two-step-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('two-step-verify') }}">
+                    <div class="mb-3">
+                        <label for="code" class="form-label">{% trans %}two_step.verify.code{% endtrans %}</label>
+                        <input type="text" class="form-control form-control-lg text-center" id="code" name="code" required autofocus
+                               autocomplete="one-time-code" inputmode="numeric" maxlength="20" placeholder="123456" style="letter-spacing: .3em">
+                        <div class="form-text">{% trans %}two_step.verify.help{% endtrans %}</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">{% trans %}two_step.verify.submit{% endtrans %}</button>
+                </form>
+                <p class="mt-3 mb-0 text-center small"><a href="{{ path('_grase_logout') }}">{% trans %}two_step.verify.cancel{% endtrans %}</a></p>
+            </div>
+        </div>
+    </div>
+    {{ block('javascripts') }}
+{% endblock %}

@@ -73,6 +73,7 @@ class AdminPagesSmokeTest extends WebTestCase
         yield 'reports' => ['/reports'];
         yield 'payments' => ['/payments'];
         yield 'staff' => ['/staff'];
+        yield 'two-step login' => ['/account/two-step'];
         yield 'site visits' => ['/site-visits'];
         yield 'walled garden' => ['/settings/walled-garden'];
         yield 'blocked sites' => ['/settings/blocked-sites'];

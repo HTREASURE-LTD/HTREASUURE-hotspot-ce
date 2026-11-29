@@ -195,6 +195,19 @@ link, an IPv4 address or an IPv4 network.
 - The web app applies changes through `/usr/local/sbin/ht-hotspot-walled-garden` (allowed
   in `/etc/sudoers.d/ht-hotspot-ce`), which checks every entry again.
 
+## Two-step login for staff
+
+Each staff member can turn on **Two-step login** in their account menu (top right): after
+the password they type a 6-digit code from an authenticator app (Google Authenticator,
+Microsoft Authenticator, Authy...). They get 8 one-time recovery codes for a lost phone.
+
+- Superadmins can **require** it for all staff and **reset** it for someone who lost their
+  phone (Admin > Staff accounts). Five wrong codes log the person out; each code works once.
+- Secrets are stored encrypted with a key derived from `APP_SECRET` in
+  `/usr/share/grase/symfony4/.env.local`. If you rotate `APP_SECRET`, everyone has to set
+  two-step login up again (recovery codes still work).
+- Locked out completely (lost phones and recovery codes)? On the server:
+  `sudo -u www-data php /usr/share/grase/symfony4/bin/console grase:two-step:reset <username>`
 ## Devices per voucher
 
 In **Groups**, "Devices at the same time" limits how many phones or laptops can be online

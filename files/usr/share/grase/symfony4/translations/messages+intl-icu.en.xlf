@@ -3293,6 +3293,294 @@
         <target>paid access</target>
       </segment>
     </unit>
+    <unit id="he2c4d52" name="two_step.title">
+      <segment>
+        <source>two_step.title</source>
+        <target>Two-step login</target>
+      </segment>
+    </unit>
+    <unit id="h75d9013" name="two_step.subtitle">
+      <segment>
+        <source>two_step.subtitle</source>
+        <target>A code from your phone as well as your password</target>
+      </segment>
+    </unit>
+    <unit id="h05b83de" name="two_step.status.on">
+      <segment>
+        <source>two_step.status.on</source>
+        <target>On</target>
+      </segment>
+    </unit>
+    <unit id="he957cf6" name="two_step.status.off">
+      <segment>
+        <source>two_step.status.off</source>
+        <target>Off</target>
+      </segment>
+    </unit>
+    <unit id="h4ac8320" name="two_step.verify.title">
+      <segment>
+        <source>two_step.verify.title</source>
+        <target>Enter your code</target>
+      </segment>
+    </unit>
+    <unit id="hb2d5cda" name="two_step.verify.intro">
+      <segment>
+        <source>two_step.verify.intro</source>
+        <target>Two-step login is on for {username}. Open your authenticator app and enter the 6-digit code.</target>
+      </segment>
+    </unit>
+    <unit id="h1ec4eee" name="two_step.verify.code">
+      <segment>
+        <source>two_step.verify.code</source>
+        <target>6-digit code</target>
+      </segment>
+    </unit>
+    <unit id="h70ad79d" name="two_step.verify.help">
+      <segment>
+        <source>two_step.verify.help</source>
+        <target>Lost your phone? Enter one of your recovery codes instead.</target>
+      </segment>
+    </unit>
+    <unit id="he71b9be" name="two_step.verify.submit">
+      <segment>
+        <source>two_step.verify.submit</source>
+        <target>Continue</target>
+      </segment>
+    </unit>
+    <unit id="h5f37e28" name="two_step.verify.cancel">
+      <segment>
+        <source>two_step.verify.cancel</source>
+        <target>Cancel and log out</target>
+      </segment>
+    </unit>
+    <unit id="h385a43d" name="two_step.verify.wrong">
+      <segment>
+        <source>two_step.verify.wrong</source>
+        <target>Wrong code. {left, plural, one {# try} other {# tries}} left before you are logged out.</target>
+      </segment>
+    </unit>
+    <unit id="hf075c11" name="two_step.recovery_used">
+      <segment>
+        <source>two_step.recovery_used</source>
+        <target>You used a recovery code. {count, plural, =0 {You have none left: set up two-step login again.} one {# recovery code left.} other {# recovery codes left.}}</target>
+      </segment>
+    </unit>
+    <unit id="h429fb99" name="two_step.off.text">
+      <segment>
+        <source>two_step.off.text</source>
+        <target>With two-step login, someone who learns your password still cannot log in without your phone. You need an authenticator app such as Google Authenticator, Microsoft Authenticator or Authy.</target>
+      </segment>
+    </unit>
+    <unit id="hbb07132" name="two_step.on.text">
+      <segment>
+        <source>two_step.on.text</source>
+        <target>Each time you log in, you are asked for a code from your authenticator app.</target>
+      </segment>
+    </unit>
+    <unit id="h650573d" name="two_step.on.codes_left">
+      <segment>
+        <source>two_step.on.codes_left</source>
+        <target>{count, plural, one {# recovery code} other {# recovery codes}} left.</target>
+      </segment>
+    </unit>
+    <unit id="h62a5b6a" name="two_step.setup.start">
+      <segment>
+        <source>two_step.setup.start</source>
+        <target>Set up two-step login</target>
+      </segment>
+    </unit>
+    <unit id="hdc016e2" name="two_step.setup.step1">
+      <segment>
+        <source>two_step.setup.step1</source>
+        <target>Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Authy...).</target>
+      </segment>
+    </unit>
+    <unit id="hb51adab" name="two_step.setup.step2">
+      <segment>
+        <source>two_step.setup.step2</source>
+        <target>In the app, add an account and scan this QR code:</target>
+      </segment>
+    </unit>
+    <unit id="hdffeb92" name="two_step.setup.manual">
+      <segment>
+        <source>two_step.setup.manual</source>
+        <target>Can't scan? Type this key instead:</target>
+      </segment>
+    </unit>
+    <unit id="h6e2d16b" name="two_step.setup.step3">
+      <segment>
+        <source>two_step.setup.step3</source>
+        <target>Enter the 6-digit code the app shows:</target>
+      </segment>
+    </unit>
+    <unit id="h4e1cc6e" name="two_step.setup.confirm">
+      <segment>
+        <source>two_step.setup.confirm</source>
+        <target>Turn on</target>
+      </segment>
+    </unit>
+    <unit id="ha6f4748" name="two_step.setup.wrong">
+      <segment>
+        <source>two_step.setup.wrong</source>
+        <target>That code is not right. Check the time on your phone is correct and try the newest code.</target>
+      </segment>
+    </unit>
+    <unit id="he8a34b2" name="two_step.setup.done">
+      <segment>
+        <source>two_step.setup.done</source>
+        <target>Two-step login is on.</target>
+      </segment>
+    </unit>
+    <unit id="hdd0fa61" name="two_step.codes.title">
+      <segment>
+        <source>two_step.codes.title</source>
+        <target>Your recovery codes</target>
+      </segment>
+    </unit>
+    <unit id="h599f6e5" name="two_step.codes.text">
+      <segment>
+        <source>two_step.codes.text</source>
+        <target>If you lose your phone, each of these codes lets you log in once. Print them or write them down and keep them somewhere safe. They are shown only now.</target>
+      </segment>
+    </unit>
+    <unit id="h13d4632" name="two_step.codes.print">
+      <segment>
+        <source>two_step.codes.print</source>
+        <target>Print</target>
+      </segment>
+    </unit>
+    <unit id="h2ee0006" name="two_step.codes.done">
+      <segment>
+        <source>two_step.codes.done</source>
+        <target>I have saved them</target>
+      </segment>
+    </unit>
+    <unit id="hf21acb4" name="two_step.disable.label">
+      <segment>
+        <source>two_step.disable.label</source>
+        <target>Code from your app, to turn it off</target>
+      </segment>
+    </unit>
+    <unit id="h62d451b" name="two_step.disable.button">
+      <segment>
+        <source>two_step.disable.button</source>
+        <target>Turn off</target>
+      </segment>
+    </unit>
+    <unit id="h9446167" name="two_step.disable.wrong">
+      <segment>
+        <source>two_step.disable.wrong</source>
+        <target>Wrong code: two-step login is still on.</target>
+      </segment>
+    </unit>
+    <unit id="h00d65c1" name="two_step.disable.done">
+      <segment>
+        <source>two_step.disable.done</source>
+        <target>Two-step login is off.</target>
+      </segment>
+    </unit>
+    <unit id="h7171030" name="two_step.disable.required">
+      <segment>
+        <source>two_step.disable.required</source>
+        <target>Two-step login is required for all staff, so it cannot be turned off.</target>
+      </segment>
+    </unit>
+    <unit id="h24d63e2" name="two_step.required.notice">
+      <segment>
+        <source>two_step.required.notice</source>
+        <target>A superadmin requires two-step login for all staff. Set it up to continue.</target>
+      </segment>
+    </unit>
+    <unit id="h993e44e" name="two_step.required.on">
+      <segment>
+        <source>two_step.required.on</source>
+        <target>Two-step login is now required for all staff. Anyone without it is asked to set it up.</target>
+      </segment>
+    </unit>
+    <unit id="h4932d09" name="two_step.required.off">
+      <segment>
+        <source>two_step.required.off</source>
+        <target>Two-step login is now optional.</target>
+      </segment>
+    </unit>
+    <unit id="h0c2275e" name="two_step.reset.button">
+      <segment>
+        <source>two_step.reset.button</source>
+        <target>Reset</target>
+      </segment>
+    </unit>
+    <unit id="h5e0ea4e" name="two_step.reset.confirm">
+      <segment>
+        <source>two_step.reset.confirm</source>
+        <target>Turn off two-step login for {username} (lost phone)? They can set it up again.</target>
+      </segment>
+    </unit>
+    <unit id="h1251fab" name="two_step.reset">
+      <segment>
+        <source>two_step.reset</source>
+        <target>Two-step login reset for {username}.</target>
+      </segment>
+    </unit>
+    <unit id="h9fee25e" name="two_step.policy.help">
+      <segment>
+        <source>two_step.policy.help</source>
+        <target>Staff can turn on two-step login in their account menu. Require it to make it compulsory for everyone (they set it up at their next page).</target>
+      </segment>
+    </unit>
+    <unit id="hab5d6b5" name="two_step.policy.required">
+      <segment>
+        <source>two_step.policy.required</source>
+        <target>Require two-step login for all staff</target>
+      </segment>
+    </unit>
+    <unit id="hdddf539" name="two_step.policy.save">
+      <segment>
+        <source>two_step.policy.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h063272c" name="two_step.about.title">
+      <segment>
+        <source>two_step.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="he28d5cf" name="two_step.about.text">
+      <segment>
+        <source>two_step.about.text</source>
+        <target>Your phone's authenticator app shows a new 6-digit code every 30 seconds. After your password, you type the current code. Each code works once.</target>
+      </segment>
+    </unit>
+    <unit id="h2c5db13" name="two_step.about.lost">
+      <segment>
+        <source>two_step.about.lost</source>
+        <target>Lost your phone? Use a recovery code, or ask a superadmin to reset two-step login for you (Admin &gt; Staff accounts).</target>
+      </segment>
+    </unit>
+    <unit id="h05c2685" name="two_step.enabled_audit">
+      <segment>
+        <source>two_step.enabled_audit</source>
+        <target>Two-step login turned on for {username}</target>
+      </segment>
+    </unit>
+    <unit id="h2f50e97" name="two_step.disabled_audit">
+      <segment>
+        <source>two_step.disabled_audit</source>
+        <target>Two-step login turned off by {username}</target>
+      </segment>
+    </unit>
+    <unit id="h92a89ee" name="two_step.reset_audit">
+      <segment>
+        <source>two_step.reset_audit</source>
+        <target>Two-step login for {username} reset by {by}</target>
+      </segment>
+    </unit>
+    <unit id="h0ac09b1" name="two_step.recovery_used_audit">
+      <segment>
+        <source>two_step.recovery_used_audit</source>
+        <target>{username} logged in with a recovery code ({left} left)</target>
+      </segment>
+    </unit>
     <unit id="he862796" name="portal.balance.summary">
       <segment>
         <source>portal.balance.summary</source>

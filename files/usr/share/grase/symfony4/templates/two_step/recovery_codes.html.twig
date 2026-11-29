@@ -1,0 +1,22 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}two_step.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 col-lg-7">
+            <div class="alert alert-success">{% trans %}two_step.setup.done{% endtrans %}</div>
+            <div class="card" id="recovery-codes">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}two_step.codes.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <p>{% trans %}two_step.codes.text{% endtrans %}</p>
+                    <ol class="row row-cols-2 list-unstyled font-monospace fs-5 mb-3">
+                        {% for code in codes %}<li class="col mb-1">{{ code }}</li>{% endfor %}
+                    </ol>
+                    <button type="button" class="btn btn-outline-secondary me-2" onclick="window.print()"><span class="material-symbols-outlined" aria-hidden="true">print</span> {% trans %}two_step.codes.print{% endtrans %}</button>
+                    <a class="btn btn-primary" href="{{ path('grase_account_two_step') }}">{% trans %}two_step.codes.done{% endtrans %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -17,6 +17,7 @@
                         <tr>
                             <th>{% trans %}staff.username{% endtrans %}</th>
                             <th>{% trans %}staff.role{% endtrans %}</th>
+                            <th>{% trans %}two_step.title{% endtrans %}</th>
                             <th class="text-end">{% trans %}vouchers.col.actions{% endtrans %}</th>
                         </tr>
                         </thead>
@@ -28,6 +29,18 @@
                                 <td>
                                     {% set colour = {ROLE_SUPERADMIN: 'danger', ROLE_ADMIN: 'primary', ROLE_USER: 'info', ROLE_CASHIER: 'success'}[account.role] ?? 'secondary' %}
                                     <span class="badge text-bg-{{ colour }}">{{ roles[account.role] is defined ? roles[account.role]|trans : account.role }}</span>
+                                </td>
+                                <td class="small">
+                                    {% if twoStep[account.username] is defined %}
+                                        <span class="badge text-bg-success">{% trans %}two_step.status.on{% endtrans %}</span>
+                                        <form method="post" action="{{ path('grase_staff_two_step_reset', {username: account.username}) }}" class="d-inline"
+                                              onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'two_step.reset.confirm'|trans({username: account.username}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('staff-two-step') }}">
+                                            <button class="btn btn-link btn-sm p-0 ms-1 align-baseline">{% trans %}two_step.reset.button{% endtrans %}</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="badge text-bg-light border">{% trans %}two_step.status.off{% endtrans %}</span>
+                                    {% endif %}
                                 </td>
                                 <td class="text-end text-nowrap">
                                     <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_staff_edit', {username: account.username}) }}" aria-label="{% trans %}staff.edit{% endtrans %}"><span class="material-symbols-outlined">edit</span></a>
@@ -47,6 +60,20 @@
             </div>
         </div>
         <div class="col-12 col-xl-4">
+            <div class="card mb-3" id="two-step-policy">
+                <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}two_step.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <p class="small text-body-secondary">{% trans %}two_step.policy.help{% endtrans %}</p>
+                    <form method="post" action="{{ path('grase_staff_two_step_required') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('staff-two-step') }}">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" role="switch" id="two-step-required" name="required" value="1" {{ twoStepRequired ? 'checked' }}>
+                            <label class="form-check-label" for="two-step-required">{% trans %}two_step.policy.required{% endtrans %}</label>
+                        </div>
+                        <button class="btn btn-primary btn-sm">{% trans %}two_step.policy.save{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
             <div class="callout callout-info">
                 <h2 class="h6">{% trans %}staff.roles.title{% endtrans %}</h2>
                 <dl class="small mb-0">

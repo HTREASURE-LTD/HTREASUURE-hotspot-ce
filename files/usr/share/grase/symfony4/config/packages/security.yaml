@@ -58,6 +58,7 @@ security:
         - { path: ^/site-visits, roles: ROLE_ADMIN }
         - { path: ^/payments, roles: ROLE_ADMIN }
         - { path: ^/$, roles: ROLE_CASHIER }   # cashiers are sent on to Vouchers
+        - { path: ^/(login|account)/two-step, roles: ROLE_CASHIER }   # every staff role
         - { path: ^/, roles: ROLE_SUPERADMIN }
 
 when@test:
