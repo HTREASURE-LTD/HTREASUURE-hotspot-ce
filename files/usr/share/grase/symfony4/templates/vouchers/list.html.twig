@@ -3,6 +3,57 @@
 {% block page_title %}{% trans %}vouchers.title{% endtrans %}{% endblock %}
 
 {% block content %}
+    {% set todayVouchers = sales|reduce((c, r) => c + r.vouchers, 0) %}
+    {% set todayValue = sales|reduce((c, r) => c + r.value_kobo, 0) %}
+    {% set todayUsed = sales|reduce((c, r) => c + r.used, 0) %}
+    <div class="row g-3 mb-3">
+        {% for tile in [
+            {label: 'vouchers.today.vouchers'|trans, value: todayVouchers, icon: 'confirmation_number', colour: 'primary'},
+            {label: 'vouchers.today.value'|trans, value: '₦' ~ (todayValue / 100)|number_format(todayValue % 100 ? 2 : 0), icon: 'payments', colour: 'success'},
+            {label: 'vouchers.today.used'|trans, value: todayUsed, icon: 'wifi', colour: 'info'},
+        ] %}
+            <div class="col-12 col-md-4">
+                <div class="info-box mb-0 h-100">
+                    <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                    <span class="info-box-content">
+                        <span class="info-box-text">{{ tile.label }}</span>
+                        <span class="info-box-number fs-4">{{ tile.value }}</span>
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if allStaff and sales|length > 0 %}
+        <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title mb-0">{% trans %}vouchers.today.by_staff{% endtrans %}</h3></div>
+            <div class="card-body p-0 table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>{% trans %}vouchers.col.staff{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.batches{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.vouchers{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.value{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.used{% endtrans %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for row in sales %}
+                        <tr>
+                            <td>{{ row.created_by ?: '—' }}</td>
+                            <td class="text-end">{{ row.batches }}</td>
+                            <td class="text-end">{{ row.vouchers }}</td>
+                            <td class="text-end">₦{{ (row.value_kobo / 100)|number_format(row.value_kobo % 100 ? 2 : 0) }}</td>
+                            <td class="text-end">{{ row.used }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+
     <div class="card">
         <div class="card-header d-flex align-items-center">
             <h3 class="card-title mb-0">{% trans %}vouchers.batches{% endtrans %}</h3>
@@ -14,13 +65,14 @@
             {% if batches is empty %}
                 <p class="text-body-secondary mb-0">{% trans %}vouchers.none{% endtrans %}</p>
             {% else %}
-                <table class="table table-hover align-middle dataTable" data-order='[]'>
+                <table id="batches-table" class="table table-hover align-middle dataTable" data-order='[]'>
                     <thead>
                     <tr>
                         <th>{% trans %}vouchers.col.name{% endtrans %}</th>
                         <th>{% trans %}vouchers.col.group{% endtrans %}</th>
                         <th>{% trans %}vouchers.col.created{% endtrans %}</th>
                         <th class="text-end">{% trans %}vouchers.col.vouchers{% endtrans %}</th>
+                        <th class="text-end">{% trans %}vouchers.col.price{% endtrans %}</th>
                         <th>{% trans %}vouchers.col.used{% endtrans %}</th>
                         <th class="text-end" data-orderable="false">{% trans %}vouchers.col.actions{% endtrans %}</th>
                     </tr>
@@ -33,6 +85,7 @@
                             <td>{{ batch.group_name ?? '—' }}</td>
                             <td data-order="{{ batch.created_at ?? '' }}">{{ batch.created_at ? batch.created_at|date('j M Y, H:i') : '—' }}{% if batch.created_by %}<div class="small text-body-secondary">{{ batch.created_by }}</div>{% endif %}</td>
                             <td class="text-end">{{ batch.total }}</td>
+                            <td class="text-end text-nowrap">{{ batch.price_kobo is not null ? '₦' ~ (batch.price_kobo / 100)|number_format(batch.price_kobo % 100 ? 2 : 0) : '—' }}</td>
                             <td style="min-width: 160px">
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="progress flex-grow-1" role="progressbar" aria-label="{% trans %}vouchers.col.used{% endtrans %}" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" style="height: 8px">

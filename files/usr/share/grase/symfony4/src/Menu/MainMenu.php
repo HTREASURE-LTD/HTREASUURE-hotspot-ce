@@ -4,14 +4,17 @@ namespace App\Menu;
 
 use App\Entity\Radius\Group;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
  * Builds the main sidebar menu for navigating the hotspot admin.
  */
 class MainMenu
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
-    {
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+        private readonly ?AuthorizationCheckerInterface $authorization = null,
+    ) {
     }
 
     public function createMenu(): MenuItem
@@ -19,6 +22,7 @@ class MainMenu
         $menu = new MenuItem('sidebar_menu', '');
 
         $menu->addChild(new MenuItem('nav_config_dashboard', 'grase.menu.dashboard', 1))
+            ->setRole('ROLE_USER')
             ->setRoute('grase_radmin_homepage')
             ->setIcon('dashboard');
 
@@ -26,6 +30,7 @@ class MainMenu
             ->setHeader();
 
         $usersMenu = $menu->addChild(new MenuItem('nav_config_users', 'grase.menu.users', 5))
+            ->setRole('ROLE_SUPERADMIN')
             ->setLink('#')
             ->setCollapsible()
             ->setIcon('group');
@@ -35,22 +40,27 @@ class MainMenu
         $this->buildUserGroupsItems($usersMenu);
 
         $menu->addChild(new MenuItem('nav_vouchers', 'vouchers.menu', 5))
+            ->setRole('ROLE_CASHIER')
             ->setRoute('grase_vouchers')
             ->setIcon('confirmation_number');
 
         $menu->addChild(new MenuItem('nav_payments', 'payments.menu', 5))
+            ->setRole('ROLE_ADMIN')
             ->setRoute('grase_payments')
             ->setIcon('payments');
 
         $menu->addChild(new MenuItem('nav_create_user', 'grase.menu.users.new', 6))
+            ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_user_new')
             ->setIcon('person_add');
 
         $menu->addChild(new MenuItem('nav_config_groups', 'grase.menu.groups', 10))
+            ->setRole('ROLE_ADMIN')
             ->setRoute('grase_groups')
             ->setIcon('groups');
 
         $menu->addChild(new MenuItem('nav_create_group', 'grase.menu.groups.new', 11))
+            ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_group_new')
             ->setIcon('group_add');
 
@@ -58,14 +68,17 @@ class MainMenu
             ->setHeader();
 
         $menu->addChild(new MenuItem('nav_session_active_sessions', 'grase.menu.sessions.active', 16))
+            ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_session')
             ->setIcon('compare_arrows');
 
         $menu->addChild(new MenuItem('nav_reports', 'reports.menu', 16))
+            ->setRole('ROLE_ADMIN')
             ->setRoute('grase_reports')
             ->setIcon('bar_chart');
 
         $menu->addChild(new MenuItem('nav_report_dhcp_leases', 'grase.menu.dhcp_leases', 16))
+            ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_dhcp_leases')
             ->setIcon('dns');
 
@@ -73,6 +86,7 @@ class MainMenu
             ->setHeader();
 
         $settings = $menu->addChild(new MenuItem('nav_config_settings', 'admin.menu.settings', 30))
+            ->setRole('ROLE_SUPERADMIN')
             ->setLink('#')
             ->setCollapsible()
             ->setIcon('settings');
@@ -93,12 +107,24 @@ class MainMenu
             ->setHeader();
 
         $menu->addChild(new MenuItem('nav_admin_auditlog', 'grase.menu.admin.auditlog', 40))
+            ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_auditlog')
             ->setIcon('security');
+
+        $menu->addChild(new MenuItem('nav_admin_staff', 'staff.menu', 40))
+            ->setRole('ROLE_SUPERADMIN')
+            ->setRoute('grase_staff')
+            ->setIcon('badge');
 
         $menu->addChild(new MenuItem('nav_logout', 'grase.menu.logout', 100))
             ->setRoute('_grase_logout')
             ->setIcon('exit_to_app');
+
+        // Only show what the logged-in account may open
+        if (null !== $this->authorization) {
+            $menu->filterChildren(fn (MenuItem $item) => null === $item->getRole() || $this->authorization->isGranted($item->getRole()));
+            $menu->removeEmptyHeaders();
+        }
 
         return $menu;
     }

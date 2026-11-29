@@ -17,7 +17,8 @@ security:
                 property: username
 
     role_hierarchy:
-        ROLE_USER: [ROLE_CREATE, ROLE_REPORTS]
+        # ROLE_CASHIER: sells vouchers (create, print, today's sales); nothing else
+        ROLE_USER: [ROLE_CREATE, ROLE_REPORTS, ROLE_CASHIER]
         ROLE_ADMIN: ROLE_USER
         ROLE_SUPERADMIN: [ROLE_USER, ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
 
@@ -50,10 +51,10 @@ security:
         - { path: ^/payment-webhook/(paystack|flutterwave)$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/device/(login|remember|forget)$, roles: PUBLIC_ACCESS }
         - { path: ^/groups, roles: ROLE_ADMIN }
-        - { path: ^/vouchers, roles: ROLE_ADMIN }
+        - { path: ^/vouchers, roles: ROLE_CASHIER }
         - { path: ^/reports, roles: ROLE_ADMIN }
         - { path: ^/payments, roles: ROLE_ADMIN }
-        - { path: ^/$, roles: ROLE_USER }
+        - { path: ^/$, roles: ROLE_CASHIER }   # cashiers are sent on to Vouchers
         - { path: ^/, roles: ROLE_SUPERADMIN }
 
 when@test:

@@ -17,6 +17,7 @@ final class MenuItem
     private bool $header = false;
     private bool $collapsible = false;
     private int $priority;
+    private ?string $role = null;
 
     public function __construct(private readonly string $id, private string $label, int $priority = 50)
     {
@@ -28,6 +29,49 @@ final class MenuItem
         $this->children[] = $child;
 
         return $child;
+    }
+
+    /** Role needed to see this item (null: anyone logged in) */
+    public function setRole(?string $role): self
+    {
+        $this->role = $role;
+
+        return $this;
+    }
+
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    /**
+     * Keep only the children (at every level) for which $keep returns true
+     *
+     * @param callable(MenuItem): bool $keep
+     */
+    public function filterChildren(callable $keep): void
+    {
+        $this->children = array_values(array_filter($this->children, $keep));
+        foreach ($this->children as $child) {
+            $child->filterChildren($keep);
+        }
+    }
+
+    /** Remove section headers that no longer have any item under them */
+    public function removeEmptyHeaders(): void
+    {
+        $sorted = $this->getChildren();
+        $keep = [];
+        foreach ($sorted as $i => $child) {
+            if ($child->isHeader()) {
+                $next = $sorted[$i + 1] ?? null;
+                if (null === $next || $next->isHeader()) {
+                    continue;
+                }
+            }
+            $keep[] = $child;
+        }
+        $this->children = $keep;
     }
 
     /** @return MenuItem[] children ordered by priority (stable) */

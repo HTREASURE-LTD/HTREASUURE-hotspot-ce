@@ -30,4 +30,8 @@ class VoucherBatchData
 
     #[Assert\Range(min: 4, max: 16)]
     public int $passwordLength = 6;
+
+    /** Price per voucher in naira (optional; for the sales summary) */
+    #[Assert\Range(min: 0, max: 1000000)]
+    public ?float $price = null;
 }
