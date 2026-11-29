@@ -1,0 +1,52 @@
+#!/bin/sh
+# HT Hotspot CE: feed new hotspot DNS queries to the site-visit importer
+# (installed by tools/lab/setup-lab.sh, run every minute by cron as root).
+#
+# Remembers how far it read /var/log/ht-hotspot-ce/dns.log; after logrotate's
+# copytruncate it finishes the copy (dns.log.1) first. Only complete lines are
+# passed on, and the position only moves when the import succeeded.
+set -eu
+LOG=/var/log/ht-hotspot-ce/dns.log
+STATE=/var/lib/ht-hotspot-ce/dns-log.pos
+APP_DIR='@APP_DIR@'
+
+exec 9>/run/ht-hotspot-site-visits.lock
+flock -n 9 || exit 0
+[ -f "$LOG" ] || exit 0
+install -d -m 0700 "$(dirname "$STATE")"
+
+pos=0
+[ -r "$STATE" ] && read -r pos < "$STATE" 2>/dev/null || true
+case "$pos" in ''|*[!0-9]*) pos=0 ;; esac
+size=$(stat -c %s "$LOG")
+
+chunk=$(mktemp); queries=$(mktemp)
+trap 'rm -f "$chunk" "$queries"' EXIT
+if [ "$size" -lt "$pos" ]; then
+    # Rotated (copied, then truncated): the rest of the old lines are in dns.log.1
+    if [ -f "$LOG.1" ] && [ "$(stat -c %s "$LOG.1")" -ge "$pos" ]; then
+        tail -c +"$((pos + 1))" "$LOG.1" >> "$chunk"
+        # a cut-off last line there will never be completed
+        [ -z "$(tail -c 1 "$chunk")" ] || echo >> "$chunk"
+    fi
+    pos=0
+fi
+start=$(stat -c %s "$chunk")
+tail -c +"$((pos + 1))" "$LOG" | head -c "$((size - pos))" >> "$chunk"
+read_bytes=$(( $(stat -c %s "$chunk") - start ))
+# Keep a line that is still being written for next time
+partial=0
+if [ "$read_bytes" -gt 0 ] && [ -n "$(tail -c 1 "$chunk")" ]; then
+    partial=$(tail -n 1 "$chunk" | wc -c)
+    partial=$((partial > read_bytes ? read_bytes : partial))
+fi
+consumed=$((read_bytes - partial))
+
+head -c "$(( $(stat -c %s "$chunk") - partial ))" "$chunk" | grep ' query\[' > "$queries" || true
+if [ -s "$queries" ]; then
+    runuser -u www-data -- php "$APP_DIR/bin/console" grase:site-visits:import --no-interaction < "$queries"
+elif [ "$(date +%M)" = "07" ]; then
+    # nothing new; still delete expired visits once an hour
+    runuser -u www-data -- php "$APP_DIR/bin/console" grase:site-visits:import --no-interaction < /dev/null
+fi
+echo "$((pos + consumed))" > "$STATE"

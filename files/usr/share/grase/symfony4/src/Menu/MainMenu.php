@@ -77,6 +77,11 @@ class MainMenu
             ->setRoute('grase_reports')
             ->setIcon('bar_chart');
 
+        $menu->addChild(new MenuItem('nav_site_visits', 'site_visits.menu', 16))
+            ->setRole('ROLE_ADMIN')
+            ->setRoute('grase_site_visits')
+            ->setIcon('travel_explore');
+
         $menu->addChild(new MenuItem('nav_report_dhcp_leases', 'grase.menu.dhcp_leases', 16))
             ->setRole('ROLE_SUPERADMIN')
             ->setRoute('grase_dhcp_leases')

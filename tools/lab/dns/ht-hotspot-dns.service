@@ -1,0 +1,16 @@
+[Unit]
+Description=HT Hotspot CE DNS for hotspot clients (dnsmasq; records site visits)
+After=network-online.target
+Wants=network-online.target
+Before=ht-hotspot-chilli.service
+
+[Service]
+Type=simple
+# The log is opened as root before dnsmasq drops to its own user
+ExecStartPre=/usr/bin/install -d -m 0750 -o root -g adm /var/log/ht-hotspot-ce
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/ht-hotspot-ce/dnsmasq.conf --pid-file= --user=@DNS_USER@
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

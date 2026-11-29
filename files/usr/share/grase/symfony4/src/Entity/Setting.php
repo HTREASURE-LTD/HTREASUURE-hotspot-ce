@@ -56,6 +56,10 @@ class Setting
     public const PORTAL_WIFI_NAME = 'portalWifiName';
     public const PORTAL_REMEMBER_DEVICES = 'portalRememberDevices';
     // Paid access (Settings > Payments). A provider is on when its secret key is set.
+    /** Record the sites logged-in customers visit (Sessions > Site visits) */
+    public const SITE_VISITS_ENABLED = 'siteVisitsEnabled';
+    public const SITE_VISITS_DAYS = 'siteVisitsDays';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';

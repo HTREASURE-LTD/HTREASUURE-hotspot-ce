@@ -162,6 +162,9 @@
 </main>
 
 <footer class="portal__footer">
+    {% if portal.siteVisitsDays %}
+        <p class="portal__privacy" id="site-visits-notice">{{ 'portal.footer.site_visits'|trans({days: portal.siteVisitsDays}) }}</p>
+    {% endif %}
     {% if portal.supportName and portal.supportLink %}
         <a href="{{ portal.supportLink }}" rel="noopener">{% trans %}portal.footer.help{% endtrans %}: {{ portal.supportName }}</a>
     {% endif %}

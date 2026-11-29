@@ -140,7 +140,8 @@ load_network() {
     if [[ -z "$LAN_IF" && -r /etc/chilli.conf ]]; then
         LAN_IF="$(awk '$1=="dhcpif"{print $2; exit}' /etc/chilli.conf)"
         LAN_IP="$(awk '$1=="uamlisten"{print $2; exit}' /etc/chilli.conf)"
-        DNS_SERVERS="$(awk '$1=="dns1"||$1=="dns2"{printf "%s ", $2}' /etc/chilli.conf | sed 's/ $//')"
+        # (from 4.0 chilli.conf names the gateway itself; the real servers are in network.env)
+        DNS_SERVERS="$(awk -v gw="$LAN_IP" '($1=="dns1"||$1=="dns2") && $2!=gw {printf "%s ", $2}' /etc/chilli.conf | sed 's/ $//')"
     fi
     if [[ -z "$WAN_IF" && -r /usr/local/sbin/ht-hotspot-firewall ]]; then
         WAN_IF="$(sed -n "s/^WAN_IF='\(.*\)'$/\1/p" /usr/local/sbin/ht-hotspot-firewall | head -1)"
@@ -175,7 +176,9 @@ health_check() {
     log "Checking the installation"
     local failed=0 unit code
     if [[ "$NO_SYSTEMD" != "1" ]]; then
-        for unit in mariadb freeradius "php$(php_version)-fpm" apache2 ht-hotspot-chilli; do
+        local units=(mariadb freeradius "php$(php_version)-fpm" apache2 ht-hotspot-chilli)
+        [[ -f /etc/systemd/system/ht-hotspot-dns.service ]] && units+=(ht-hotspot-dns)
+        for unit in "${units[@]}"; do
             if systemctl is-active --quiet "$unit"; then
                 printf '  %-22s active\n' "$unit"
             else

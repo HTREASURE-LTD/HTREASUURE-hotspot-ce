@@ -53,6 +53,7 @@ class PortalBranding
             'accent'         => $accent,
             'accentContrast' => self::contrastText($accent),
             'hasLogo'        => null !== $this->logoPath(),
+            'siteVisitsDays' => $this->siteVisitsNotice(),
             'terms'          => $this->stringSetting(Setting::PORTAL_TERMS),
             'showAdminLink'  => (bool) $this->settingsUtils->getSettingValue(Setting::PORTAL_SHOW_ADMIN_LINK),
             'supportName'    => $this->supportName(),
@@ -64,6 +65,20 @@ class PortalBranding
      * The support contact shown to customers. The GRASE defaults (its original
      * author) are treated as "not set" so customers never see them.
      */
+    /**
+     * Days site visits are kept, when they are recorded (the portal tells customers)
+     */
+    public function siteVisitsNotice(): ?int
+    {
+        $enabled = $this->settingsUtils->getSettingValue(Setting::SITE_VISITS_ENABLED);
+        if (null !== $enabled && !$enabled) {
+            return null;
+        }
+        $days = (int) $this->settingsUtils->getSettingValue(Setting::SITE_VISITS_DAYS);
+
+        return $days >= 1 && $days <= \App\Network\SiteVisits::MAX_DAYS ? $days : \App\Network\SiteVisits::DEFAULT_DAYS;
+    }
+
     public function supportName(): ?string
     {
         $name = $this->stringSetting(Setting::SUPPORT_CONTACT_NAME);

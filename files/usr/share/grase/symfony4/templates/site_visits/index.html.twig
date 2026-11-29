@@ -1,0 +1,125 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}site_visits.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}site_visits.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% if not enabled %}
+        <div class="alert alert-secondary" id="site-visits-off">{% trans %}site_visits.off{% endtrans %}</div>
+    {% endif %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="get" class="row g-2 align-items-end" id="site-visits-filter">
+                <div class="col-12 col-md-3">
+                    <label class="form-label small" for="sv-user">{% trans %}site_visits.filter.user{% endtrans %}</label>
+                    <input class="form-control" id="sv-user" name="user" value="{{ filter.user }}" autocomplete="off">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label class="form-label small" for="sv-q">{% trans %}site_visits.filter.site{% endtrans %}</label>
+                    <input class="form-control" id="sv-q" name="q" value="{{ filter.q }}" placeholder="{{ 'site_visits.filter.site_placeholder'|trans }}" autocomplete="off">
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small" for="sv-from">{% trans %}site_visits.filter.from{% endtrans %}</label>
+                    <input class="form-control" type="date" id="sv-from" name="from" value="{{ filter.from }}">
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label small" for="sv-to">{% trans %}site_visits.filter.to{% endtrans %}</label>
+                    <input class="form-control" type="date" id="sv-to" name="to" value="{{ filter.to }}">
+                </div>
+                <div class="col-12 col-md-2 d-flex gap-2">
+                    <button class="btn btn-primary flex-fill"><span class="material-symbols-outlined" aria-hidden="true">search</span> {% trans %}site_visits.filter.show{% endtrans %}</button>
+                    <a class="btn btn-outline-secondary" href="{{ path('grase_site_visits_csv', filter) }}" title="{{ 'site_visits.csv'|trans }}" aria-label="{{ 'site_visits.csv'|trans }}"><span class="material-symbols-outlined">download</span></a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}site_visits.list.title{% endtrans %}</h3>
+                    <span class="ms-auto small text-body-secondary">{{ 'site_visits.list.count'|trans({count: total}) }}</span>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover table-sm align-middle mb-0" id="site-visits-table">
+                        <thead>
+                        <tr>
+                            <th class="ps-3">{% trans %}site_visits.col.time{% endtrans %}</th>
+                            <th>{% trans %}site_visits.col.user{% endtrans %}</th>
+                            <th>{% trans %}site_visits.col.site{% endtrans %}</th>
+                            <th class="text-end pe-3">{% trans %}site_visits.col.hits{% endtrans %}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for v in visits %}
+                            <tr>
+                                <td class="ps-3 text-nowrap small">
+                                    {{ v.last_seen|date('d M H:i') }}
+                                    {% if v.first_seen|date('YmdHi') != v.last_seen|date('YmdHi') %}<span class="text-body-secondary">({% trans %}site_visits.col.since{% endtrans %} {{ v.first_seen|date('H:i') }})</span>{% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ path('grase_site_visits', filter|merge({user: v.username, page: 1})) }}">{{ v.username }}</a>
+                                    <div class="small text-body-secondary">{{ v.mac ?: v.ip }}</div>
+                                </td>
+                                <td class="text-break">{{ v.domain }}</td>
+                                <td class="text-end pe-3">{{ v.hits }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-center text-body-secondary py-4">{% trans %}site_visits.list.empty{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if pages > 1 %}
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        {% if page > 1 %}<a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_site_visits', filter|merge({page: page - 1})) }}">{% trans %}site_visits.prev{% endtrans %}</a>{% else %}<span></span>{% endif %}
+                        <span class="small text-body-secondary">{{ 'site_visits.page'|trans({page: page, pages: pages}) }}</span>
+                        {% if page < pages %}<a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_site_visits', filter|merge({page: page + 1})) }}">{% trans %}site_visits.next{% endtrans %}</a>{% else %}<span></span>{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}site_visits.top.title{% endtrans %}</h3></div>
+                <ul class="list-group list-group-flush small" id="top-sites">
+                    {% for s in topSites %}
+                        <li class="list-group-item d-flex align-items-center">
+                            <a class="text-break me-2" href="{{ path('grase_site_visits', filter|merge({q: s.site, page: 1})) }}">{{ s.site }}</a>
+                            <span class="ms-auto text-nowrap text-body-secondary">{{ 'site_visits.top.users'|trans({count: s.users}) }} · {{ s.hits }}</span>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-body-secondary">{% trans %}site_visits.list.empty_short{% endtrans %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}site_visits.about.title{% endtrans %}</h2>
+                <p>{% trans %}site_visits.about.text{% endtrans %}</p>
+                <p class="mb-0">{{ 'site_visits.about.notice'|trans({days: days}) }}</p>
+            </div>
+            {% if is_granted('ROLE_SUPERADMIN') %}
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}site_visits.settings.title{% endtrans %}</h3></div>
+                    <div class="card-body">
+                        <form method="post" action="{{ path('grase_site_visits_settings') }}" id="site-visits-settings">
+                            <input type="hidden" name="_token" value="{{ csrf_token('site-visits-settings') }}">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="sv-enabled" name="enabled" value="1" {{ enabled ? 'checked' }}>
+                                <label class="form-check-label" for="sv-enabled">{% trans %}site_visits.settings.enabled{% endtrans %}</label>
+                            </div>
+                            <label class="form-label" for="sv-days">{% trans %}site_visits.settings.days{% endtrans %}</label>
+                            <div class="input-group mb-2">
+                                <input class="form-control" type="number" min="1" max="{{ maxDays }}" id="sv-days" name="days" value="{{ days }}" required>
+                                <span class="input-group-text">{% trans %}site_visits.settings.days_unit{% endtrans %}</span>
+                            </div>
+                            <div class="form-text mb-3">{% trans %}site_visits.settings.days_help{% endtrans %}</div>
+                            <button class="btn btn-primary btn-sm">{% trans %}site_visits.settings.save{% endtrans %}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
