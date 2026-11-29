@@ -7,6 +7,7 @@
 set -uo pipefail
 DB_NAME='@DB_NAME@'
 APP_DIR='@APP_DIR@'
+REPO_ROOT='@REPO_ROOT@'
 readonly ROOT=/var/backups/ht-hotspot-ce/nightly
 readonly STATUS=/var/lib/ht-hotspot-ce/backup-status.json
 readonly LOCK=/run/ht-hotspot-backup.lock
@@ -77,6 +78,14 @@ for p in /etc/ht-hotspot-ce /etc/chilli.conf /etc/freeradius/3.0 /etc/grase "${A
     [[ -e "$p" ]] && paths+=("${p#/}")
 done
 tar -C / -czf "${DIR}/config.tgz" "${paths[@]}" 2>"$ERRS" || fail "configuration archive failed"
+# The installed version, so "upgrade.sh --restore" can put back the matching code
+commit="$(tr -dc '0-9a-f' < /etc/ht-hotspot-ce/installed-commit 2>/dev/null)"
+if [[ ${#commit} -ne 40 ]]; then
+    commit="$(git -c safe.directory='*' -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null)"
+fi
+if [[ ${#commit} -eq 40 ]]; then
+    printf '%s\n' "$commit" > "${DIR}/commit"
+fi
 chmod 0600 "${DIR}"/*
 
 # Keep the newest $KEEP backups. Only folders named like ROOT/20YYMMDD-HHMMSS are ever removed.
