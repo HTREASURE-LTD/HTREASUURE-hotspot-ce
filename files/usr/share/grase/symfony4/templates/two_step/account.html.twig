@@ -1,0 +1,73 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}two_step.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}two_step.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('two-step-account') %}
+    {% if required and not enabled %}
+        <div class="alert alert-warning" id="two-step-required-notice">{% trans %}two_step.required.notice{% endtrans %}</div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="card" id="two-step-card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}two_step.title{% endtrans %}</h3>
+                    <span class="ms-auto badge {{ enabled ? 'text-bg-success' : 'text-bg-light border' }}">{{ (enabled ? 'two_step.status.on' : 'two_step.status.off')|trans }}</span>
+                </div>
+                <div class="card-body">
+                    {% if enabled %}
+                        <p>{% trans %}two_step.on.text{% endtrans %}</p>
+                        <p class="small text-body-secondary">{{ 'two_step.on.codes_left'|trans({count: codesLeft}) }}</p>
+                        {% if not required %}
+                            <form method="post" action="{{ path('grase_account_two_step_disable') }}" class="row g-2 align-items-end mt-2" id="two-step-disable">
+                                <input type="hidden" name="_token" value="{{ token }}">
+                                <div class="col-sm-6">
+                                    <label class="form-label small" for="disable-code">{% trans %}two_step.disable.label{% endtrans %}</label>
+                                    <input class="form-control" id="disable-code" name="code" autocomplete="one-time-code" inputmode="numeric" required>
+                                </div>
+                                <div class="col-sm-auto"><button class="btn btn-outline-danger">{% trans %}two_step.disable.button{% endtrans %}</button></div>
+                            </form>
+                        {% endif %}
+                    {% elseif setup %}
+                        <ol class="ps-3">
+                            <li class="mb-2">{% trans %}two_step.setup.step1{% endtrans %}</li>
+                            <li class="mb-2">
+                                {% trans %}two_step.setup.step2{% endtrans %}
+                                <div class="d-flex flex-wrap align-items-center gap-3 my-2">
+                                    <div class="bg-white border rounded p-1" style="width: 180px" id="two-step-qr">{{ setup.qr|raw }}</div>
+                                    <div class="small">
+                                        {% trans %}two_step.setup.manual{% endtrans %}<br>
+                                        <code class="fs-6 user-select-all" id="two-step-secret">{{ setup.secret }}</code>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>{% trans %}two_step.setup.step3{% endtrans %}</li>
+                        </ol>
+                        <form method="post" action="{{ path('grase_account_two_step_confirm') }}" class="row g-2 align-items-end" id="two-step-confirm">
+                            <input type="hidden" name="_token" value="{{ token }}">
+                            <div class="col-sm-6">
+                                <label class="form-label small" for="confirm-code">{% trans %}two_step.verify.code{% endtrans %}</label>
+                                <input class="form-control form-control-lg text-center" id="confirm-code" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" required autofocus style="letter-spacing: .3em">
+                            </div>
+                            <div class="col-sm-auto"><button class="btn btn-primary btn-lg">{% trans %}two_step.setup.confirm{% endtrans %}</button></div>
+                        </form>
+                    {% else %}
+                        <p>{% trans %}two_step.off.text{% endtrans %}</p>
+                        <form method="post" action="{{ path('grase_account_two_step_start') }}" id="two-step-start">
+                            <input type="hidden" name="_token" value="{{ token }}">
+                            <button class="btn btn-primary"><span class="material-symbols-outlined" aria-hidden="true">phonelink_lock</span> {% trans %}two_step.setup.start{% endtrans %}</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}two_step.about.title{% endtrans %}</h2>
+                <p>{% trans %}two_step.about.text{% endtrans %}</p>
+                <p class="mb-0">{% trans %}two_step.about.lost{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

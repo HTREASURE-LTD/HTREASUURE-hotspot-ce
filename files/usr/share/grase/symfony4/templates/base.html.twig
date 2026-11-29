@@ -67,6 +67,7 @@
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li><span class="dropdown-item-text text-body-secondary small">{{ app.user.role|default('')|replace({'ROLE_': ''})|lower|capitalize }}</span></li>
                                     <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('grase_account_two_step') }}"><span class="material-symbols-outlined me-2">phonelink_lock</span>{% trans %}two_step.title{% endtrans %}</a></li>
                                     <li><a class="dropdown-item" href="{{ path('_grase_logout') }}"><span class="material-symbols-outlined me-2">logout</span>{% trans %}admin.nav.logout{% endtrans %}</a></li>
                                 </ul>
                             </li>

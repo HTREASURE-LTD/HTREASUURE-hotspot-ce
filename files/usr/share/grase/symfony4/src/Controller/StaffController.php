@@ -28,6 +28,7 @@ class StaffController extends AbstractController
         private readonly UserPasswordHasherInterface $hasher,
         private readonly TranslatorInterface $translator,
         private readonly LoggerInterface $auditLogger,
+        private readonly \App\Security\TwoStep $twoStep,
     ) {
     }
 
@@ -37,9 +38,39 @@ class StaffController extends AbstractController
         $accounts = $this->em->getRepository(AdminUser::class)->findBy([], ['username' => 'ASC']);
 
         return $this->render('staff/list.html.twig', [
-            'accounts' => $accounts,
-            'roles'    => array_flip(StaffData::ROLES),
+            'accounts'        => $accounts,
+            'roles'           => array_flip(StaffData::ROLES),
+            'twoStep'         => $this->twoStep->enabledAccounts(),
+            'twoStepRequired' => $this->twoStep->isRequired(),
         ]);
+    }
+
+    /** Require two-step login for every staff account, or make it optional */
+    #[Route('/two-step-required', name: '_two_step_required', methods: ['POST'])]
+    public function twoStepRequiredAction(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('staff-two-step', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        $required = $request->request->getBoolean('required');
+        $this->twoStep->setRequired($required);
+        $this->addFlash('success', $this->translator->trans($required ? 'two_step.required.on' : 'two_step.required.off'));
+
+        return $this->redirectToRoute('grase_staff');
+    }
+
+    /** Lost phone: turn someone's two-step login off (they set it up again at the next login if required) */
+    #[Route('/{username}/two-step/reset', name: '_two_step_reset', requirements: ['username' => '[A-Za-z0-9._@-]{1,50}'], methods: ['POST'])]
+    public function twoStepResetAction(string $username, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('staff-two-step', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        $this->repo()->find($username) ?? throw $this->createNotFoundException();
+        $this->twoStep->disable($username, $this->getUser()?->getUserIdentifier());
+        $this->addFlash('success', $this->translator->trans('two_step.reset', ['username' => $username]));
+
+        return $this->redirectToRoute('grase_staff');
     }
 
     #[Route('/new', name: '_new')]
@@ -116,6 +147,7 @@ class StaffController extends AbstractController
         } else {
             $this->em->remove($account);
             $this->em->flush();
+            $this->twoStep->disable($username, $this->getUser()?->getUserIdentifier());
             $this->auditLogger->info('staff.deleted.audit', ['username' => $username]);
             $this->addFlash('success', $this->translator->trans('staff.deleted', ['username' => $username]));
         }

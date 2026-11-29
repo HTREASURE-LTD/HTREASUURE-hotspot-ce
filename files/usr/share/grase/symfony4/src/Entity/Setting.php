@@ -66,6 +66,9 @@ class Setting
     public const WALLED_GARDEN = 'walledGarden';
     public const WALLED_GARDEN_RESTART_PENDING = 'walledGardenRestartPending';
 
+    /** Every staff account must use two-step login (Admin > Staff accounts) */
+    public const TWO_STEP_REQUIRED = 'twoStepRequired';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';
