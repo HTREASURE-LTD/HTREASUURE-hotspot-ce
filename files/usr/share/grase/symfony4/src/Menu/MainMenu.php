@@ -107,6 +107,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_walled_garden', 'walled_garden.menu', 1))
             ->setRoute('grase_walled_garden')
             ->setIcon('public');
+        $settings->addChild(new MenuItem('nav_config_blocked_sites', 'blocked_sites.menu', 1))
+            ->setRoute('grase_blocked_sites')
+            ->setIcon('block');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings');

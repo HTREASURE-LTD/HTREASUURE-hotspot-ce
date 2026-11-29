@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|split('_')[0] }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ portal.accent }}">
+    <meta name="robots" content="noindex">
+    <title>{% trans %}blocked_sites.page.title{% endtrans %} · {{ portal.name }}</title>
+    {{ encore_entry_link_tags('uam') }}
+    <style>
+        :root { --accent: {{ portal.accent }}; --accent-contrast: {{ portal.accentContrast }}; }
+    </style>
+</head>
+<body class="portal">
+<main class="portal__main">
+    <header class="portal__brand">
+        {% if portal.headerStyle != 'welcome' and portal.hasLogo %}
+            <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">
+        {% endif %}
+        <h1 class="portal__name">{{ portal.name }}</h1>
+    </header>
+    <section class="card" id="blocked-card">
+        <h2 class="card__title">{% trans %}blocked_sites.page.title{% endtrans %}</h2>
+        {% if site %}
+            <p>{{ 'blocked_sites.page.site'|trans({site: site}) }}</p>
+        {% else %}
+            <p>{% trans %}blocked_sites.page.text{% endtrans %}</p>
+        {% endif %}
+        <p class="card__hint">{% trans %}blocked_sites.page.hint{% endtrans %}</p>
+        {% if portal.supportName and portal.supportLink %}
+            <a class="btn btn--ghost" href="{{ portal.supportLink }}" rel="noopener">{% trans %}portal.footer.help{% endtrans %}: {{ portal.supportName }}</a>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>
