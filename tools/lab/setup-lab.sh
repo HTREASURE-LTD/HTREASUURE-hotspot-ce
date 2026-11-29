@@ -37,6 +37,8 @@
 #   --no-ap            Do not run an access point (you manage the adapter yourself)
 #   These are saved in /etc/ht-hotspot-ce/ap.env and reused by re-runs and upgrade.sh.
 #
+#   --check            Only run the pre-flight checks (interfaces, Wi-Fi, LAN address) and
+#                      exit; changes nothing. upgrade.sh runs this before it backs up.
 #   --yes              Do not ask for confirmation
 #   -h, --help         Show this help
 #
@@ -57,6 +59,7 @@ STEPS="packages,database,app,freeradius,chilli,network,web,cron"
 CHILLI_VERSION="1.10"
 ASSUME_YES=0
 AP_SSID="" AP_PASS="" AP_COUNTRY="" AP_CHANNEL="" AP_ENABLED="" AP_OPEN=0
+CHECK_ONLY=0
 LAN_WIRELESS=0
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -187,6 +190,7 @@ while [[ $# -gt 0 ]]; do
         --ap-channel) AP_CHANNEL="$2"; shift 2 ;;
         --no-ap) AP_ENABLED=0; shift ;;
         --ap-open) AP_OPEN=1; shift ;;
+        --check) CHECK_ONLY=1; ASSUME_YES=1; shift ;;
         --yes|-y) ASSUME_YES=1; shift ;;
         -h|--help) usage 0 ;;
         *) warn "Unknown option: $1"; usage 1 ;;
@@ -235,6 +239,13 @@ preflight_wireless() {
         [[ "$AP_CHANNEL" =~ ^([1-9]|1[0-3])$ ]] || die "--ap-channel must be 1-13"
     fi
 
+    # AP mode support (iw is installed later if missing; setup checks again then)
+    if [[ "$AP_ENABLED" == "1" ]] && command -v iw >/dev/null 2>&1; then
+        ap_mode_supported || die "The Wi-Fi adapter '${LAN_IF}' does not support access point (AP) mode, so phones cannot connect to it.
+  Use an adapter that lists '* AP' under 'Supported interface modes' in: iw phy \$(cat /sys/class/net/${LAN_IF}/phy80211/name) info
+  or use a wired LAN port with a separate access point (then run with --lan <wired interface>)."
+    fi
+
     # Ubuntu's own netplan files must not also manage the adapter (a Wi-Fi client
     # config there makes netplan refuse ours and keeps wpa_supplicant on it).
     local others
@@ -252,6 +263,14 @@ $(sed 's/^/    /' <<<"$others")
   If the file is 50-cloud-init.yaml, stop cloud-init rewriting it at boot:
      echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg"
     fi
+}
+
+ap_mode_supported() {
+    # True when the adapter can be an access point, or when that cannot be determined
+    local phy=""
+    [[ -r "/sys/class/net/${LAN_IF}/phy80211/name" ]] && phy="$(cat "/sys/class/net/${LAN_IF}/phy80211/name")"
+    [[ -z "$phy" ]] && return 0
+    iw phy "$phy" info 2>/dev/null | sed -n '/Supported interface modes/,/^[[:space:]]*[A-Z]/p' | grep -qE '\*[[:space:]]+AP$'
 }
 
 save_ap_env() {
@@ -300,17 +319,13 @@ NM
 
     log "Wi-Fi LAN ${LAN_IF}: access point \"${AP_SSID}\" on channel ${AP_CHANNEL}"
     if ! command -v hostapd >/dev/null 2>&1 || ! command -v iw >/dev/null 2>&1; then
-        DEBIAN_FRONTEND=noninteractive apt-get install -y -q hostapd iw
+        apt_install hostapd iw
     fi
     command -v rfkill >/dev/null 2>&1 && rfkill unblock wifi 2>/dev/null || true
 
-    local phy=""
-    [[ -r "/sys/class/net/${LAN_IF}/phy80211/name" ]] && phy="$(cat "/sys/class/net/${LAN_IF}/phy80211/name")"
-    if [[ -n "$phy" ]] && ! iw phy "$phy" info 2>/dev/null | sed -n '/Supported interface modes/,/^[[:space:]]*[A-Z]/p' | grep -qE '\*[[:space:]]+AP$'; then
-        die "The Wi-Fi adapter '${LAN_IF}' (${phy}) does not support access point (AP) mode, so phones cannot connect to it.
-  Use an adapter that lists '* AP' under 'Supported interface modes' in: iw phy ${phy} info
+    ap_mode_supported || die "The Wi-Fi adapter '${LAN_IF}' does not support access point (AP) mode, so phones cannot connect to it.
+  Use an adapter that lists '* AP' under 'Supported interface modes' in: iw phy \$(cat /sys/class/net/${LAN_IF}/phy80211/name) info
   or use a wired LAN port with a separate access point (then run with --lan <wired interface>)."
-    fi
 
     mkdir -p /etc/hostapd
     local tmp
@@ -374,6 +389,80 @@ DROPIN
     fi
 }
 
+# ----------------------------------------------------------------------------
+# Package manager: wait for Ubuntu's own updates instead of failing on the lock
+# ----------------------------------------------------------------------------
+APT_LOCKS=(/var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock)
+
+apt_lock_holder() {
+    # PID holding one of the apt/dpkg locks, empty when free
+    local lock pid
+    for lock in "${APT_LOCKS[@]}"; do
+        [[ -e "$lock" ]] || continue
+        if command -v fuser >/dev/null 2>&1; then
+            pid="$(fuser "$lock" 2>/dev/null | awk '{print $1}')"
+        else
+            pid="$(pgrep -x -o 'apt-get|apt|dpkg|unattended-upgr' || true)"
+        fi
+        [[ -n "$pid" ]] && { echo "$pid"; return 0; }
+    done
+    return 0
+}
+
+wait_for_apt() {
+    local waited=0 limit=${APT_WAIT:-300} pid
+    while pid="$(apt_lock_holder)" && [[ -n "$pid" ]]; do
+        if (( waited == 0 )); then
+            log "Waiting for another package manager to finish: $(ps -o etime=,cmd= -p "$pid" 2>/dev/null | sed 's/^ *//') (up to $((limit / 60)) min)"
+        fi
+        if (( waited >= limit )); then
+            local info
+            info="$(ps -o pid=,etime=,cmd= -p "$pid" 2>/dev/null | sed 's/^ *//')"
+            die "The package manager is still busy after $((limit / 60)) minutes:
+    ${info:-process ${pid}}
+  If it is 'apt-get update' (only downloads package lists), it is stuck and safe to stop:
+    sudo kill ${pid}
+  If it is installing or upgrading packages (apt-get install/upgrade, dpkg, unattended-upgrade),
+  let it finish. Then run this command again."
+        fi
+        sleep 5; waited=$((waited + 5))
+    done
+}
+
+apt_update() {
+    wait_for_apt
+    # A dead mirror or network must not hang setup (and hold the lock) for ever
+    timeout 600 apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 update -q \
+        || die "Could not refresh the package lists (no internet or Ubuntu mirror unreachable?). Check: ping -c2 archive.ubuntu.com"
+}
+
+apt_install() {
+    wait_for_apt
+    DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -q "$@"
+}
+
+# ----------------------------------------------------------------------------
+# The hotspot LAN must not also be a DHCP client of the hotspot
+# ----------------------------------------------------------------------------
+check_lan_not_dhcp_client() {
+    # A DHCP client on the LAN interface (a netplan entry, NetworkManager, dhclient)
+    # gets an address from CoovaChilli itself, plus a default route through the
+    # hotspot gateway, and the machine loses its internet connection.
+    local prefix="${LAN_NET%.0}." addrs stray
+    addrs="$(ip -4 -o addr show dev "$LAN_IF" 2>/dev/null | awk '{print $4}' | cut -d/ -f1)"
+    stray="$(grep -F "$prefix" <<<"$addrs" | grep -vxF "$LAN_IP" || true)"
+    if [[ -z "$stray" ]] && ! ip route show default 2>/dev/null | grep -q "via ${LAN_IP} dev ${LAN_IF}"; then
+        return 0
+    fi
+    die "The hotspot interface '${LAN_IF}' has the address ${stray:-from the hotspot} and/or a default route via ${LAN_IP}.
+  Something on this machine runs a DHCP client on it and the hotspot answered, which
+  breaks this machine's internet connection. Find and remove that configuration:
+    grep -ln '${LAN_IF}' /etc/netplan/*.yaml           (delete the '${LAN_IF}:' entry, then: sudo netplan apply)
+    nmcli device status 2>/dev/null | grep '${LAN_IF}'  (NetworkManager: sudo nmcli device set ${LAN_IF} managed no)
+  Then clear it and run this command again:
+    sudo ip addr flush dev ${LAN_IF}"
+}
+
 check_tun() {
     # CoovaChilli needs the TUN device. Containers cannot load kernel modules or
     # create the device themselves; the host has to pass it in.
@@ -399,7 +488,7 @@ check_tun() {
 
 preflight() {
     [[ $EUID -eq 0 ]] || die "Run as root (sudo)."
-    [[ -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh)."
+    [[ "$CHECK_ONLY" == "1" || ( -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ) ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh)."
 
     if [[ -r /etc/os-release ]]; then
         # shellcheck disable=SC1091
@@ -430,6 +519,8 @@ preflight() {
         check_tun
         preflight_wireless
 
+        check_lan_not_dhcp_client
+
         # Safety: never take over the interface carrying the default route or this SSH session
         if ip route show default 2>/dev/null | grep -qw "dev ${LAN_IF}"; then
             die "LAN interface '$LAN_IF' carries the default route. Choose the other interface for --lan."
@@ -440,6 +531,11 @@ preflight() {
             ssh_dev="$(ip -o route get "$ssh_ip" 2>/dev/null | grep -o 'dev [^ ]*' | awk '{print $2}' || true)"
             [[ "$ssh_dev" != "$LAN_IF" ]] || die "You are connected over SSH through '$LAN_IF'. It cannot be the hotspot LAN."
         fi
+    fi
+
+    if [[ "$CHECK_ONLY" == "1" ]]; then
+        log "Pre-flight checks passed"
+        exit 0
     fi
 
     mkdir -p "$STATE_DIR"
@@ -500,8 +596,8 @@ EOF
 step_packages() {
     log "Installing packages"
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update -q
-    apt-get install -y -q \
+    apt_update
+    apt_install \
         mariadb-server \
         freeradius freeradius-mysql freeradius-utils \
         libconfig-simple-perl libdbi-perl libdbd-mysql-perl libtime-parsedate-perl libxml-simple-perl \
@@ -725,7 +821,7 @@ EOF
 
     # Hotspot DNS (dnsmasq on tun0): forwards to the chosen servers and logs
     # queries for Sessions > Site visits
-    command -v dnsmasq >/dev/null 2>&1 || DEBIAN_FRONTEND=noninteractive apt-get install -y -q dnsmasq-base
+    command -v dnsmasq >/dev/null 2>&1 || apt_install dnsmasq-base
     DNS_USER="$(id -un dnsmasq 2>/dev/null || echo nobody)"
     install -d -m 0750 -o root -g adm /var/log/ht-hotspot-ce
     render "${SCRIPT_DIR}/dns/dnsmasq.conf" "${STATE_DIR}/dnsmasq.conf" 0644
@@ -816,6 +912,19 @@ step_cron() {
     /usr/local/sbin/ht-hotspot-backup || warn "The first backup failed; see the dashboard's System health panel"
 }
 
+summary_clients() {
+    if [[ "$LAN_WIRELESS" == "1" && "$AP_ENABLED" == "1" ]]; then
+        echo "  3. On a phone, join the Wi-Fi \"${AP_SSID}\" (broadcast by ${LAN_IF}); the login page opens."
+        echo "     Access point log: sudo journalctl -u ht-hotspot-ap -f"
+    elif [[ "$LAN_WIRELESS" == "1" ]]; then
+        echo "  3. Start your own access point on ${LAN_IF} (--no-ap), join it from a phone and"
+        echo "     you should be redirected to the login page."
+    else
+        echo "  3. Connect an access point (bridge/AP mode, its DHCP OFF) to ${LAN_IF:-the LAN interface},"
+        echo "     join its Wi-Fi from a phone and you should be redirected to the login page."
+    fi
+}
+
 summary() {
     cat <<EOF
 
@@ -825,8 +934,7 @@ Next steps
   1. Create the first admin account and confirm settings:
        sudo -u www-data php ${APP_DIR}/bin/console grase:first-run
   2. Admin interface:  http://<this machine's WAN address>/grase/   (or http://${LAN_IP}/grase/ from a hotspot client)
-  3. Connect an access point (bridge/AP mode, its DHCP OFF) to ${LAN_IF:-the LAN interface},
-     join its Wi-Fi from a phone and you should be redirected to the login page.
+$(summary_clients)
 
 Diagnostics
   systemctl status ht-hotspot-chilli freeradius apache2

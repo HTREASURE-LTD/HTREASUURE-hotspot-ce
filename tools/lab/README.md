@@ -54,10 +54,13 @@ sudo ./tools/lab/upgrade.sh --ref <tag>      # a specific release, branch or com
 
 The script:
 1. Refuses to run if the checkout has local changes.
-2. Backs up the database and all HT Hotspot CE configuration to `/var/backups/ht-hotspot-ce/<date-time>/`. It keeps the last 5 backups (`--keep N` to change).
+2. Runs the new version's pre-flight checks (`setup-lab.sh --check`: interfaces, Wi-Fi adapter, no DHCP client on the hotspot LAN). If one fails, it stops **before changing anything** and says how to fix it.
 3. Shows the list of changes and asks before going on.
-4. Updates the checkout and re-runs `setup-lab.sh` with the same network settings (saved in `/etc/ht-hotspot-ce/network.env`). Database migrations run. Users, groups, history, secrets and the admin login are kept.
-5. Restarts the services and checks them: services running, database schema up to date, admin page answering.
+4. Backs up the database and all HT Hotspot CE configuration to `/var/backups/ht-hotspot-ce/<date-time>/`. It keeps the last 5 backups (`--keep N` to change).
+5. Updates the checkout and re-runs `setup-lab.sh` with the same network settings (saved in `/etc/ht-hotspot-ce/network.env`). Database migrations run. Users, groups, history, secrets and the admin login are kept.
+6. Restarts the services and checks them: services running (including the Wi-Fi access point), the hotspot LAN has no address of its own, database schema up to date, admin page answering.
+
+Setup waits up to 5 minutes when Ubuntu's automatic updates are using the package manager, and a package-list refresh that cannot reach the mirror gives up after 10 minutes instead of hanging.
 
 If anything fails, it prints the command that puts everything back:
 
