@@ -103,6 +103,30 @@ body.portal {
     color: var(--muted);
 }
 
+/* Settings > Portal: "Welcome message instead of the logo" */
+.portal__brand--welcome {
+    margin: 16px 0 24px;
+}
+
+.portal__eyebrow {
+    margin: 0 0 8px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.portal__headline {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
 .portal__messages:empty { display: none; }
 .portal__messages { margin-bottom: 12px; }
 

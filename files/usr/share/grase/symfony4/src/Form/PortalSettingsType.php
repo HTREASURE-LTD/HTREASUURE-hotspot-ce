@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Data\PortalSettingsData;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\ColorType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -26,6 +27,14 @@ class PortalSettingsType extends AbstractType
                 'label'    => 'grase.form.portal.welcome',
                 'required' => false,
                 'attr'     => ['rows' => 2],
+            ])
+            ->add('headerStyle', ChoiceType::class, [
+                'label'    => 'grase.form.portal.header-style',
+                'expanded' => true,
+                'choices'  => [
+                    'grase.form.portal.header-style.logo'    => 'logo',
+                    'grase.form.portal.header-style.welcome' => 'welcome',
+                ],
             ])
             ->add('accentColour', ColorType::class, [
                 'label' => 'grase.form.portal.accent',

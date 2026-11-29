@@ -58,7 +58,7 @@ class PortalTest extends WebTestCase
     {
         return [Setting::PORTAL_BUSINESS_NAME, Setting::PORTAL_WELCOME_MESSAGE, Setting::PORTAL_ACCENT_COLOUR,
             Setting::PORTAL_LOGO, Setting::PORTAL_TERMS, Setting::PORTAL_SHOW_ADMIN_LINK, Setting::AUTO_CREATE_GROUP,
-            Setting::SUPPORT_CONTACT_NAME, Setting::SUPPORT_CONTACT_LINK];
+            Setting::SUPPORT_CONTACT_NAME, Setting::SUPPORT_CONTACT_LINK, Setting::PORTAL_HEADER_STYLE];
     }
 
     private function clearPortalSettings(): void
@@ -159,6 +159,39 @@ class PortalTest extends WebTestCase
         self::assertSelectorExists('.portal__footer a[href="tel:+2348000000000"]');
         self::assertSelectorTextContains('.portal__footer', 'Help: Front desk');
         self::assertSelectorTextContains('.portal__footer', 'Admin');
+    }
+
+    public function testWelcomeMessageCanReplaceTheLogo(): void
+    {
+        $this->saveBranding([
+            'businessName'   => 'Mama Put Café',
+            'welcomeMessage' => "Welcome! <b>Free</b> Wi-Fi\nAsk at the counter",
+            'headerStyle'    => 'welcome',
+        ], $this->png());
+        self::assertResponseRedirects('/settings/portal');
+
+        $this->client->request('GET', self::PORTAL_URL);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1.portal__headline', 'Welcome! <b>Free</b> Wi-Fi');
+        self::assertStringNotContainsString('<b>Free</b>', $this->client->getResponse()->getContent(), 'welcome is escaped');
+        self::assertSelectorTextContains('.portal__eyebrow', 'Mama Put Café');
+        self::assertSelectorNotExists('img.portal__logo');
+        self::assertSelectorNotExists('.portal__monogram');
+        self::assertSelectorNotExists('.portal__welcome');
+
+        // Back to the logo
+        $this->saveBranding(['headerStyle' => 'logo']);
+        $this->client->request('GET', self::PORTAL_URL);
+        self::assertSelectorExists('img.portal__logo');
+        self::assertSelectorTextContains('h1.portal__name', 'Mama Put Café');
+        self::assertSelectorTextContains('.portal__welcome', 'Ask at the counter');
+    }
+
+    public function testWelcomeStyleNeedsAMessage(): void
+    {
+        $this->saveBranding(['welcomeMessage' => '', 'headerStyle' => 'welcome']);
+        self::assertSelectorTextContains('body', 'Write a welcome message to show it instead of the logo.');
+        self::assertNotSame(json_encode('welcome'), $this->db->fetchOne('SELECT value FROM settings WHERE setting = ?', [Setting::PORTAL_HEADER_STYLE]));
     }
 
     public function testLogoIsPublicAndTyped(): void
