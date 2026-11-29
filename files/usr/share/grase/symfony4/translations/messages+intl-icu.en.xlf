@@ -4776,5 +4776,173 @@ another-site.com</target>
         <target>Sent by your HT Hotspot CE gateway. Change or stop it in Settings &gt; Daily email.</target>
       </segment>
     </unit>
+    <unit id="h0a00c94" name="announcement.menu">
+      <segment>
+        <source>announcement.menu</source>
+        <target>Announcement</target>
+      </segment>
+    </unit>
+    <unit id="hfa790a8" name="announcement.title">
+      <segment>
+        <source>announcement.title</source>
+        <target>Announcement</target>
+      </segment>
+    </unit>
+    <unit id="hed784d7" name="announcement.subtitle">
+      <segment>
+        <source>announcement.subtitle</source>
+        <target>A short message or offer on the login page</target>
+      </segment>
+    </unit>
+    <unit id="hecc51ba" name="announcement.enabled">
+      <segment>
+        <source>announcement.enabled</source>
+        <target>Show the announcement on the login page</target>
+      </segment>
+    </unit>
+    <unit id="h58d6d68" name="announcement.text">
+      <segment>
+        <source>announcement.text</source>
+        <target>Message</target>
+      </segment>
+    </unit>
+    <unit id="h3502ce5" name="announcement.text.placeholder">
+      <segment>
+        <source>announcement.text.placeholder</source>
+        <target>Weekend 2 GB now ₦800 – this weekend only!</target>
+      </segment>
+    </unit>
+    <unit id="heceedf7" name="announcement.text.help">
+      <segment>
+        <source>announcement.text.help</source>
+        <target>Plain text; line breaks are kept. Customers see it exactly as written, whatever language they choose.</target>
+      </segment>
+    </unit>
+    <unit id="hff60924" name="announcement.style">
+      <segment>
+        <source>announcement.style</source>
+        <target>Look</target>
+      </segment>
+    </unit>
+    <unit id="h98d21a7" name="announcement.style.offer">
+      <segment>
+        <source>announcement.style.offer</source>
+        <target>Offer (your accent colour)</target>
+      </segment>
+    </unit>
+    <unit id="h4a01ef6" name="announcement.style.info">
+      <segment>
+        <source>announcement.style.info</source>
+        <target>Information (blue)</target>
+      </segment>
+    </unit>
+    <unit id="h5760e59" name="announcement.style.warning">
+      <segment>
+        <source>announcement.style.warning</source>
+        <target>Notice (amber)</target>
+      </segment>
+    </unit>
+    <unit id="h3ca7440" name="announcement.from">
+      <segment>
+        <source>announcement.from</source>
+        <target>Show from (optional)</target>
+      </segment>
+    </unit>
+    <unit id="h43a4d00" name="announcement.to">
+      <segment>
+        <source>announcement.to</source>
+        <target>Until (optional)</target>
+      </segment>
+    </unit>
+    <unit id="h02838a3" name="announcement.dates.help">
+      <segment>
+        <source>announcement.dates.help</source>
+        <target>Both days included, server time. Leave empty to show it until you switch it off.</target>
+      </segment>
+    </unit>
+    <unit id="he530386" name="announcement.save">
+      <segment>
+        <source>announcement.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="hfcf6057" name="announcement.portal_settings">
+      <segment>
+        <source>announcement.portal_settings</source>
+        <target>Portal settings</target>
+      </segment>
+    </unit>
+    <unit id="h329c344" name="announcement.saved">
+      <segment>
+        <source>announcement.saved</source>
+        <target>Announcement saved.</target>
+      </segment>
+    </unit>
+    <unit id="h4482798" name="announcement.state.live">
+      <segment>
+        <source>announcement.state.live</source>
+        <target>Showing now</target>
+      </segment>
+    </unit>
+    <unit id="h09810d2" name="announcement.state.scheduled">
+      <segment>
+        <source>announcement.state.scheduled</source>
+        <target>Starts {from}</target>
+      </segment>
+    </unit>
+    <unit id="h1c59ba6" name="announcement.state.ended">
+      <segment>
+        <source>announcement.state.ended</source>
+        <target>Ended {to}</target>
+      </segment>
+    </unit>
+    <unit id="h8564206" name="announcement.state.off">
+      <segment>
+        <source>announcement.state.off</source>
+        <target>Off</target>
+      </segment>
+    </unit>
+    <unit id="h9abb607" name="announcement.state.empty">
+      <segment>
+        <source>announcement.state.empty</source>
+        <target>No message</target>
+      </segment>
+    </unit>
+    <unit id="h66100ff" name="announcement.error.long">
+      <segment>
+        <source>announcement.error.long</source>
+        <target>The message can be at most {max} characters.</target>
+      </segment>
+    </unit>
+    <unit id="h70565f3" name="announcement.error.empty">
+      <segment>
+        <source>announcement.error.empty</source>
+        <target>Write a message, or switch the announcement off.</target>
+      </segment>
+    </unit>
+    <unit id="h2df584f" name="announcement.error.date">
+      <segment>
+        <source>announcement.error.date</source>
+        <target>Enter the dates as days (or leave them empty).</target>
+      </segment>
+    </unit>
+    <unit id="h8f3d9fe" name="announcement.error.order">
+      <segment>
+        <source>announcement.error.order</source>
+        <target>The last day is before the first day.</target>
+      </segment>
+    </unit>
+    <unit id="h2e7f149" name="announcement.about.title">
+      <segment>
+        <source>announcement.about.title</source>
+        <target>Ideas</target>
+      </segment>
+    </unit>
+    <unit id="h1f681fe" name="announcement.about.text">
+      <segment>
+        <source>announcement.about.text</source>
+        <target>Use it for offers ("Weekend 2 GB now ₦800"), news ("New faster Wi-Fi upstairs") or notices ("Wi-Fi off on Sunday for repairs"). It sits under your name and welcome message on the login page and stays there while customers are online.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

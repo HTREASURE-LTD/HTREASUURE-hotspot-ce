@@ -294,6 +294,14 @@ enough disk space), and the same line goes to the system log (`journalctl -t ht-
 A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
 and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
 
+## Portal announcement
+
+**Settings > Announcement** puts a short message (up to 280 characters) under your name and
+welcome message on the login page: an offer ("Weekend 2 GB now ₦800"), news, or a notice.
+Choose how it looks (offer in your accent colour, information, or notice) and, if you like,
+the first and last day to show it (server time). It is shown as plain text, exactly as
+written, in every portal language.
+
 ## Diagnostics
 
 ```bash

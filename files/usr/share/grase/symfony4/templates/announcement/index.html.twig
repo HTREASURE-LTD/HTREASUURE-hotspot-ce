@@ -1,0 +1,67 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}announcement.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}announcement.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error|trans({max: max}) }}</div>{% endfor %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}announcement.title{% endtrans %}</h3>
+                    {% set badge = {live: 'text-bg-success', scheduled: 'text-bg-info', ended: 'text-bg-secondary', off: 'text-bg-light border', empty: 'text-bg-light border'}[state] %}
+                    <span class="badge {{ badge }} ms-auto" id="announcement-state">{{ ('announcement.state.' ~ state)|trans({from: a.from ? a.from|date('j M Y') : '', to: a.to ? a.to|date('j M Y') : ''}) }}</span>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="announcement-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('announcement') }}">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="an-enabled" name="enabled" value="1" {{ a.enabled ? 'checked' }}>
+                            <label class="form-check-label" for="an-enabled">{% trans %}announcement.enabled{% endtrans %}</label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="an-text">{% trans %}announcement.text{% endtrans %}</label>
+                            <textarea class="form-control" id="an-text" name="text" rows="3" maxlength="{{ max }}" placeholder="{{ 'announcement.text.placeholder'|trans }}">{{ a.text }}</textarea>
+                            <div class="form-text d-flex"><span>{% trans %}announcement.text.help{% endtrans %}</span><span class="ms-auto" id="an-count">{{ a.text|length }} / {{ max }}</span></div>
+                        </div>
+                        <div class="mb-3">
+                            <span class="form-label d-block">{% trans %}announcement.style{% endtrans %}</span>
+                            {% for s in styles %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="style" id="an-style-{{ s }}" value="{{ s }}" {{ a.style == s ? 'checked' }}>
+                                    <label class="form-check-label" for="an-style-{{ s }}">{{ ('announcement.style.' ~ s)|trans }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="form-label" for="an-from">{% trans %}announcement.from{% endtrans %}</label>
+                                <input class="form-control" type="date" id="an-from" name="from" value="{{ a.from }}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="an-to">{% trans %}announcement.to{% endtrans %}</label>
+                                <input class="form-control" type="date" id="an-to" name="to" value="{{ a.to }}">
+                            </div>
+                            <div class="col-12 form-text mt-1">{% trans %}announcement.dates.help{% endtrans %}</div>
+                        </div>
+                        <button class="btn btn-primary">{% trans %}announcement.save{% endtrans %}</button>
+                        <a class="btn btn-outline-secondary ms-2" href="{{ path('grase_settings_portal') }}">{% trans %}announcement.portal_settings{% endtrans %}</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}announcement.about.title{% endtrans %}</h2>
+                <p class="mb-0">{% trans %}announcement.about.text{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        (() => {
+            const t = document.getElementById('an-text'), c = document.getElementById('an-count');
+            t.addEventListener('input', () => { c.textContent = t.value.length + ' / ' + t.maxLength; });
+        })();
+    </script>
+{% endblock %}
