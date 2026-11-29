@@ -159,6 +159,28 @@ load_network() {
     DNS_SERVERS="${DNS_SERVERS:-1.1.1.3 1.0.0.3}"
 }
 
+precheck_target() {
+    # Run the target version's pre-flight checks (interfaces, Wi-Fi, LAN address)
+    # before anything is backed up or changed. Versions without --check skip this.
+    local tmp
+    tmp="$(mktemp -d)"
+    if ! git_repo show "${TARGET_COMMIT}:tools/lab/setup-lab.sh" > "${tmp}/setup-lab.sh" 2>/dev/null \
+        || ! grep -q -- '--check)' "${tmp}/setup-lab.sh"; then
+        rm -rf "$tmp"
+        return 0
+    fi
+    local args=(--check --wan "$WAN_IF" --lan "$LAN_IF" --lan-ip "$LAN_IP" --dns "$DNS_SERVERS")
+    [[ -n "$STEPS" ]] && args+=(--steps "$STEPS")
+    log "Checking this machine against ${TARGET_COMMIT:0:12} before changing anything"
+    if ! bash "${tmp}/setup-lab.sh" "${args[@]}"; then
+        rm -rf "$tmp"
+        trap - ERR
+        printf '\033[1;31mERROR:\033[0m Fix the problem above, then run upgrade.sh again. Nothing was changed.\n' >&2
+        exit 1
+    fi
+    rm -rf "$tmp"
+}
+
 run_setup() {
     local args=(--yes --wan "$WAN_IF" --lan "$LAN_IF" --lan-ip "$LAN_IP" --dns "$DNS_SERVERS")
     [[ -n "$STEPS" ]] && args+=(--steps "$STEPS")
@@ -175,13 +197,24 @@ health_check() {
     log "Checking the installation"
     local failed=0 unit code
     if [[ "$NO_SYSTEMD" != "1" ]]; then
-        for unit in mariadb freeradius "php$(php_version)-fpm" apache2 ht-hotspot-chilli; do
+        local units=(mariadb freeradius "php$(php_version)-fpm" apache2 ht-hotspot-chilli)
+        [[ -f /etc/systemd/system/ht-hotspot-ap.service ]] && units+=(ht-hotspot-ap)
+        for unit in "${units[@]}"; do
             if systemctl is-active --quiet "$unit"; then
                 printf '  %-22s active\n' "$unit"
             else
                 printf '  %-22s NOT ACTIVE\n' "$unit"; failed=1
             fi
         done
+    fi
+    # The hotspot LAN must never be a DHCP client of the hotspot (it would get a
+    # 10.x address and a default route through the hotspot, and lose the internet)
+    local lan_prefix="${LAN_IP%.*}." lan_addrs
+    lan_addrs="$(ip -4 -o addr show dev "$LAN_IF" 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | grep -F "$lan_prefix" || true)"
+    if [[ -n "$lan_addrs" ]] || ip route show default 2>/dev/null | grep -q "dev ${LAN_IF}"; then
+        printf '  %-22s HAS ADDRESS %s / DEFAULT ROUTE (a DHCP client runs on it; see setup-lab.sh --check)\n' "hotspot LAN ${LAN_IF}" "${lan_addrs:-}"; failed=1
+    else
+        printf '  %-22s no address (correct)\n' "hotspot LAN"
     fi
     if (cd "$APP_DIR" && sudo -u www-data php bin/console doctrine:migrations:up-to-date --no-interaction >/dev/null 2>&1); then
         printf '  %-22s up to date\n' "database schema"
@@ -372,6 +405,7 @@ if [[ "$OLD_COMMIT" != "$TARGET_COMMIT" ]]; then
     fi
 fi
 
+precheck_target
 confirm "Back up and upgrade now?"
 make_backup
 
