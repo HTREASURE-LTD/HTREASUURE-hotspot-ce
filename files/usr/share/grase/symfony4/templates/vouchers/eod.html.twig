@@ -1,0 +1,99 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}eod.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{{ day|date('l j F Y') }}{% endblock %}
+
+{% macro naira(k) %}₦{{ (k / 100)|number_format(k % 100 ? 2 : 0) }}{% endmacro %}
+{% import _self as m %}
+
+{% block content %}
+    {% set totalVouchers = staff|reduce((c, s) => c + s.vouchers, 0) %}
+    {% set totalValue = staff|reduce((c, s) => c + s.value_kobo, 0) %}
+    {% set totalUnpriced = staff|reduce((c, s) => c + s.unpriced, 0) %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="get" class="row g-2 align-items-end" id="eod-filter">
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="eod-date">{% trans %}eod.date{% endtrans %}</label>
+                    <input class="form-control" type="date" id="eod-date" name="date" value="{{ day|date('Y-m-d') }}" max="{{ today|date('Y-m-d') }}">
+                </div>
+                {% if allStaff %}
+                    <div class="col-6 col-md-3">
+                        <label class="form-label" for="eod-cashier">{% trans %}eod.cashier{% endtrans %}</label>
+                        <select class="form-select" id="eod-cashier" name="cashier">
+                            <option value="">{% trans %}eod.cashier.all{% endtrans %}</option>
+                            {% for name in names %}<option value="{{ name }}" {{ cashier == name ? 'selected' }}>{{ name }}</option>{% endfor %}
+                        </select>
+                    </div>
+                {% endif %}
+                <div class="col-12 col-md-auto d-flex gap-2">
+                    <button class="btn btn-outline-primary">{% trans %}eod.show{% endtrans %}</button>
+                    <a class="btn btn-primary" id="eod-print" target="_blank" rel="noopener"
+                       href="{{ path('grase_vouchers_eod', {date: day|date('Y-m-d'), cashier: cashier, print: 1}) }}">
+                        <span class="material-symbols-outlined" aria-hidden="true">print</span> {% trans %}eod.print{% endtrans %}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        {% for tile in [
+            {label: 'eod.kpi.cash'|trans, value: m.naira(totalValue), icon: 'payments', colour: 'success', id: 'eod-total'},
+            {label: 'eod.kpi.vouchers'|trans, value: totalVouchers, icon: 'confirmation_number', colour: 'primary', id: 'eod-vouchers'},
+            {label: 'eod.kpi.staff'|trans, value: staff|length, icon: 'badge', colour: 'secondary', id: 'eod-staff'},
+        ] %}
+            <div class="col-12 col-md-4">
+                <div class="info-box mb-0 h-100">
+                    <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                    <span class="info-box-content">
+                        <span class="info-box-text">{{ tile.label }}</span>
+                        <span class="info-box-number fs-4" id="{{ tile.id }}">{{ tile.value }}</span>
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% if totalUnpriced %}
+        <div class="alert alert-warning" id="eod-unpriced">{{ 'eod.unpriced'|trans({count: totalUnpriced}) }}</div>
+    {% endif %}
+
+    {% for s in staff %}
+        <div class="card mb-3 eod-staff">
+            <div class="card-header d-flex flex-wrap align-items-center gap-2">
+                <h3 class="card-title mb-0"><span class="material-symbols-outlined align-middle me-1" aria-hidden="true">person</span>{{ s.created_by ?: 'eod.unknown'|trans }}</h3>
+                <span class="ms-auto fw-bold">{{ 'eod.staff_total'|trans({vouchers: s.vouchers, total: m.naira(s.value_kobo) ~ ''}) }}</span>
+            </div>
+            <div class="card-body p-0 table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>{% trans %}eod.col.time{% endtrans %}</th>
+                        <th>{% trans %}eod.col.batch{% endtrans %}</th>
+                        <th>{% trans %}eod.col.group{% endtrans %}</th>
+                        <th class="text-end">{% trans %}eod.col.vouchers{% endtrans %}</th>
+                        <th class="text-end">{% trans %}eod.col.price{% endtrans %}</th>
+                        <th class="text-end">{% trans %}eod.col.value{% endtrans %}</th>
+                        <th class="text-end">{% trans %}eod.col.used{% endtrans %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for b in s.batches %}
+                        <tr>
+                            <td class="text-nowrap">{{ b.created_at|date('H:i') }}</td>
+                            <td><a href="{{ path('grase_vouchers_show', {id: b.id}) }}">{{ b.name }}</a></td>
+                            <td>{{ b.group_name }}</td>
+                            <td class="text-end">{{ b.vouchers }}</td>
+                            <td class="text-end">{{ b.price_kobo is null ? '—' : m.naira(b.price_kobo) }}</td>
+                            <td class="text-end">{{ b.price_kobo is null ? '—' : m.naira(b.value_kobo) }}</td>
+                            <td class="text-end">{{ b.used }} / {{ b.vouchers }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="card"><div class="card-body text-center text-body-secondary py-5" id="eod-empty">{% trans %}eod.empty{% endtrans %}</div></div>
+    {% endfor %}
+    <p class="small text-body-secondary">{% trans %}eod.note{% endtrans %}</p>
+{% endblock %}

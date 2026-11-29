@@ -48,6 +48,40 @@ class VoucherController extends AbstractController
         ]);
     }
 
+    /**
+     * End-of-day report: what each cashier sold on a day, to check against the cash
+     * drawer. Cashiers see their own; admins anyone's.
+     */
+    #[Route('/end-of-day', name: '_eod', methods: ['GET'])]
+    public function endOfDayAction(Request $request, PortalBranding $branding): Response
+    {
+        $today = new \DateTimeImmutable('today');
+        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) $request->query->get('date', $today->format('Y-m-d')));
+        if (false === $day || $day > $today || $day < $today->modify('-2 years')) {
+            $day = $today;
+        }
+        $owner = $this->ownerFilter();
+        $cashier = $owner;
+        if (null === $owner) {
+            $chosen = trim((string) $request->query->get('cashier', ''));
+            $cashier = '' === $chosen ? null : $chosen;
+        }
+        $staff = $this->vouchers->endOfDay($day, $cashier);
+        $print = $request->query->getBoolean('print');
+
+        return $this->render($print ? 'vouchers/eod_print.html.twig' : 'vouchers/eod.html.twig', [
+            'day'       => $day,
+            'today'     => $today,
+            'staff'     => $staff,
+            'cashier'   => $cashier,
+            'allStaff'  => null === $owner,
+            'names'     => null === $owner ? $this->vouchers->staffNames() : [],
+            'portal'    => $branding->forPortal(),
+            'printedBy' => $this->getUser()?->getUserIdentifier(),
+            'printedAt' => new \DateTimeImmutable(),
+        ]);
+    }
+
     #[Route('/new', name: '_new')]
     public function newAction(Request $request, SettingsUtils $settings): Response
     {

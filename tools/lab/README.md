@@ -294,6 +294,15 @@ enough disk space), and the same line goes to the system log (`journalctl -t ht-
 A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
 and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
 
+## Cashier end-of-day report
+
+**Vouchers > End of day** shows, for a day, every voucher batch each staff account made:
+time, plan, how many, price each and value, and how many have been used. The total per
+cashier is the cash they should hand over. Cashiers see only their own; admins see everyone
+or pick one cashier. **Print** opens an A4 sheet per cashier with the batches, the cash
+expected, and lines for the cash counted, the difference and two signatures. Batches made
+without a price are listed but not counted; online payments are on the Payments page.
+
 ## Diagnostics
 
 ```bash

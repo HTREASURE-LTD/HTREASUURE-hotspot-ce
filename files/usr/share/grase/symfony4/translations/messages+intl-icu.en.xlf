@@ -4776,5 +4776,173 @@ another-site.com</target>
         <target>Sent by your HT Hotspot CE gateway. Change or stop it in Settings &gt; Daily email.</target>
       </segment>
     </unit>
+    <unit id="h8ad7a21" name="eod.menu">
+      <segment>
+        <source>eod.menu</source>
+        <target>End of day</target>
+      </segment>
+    </unit>
+    <unit id="heed14d8" name="eod.title">
+      <segment>
+        <source>eod.title</source>
+        <target>End-of-day report</target>
+      </segment>
+    </unit>
+    <unit id="h6dc5674" name="eod.date">
+      <segment>
+        <source>eod.date</source>
+        <target>Day</target>
+      </segment>
+    </unit>
+    <unit id="hbe3b024" name="eod.cashier">
+      <segment>
+        <source>eod.cashier</source>
+        <target>Cashier</target>
+      </segment>
+    </unit>
+    <unit id="habc44fe" name="eod.cashier.all">
+      <segment>
+        <source>eod.cashier.all</source>
+        <target>Everyone</target>
+      </segment>
+    </unit>
+    <unit id="he33dc99" name="eod.show">
+      <segment>
+        <source>eod.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="h6bb72df" name="eod.print">
+      <segment>
+        <source>eod.print</source>
+        <target>Print</target>
+      </segment>
+    </unit>
+    <unit id="h947fa5c" name="eod.kpi.cash">
+      <segment>
+        <source>eod.kpi.cash</source>
+        <target>Cash expected</target>
+      </segment>
+    </unit>
+    <unit id="hfd71dd9" name="eod.kpi.vouchers">
+      <segment>
+        <source>eod.kpi.vouchers</source>
+        <target>Vouchers made</target>
+      </segment>
+    </unit>
+    <unit id="hcfc5733" name="eod.kpi.staff">
+      <segment>
+        <source>eod.kpi.staff</source>
+        <target>Staff who sold</target>
+      </segment>
+    </unit>
+    <unit id="h3cde394" name="eod.unpriced">
+      <segment>
+        <source>eod.unpriced</source>
+        <target>{count, plural, one {# voucher has} other {# vouchers have}} no price, so {count, plural, one {it is} other {they are}} not in the cash total. Give batches a price when you make them.</target>
+      </segment>
+    </unit>
+    <unit id="h3eaba21" name="eod.unknown">
+      <segment>
+        <source>eod.unknown</source>
+        <target>(unknown)</target>
+      </segment>
+    </unit>
+    <unit id="h1a7b346" name="eod.staff_total">
+      <segment>
+        <source>eod.staff_total</source>
+        <target>{vouchers, plural, one {# voucher} other {# vouchers}} · {total}</target>
+      </segment>
+    </unit>
+    <unit id="h0ecaa03" name="eod.col.time">
+      <segment>
+        <source>eod.col.time</source>
+        <target>Time</target>
+      </segment>
+    </unit>
+    <unit id="h29f6a71" name="eod.col.batch">
+      <segment>
+        <source>eod.col.batch</source>
+        <target>Batch</target>
+      </segment>
+    </unit>
+    <unit id="h2adf6fd" name="eod.col.group">
+      <segment>
+        <source>eod.col.group</source>
+        <target>Plan</target>
+      </segment>
+    </unit>
+    <unit id="hdc03e2f" name="eod.col.vouchers">
+      <segment>
+        <source>eod.col.vouchers</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h1e690fd" name="eod.col.price">
+      <segment>
+        <source>eod.col.price</source>
+        <target>Price each</target>
+      </segment>
+    </unit>
+    <unit id="hba702ad" name="eod.col.value">
+      <segment>
+        <source>eod.col.value</source>
+        <target>Value</target>
+      </segment>
+    </unit>
+    <unit id="hf6b6d56" name="eod.col.used">
+      <segment>
+        <source>eod.col.used</source>
+        <target>Used so far</target>
+      </segment>
+    </unit>
+    <unit id="h1ee77f5" name="eod.empty">
+      <segment>
+        <source>eod.empty</source>
+        <target>No vouchers were made on this day.</target>
+      </segment>
+    </unit>
+    <unit id="hd20a5ac" name="eod.note">
+      <segment>
+        <source>eod.note</source>
+        <target>Cash expected is the price of every voucher made that day, as set when the batch was made. Online payments (Paystack, Flutterwave) are not cash and are on the Payments page.</target>
+      </segment>
+    </unit>
+    <unit id="hd3a5526" name="eod.expected">
+      <segment>
+        <source>eod.expected</source>
+        <target>Cash expected</target>
+      </segment>
+    </unit>
+    <unit id="h6d45a43" name="eod.sheet.counted">
+      <segment>
+        <source>eod.sheet.counted</source>
+        <target>Cash counted ₦</target>
+      </segment>
+    </unit>
+    <unit id="hac19598" name="eod.sheet.difference">
+      <segment>
+        <source>eod.sheet.difference</source>
+        <target>Difference ₦</target>
+      </segment>
+    </unit>
+    <unit id="hc851f06" name="eod.sheet.cashier_sign">
+      <segment>
+        <source>eod.sheet.cashier_sign</source>
+        <target>Cashier signature</target>
+      </segment>
+    </unit>
+    <unit id="h50a6ee8" name="eod.sheet.manager_sign">
+      <segment>
+        <source>eod.sheet.manager_sign</source>
+        <target>Manager signature</target>
+      </segment>
+    </unit>
+    <unit id="h3c3667d" name="eod.sheet.printed">
+      <segment>
+        <source>eod.sheet.printed</source>
+        <target>Printed by {who} on {when}.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
