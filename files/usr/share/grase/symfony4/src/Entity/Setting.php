@@ -72,6 +72,9 @@ class Setting
     /** Wi-Fi opening hours (Settings > Opening hours), written to groups as Login-Time */
     public const OPENING_HOURS = 'openingHours';
 
+    /** Free daily trial: minutes per device per day (Settings > Free trial) */
+    public const FREE_TRIAL_MINUTES = 'freeTrialMinutes';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';

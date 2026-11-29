@@ -4038,5 +4038,143 @@ another-site.com</target>
         <target>The Wi-Fi is closed today</target>
       </segment>
     </unit>
+    <unit id="ha11d2dd" name="free_trial.menu">
+      <segment>
+        <source>free_trial.menu</source>
+        <target>Free trial</target>
+      </segment>
+    </unit>
+    <unit id="ha44e391" name="free_trial.title">
+      <segment>
+        <source>free_trial.title</source>
+        <target>Free trial</target>
+      </segment>
+    </unit>
+    <unit id="hb10ab57" name="free_trial.subtitle">
+      <segment>
+        <source>free_trial.subtitle</source>
+        <target>A few free minutes a day for every phone</target>
+      </segment>
+    </unit>
+    <unit id="h9ada361" name="free_trial.on">
+      <segment>
+        <source>free_trial.on</source>
+        <target>On</target>
+      </segment>
+    </unit>
+    <unit id="h7d0d7de" name="free_trial.off">
+      <segment>
+        <source>free_trial.off</source>
+        <target>Off</target>
+      </segment>
+    </unit>
+    <unit id="h6159734" name="free_trial.enabled">
+      <segment>
+        <source>free_trial.enabled</source>
+        <target>Offer a free trial on the login page</target>
+      </segment>
+    </unit>
+    <unit id="h28dedeb" name="free_trial.minutes">
+      <segment>
+        <source>free_trial.minutes</source>
+        <target>Free time per phone per day</target>
+      </segment>
+    </unit>
+    <unit id="h409e180" name="free_trial.minutes_unit">
+      <segment>
+        <source>free_trial.minutes_unit</source>
+        <target>minutes</target>
+      </segment>
+    </unit>
+    <unit id="h17bd4b0" name="free_trial.minutes_help">
+      <segment>
+        <source>free_trial.minutes_help</source>
+        <target>Counted per device; it can be used in one go or in parts, and starts again at midnight.</target>
+      </segment>
+    </unit>
+    <unit id="hf99e0f6" name="free_trial.speed_help">
+      <segment>
+        <source>free_trial.speed_help</source>
+        <target>Speed for trial users in kbps (1000 = 1 Mbps). Keep it lower than paid vouchers. Empty = no limit.</target>
+      </segment>
+    </unit>
+    <unit id="hf5c63b4" name="free_trial.save">
+      <segment>
+        <source>free_trial.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h5e9984f" name="free_trial.saved">
+      <segment>
+        <source>free_trial.saved</source>
+        <target>Free trial settings saved.</target>
+      </segment>
+    </unit>
+    <unit id="h6593ce7" name="free_trial.saved_audit">
+      <segment>
+        <source>free_trial.saved_audit</source>
+        <target>Free trial {enabled}, {minutes} minutes per day (by {by})</target>
+      </segment>
+    </unit>
+    <unit id="h93dde75" name="free_trial.error.minutes">
+      <segment>
+        <source>free_trial.error.minutes</source>
+        <target>Free time must be 1 to 240 minutes.</target>
+      </segment>
+    </unit>
+    <unit id="h0c4c642" name="free_trial.error.speed">
+      <segment>
+        <source>free_trial.error.speed</source>
+        <target>Speed limits must be at least 8 kbps.</target>
+      </segment>
+    </unit>
+    <unit id="h01805db" name="free_trial.other_group">
+      <segment>
+        <source>free_trial.other_group</source>
+        <target>The free login currently uses the group "{group}" (set up by hand). Turning the free trial on replaces it with the "Free trial" group.</target>
+      </segment>
+    </unit>
+    <unit id="h667980a" name="free_trial.today">
+      <segment>
+        <source>free_trial.today</source>
+        <target>phones used the free trial today</target>
+      </segment>
+    </unit>
+    <unit id="hc170d60" name="free_trial.about.title">
+      <segment>
+        <source>free_trial.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="hf2ddb38" name="free_trial.about.text">
+      <segment>
+        <source>free_trial.about.text</source>
+        <target>The login page shows "Try free". Each phone (recognised by its Wi-Fi hardware address) gets its own free account in the "Free trial" group, without a password to type, and can use the free time once a day. When it is used up, the phone is asked to buy a voucher or come back tomorrow.</target>
+      </segment>
+    </unit>
+    <unit id="h3107734" name="free_trial.about.terms">
+      <segment>
+        <source>free_trial.about.terms</source>
+        <target>If you set terms of use (Settings &gt; Portal), customers must accept them first.</target>
+      </segment>
+    </unit>
+    <unit id="h4f40920" name="portal.trial.title">
+      <segment>
+        <source>portal.trial.title</source>
+        <target>Try free for {minutes} minutes</target>
+      </segment>
+    </unit>
+    <unit id="hf818326" name="portal.trial.hint">
+      <segment>
+        <source>portal.trial.hint</source>
+        <target>Once a day per phone. Need more? Use a voucher or buy access.</target>
+      </segment>
+    </unit>
+    <unit id="hbd31ba9" name="portal.trial.submit">
+      <segment>
+        <source>portal.trial.submit</source>
+        <target>Start free trial</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

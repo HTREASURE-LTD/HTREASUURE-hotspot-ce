@@ -252,6 +252,14 @@ sudo systemctl restart freeradius
 
 The page warns when the server is still on UTC.
 
+## Free daily trial
+
+**Settings > Free trial** puts a "Try free for N minutes" box on the login page. Each phone
+gets its own free account (by its Wi-Fi MAC address, no password to type) in the "Free trial"
+group, limited to N minutes per day (FreeRADIUS `Max-Daily-Session`, reset at midnight) and
+the trial speed you set. When the day's time is used up, the phone is told to use a voucher,
+buy access or come back tomorrow. Customers accept your terms of use first, if you set any.
+
 ## Diagnostics
 
 ```bash
