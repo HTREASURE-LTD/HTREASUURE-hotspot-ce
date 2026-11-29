@@ -114,6 +114,33 @@ class ReportsTest extends WebTestCase
         self::assertSame(4, $this->countSeeded($this->reports->rangeStart(30)));
     }
 
+    public function testDataTodayCountsOnlyToday(): void
+    {
+        $today = new \DateTimeImmutable('today');
+        $before = $this->reports->dataToday($today);
+        $at = static fn (string $modify) => $today->modify($modify)->format('Y-m-d H:i:s');
+        $row = function (string $user, string $start, ?string $stop, ?string $update, int $mib): void {
+            $this->db->insert('radacct', [
+                'AcctSessionId' => substr(md5(uniqid('', true)), 0, 16), 'AcctUniqueId' => md5(uniqid('', true)),
+                'UserName' => $user, 'NASIPAddress' => '127.0.0.1', 'AcctStartTime' => $start, 'AcctStopTime' => $stop,
+                'acctupdatetime' => $update, 'AcctInputOctets' => $mib * self::MIB, 'AcctOutputOctets' => 0,
+                'CalledStationId' => '', 'CallingStationId' => '', 'FramedIPAddress' => '10.1.0.9',
+            ]);
+        };
+        // Today, finished: all of it
+        $row(self::USER_A, $at('+9 hours'), $at('+10 hours'), null, 100);
+        // Yesterday 23:00 to today 01:00: half of it
+        $row(self::USER_A, $at('-1 hour'), $at('+1 hour'), null, 200);
+        // Finished yesterday: none
+        $row(self::USER_B, $at('-5 hours'), $at('-4 hours'), null, 500);
+        // Left open three days ago, last update then (gateway restarted): none
+        $row(self::USER_B, $at('-3 days'), null, $at('-3 days +10 minutes'), 700);
+        // Still running since yesterday 22:00, last update today 02:00: half of it
+        $row(self::USER_B, $at('-2 hours'), null, $at('+2 hours'), 40);
+
+        self::assertSame((100 + 100 + 20) * self::MIB, $this->reports->dataToday($today) - $before);
+    }
+
     public function testTopUsersAreOrderedByData(): void
     {
         $this->seed();

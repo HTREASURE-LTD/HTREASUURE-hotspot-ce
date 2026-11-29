@@ -27,7 +27,7 @@ final class Version20261128140000 extends AbstractMigration
         );
 
         $this->addSql(<<<'SQL'
-            CREATE TABLE payment_plan (
+            CREATE TABLE IF NOT EXISTS payment_plan (
                 id INT UNSIGNED AUTO_INCREMENT NOT NULL,
                 name VARCHAR(100) NOT NULL,
                 description VARCHAR(255) DEFAULT NULL,
@@ -40,7 +40,7 @@ final class Version20261128140000 extends AbstractMigration
             ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB
             SQL);
         $this->addSql(<<<'SQL'
-            CREATE TABLE payment (
+            CREATE TABLE IF NOT EXISTS payment (
                 id INT UNSIGNED AUTO_INCREMENT NOT NULL,
                 reference VARCHAR(40) NOT NULL,
                 provider VARCHAR(20) NOT NULL,
