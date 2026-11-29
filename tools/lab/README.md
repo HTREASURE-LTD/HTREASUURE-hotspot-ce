@@ -136,6 +136,30 @@ the checkout page still works. Webhooks are optional and need the gateway to
 be reachable from the internet (HTTPS); the customer's return to the portal
 confirms payments without them.
 
+## Wi-Fi adapter as the hotspot LAN
+
+If `--lan` is a Wi-Fi adapter (a USB dongle such as `wlx…`), setup runs it as an
+access point with hostapd, so phones connect straight to it:
+
+```bash
+sudo ./setup-lab.sh --wan wlp1s0 --lan wlx7cc2c60b633e --ap-ssid "HT Hotspot" --yes
+```
+
+- The network is open by default; the captive portal does the login. Add
+  `--ap-pass 'at-least-8-chars'` for WPA2, `--ap-open` to remove it again.
+- `--ap-country` (default `NG`) and `--ap-channel` (default `6`) set the radio rules.
+- Settings are kept in `/etc/ht-hotspot-ce/ap.env`, so re-runs and `upgrade.sh` keep them.
+- The adapter must support AP mode: `iw phy $(cat /sys/class/net/<iface>/phy80211/name) info`
+  must list `* AP` under "Supported interface modes". Setup checks this and stops if not.
+- Ubuntu may already configure the adapter as a Wi-Fi client in
+  `/etc/netplan/50-cloud-init.yaml`. Setup stops and tells you to delete that
+  interface's entry (keep your internet interface), run `sudo netplan apply`, and
+  re-run. It never edits that file itself.
+- Service: `ht-hotspot-ap` (`journalctl -u ht-hotspot-ap`). `--no-ap` leaves the
+  adapter to you.
+
+A wired LAN port to a separate access point usually gives better range and speed.
+
 ## Diagnostics
 
 ```bash

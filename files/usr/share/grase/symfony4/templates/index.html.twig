@@ -42,6 +42,21 @@
 
         <div class="row">
             <div class="col-lg-6">
+                <div class="card mb-3" id="health">
+                    <div class="card-header"><h3 class="card-title">{% trans %}health.title{% endtrans %}</h3></div>
+                    <ul class="list-group list-group-flush">
+                        {% for check in health %}
+                            {% set icon = {ok: 'check_circle', warning: 'warning', danger: 'error'}[check.level] %}
+                            {% set colour = {ok: 'success', warning: 'warning', danger: 'danger'}[check.level] %}
+                            <li class="list-group-item d-flex align-items-start gap-2">
+                                <span class="material-symbols-outlined text-{{ colour }}" aria-hidden="true">{{ icon }}</span>
+                                <span>{{ check.key|trans(check.params) }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
                 <div class="card">
                     {{ block('status_table') }}
                 </div>

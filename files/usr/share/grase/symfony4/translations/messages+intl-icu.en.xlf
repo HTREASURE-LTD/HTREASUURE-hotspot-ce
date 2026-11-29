@@ -2417,6 +2417,96 @@
         <target>Shows "Remember this device" on the login page. A remembered phone reconnects by itself (for up to 30 days) until its voucher runs out.</target>
       </segment>
     </unit>
+    <unit id="h60438e6" name="health.title">
+      <segment>
+        <source>health.title</source>
+        <target>System health</target>
+      </segment>
+    </unit>
+    <unit id="h028f2f2" name="health.banner">
+      <segment>
+        <source>health.banner</source>
+        <target>{count, plural, one {# problem needs attention} other {# problems need attention}}</target>
+      </segment>
+    </unit>
+    <unit id="hb2ef0c0" name="health.banner.details">
+      <segment>
+        <source>health.banner.details</source>
+        <target>See System health</target>
+      </segment>
+    </unit>
+    <unit id="h98a86d1" name="health.service.ok">
+      <segment>
+        <source>health.service.ok</source>
+        <target>{service} is running.</target>
+      </segment>
+    </unit>
+    <unit id="h3e7e5a9" name="health.service.down">
+      <segment>
+        <source>health.service.down</source>
+        <target>{service} is not running ({state}). Customers may not be able to log in. Try: sudo systemctl restart {unit}</target>
+      </segment>
+    </unit>
+    <unit id="h6ee42f8" name="health.disk.ok">
+      <segment>
+        <source>health.disk.ok</source>
+        <target>Disk space: {free} GB free ({percent}%).</target>
+      </segment>
+    </unit>
+    <unit id="he210060" name="health.disk.low">
+      <segment>
+        <source>health.disk.low</source>
+        <target>Disk space is low: {free} GB free ({percent}%). Delete old files or backups before the hotspot stops recording usage.</target>
+      </segment>
+    </unit>
+    <unit id="hf34023a" name="health.disk.unknown">
+      <segment>
+        <source>health.disk.unknown</source>
+        <target>Disk space could not be read.</target>
+      </segment>
+    </unit>
+    <unit id="hed30963" name="health.backup.ok">
+      <segment>
+        <source>health.backup.ok</source>
+        <target>Last backup: {when}.</target>
+      </segment>
+    </unit>
+    <unit id="hb49993c" name="health.backup.none">
+      <segment>
+        <source>health.backup.none</source>
+        <target>No nightly backup has run yet. It runs at 02:17; run sudo /usr/local/sbin/ht-hotspot-backup to make one now.</target>
+      </segment>
+    </unit>
+    <unit id="h0ba6f67" name="health.backup.old">
+      <segment>
+        <source>health.backup.old</source>
+        <target>The last backup is {hours} hours old ({when}). Check that cron is running.</target>
+      </segment>
+    </unit>
+    <unit id="h62a7996" name="health.backup.failed">
+      <segment>
+        <source>health.backup.failed</source>
+        <target>The last backup failed ({when}): {message}</target>
+      </segment>
+    </unit>
+    <unit id="hce83a2d" name="health.payments.ok">
+      <segment>
+        <source>health.payments.ok</source>
+        <target>Payments: {paid, plural, =0 {none in the last 24 hours} one {# paid in the last 24 hours} other {# paid in the last 24 hours}}.</target>
+      </segment>
+    </unit>
+    <unit id="h1e16f97" name="health.payments.failing">
+      <segment>
+        <source>health.payments.failing</source>
+        <target>{failed} payments failed in the last 24 hours and none succeeded. Check the provider keys in Settings &gt; Payments.</target>
+      </segment>
+    </unit>
+    <unit id="h9bd87ec" name="health.payments.stuck">
+      <segment>
+        <source>health.payments.stuck</source>
+        <target>{count, plural, one {# payment has} other {# payments have}} been waiting for confirmation for over 2 hours. See Payments.</target>
+      </segment>
+    </unit>
     <unit id="sd894f9c" name="staff.menu">
       <segment>
         <source>staff.menu</source>
