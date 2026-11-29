@@ -188,6 +188,9 @@
 </main>
 
 <footer class="portal__footer">
+    {% if portal.openToday %}
+        <p class="portal__privacy" id="opening-hours-today">{{ portal.openToday == 'closed' ? 'portal.hours.closed_today'|trans : 'portal.hours.today'|trans({hours: portal.openToday}) }}</p>
+    {% endif %}
     {% if portal.siteVisitsDays %}
         <p class="portal__privacy" id="site-visits-notice">{{ 'portal.footer.site_visits'|trans({days: portal.siteVisitsDays}) }}</p>
     {% endif %}
@@ -205,6 +208,7 @@
     error_both_needed: 'portal.js.error_both_needed'|trans({}, 'js'),
     error_challenge: 'portal.js.error_challenge'|trans({}, 'js'),
     error_login: 'portal.js.error_login'|trans({}, 'js'),
+    error_closed: portal.openToday and portal.openToday != 'closed' ? 'portal.js.error_closed_hours'|trans({'%hours%': portal.openToday}, 'js') : 'portal.js.error_closed'|trans({}, 'js'),
     balance_url: path('grase_uam_balance'),
     balance_token: csrf_token('portal-balance'),
     balance_wrong: 'portal.js.balance_wrong'|trans({}, 'js'),

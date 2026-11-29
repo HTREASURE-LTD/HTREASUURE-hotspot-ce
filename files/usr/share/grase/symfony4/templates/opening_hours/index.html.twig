@@ -1,0 +1,66 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}opening_hours.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}opening_hours.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+    {% if zone in ['UTC', 'GMT', 'Etc/UTC', 'Etc/GMT', 'Universal', 'Zulu'] %}
+        <div class="alert alert-warning" id="timezone-warning">
+            {{ 'opening_hours.utc_warning'|trans({time: serverTime}) }}
+            <code class="d-block mt-1 user-select-all">sudo timedatectl set-timezone Africa/Lagos</code>
+        </div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}opening_hours.title{% endtrans %}</h3>
+                    <span class="ms-auto small text-body-secondary">{{ 'opening_hours.server_time'|trans({time: serverTime, zone: zone}) }}</span>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="opening-hours-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('opening-hours') }}">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="oh-enabled" name="enabled" value="1" {{ hours.enabled ? 'checked' }}>
+                            <label class="form-check-label" for="oh-enabled">{% trans %}opening_hours.enabled{% endtrans %}</label>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-3" id="opening-hours-table">
+                                <thead>
+                                <tr>
+                                    <th>{% trans %}opening_hours.col.day{% endtrans %}</th>
+                                    <th>{% trans %}opening_hours.col.open{% endtrans %}</th>
+                                    <th>{% trans %}opening_hours.col.from{% endtrans %}</th>
+                                    <th>{% trans %}opening_hours.col.to{% endtrans %}</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for day in days %}
+                                    {% set d = hours.days[day] %}
+                                    <tr>
+                                        <th scope="row">{{ ('opening_hours.day.' ~ day)|trans }}</th>
+                                        <td><input class="form-check-input" type="checkbox" name="days[{{ day }}][open]" value="1" id="oh-{{ day }}-open" {{ d.open ? 'checked' }} aria-label="{{ 'opening_hours.col.open'|trans }}"></td>
+                                        <td><input class="form-control form-control-sm" type="time" name="days[{{ day }}][from]" value="{{ d.from }}" style="max-width: 9rem" aria-label="{{ 'opening_hours.col.from'|trans }}"></td>
+                                        <td><input class="form-control form-control-sm" type="time" name="days[{{ day }}][to]" value="{{ d.to }}" style="max-width: 9rem" aria-label="{{ 'opening_hours.col.to'|trans }}"></td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-text mb-3">{% trans %}opening_hours.help{% endtrans %}</div>
+                        <button class="btn btn-primary">{% trans %}opening_hours.save{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}opening_hours.about.title{% endtrans %}</h2>
+                <p>{% trans %}opening_hours.about.text{% endtrans %}</p>
+                <p class="mb-0">{% trans %}opening_hours.about.vouchers{% endtrans %}</p>
+                {% if rule %}<p class="mt-2 mb-0 text-body-secondary">FreeRADIUS Login-Time: <code id="login-time-rule">{{ rule }}</code></p>{% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

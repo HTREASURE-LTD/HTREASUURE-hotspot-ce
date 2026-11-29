@@ -53,6 +53,7 @@ class PortalBranding
             'accent'         => $accent,
             'accentContrast' => self::contrastText($accent),
             'hasLogo'        => null !== $this->logoPath(),
+            'openToday'      => $this->openToday(),
             'siteVisitsDays' => $this->siteVisitsNotice(),
             'headerStyle'    => $this->headerStyle(),
             'terms'          => $this->stringSetting(Setting::PORTAL_TERMS),
@@ -86,6 +87,14 @@ class PortalBranding
         $style = $this->stringSetting(Setting::PORTAL_HEADER_STYLE);
 
         return 'welcome' === $style && null !== $this->stringSetting(Setting::PORTAL_WELCOME_MESSAGE) ? 'welcome' : 'logo';
+    }
+
+    /**
+     * Today's opening hours for the portal ("08:00–22:00", "closed"), or null when always open
+     */
+    public function openToday(): ?string
+    {
+        return OpeningHours::todayOf(OpeningHours::normalise($this->settingsUtils->getSettingValue(Setting::OPENING_HOURS)));
     }
 
     public function supportName(): ?string

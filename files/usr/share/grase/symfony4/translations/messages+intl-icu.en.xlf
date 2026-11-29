@@ -3870,5 +3870,173 @@ another-site.com</target>
         <target>Other sites work as usual.</target>
       </segment>
     </unit>
+    <unit id="h22aedeb" name="opening_hours.menu">
+      <segment>
+        <source>opening_hours.menu</source>
+        <target>Opening hours</target>
+      </segment>
+    </unit>
+    <unit id="h230d98a" name="opening_hours.title">
+      <segment>
+        <source>opening_hours.title</source>
+        <target>Opening hours</target>
+      </segment>
+    </unit>
+    <unit id="hb8f1847" name="opening_hours.subtitle">
+      <segment>
+        <source>opening_hours.subtitle</source>
+        <target>When customers can use the Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="h25e0193" name="opening_hours.enabled">
+      <segment>
+        <source>opening_hours.enabled</source>
+        <target>Limit Wi-Fi to these opening hours</target>
+      </segment>
+    </unit>
+    <unit id="h4e28790" name="opening_hours.col.day">
+      <segment>
+        <source>opening_hours.col.day</source>
+        <target>Day</target>
+      </segment>
+    </unit>
+    <unit id="h892a722" name="opening_hours.col.open">
+      <segment>
+        <source>opening_hours.col.open</source>
+        <target>Open</target>
+      </segment>
+    </unit>
+    <unit id="hd65549f" name="opening_hours.col.from">
+      <segment>
+        <source>opening_hours.col.from</source>
+        <target>Opens</target>
+      </segment>
+    </unit>
+    <unit id="h8e3c8b2" name="opening_hours.col.to">
+      <segment>
+        <source>opening_hours.col.to</source>
+        <target>Closes</target>
+      </segment>
+    </unit>
+    <unit id="h5f8358a" name="opening_hours.day.mo">
+      <segment>
+        <source>opening_hours.day.mo</source>
+        <target>Monday</target>
+      </segment>
+    </unit>
+    <unit id="hc8c338f" name="opening_hours.day.tu">
+      <segment>
+        <source>opening_hours.day.tu</source>
+        <target>Tuesday</target>
+      </segment>
+    </unit>
+    <unit id="h44fa735" name="opening_hours.day.we">
+      <segment>
+        <source>opening_hours.day.we</source>
+        <target>Wednesday</target>
+      </segment>
+    </unit>
+    <unit id="ha5e9057" name="opening_hours.day.th">
+      <segment>
+        <source>opening_hours.day.th</source>
+        <target>Thursday</target>
+      </segment>
+    </unit>
+    <unit id="h69e0564" name="opening_hours.day.fr">
+      <segment>
+        <source>opening_hours.day.fr</source>
+        <target>Friday</target>
+      </segment>
+    </unit>
+    <unit id="ha088d38" name="opening_hours.day.sa">
+      <segment>
+        <source>opening_hours.day.sa</source>
+        <target>Saturday</target>
+      </segment>
+    </unit>
+    <unit id="h59189d2" name="opening_hours.day.su">
+      <segment>
+        <source>opening_hours.day.su</source>
+        <target>Sunday</target>
+      </segment>
+    </unit>
+    <unit id="h00f4f58" name="opening_hours.help">
+      <segment>
+        <source>opening_hours.help</source>
+        <target>Untick a day to close all day. If the closing time is earlier than the opening time (22:00 to 02:00), the hours carry on past midnight. Same opening and closing time means open all day.</target>
+      </segment>
+    </unit>
+    <unit id="h11af493" name="opening_hours.save">
+      <segment>
+        <source>opening_hours.save</source>
+        <target>Save opening hours</target>
+      </segment>
+    </unit>
+    <unit id="heaa53ed" name="opening_hours.saved">
+      <segment>
+        <source>opening_hours.saved</source>
+        <target>Opening hours saved. They apply from each customer's next login.</target>
+      </segment>
+    </unit>
+    <unit id="h13886f0" name="opening_hours.saved_audit">
+      <segment>
+        <source>opening_hours.saved_audit</source>
+        <target>Opening hours saved</target>
+      </segment>
+    </unit>
+    <unit id="hd476c93" name="opening_hours.error.time">
+      <segment>
+        <source>opening_hours.error.time</source>
+        <target>Enter an opening and a closing time for {day}.</target>
+      </segment>
+    </unit>
+    <unit id="hafb120b" name="opening_hours.error.no_day">
+      <segment>
+        <source>opening_hours.error.no_day</source>
+        <target>Choose at least one open day, or switch opening hours off.</target>
+      </segment>
+    </unit>
+    <unit id="hff1b0b8" name="opening_hours.server_time">
+      <segment>
+        <source>opening_hours.server_time</source>
+        <target>Server time: {time} ({zone})</target>
+      </segment>
+    </unit>
+    <unit id="hf43fb82" name="opening_hours.utc_warning">
+      <segment>
+        <source>opening_hours.utc_warning</source>
+        <target>The server clock is on UTC ({time}). Opening hours use the server's time zone; set it to your local time zone with:</target>
+      </segment>
+    </unit>
+    <unit id="h89f3161" name="opening_hours.about.title">
+      <segment>
+        <source>opening_hours.about.title</source>
+        <target>How opening hours work</target>
+      </segment>
+    </unit>
+    <unit id="hfbfe7a2" name="opening_hours.about.text">
+      <segment>
+        <source>opening_hours.about.text</source>
+        <target>Outside opening hours, customers cannot log in. Anyone already online is logged out at closing time.</target>
+      </segment>
+    </unit>
+    <unit id="h9455b9c" name="opening_hours.about.vouchers">
+      <segment>
+        <source>opening_hours.about.vouchers</source>
+        <target>Vouchers keep their remaining time and data: closed hours do not use them up. Staff can still reach the admin pages.</target>
+      </segment>
+    </unit>
+    <unit id="h73fa351" name="portal.hours.today">
+      <segment>
+        <source>portal.hours.today</source>
+        <target>Open today {hours}</target>
+      </segment>
+    </unit>
+    <unit id="h7774ba1" name="portal.hours.closed_today">
+      <segment>
+        <source>portal.hours.closed_today</source>
+        <target>The Wi-Fi is closed today</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
