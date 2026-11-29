@@ -71,12 +71,15 @@ class GroupManager
 
     public const ATTR_DOWN = 'WISPr-Bandwidth-Max-Down';
     public const ATTR_UP = 'WISPr-Bandwidth-Max-Up';
+    /** Check item: FreeRADIUS refuses a login when this many other devices are online */
+    public const ATTR_DEVICES = 'Simultaneous-Use';
     /** GRASE 3's attributes (kbit/s): replaced on save so the NAS never gets two limits */
     private const LEGACY_ATTRS = ['ChilliSpot-Bandwidth-Max-Down', 'ChilliSpot-Bandwidth-Max-Up'];
 
     /**
-     * Write the group's speed limits to radgroupreply (GroupName is the group id,
-     * as in radusergroup). CoovaChilli applies them from the next login.
+     * Write the group's speed limits to radgroupreply and its device limit to
+     * radgroupcheck (GroupName is the group id, as in radusergroup). They apply
+     * from the next login.
      */
     public function syncRadiusReply(Group $group): void
     {
@@ -96,6 +99,15 @@ class GroupManager
                         'Value'     => (string) ($kbps * 1000), // WISPr values are bit/s
                     ]);
                 }
+            }
+            $db->executeStatement('DELETE FROM radgroupcheck WHERE GroupName = ? AND Attribute = ?', [$groupName, self::ATTR_DEVICES]);
+            if ($group->getMaxDevices()) {
+                $db->insert('radgroupcheck', [
+                    'GroupName' => $groupName,
+                    'Attribute' => self::ATTR_DEVICES,
+                    'op'        => ':=',
+                    'Value'     => (string) $group->getMaxDevices(),
+                ]);
             }
         });
     }

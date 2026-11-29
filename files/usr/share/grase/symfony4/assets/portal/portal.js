@@ -179,7 +179,8 @@ function handleReply(resp) {
         challenge = resp.challenge;
     }
     if (typeof resp.message === 'string' && resp.clientState !== STATE.AUTH) {
-        message(resp.message, 'error');
+        // FreeRADIUS: "You are already logged in - access denied" = the group's device limit
+        message(/already logged in/i.test(resp.message) ? t('error_devices') : resp.message, 'error');
     }
 
     switch (resp.clientState) {

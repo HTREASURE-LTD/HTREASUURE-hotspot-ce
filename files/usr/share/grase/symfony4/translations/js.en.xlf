@@ -301,5 +301,11 @@
         <target>Remember this device</target>
       </segment>
     </unit>
+    <unit id="h71adbbd" name="portal.js.error_devices">
+      <segment>
+        <source>portal.js.error_devices</source>
+        <target>This voucher is already in use on another device. Log out there first, or wait a few minutes after it disconnects.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

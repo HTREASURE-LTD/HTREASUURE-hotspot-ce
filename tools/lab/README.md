@@ -208,6 +208,17 @@ Microsoft Authenticator, Authy...). They get 8 one-time recovery codes for a los
   two-step login up again (recovery codes still work).
 - Locked out completely (lost phones and recovery codes)? On the server:
   `sudo -u www-data php /usr/share/grase/symfony4/bin/console grase:two-step:reset <username>`
+## Devices per voucher
+
+In **Groups**, "Devices at the same time" limits how many phones or laptops can be online
+with one account of that group at once (empty = no limit). A second device gets "This
+voucher is already in use on another device" on the login page.
+
+- Sent to FreeRADIUS as `Simultaneous-Use` (radgroupcheck). Setup replaces FreeRADIUS's
+  stock count query (`tools/lab/freeradius/simul-queries.conf`): it counts only *other*
+  devices with a session that reported in the last 3 minutes, so a phone that reconnects
+  is never refused because of its own old session, and a session that died without
+  logging off stops counting after 3 minutes.
 ## Blocked sites
 
 **Settings > Blocked sites** lists domains hotspot customers cannot open (each includes
