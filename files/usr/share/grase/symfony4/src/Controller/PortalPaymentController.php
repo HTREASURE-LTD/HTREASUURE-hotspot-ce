@@ -5,6 +5,8 @@ namespace App\Controller;
 use App\Entity\Setting;
 use App\Payment\PaymentException;
 use App\Payment\PaymentService;
+use App\Sms\TermiiSms;
+use App\Sms\VoucherSms;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
 use Psr\Log\LoggerInterface;
@@ -29,6 +31,7 @@ class PortalPaymentController extends AbstractController
         private readonly PortalBranding $branding,
         private readonly SettingsUtils $settings,
         private readonly LoggerInterface $logger,
+        private readonly VoucherSms $sms,
     ) {
     }
 
@@ -63,6 +66,16 @@ class PortalPaymentController extends AbstractController
             return $this->result(null, 'error_topup_voucher', Response::HTTP_BAD_REQUEST);
         }
 
+        // Optional: the voucher by SMS too
+        $phone = null;
+        $phoneInput = trim((string) $request->request->get('phone'));
+        if ($this->sms->isEnabled() && '' !== $phoneInput) {
+            $phone = TermiiSms::normalisePhone($phoneInput);
+            if (null === $phone) {
+                return $this->result(null, 'error_phone', Response::HTTP_BAD_REQUEST);
+            }
+        }
+
         $payment = $this->payments->createPayment(
             $plan,
             $provider,
@@ -70,6 +83,7 @@ class PortalPaymentController extends AbstractController
             (string) $request->request->get('mac'),
             (string) $request->request->get('ip') ?: $request->getClientIp(),
             '' === $topup ? null : $topup,
+            $phone,
         );
         $returnUrl = $this->generateUrl('grase_uam_pay_return', ['reference' => $payment['reference']], UrlGeneratorInterface::ABSOLUTE_URL);
         $returnUrl = $this->onLanAddress($returnUrl, $request);
@@ -123,6 +137,7 @@ class PortalPaymentController extends AbstractController
             'payment'  => $payment,
             'password' => $password,
             'error'    => $error,
+            'smsTo'    => $payment && VoucherSms::SENT === ($payment['sms_status'] ?? null) ? TermiiSms::maskPhone((string) $payment['phone']) : null,
         ], new Response(status: $status));
         // Credentials on the page: keep it out of caches
         $response->headers->set('Cache-Control', 'no-store');

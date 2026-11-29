@@ -101,6 +101,14 @@ class UamController extends AbstractController
         return $response;
     }
 
+    /** Voucher by SMS is on (Settings > SMS): the pay form asks for a phone number */
+    private function smsEnabled(): bool
+    {
+        return (bool) $this->settingsUtils->getSettingValue(Setting::SMS_ENABLED)
+            && '' !== trim((string) $this->settingsUtils->getSettingValue(Setting::SMS_TERMII_KEY))
+            && '' !== trim((string) $this->settingsUtils->getSettingValue(Setting::SMS_TERMII_SENDER));
+    }
+
     private function renderPortal(PortalBranding $branding, bool $preview, PaymentService $payments, ?Request $request = null, ?RememberedDevices $devices = null): Response
     {
         $freeLoginEnabled = strlen((string) $this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
@@ -115,6 +123,7 @@ class UamController extends AbstractController
             'preview'          => $preview,
             'plans'            => $plans,
             'gateways'         => $plans ? $payments->availableGateways() : [],
+            'smsVoucher'       => $plans && $this->smsEnabled(),
             // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment
             'client'           => ['mac' => (string) $request?->query->get('mac'), 'ip' => (string) $request?->query->get('ip')],
             'rememberDevices'  => (bool) $devices?->isEnabled(),

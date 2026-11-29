@@ -4,6 +4,7 @@ namespace App\Payment;
 
 use App\Entity\Radius\Group;
 use App\Entity\Setting;
+use App\Sms\VoucherSms;
 use App\Util\SettingsUtils;
 use App\Util\VoucherService;
 use Doctrine\DBAL\Connection;
@@ -30,6 +31,7 @@ class PaymentService
         private readonly SettingsUtils $settings,
         private readonly VoucherService $vouchers,
         private readonly LoggerInterface $logger,
+        private readonly VoucherSms $sms,
         PaystackGateway $paystack,
         FlutterwaveGateway $flutterwave,
     ) {
@@ -106,7 +108,7 @@ class PaymentService
      * Record a pending payment for a plan; the reference is random (it is also
      * what lets the customer see their voucher after paying)
      */
-    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp, ?string $topupUsername = null): array
+    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp, ?string $topupUsername = null, ?string $phone = null): array
     {
         $payment = [
             'reference'   => 'HT-' . strtoupper(bin2hex(random_bytes(10))),
@@ -122,6 +124,7 @@ class PaymentService
             'status'      => self::STATUS_PENDING,
             'created_at'  => date('Y-m-d H:i:s'),
             'topup_username' => $topupUsername,
+            'phone'       => $phone,
         ];
         $this->db->insert('payment', $payment);
 
@@ -217,6 +220,8 @@ class PaymentService
                 'message'      => null,
             ], ['reference' => $reference]);
         });
+        // The voucher by SMS, if the customer gave a number (once; after the account exists)
+        $this->sms->sendForPayment($reference);
 
         return $this->payment($reference);
     }

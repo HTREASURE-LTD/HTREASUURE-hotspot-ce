@@ -80,8 +80,15 @@ class Setting
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';
     public const PAYMENTS_FLUTTERWAVE_HASH = 'paymentsFlutterwaveHash';
 
-    /** Never shown or logged: edited only in Settings > Payments */
-    public const SECRET_SETTINGS = [self::PAYMENTS_PAYSTACK_SECRET, self::PAYMENTS_FLUTTERWAVE_SECRET, self::PAYMENTS_FLUTTERWAVE_HASH];
+    /** Voucher by SMS after payment (Settings > SMS), sent with Termii */
+    public const SMS_ENABLED = 'smsEnabled';
+    public const SMS_TERMII_KEY = 'smsTermiiKey';
+    public const SMS_TERMII_SENDER = 'smsTermiiSender';
+    public const SMS_TERMII_CHANNEL = 'smsTermiiChannel';
+    public const SMS_TERMII_URL = 'smsTermiiUrl';
+
+    /** Never shown or logged: edited only in Settings > Payments and Settings > SMS */
+    public const SECRET_SETTINGS = [self::PAYMENTS_PAYSTACK_SECRET, self::PAYMENTS_FLUTTERWAVE_SECRET, self::PAYMENTS_FLUTTERWAVE_HASH, self::SMS_TERMII_KEY];
 
     public static function isSecret(string $name): bool
     {
