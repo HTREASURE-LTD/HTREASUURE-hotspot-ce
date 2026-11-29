@@ -1,0 +1,22 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{{ account ? 'staff.edit'|trans : 'staff.new'|trans }}{% endblock %}
+{% block page_subtitle %}{{ account ? account.username : '' }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12 col-xl-7">
+            <div class="card">
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    {{ form_errors(form) }}
+                    {% if form.username is defined %}{{ form_row(form.username) }}{% endif %}
+                    {{ form_row(form.role) }}
+                    {{ form_row(form.password) }}
+                    {{ form_rest(form) }}
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
