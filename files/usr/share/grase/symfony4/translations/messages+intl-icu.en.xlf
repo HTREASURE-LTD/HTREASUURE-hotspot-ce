@@ -2861,5 +2861,209 @@
         <target>Write a welcome message to show it instead of the logo.</target>
       </segment>
     </unit>
+    <unit id="h7d7b74d" name="walled_garden.menu">
+      <segment>
+        <source>walled_garden.menu</source>
+        <target>Walled garden</target>
+      </segment>
+    </unit>
+    <unit id="hf002748" name="walled_garden.title">
+      <segment>
+        <source>walled_garden.title</source>
+        <target>Walled garden</target>
+      </segment>
+    </unit>
+    <unit id="h9d30ed1" name="walled_garden.subtitle">
+      <segment>
+        <source>walled_garden.subtitle</source>
+        <target>Sites customers can open before they log in</target>
+      </segment>
+    </unit>
+    <unit id="he486f78" name="walled_garden.add.title">
+      <segment>
+        <source>walled_garden.add.title</source>
+        <target>Add a site</target>
+      </segment>
+    </unit>
+    <unit id="h5c8edeb" name="walled_garden.add.label">
+      <segment>
+        <source>walled_garden.add.label</source>
+        <target>Site or address</target>
+      </segment>
+    </unit>
+    <unit id="haba8b86" name="walled_garden.add.placeholder">
+      <segment>
+        <source>walled_garden.add.placeholder</source>
+        <target>e.g. mybusiness.com.ng</target>
+      </segment>
+    </unit>
+    <unit id="h66b46b3" name="walled_garden.add.help">
+      <segment>
+        <source>walled_garden.add.help</source>
+        <target>A domain (includes all its subdomains), a link to it, an IPv4 address or an IPv4 network such as 192.0.2.0/24. Works at once, nobody is logged out.</target>
+      </segment>
+    </unit>
+    <unit id="h7c70086" name="walled_garden.add.button">
+      <segment>
+        <source>walled_garden.add.button</source>
+        <target>Add</target>
+      </segment>
+    </unit>
+    <unit id="ha036c61" name="walled_garden.list.title">
+      <segment>
+        <source>walled_garden.list.title</source>
+        <target>Your sites</target>
+      </segment>
+    </unit>
+    <unit id="hcafe1d7" name="walled_garden.list.count">
+      <segment>
+        <source>walled_garden.list.count</source>
+        <target>{count} of {max}</target>
+      </segment>
+    </unit>
+    <unit id="h3e58f45" name="walled_garden.list.empty">
+      <segment>
+        <source>walled_garden.list.empty</source>
+        <target>No sites added yet. Customers can only reach the login page and payment pages until they log in.</target>
+      </segment>
+    </unit>
+    <unit id="hf506ad9" name="walled_garden.list.subdomains">
+      <segment>
+        <source>walled_garden.list.subdomains</source>
+        <target>and *.{entry}</target>
+      </segment>
+    </unit>
+    <unit id="h07196fc" name="walled_garden.list.address">
+      <segment>
+        <source>walled_garden.list.address</source>
+        <target>address</target>
+      </segment>
+    </unit>
+    <unit id="h2f399f7" name="walled_garden.remove.label">
+      <segment>
+        <source>walled_garden.remove.label</source>
+        <target>Remove {entry}</target>
+      </segment>
+    </unit>
+    <unit id="h9dd706e" name="walled_garden.remove.confirm">
+      <segment>
+        <source>walled_garden.remove.confirm</source>
+        <target>Remove {entry} from the walled garden?</target>
+      </segment>
+    </unit>
+    <unit id="h4e0e686" name="walled_garden.added">
+      <segment>
+        <source>walled_garden.added</source>
+        <target>{entry} can now be opened without logging in.</target>
+      </segment>
+    </unit>
+    <unit id="h231d74d" name="walled_garden.removed">
+      <segment>
+        <source>walled_garden.removed</source>
+        <target>{entry} removed. It stops working for customers who are not logged in when the gateway restarts.</target>
+      </segment>
+    </unit>
+    <unit id="hff3e0f4" name="walled_garden.restart.pending">
+      <segment>
+        <source>walled_garden.restart.pending</source>
+        <target>Removed sites stay reachable until the hotspot gateway restarts (at the latest when the server reboots).</target>
+      </segment>
+    </unit>
+    <unit id="ha0db34a" name="walled_garden.restart.button">
+      <segment>
+        <source>walled_garden.restart.button</source>
+        <target>Restart gateway now</target>
+      </segment>
+    </unit>
+    <unit id="h5ae8d7c" name="walled_garden.restart.confirm">
+      <segment>
+        <source>walled_garden.restart.confirm</source>
+        <target>Restart the hotspot gateway now? Everyone connected is logged out and has to log in again (their time and data are kept; remembered devices reconnect by themselves).</target>
+      </segment>
+    </unit>
+    <unit id="h3464031" name="walled_garden.restarted">
+      <segment>
+        <source>walled_garden.restarted</source>
+        <target>The hotspot gateway restarted. Removed sites are blocked again.</target>
+      </segment>
+    </unit>
+    <unit id="h919448f" name="walled_garden.error.invalid">
+      <segment>
+        <source>walled_garden.error.invalid</source>
+        <target>"{entry}" is not a domain, an IPv4 address or an IPv4 network.</target>
+      </segment>
+    </unit>
+    <unit id="hddf5a9a" name="walled_garden.error.duplicate">
+      <segment>
+        <source>walled_garden.error.duplicate</source>
+        <target>{entry} is already in the walled garden.</target>
+      </segment>
+    </unit>
+    <unit id="h4b54bcc" name="walled_garden.error.full">
+      <segment>
+        <source>walled_garden.error.full</source>
+        <target>The walled garden is full ({max} sites). Remove one first.</target>
+      </segment>
+    </unit>
+    <unit id="h5324f80" name="walled_garden.error.missing">
+      <segment>
+        <source>walled_garden.error.missing</source>
+        <target>{entry} is not in the walled garden.</target>
+      </segment>
+    </unit>
+    <unit id="hfd6e564" name="walled_garden.error.apply">
+      <segment>
+        <source>walled_garden.error.apply</source>
+        <target>The change could not be applied to the gateway, so nothing was saved. Check that setup-lab.sh has been run on this version (it installs /usr/local/sbin/ht-hotspot-walled-garden).</target>
+      </segment>
+    </unit>
+    <unit id="hf864479" name="walled_garden.error.restart">
+      <segment>
+        <source>walled_garden.error.restart</source>
+        <target>The gateway could not be restarted. On the server run: sudo systemctl restart ht-hotspot-chilli</target>
+      </segment>
+    </unit>
+    <unit id="h0935e27" name="walled_garden.about.title">
+      <segment>
+        <source>walled_garden.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="h6f0604f" name="walled_garden.about.text">
+      <segment>
+        <source>walled_garden.about.text</source>
+        <target>Customers on the hotspot Wi-Fi who have not logged in yet can open these sites, for example your own website, a menu, or a bank's payment page.</target>
+      </segment>
+    </unit>
+    <unit id="h046087d" name="walled_garden.about.https">
+      <segment>
+        <source>walled_garden.about.https</source>
+        <target>A site often loads pictures and scripts from other domains (a CDN). If a page only half loads, add those domains too.</target>
+      </segment>
+    </unit>
+    <unit id="h79397ec" name="walled_garden.builtin.title">
+      <segment>
+        <source>walled_garden.builtin.title</source>
+        <target>Always reachable</target>
+      </segment>
+    </unit>
+    <unit id="h468da98" name="walled_garden.builtin.portal">
+      <segment>
+        <source>walled_garden.builtin.portal</source>
+        <target>The login page (this server)</target>
+      </segment>
+    </unit>
+    <unit id="hd36c416" name="walled_garden.builtin.always">
+      <segment>
+        <source>walled_garden.builtin.always</source>
+        <target>always</target>
+      </segment>
+    </unit>
+    <unit id="h4a706ec" name="walled_garden.builtin.payments">
+      <segment>
+        <source>walled_garden.builtin.payments</source>
+        <target>paid access</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

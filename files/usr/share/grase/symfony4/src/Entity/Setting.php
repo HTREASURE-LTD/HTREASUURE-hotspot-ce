@@ -58,6 +58,10 @@ class Setting
     /** 'logo' (logo + business name) or 'welcome' (the welcome message replaces the logo) */
     public const PORTAL_HEADER_STYLE = 'portalHeaderStyle';
     // Paid access (Settings > Payments). A provider is on when its secret key is set.
+    /** Sites reachable before login (managed in Settings > Walled garden) */
+    public const WALLED_GARDEN = 'walledGarden';
+    public const WALLED_GARDEN_RESTART_PENDING = 'walledGardenRestartPending';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';

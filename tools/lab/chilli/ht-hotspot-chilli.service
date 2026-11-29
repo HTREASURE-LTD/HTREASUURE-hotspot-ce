@@ -9,6 +9,8 @@ Type=simple
 # '-': containers cannot load modules; the host provides /dev/net/tun there
 ExecStartPre=-/sbin/modprobe tun
 ExecStart=/usr/sbin/chilli --fg -c /etc/chilli.conf
+# Re-read the configuration (walled garden changes) without logging anyone out
+ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
 
