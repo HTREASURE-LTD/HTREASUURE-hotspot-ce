@@ -26,6 +26,7 @@
                         <th>{% trans %}Data Limit{% endtrans %}</th>
                         <th>{% trans %}Time Limit{% endtrans %}</th>
                         <th>{% trans %}grase.group.speed{% endtrans %}</th>
+                        <th>{% trans %}grase.group.devices{% endtrans %}</th>
                         <th>{% trans %}Expiry{% endtrans %}</th>
                         <th>{% trans %}Expire After{% endtrans %}</th>
                         <th>{% trans %}Comment{% endtrans %}</th>
@@ -43,6 +44,13 @@
                                     <span class="text-body-secondary ms-1" title="{% trans %}grase.form.group.bandwidth-up{% endtrans %}">↑ {{ group.bandwidthUp ? group.bandwidthUp|format_kbps : '∞' }}</span>
                                 {%- else -%}
                                     <span class="text-body-secondary">{% trans %}grase.form.group.bandwidth.unlimited{% endtrans %}</span>
+                                {%- endif -%}
+                            </td>
+                            <td class="text-nowrap">
+                                {%- if group.maxDevices -%}
+                                    {{ 'grase.group.devices.count'|trans({count: group.maxDevices}) }}
+                                {%- else -%}
+                                    <span class="text-body-secondary">{% trans %}grase.form.group.max-devices.unlimited{% endtrans %}</span>
                                 {%- endif -%}
                             </td>
                             <td>{{ group.expiry }}</td>

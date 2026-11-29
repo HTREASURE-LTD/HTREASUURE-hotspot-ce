@@ -3305,6 +3305,36 @@
         <target>Check</target>
       </segment>
     </unit>
+    <unit id="h79318c7" name="grase.group.devices">
+      <segment>
+        <source>grase.group.devices</source>
+        <target>Devices</target>
+      </segment>
+    </unit>
+    <unit id="he4ffcf9" name="grase.group.devices.count">
+      <segment>
+        <source>grase.group.devices.count</source>
+        <target>{count, plural, one {# device} other {# devices}}</target>
+      </segment>
+    </unit>
+    <unit id="h337ea31" name="grase.form.group.max-devices">
+      <segment>
+        <source>grase.form.group.max-devices</source>
+        <target>Devices at the same time</target>
+      </segment>
+    </unit>
+    <unit id="haf5d7d0" name="grase.form.group.max-devices.help">
+      <segment>
+        <source>grase.form.group.max-devices.help</source>
+        <target>How many phones or laptops can be online with one voucher of this group at the same time. Leave empty for no limit. A device that drops off counts for up to 3 minutes.</target>
+      </segment>
+    </unit>
+    <unit id="he3d8aec" name="grase.form.group.max-devices.unlimited">
+      <segment>
+        <source>grase.form.group.max-devices.unlimited</source>
+        <target>No limit</target>
+      </segment>
+    </unit>
     <unit id="h250b1ff" name="blocked_sites.menu">
       <segment>
         <source>blocked_sites.menu</source>
