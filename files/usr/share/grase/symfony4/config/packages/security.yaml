@@ -51,6 +51,7 @@ security:
         - { path: ^/payment-webhook/(paystack|flutterwave)$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/device/(login|remember|forget)$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/balance$, roles: PUBLIC_ACCESS }
+        - { path: ^/blocked$, roles: PUBLIC_ACCESS }
         - { path: ^/groups, roles: ROLE_ADMIN }
         - { path: ^/vouchers, roles: ROLE_CASHIER }
         - { path: ^/reports, roles: ROLE_ADMIN }
