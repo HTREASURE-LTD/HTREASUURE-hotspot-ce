@@ -1,0 +1,63 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}free_trial.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}free_trial.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+    {% if status.other_group %}
+        <div class="alert alert-info">{{ 'free_trial.other_group'|trans({group: status.other_group}) }}</div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}free_trial.title{% endtrans %}</h3>
+                    <span class="ms-auto badge {{ status.enabled ? 'text-bg-success' : 'text-bg-light border' }}">{{ (status.enabled ? 'free_trial.on' : 'free_trial.off')|trans }}</span>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="free-trial-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('free-trial') }}">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="ft-enabled" name="enabled" value="1" {{ status.enabled ? 'checked' }}>
+                            <label class="form-check-label" for="ft-enabled">{% trans %}free_trial.enabled{% endtrans %}</label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="ft-minutes">{% trans %}free_trial.minutes{% endtrans %}</label>
+                            <div class="input-group" style="max-width: 16rem">
+                                <input class="form-control" type="number" min="1" max="240" id="ft-minutes" name="minutes" value="{{ status.minutes }}" required>
+                                <span class="input-group-text">{% trans %}free_trial.minutes_unit{% endtrans %}</span>
+                            </div>
+                            <div class="form-text">{% trans %}free_trial.minutes_help{% endtrans %}</div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="ft-down">{% trans %}grase.form.group.bandwidth-down{% endtrans %}</label>
+                                <input class="form-control" type="number" min="8" id="ft-down" name="down" value="{{ status.down }}" placeholder="{{ 'grase.form.group.bandwidth.unlimited'|trans }}">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="ft-up">{% trans %}grase.form.group.bandwidth-up{% endtrans %}</label>
+                                <input class="form-control" type="number" min="8" id="ft-up" name="up" value="{{ status.up }}" placeholder="{{ 'grase.form.group.bandwidth.unlimited'|trans }}">
+                            </div>
+                            <div class="form-text">{% trans %}free_trial.speed_help{% endtrans %}</div>
+                        </div>
+                        <button class="btn btn-primary">{% trans %}free_trial.save{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="small-box text-bg-primary mb-3">
+                <div class="inner">
+                    <h3 id="free-trial-today">{{ today }}</h3>
+                    <p class="mb-0">{% trans %}free_trial.today{% endtrans %}</p>
+                </div>
+            </div>
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}free_trial.about.title{% endtrans %}</h2>
+                <p>{% trans %}free_trial.about.text{% endtrans %}</p>
+                <p class="mb-0">{% trans %}free_trial.about.terms{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -69,6 +69,9 @@ class Setting
     /** Every staff account must use two-step login (Admin > Staff accounts) */
     public const TWO_STEP_REQUIRED = 'twoStepRequired';
 
+    /** Free daily trial: minutes per device per day (Settings > Free trial) */
+    public const FREE_TRIAL_MINUTES = 'freeTrialMinutes';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';
