@@ -2483,5 +2483,281 @@
         <target>{count, plural, one {# payment has} other {# payments have}} been waiting for confirmation for over 2 hours. See Payments.</target>
       </segment>
     </unit>
+    <unit id="sd894f9c" name="staff.menu">
+      <segment>
+        <source>staff.menu</source>
+        <target>Staff accounts</target>
+      </segment>
+    </unit>
+    <unit id="s7705ee3" name="staff.title">
+      <segment>
+        <source>staff.title</source>
+        <target>Staff accounts</target>
+      </segment>
+    </unit>
+    <unit id="s9b3384d" name="staff.subtitle">
+      <segment>
+        <source>staff.subtitle</source>
+        <target>Who can log in to this admin interface</target>
+      </segment>
+    </unit>
+    <unit id="sa36ce8c" name="staff.accounts">
+      <segment>
+        <source>staff.accounts</source>
+        <target>Accounts</target>
+      </segment>
+    </unit>
+    <unit id="s570c49e" name="staff.new">
+      <segment>
+        <source>staff.new</source>
+        <target>New account</target>
+      </segment>
+    </unit>
+    <unit id="s0c4844f" name="staff.edit">
+      <segment>
+        <source>staff.edit</source>
+        <target>Edit account</target>
+      </segment>
+    </unit>
+    <unit id="sbc37355" name="staff.delete">
+      <segment>
+        <source>staff.delete</source>
+        <target>Delete account</target>
+      </segment>
+    </unit>
+    <unit id="s3a6f5ad" name="staff.delete.confirm">
+      <segment>
+        <source>staff.delete.confirm</source>
+        <target>Delete the account {username}? They will be logged out.</target>
+      </segment>
+    </unit>
+    <unit id="s1d8b3f1" name="staff.you">
+      <segment>
+        <source>staff.you</source>
+        <target>you</target>
+      </segment>
+    </unit>
+    <unit id="s00fa84a" name="staff.username">
+      <segment>
+        <source>staff.username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="sd537c2e" name="staff.username.help">
+      <segment>
+        <source>staff.username.help</source>
+        <target>Letters, digits, dot, dash and underscore; 3 to 50 characters.</target>
+      </segment>
+    </unit>
+    <unit id="s0bf4b39" name="staff.username.taken">
+      <segment>
+        <source>staff.username.taken</source>
+        <target>There is already an account with this username.</target>
+      </segment>
+    </unit>
+    <unit id="sde81bb3" name="staff.role">
+      <segment>
+        <source>staff.role</source>
+        <target>Role</target>
+      </segment>
+    </unit>
+    <unit id="sf87d38d" name="staff.role.help">
+      <segment>
+        <source>staff.role.help</source>
+        <target>What this person can do. Changing it logs them out.</target>
+      </segment>
+    </unit>
+    <unit id="sa5fd221" name="staff.password">
+      <segment>
+        <source>staff.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="s0b4508e" name="staff.password.help">
+      <segment>
+        <source>staff.password.help</source>
+        <target>At least 8 characters. Give it to the person privately.</target>
+      </segment>
+    </unit>
+    <unit id="s2a09a1f" name="staff.password.new">
+      <segment>
+        <source>staff.password.new</source>
+        <target>New password</target>
+      </segment>
+    </unit>
+    <unit id="sff4be5c" name="staff.password.keep">
+      <segment>
+        <source>staff.password.keep</source>
+        <target>Leave empty to keep the current password. A new password logs them out.</target>
+      </segment>
+    </unit>
+    <unit id="sc45f5a7" name="staff.save">
+      <segment>
+        <source>staff.save</source>
+        <target>Save account</target>
+      </segment>
+    </unit>
+    <unit id="sb27be90" name="staff.saved">
+      <segment>
+        <source>staff.saved</source>
+        <target>Account {username} saved</target>
+      </segment>
+    </unit>
+    <unit id="s7b10c68" name="staff.deleted">
+      <segment>
+        <source>staff.deleted</source>
+        <target>Account {username} deleted</target>
+      </segment>
+    </unit>
+    <unit id="s8cf8d4f" name="staff.roles.title">
+      <segment>
+        <source>staff.roles.title</source>
+        <target>What each role can do</target>
+      </segment>
+    </unit>
+    <unit id="sa1d36f5" name="staff.role.cashier">
+      <segment>
+        <source>staff.role.cashier</source>
+        <target>Cashier</target>
+      </segment>
+    </unit>
+    <unit id="s8015fc6" name="staff.role.cashier.help">
+      <segment>
+        <source>staff.role.cashier.help</source>
+        <target>Creates and prints vouchers and sees their own sales today. Cannot see other staff's vouchers, users, settings or payment keys.</target>
+      </segment>
+    </unit>
+    <unit id="sd87ab5f" name="staff.role.viewer">
+      <segment>
+        <source>staff.role.viewer</source>
+        <target>Viewer</target>
+      </segment>
+    </unit>
+    <unit id="s68a8365" name="staff.role.viewer.help">
+      <segment>
+        <source>staff.role.viewer.help</source>
+        <target>Sees the dashboard and can sell vouchers like a cashier.</target>
+      </segment>
+    </unit>
+    <unit id="saf93394" name="staff.role.admin">
+      <segment>
+        <source>staff.role.admin</source>
+        <target>Admin</target>
+      </segment>
+    </unit>
+    <unit id="s1fbdad5" name="staff.role.admin.help">
+      <segment>
+        <source>staff.role.admin.help</source>
+        <target>Everything a cashier can do, plus all vouchers, groups, payments, plans and reports.</target>
+      </segment>
+    </unit>
+    <unit id="sfa1c5b8" name="staff.role.superadmin">
+      <segment>
+        <source>staff.role.superadmin</source>
+        <target>Super admin</target>
+      </segment>
+    </unit>
+    <unit id="s94a46fd" name="staff.role.superadmin.help">
+      <segment>
+        <source>staff.role.superadmin.help</source>
+        <target>Everything, including users, settings, payment keys, staff accounts and the audit log.</target>
+      </segment>
+    </unit>
+    <unit id="s1b49c62" name="staff.error.delete_self">
+      <segment>
+        <source>staff.error.delete_self</source>
+        <target>You cannot delete your own account.</target>
+      </segment>
+    </unit>
+    <unit id="s7e74102" name="staff.error.demote_self">
+      <segment>
+        <source>staff.error.demote_self</source>
+        <target>You cannot change your own role; ask another super admin.</target>
+      </segment>
+    </unit>
+    <unit id="s962ee8b" name="staff.error.last_superadmin">
+      <segment>
+        <source>staff.error.last_superadmin</source>
+        <target>This is the only super admin. Make another account super admin first.</target>
+      </segment>
+    </unit>
+    <unit id="s36409ce" name="staff.created">
+      <segment>
+        <source>staff.created</source>
+        <target>Staff account created</target>
+      </segment>
+    </unit>
+    <unit id="sb293520" name="staff.updated">
+      <segment>
+        <source>staff.updated</source>
+        <target>Staff account changed</target>
+      </segment>
+    </unit>
+    <unit id="s996d310" name="staff.deleted.audit">
+      <segment>
+        <source>staff.deleted.audit</source>
+        <target>Staff account deleted</target>
+      </segment>
+    </unit>
+    <unit id="sa5588e1" name="vouchers.form.price">
+      <segment>
+        <source>vouchers.form.price</source>
+        <target>Price per voucher</target>
+      </segment>
+    </unit>
+    <unit id="sa087778" name="vouchers.form.price.help">
+      <segment>
+        <source>vouchers.form.price.help</source>
+        <target>Optional. Used to add up each cashier's sales.</target>
+      </segment>
+    </unit>
+    <unit id="sf8cb38d" name="vouchers.col.price">
+      <segment>
+        <source>vouchers.col.price</source>
+        <target>Price</target>
+      </segment>
+    </unit>
+    <unit id="sba01464" name="vouchers.col.staff">
+      <segment>
+        <source>vouchers.col.staff</source>
+        <target>Staff</target>
+      </segment>
+    </unit>
+    <unit id="sc93fac2" name="vouchers.col.batches">
+      <segment>
+        <source>vouchers.col.batches</source>
+        <target>Batches</target>
+      </segment>
+    </unit>
+    <unit id="s9d8ded3" name="vouchers.col.value">
+      <segment>
+        <source>vouchers.col.value</source>
+        <target>Value</target>
+      </segment>
+    </unit>
+    <unit id="s270c389" name="vouchers.today.vouchers">
+      <segment>
+        <source>vouchers.today.vouchers</source>
+        <target>Vouchers created today</target>
+      </segment>
+    </unit>
+    <unit id="sb6f4bcb" name="vouchers.today.value">
+      <segment>
+        <source>vouchers.today.value</source>
+        <target>Value created today</target>
+      </segment>
+    </unit>
+    <unit id="s89918c5" name="vouchers.today.used">
+      <segment>
+        <source>vouchers.today.used</source>
+        <target>Of these, used so far</target>
+      </segment>
+    </unit>
+    <unit id="sa558921" name="vouchers.today.by_staff">
+      <segment>
+        <source>vouchers.today.by_staff</source>
+        <target>Today by staff member</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

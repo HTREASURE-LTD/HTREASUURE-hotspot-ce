@@ -42,6 +42,7 @@ class VoucherService
         int $usernameLength = 6,
         int $passwordLength = 6,
         ?string $createdBy = null,
+        ?int $priceKobo = null,
     ): int {
         if ($quantity < 1 || $quantity > self::MAX_PER_BATCH) {
             throw new \InvalidArgumentException('Quantity must be between 1 and ' . self::MAX_PER_BATCH);
@@ -56,6 +57,7 @@ class VoucherService
             'group_name' => $group->getName(),
             'created_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
             'created_by' => $createdBy,
+            'price_kobo' => $priceKobo,
         ]);
         $batchId = (int) $this->db->lastInsertId();
 
@@ -102,25 +104,56 @@ class VoucherService
     /**
      * All batches, newest first, with how many vouchers have been used
      */
-    public function listBatches(): array
+    public function listBatches(?string $createdBy = null): array
     {
-        return $this->db->fetchAllAssociative(<<<'SQL'
+        return $this->db->fetchAllAssociative(sprintf(<<<'SQL'
             SELECT b.batchID AS id,
                    COALESCE(v.name, CONCAT('Batch ', b.batchID)) AS name,
-                   v.group_name, v.created_at, v.created_by,
+                   v.group_name, v.created_at, v.created_by, v.price_kobo,
                    COUNT(*) AS total,
                    SUM(EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = b.UserName)) AS used
             FROM batch b
             LEFT JOIN voucher_batch v ON v.id = b.batchID
-            GROUP BY b.batchID, v.name, v.group_name, v.created_at, v.created_by
+            %s
+            GROUP BY b.batchID, v.name, v.group_name, v.created_at, v.created_by, v.price_kobo
             ORDER BY COALESCE(v.created_at, '1970-01-01') DESC, b.batchID DESC
-            SQL);
+            SQL, null === $createdBy ? '' : 'WHERE v.created_by = ?'), null === $createdBy ? [] : [$createdBy]);
+    }
+
+    /**
+     * Vouchers created today per staff account: batches, vouchers, their value
+     * (when the batch has a price) and how many have been used so far
+     *
+     * @return list<array{created_by: string, batches: int, vouchers: int, value_kobo: int, used: int}>
+     */
+    public function todaysSales(?string $createdBy = null): array
+    {
+        $rows = $this->db->fetchAllAssociative(sprintf(<<<'SQL'
+            SELECT COALESCE(v.created_by, '') AS created_by,
+                   COUNT(DISTINCT v.id) AS batches,
+                   COUNT(*) AS vouchers,
+                   COALESCE(SUM(v.price_kobo), 0) AS value_kobo,
+                   SUM(EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = b.UserName)) AS used
+            FROM voucher_batch v
+            JOIN batch b ON b.batchID = v.id
+            WHERE v.created_at >= CURDATE() %s
+            GROUP BY v.created_by
+            ORDER BY value_kobo DESC, vouchers DESC
+            SQL, null === $createdBy ? '' : 'AND v.created_by = ?'), null === $createdBy ? [] : [$createdBy]);
+
+        return array_map(static fn (array $r) => [
+            'created_by' => (string) $r['created_by'],
+            'batches'    => (int) $r['batches'],
+            'vouchers'   => (int) $r['vouchers'],
+            'value_kobo' => (int) $r['value_kobo'],
+            'used'       => (int) $r['used'],
+        ], $rows);
     }
 
     public function getBatch(int $id): ?array
     {
         $batch = $this->db->fetchAssociative(
-            'SELECT id, name, group_name, created_at, created_by FROM voucher_batch WHERE id = ?',
+            'SELECT id, name, group_name, created_at, created_by, price_kobo FROM voucher_batch WHERE id = ?',
             [$id]
         );
         if (false === $batch) {
@@ -128,7 +161,7 @@ class VoucherService
             if (!$this->db->fetchOne('SELECT 1 FROM batch WHERE batchID = ? LIMIT 1', [$id])) {
                 return null;
             }
-            $batch = ['id' => $id, 'name' => 'Batch ' . $id, 'group_name' => null, 'created_at' => null, 'created_by' => null];
+            $batch = ['id' => $id, 'name' => 'Batch ' . $id, 'group_name' => null, 'created_at' => null, 'created_by' => null, 'price_kobo' => null];
         }
 
         return $batch;
