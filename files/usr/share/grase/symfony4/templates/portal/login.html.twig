@@ -59,6 +59,24 @@
             <button type="submit" class="btn btn--primary">{% trans %}portal.voucher.submit{% endtrans %}</button>
         </form>
 
+        {# "Check what's left": remaining time / data of a voucher, without logging in #}
+        <details class="card balance" id="balance-box">
+            <summary class="balance__summary">{% trans %}portal.balance.summary{% endtrans %}</summary>
+            <form id="balance-form" novalidate>
+                <label class="field">
+                    <span class="field__label">{% trans %}portal.voucher.username{% endtrans %}</span>
+                    <input class="field__input" type="text" id="balance-username" name="username" maxlength="64"
+                           autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+                </label>
+                <label class="field">
+                    <span class="field__label">{% trans %}portal.voucher.password{% endtrans %}</span>
+                    <input class="field__input" type="password" id="balance-password" name="password" maxlength="128" autocomplete="off">
+                </label>
+                <button class="btn btn--ghost" type="submit">{% trans %}portal.balance.check{% endtrans %}</button>
+            </form>
+            <div id="balance-result" class="balance__result" role="status" aria-live="polite" hidden></div>
+        </details>
+
         {% if plans %}
             <div class="portal__or" aria-hidden="true"><span>{% trans %}portal.or{% endtrans %}</span></div>
             <form id="pay-form" class="card" method="post" action="{{ path('grase_uam_pay') }}">
@@ -187,6 +205,20 @@
     error_both_needed: 'portal.js.error_both_needed'|trans({}, 'js'),
     error_challenge: 'portal.js.error_challenge'|trans({}, 'js'),
     error_login: 'portal.js.error_login'|trans({}, 'js'),
+    balance_url: path('grase_uam_balance'),
+    balance_token: csrf_token('portal-balance'),
+    balance_wrong: 'portal.js.balance_wrong'|trans({}, 'js'),
+    balance_too_many: 'portal.js.balance_too_many'|trans({}, 'js'),
+    balance_for: 'portal.js.balance_for'|trans({}, 'js'),
+    balance_time: 'portal.js.balance_time'|trans({}, 'js'),
+    balance_data: 'portal.js.balance_data'|trans({}, 'js'),
+    balance_unlimited: 'portal.js.balance_unlimited'|trans({}, 'js'),
+    balance_expires: 'portal.js.balance_expires'|trans({}, 'js'),
+    balance_starts: 'portal.js.balance_starts'|trans({}, 'js'),
+    balance_expired: 'portal.js.balance_expired'|trans({}, 'js'),
+    balance_used_up: 'portal.js.balance_used_up'|trans({}, 'js'),
+    balance_locked: 'portal.js.balance_locked'|trans({}, 'js'),
+    balance_use: 'portal.js.balance_use'|trans({}, 'js'),
     error_devices: 'portal.js.error_devices'|trans({}, 'js'),
     error_free: 'portal.js.error_free'|trans({}, 'js'),
     error_terms: 'portal.js.error_terms'|trans({}, 'js'),

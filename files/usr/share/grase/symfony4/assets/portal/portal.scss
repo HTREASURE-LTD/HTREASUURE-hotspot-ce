@@ -135,6 +135,40 @@ body.portal {
     overflow-wrap: anywhere;
 }
 
+/* Portal "Check what's left" */
+.balance {
+    margin-top: 14px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    .field:first-of-type { margin-top: 12px; }
+}
+
+.balance__summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.balance__result {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border, #e5e7eb);
+    &--error { color: var(--danger); border-top: 0; padding-top: 0; }
+}
+
+.balance__title { margin: 0 0 8px; font-weight: 600; }
+
+.balance__list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin: 0 0 12px;
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; }
+}
+
+.balance__warning { margin: 0; color: var(--danger); font-weight: 600; }
+
 /* Small grey note inside a card (blocked page) */
 .card__hint {
     color: var(--muted);
