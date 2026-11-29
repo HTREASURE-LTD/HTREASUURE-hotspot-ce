@@ -40,6 +40,8 @@ class PortalSettingsData
 
     public bool $showAdminLink = false;
 
+    public bool $rememberDevices = true;
+
     #[Assert\Length(max: 32)]
     public ?string $wifiName = null;
 
@@ -60,6 +62,8 @@ class PortalSettingsData
         $data->terms = $portal['terms'];
         $data->showAdminLink = $portal['showAdminLink'];
         $data->wifiName = $settingsUtils->getSettingValue(Setting::PORTAL_WIFI_NAME);
+        $remember = $settingsUtils->getSettingValue(Setting::PORTAL_REMEMBER_DEVICES);
+        $data->rememberDevices = null === $remember || (bool) $remember;
         $data->supportName = $branding->supportName();
         $data->supportLink = $branding->supportLink();
 
@@ -74,6 +78,7 @@ class PortalSettingsData
         $branding->setValue(Setting::PORTAL_TERMS, trim((string) $this->terms));
         $branding->setValue(Setting::PORTAL_SHOW_ADMIN_LINK, $this->showAdminLink);
         $branding->setValue(Setting::PORTAL_WIFI_NAME, trim((string) $this->wifiName));
+        $branding->setValue(Setting::PORTAL_REMEMBER_DEVICES, $this->rememberDevices);
         $branding->setValue(Setting::SUPPORT_CONTACT_NAME, trim((string) $this->supportName));
         $branding->setValue(Setting::SUPPORT_CONTACT_LINK, trim((string) $this->supportLink));
         if ($this->logo instanceof UploadedFile) {

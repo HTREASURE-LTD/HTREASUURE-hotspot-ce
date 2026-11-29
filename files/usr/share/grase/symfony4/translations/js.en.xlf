@@ -283,5 +283,23 @@
         <target>Hide</target>
       </segment>
     </unit>
+    <unit id="defaf79f" name="portal.js.remembered">
+      <segment>
+        <source>portal.js.remembered</source>
+        <target>Welcome back. You are connected.</target>
+      </segment>
+    </unit>
+    <unit id="dba6a0af" name="portal.js.forgotten">
+      <segment>
+        <source>portal.js.forgotten</source>
+        <target>This device will not log in by itself any more.</target>
+      </segment>
+    </unit>
+    <unit id="d644d2c7" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Remember this device</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
