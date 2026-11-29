@@ -26,6 +26,10 @@ server hotspot {
 			}
 			reject
 		}
+		# GRASE quota engine: remaining time / data -> Session-Timeout / ChilliSpot-Max-Total-Octets
+		perl
+		# Opening hours (Login-Time, Settings > Opening hours): after the quota engine,
+		# so Session-Timeout is cut to closing time, not replaced by the remaining quota
 		logintime {
 			userlock = 1
 		}
@@ -35,8 +39,6 @@ server hotspot {
 			}
 			reject
 		}
-		# GRASE quota engine: remaining time / data -> Session-Timeout / ChilliSpot-Max-Total-Octets
-		perl
 		pap
 	}
 

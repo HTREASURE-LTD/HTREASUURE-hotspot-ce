@@ -100,6 +100,13 @@ class GroupManager
                     ]);
                 }
             }
+            // Opening hours apply to every group, new ones included
+            $db->executeStatement('DELETE FROM radgroupcheck WHERE GroupName = ? AND Attribute = ?', [$groupName, \App\Util\OpeningHours::ATTR]);
+            $hoursRaw = $db->fetchOne('SELECT value FROM settings WHERE setting = ?', [\App\Entity\Setting::OPENING_HOURS]);
+            $rule = \App\Util\OpeningHours::loginTime(\App\Util\OpeningHours::normalise(false === $hoursRaw ? null : json_decode((string) $hoursRaw, true)));
+            if (null !== $rule) {
+                $db->insert('radgroupcheck', ['GroupName' => $groupName, 'Attribute' => \App\Util\OpeningHours::ATTR, 'op' => ':=', 'Value' => $rule]);
+            }
             $db->executeStatement('DELETE FROM radgroupcheck WHERE GroupName = ? AND Attribute = ?', [$groupName, self::ATTR_DEVICES]);
             if ($group->getMaxDevices()) {
                 $db->insert('radgroupcheck', [

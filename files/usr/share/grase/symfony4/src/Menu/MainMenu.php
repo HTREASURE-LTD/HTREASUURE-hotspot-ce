@@ -110,6 +110,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_blocked_sites', 'blocked_sites.menu', 1))
             ->setRoute('grase_blocked_sites')
             ->setIcon('block');
+        $settings->addChild(new MenuItem('nav_config_opening_hours', 'opening_hours.menu', 1))
+            ->setRoute('grase_opening_hours')
+            ->setIcon('schedule');
         $settings->addChild(new MenuItem('nav_config_free_trial', 'free_trial.menu', 1))
             ->setRoute('grase_free_trial')
             ->setIcon('redeem');

@@ -234,6 +234,24 @@ the default DNS servers (1.1.1.3 / 1.0.0.3).
   `dnsmasq --test` and restarts the hotspot DNS (under a second; nobody is logged out).
 - Payment providers and walled-garden sites can't be blocked. Up to 2000 domains.
 
+## Opening hours
+
+Settings > Opening hours limits the Wi-Fi to set hours per day. Outside them
+the portal says the Wi-Fi is closed and shows today's hours; anyone online at
+closing time is logged out then (FreeRADIUS `Login-Time` on every group, which
+also cuts the session timeout to closing time). Vouchers keep their remaining
+time and data. Hours that close after midnight (22:00 to 02:00) carry on into
+the next day. Changes apply from each customer's next login.
+
+FreeRADIUS uses the server's clock, so set the server to your time zone first:
+
+```
+sudo timedatectl set-timezone Africa/Lagos
+sudo systemctl restart freeradius
+```
+
+The page warns when the server is still on UTC.
+
 ## Free daily trial
 
 **Settings > Free trial** puts a "Try free for N minutes" box on the login page. Each phone

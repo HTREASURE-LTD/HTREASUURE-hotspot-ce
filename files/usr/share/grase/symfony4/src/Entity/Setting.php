@@ -69,6 +69,9 @@ class Setting
     /** Every staff account must use two-step login (Admin > Staff accounts) */
     public const TWO_STEP_REQUIRED = 'twoStepRequired';
 
+    /** Wi-Fi opening hours (Settings > Opening hours), written to groups as Login-Time */
+    public const OPENING_HOURS = 'openingHours';
+
     /** Free daily trial: minutes per device per day (Settings > Free trial) */
     public const FREE_TRIAL_MINUTES = 'freeTrialMinutes';
 

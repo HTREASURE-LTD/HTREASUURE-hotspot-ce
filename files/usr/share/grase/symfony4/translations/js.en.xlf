@@ -379,6 +379,18 @@
         <target>This voucher is already in use on another device. Log out there first, or wait a few minutes after it disconnects.</target>
       </segment>
     </unit>
+    <unit id="h7bd0f57" name="portal.js.error_closed">
+      <segment>
+        <source>portal.js.error_closed</source>
+        <target>The Wi-Fi is closed right now. Please come back during opening hours.</target>
+      </segment>
+    </unit>
+    <unit id="h5b30484" name="portal.js.error_closed_hours">
+      <segment>
+        <source>portal.js.error_closed_hours</source>
+        <target>The Wi-Fi is closed right now. Opening hours today: %hours%.</target>
+      </segment>
+    </unit>
     <unit id="h0fdf6b5" name="portal.js.error_trial_used">
       <segment>
         <source>portal.js.error_trial_used</source>
