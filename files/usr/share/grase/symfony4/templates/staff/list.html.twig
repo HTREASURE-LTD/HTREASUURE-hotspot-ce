@@ -1,0 +1,61 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}staff.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}staff.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}staff.accounts{% endtrans %}</h3>
+                    <a class="btn btn-primary btn-sm ms-auto" href="{{ path('grase_staff_new') }}"><span class="material-symbols-outlined">person_add</span> {% trans %}staff.new{% endtrans %}</a>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>{% trans %}staff.username{% endtrans %}</th>
+                            <th>{% trans %}staff.role{% endtrans %}</th>
+                            <th class="text-end">{% trans %}vouchers.col.actions{% endtrans %}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for account in accounts %}
+                            {% set isMe = account.userIdentifier == app.user.userIdentifier %}
+                            <tr>
+                                <td><strong>{{ account.username }}</strong>{% if isMe %} <span class="badge text-bg-secondary">{% trans %}staff.you{% endtrans %}</span>{% endif %}</td>
+                                <td>
+                                    {% set colour = {ROLE_SUPERADMIN: 'danger', ROLE_ADMIN: 'primary', ROLE_USER: 'info', ROLE_CASHIER: 'success'}[account.role] ?? 'secondary' %}
+                                    <span class="badge text-bg-{{ colour }}">{{ roles[account.role] is defined ? roles[account.role]|trans : account.role }}</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_staff_edit', {username: account.username}) }}" aria-label="{% trans %}staff.edit{% endtrans %}"><span class="material-symbols-outlined">edit</span></a>
+                                    {% if not isMe %}
+                                        <form method="post" action="{{ path('grase_staff_delete', {username: account.username}) }}" class="d-inline"
+                                              onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'staff.delete.confirm'|trans({username: account.username}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('staff-delete-' ~ account.username) }}">
+                                            <button class="btn btn-outline-danger btn-sm" aria-label="{% trans %}staff.delete{% endtrans %}"><span class="material-symbols-outlined">delete</span></button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}staff.roles.title{% endtrans %}</h2>
+                <dl class="small mb-0">
+                    {% for key in ['cashier', 'viewer', 'admin', 'superadmin'] %}
+                        <dt>{{ ('staff.role.' ~ key)|trans }}</dt>
+                        <dd>{{ ('staff.role.' ~ key ~ '.help')|trans }}</dd>
+                    {% endfor %}
+                </dl>
+            </div>
+        </div>
+    </div>
+{% endblock %}

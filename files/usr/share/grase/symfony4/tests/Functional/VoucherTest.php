@@ -148,7 +148,7 @@ class VoucherTest extends WebTestCase
         $this->login();
         $this->client->request('GET', '/vouchers');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('table', 'PHPUnit batch');
+        self::assertSelectorTextContains('#batches-table', 'PHPUnit batch');
 
         $this->client->request('GET', "/vouchers/$id/print?unused=1");
         self::assertResponseIsSuccessful();

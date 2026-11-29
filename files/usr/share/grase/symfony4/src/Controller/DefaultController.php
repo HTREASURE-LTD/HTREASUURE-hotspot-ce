@@ -42,6 +42,10 @@ class DefaultController extends AbstractController
      */
     public function indexAction()
     {
+        // Cashier accounts only sell vouchers: their home page is Vouchers
+        if (!$this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('grase_vouchers');
+        }
         $systemInformation = new SystemInformation();
 
         return $this->render(
