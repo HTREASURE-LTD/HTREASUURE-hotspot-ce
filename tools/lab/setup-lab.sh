@@ -792,8 +792,11 @@ EOF
 }
 
 step_cron() {
-    log "Installing maintenance cron job"
+    log "Installing maintenance cron job and nightly backup"
+    render "${SCRIPT_DIR}/ht-hotspot-backup" /usr/local/sbin/ht-hotspot-backup 0755
     render "${SCRIPT_DIR}/cron/ht-hotspot-ce" /etc/cron.d/ht-hotspot-ce 0644
+    # A first backup now, so the dashboard has one to show (and a broken backup shows up at once)
+    /usr/local/sbin/ht-hotspot-backup || warn "The first backup failed; see the dashboard's System health panel"
 }
 
 summary() {
