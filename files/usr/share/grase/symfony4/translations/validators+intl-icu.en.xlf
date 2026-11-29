@@ -25,5 +25,11 @@
         <target>This does not look like a Flutterwave secret key (FLWSECK_TEST-…-X or FLWSECK-…-X).</target>
       </segment>
     </unit>
+    <unit id="s937c6aa" name="staff.username.invalid">
+      <segment>
+        <source>staff.username.invalid</source>
+        <target>Use 3 to 50 letters, digits, dots, dashes or underscores.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
