@@ -131,6 +131,79 @@ function formatBytes(bytes) {
     return `${bytes >= 100 || i === 0 ? Math.round(bytes) : bytes.toFixed(1)} ${units[i]}`;
 }
 
+/* "Check what's left": the gateway answers from the voucher's limits and its
+   accounting, the same sums the next login uses */
+async function checkBalance(event) {
+    event.preventDefault();
+    const username = $('balance-username').value.trim();
+    const password = $('balance-password').value;
+    const box = $('balance-result');
+    box.hidden = false;
+    box.className = 'balance__result';
+    if (!username || !password) {
+        box.textContent = t('error_both_needed');
+        box.classList.add('balance__result--error');
+        return;
+    }
+    box.textContent = '…';
+    let resp;
+    try {
+        const response = await fetch(i18n.balance_url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: new URLSearchParams({ username, password, _token: i18n.balance_token }),
+        });
+        resp = await response.json();
+    } catch {
+        resp = { ok: false, error: 'error_server' };
+    }
+    box.replaceChildren();
+    if (!resp.ok) {
+        box.textContent = t(resp.error || 'error_server');
+        box.classList.add('balance__result--error');
+        return;
+    }
+    const add = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (cls) el.className = cls;
+        box.append(el);
+        return el;
+    };
+    add('p', t('balance_for', { voucher: resp.username }), 'balance__title');
+    const list = document.createElement('dl');
+    list.className = 'balance__list';
+    const row = (label, value) => {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        list.append(dt, dd);
+    };
+    row(t('balance_time'), resp.time_left === null ? t('balance_unlimited') : formatDuration(resp.time_left));
+    row(t('balance_data'), resp.data_left === null ? t('balance_unlimited') : formatBytes(resp.data_left));
+    if (resp.expires) row(t('balance_expires'), resp.expires);
+    else if (resp.activates_on_login) row(t('balance_expires'), t('balance_starts', { period: resp.activates_on_login }));
+    box.append(list);
+    let problem = null;
+    if (resp.locked) problem = 'balance_locked';
+    else if (resp.expired) problem = 'balance_expired';
+    else if (resp.used_up) problem = 'balance_used_up';
+    if (problem) {
+        add('p', t(problem), 'balance__warning');
+    } else {
+        // Ready to use: one tap fills the login form
+        const use = add('button', t('balance_use'), 'btn btn--primary');
+        use.type = 'button';
+        use.addEventListener('click', () => {
+            $('username').value = username;
+            $('password').value = password;
+            $('balance-box').open = false;
+            $('voucher-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+}
+
 function setMeter(id, remaining, total, text) {
     const meter = $(id);
     meter.hidden = false;
@@ -344,6 +417,7 @@ async function logout() {
 
 $('voucher-form').addEventListener('submit', voucherLogin);
 $('free-form')?.addEventListener('submit', freeLogin);
+$('balance-form')?.addEventListener('submit', checkBalance);
 $('logout').addEventListener('click', logout);
 // "Buy more time or data": the buy form, with this session's voucher filled in
 $('topup-start')?.addEventListener('click', () => {

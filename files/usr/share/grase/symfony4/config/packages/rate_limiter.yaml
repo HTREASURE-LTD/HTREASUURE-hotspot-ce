@@ -5,6 +5,11 @@ framework:
             policy: sliding_window
             limit: 10
             interval: '10 minutes'
+        # Portal "Check what's left": balance checks per client IP (each one tests a password)
+        portal_balance:
+            policy: sliding_window
+            limit: 10
+            interval: '10 minutes'
 
 when@test:
     framework:
@@ -12,4 +17,8 @@ when@test:
             portal_payment:
                 policy: sliding_window
                 limit: 1000
+                interval: '1 minute'
+            portal_balance:
+                policy: sliding_window
+                limit: 5
                 interval: '1 minute'
