@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ha">
+  <file id="messages.ha">
+    <unit id="h5681390" name="portal.voucher.title">
+      <segment>
+        <source>portal.voucher.title</source>
+        <target>Shiga da voucher ɗinka</target>
+      </segment>
+    </unit>
+    <unit id="hd6ae85b" name="portal.voucher.username">
+      <segment>
+        <source>portal.voucher.username</source>
+        <target>Sunan mai amfani</target>
+      </segment>
+    </unit>
+    <unit id="h9ca5a83" name="portal.voucher.password">
+      <segment>
+        <source>portal.voucher.password</source>
+        <target>Kalmar sirri</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Nuna</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Ɓoye</target>
+      </segment>
+    </unit>
+    <unit id="h7aff9d5" name="portal.voucher.submit">
+      <segment>
+        <source>portal.voucher.submit</source>
+        <target>Haɗa</target>
+      </segment>
+    </unit>
+    <unit id="h013291b" name="portal.or">
+      <segment>
+        <source>portal.or</source>
+        <target>ko</target>
+      </segment>
+    </unit>
+    <unit id="hbcd7d99" name="portal.free.title">
+      <segment>
+        <source>portal.free.title</source>
+        <target>Shiga kyauta</target>
+      </segment>
+    </unit>
+    <unit id="h9d93c23" name="portal.free.submit">
+      <segment>
+        <source>portal.free.submit</source>
+        <target>Samu shiga kyauta</target>
+      </segment>
+    </unit>
+    <unit id="h17c6c54" name="portal.terms.read">
+      <segment>
+        <source>portal.terms.read</source>
+        <target>Sharuɗɗan amfani</target>
+      </segment>
+    </unit>
+    <unit id="h62f7188" name="portal.terms.accept">
+      <segment>
+        <source>portal.terms.accept</source>
+        <target>Na yarda da sharuɗɗan amfani</target>
+      </segment>
+    </unit>
+    <unit id="h37b36dd" name="portal.loading">
+      <segment>
+        <source>portal.loading</source>
+        <target>Ana haɗawa…</target>
+      </segment>
+    </unit>
+    <unit id="h51600c9" name="portal.status.title">
+      <segment>
+        <source>portal.status.title</source>
+        <target>Kana kan intanet</target>
+      </segment>
+    </unit>
+    <unit id="ha5a3c7e" name="portal.status.time">
+      <segment>
+        <source>portal.status.time</source>
+        <target>Lokaci</target>
+      </segment>
+    </unit>
+    <unit id="h174ad66" name="portal.status.data">
+      <segment>
+        <source>portal.status.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="hfe565fd" name="portal.status.unlimited">
+      <segment>
+        <source>portal.status.unlimited</source>
+        <target>Babu iyakar lokaci ko data a wannan zama.</target>
+      </segment>
+    </unit>
+    <unit id="hc9ea469" name="portal.status.continue">
+      <segment>
+        <source>portal.status.continue</source>
+        <target>Ci gaba zuwa shafinka</target>
+      </segment>
+    </unit>
+    <unit id="he852c9e" name="portal.status.logout">
+      <segment>
+        <source>portal.status.logout</source>
+        <target>Cire haɗi</target>
+      </segment>
+    </unit>
+    <unit id="h2a54dc3" name="portal.footer.help">
+      <segment>
+        <source>portal.footer.help</source>
+        <target>Taimako</target>
+      </segment>
+    </unit>
+    <unit id="h5d5eb05" name="portal.footer.admin">
+      <segment>
+        <source>portal.footer.admin</source>
+        <target>Mai gudanarwa</target>
+      </segment>
+    </unit>
+    <unit id="h5ff2325" name="portal.footer.powered">
+      <segment>
+        <source>portal.footer.powered</source>
+        <target>HT Hotspot CE ne ke gudanar da shi</target>
+      </segment>
+    </unit>
+    <unit id="hbef748e" name="portal.pay.title">
+      <segment>
+        <source>portal.pay.title</source>
+        <target>Sayi shiga</target>
+      </segment>
+    </unit>
+    <unit id="h0ce190e" name="portal.pay.choose">
+      <segment>
+        <source>portal.pay.choose</source>
+        <target>Zaɓi tsari</target>
+      </segment>
+    </unit>
+    <unit id="hc89bea6" name="portal.pay.email">
+      <segment>
+        <source>portal.pay.email</source>
+        <target>Imel</target>
+      </segment>
+    </unit>
+    <unit id="h11d190c" name="portal.pay.email.help">
+      <segment>
+        <source>portal.pay.email.help</source>
+        <target>Don rasidinka daga kamfanin biyan kuɗi.</target>
+      </segment>
+    </unit>
+    <unit id="ha1f52fe" name="portal.pay.provider">
+      <segment>
+        <source>portal.pay.provider</source>
+        <target>Biya da</target>
+      </segment>
+    </unit>
+    <unit id="h49aff51" name="portal.pay.submit">
+      <segment>
+        <source>portal.pay.submit</source>
+        <target>Ci gaba zuwa biya</target>
+      </segment>
+    </unit>
+    <unit id="hbeca1c4" name="portal.pay.secure">
+      <segment>
+        <source>portal.pay.secure</source>
+        <target>Za ka biya a shafin tsaro na {provider}. Bayanan katinka ba za su zo wannan hotspot ba.</target>
+      </segment>
+    </unit>
+    <unit id="h8d30ac5" name="portal.pay.paid.title">
+      <segment>
+        <source>portal.pay.paid.title</source>
+        <target>An karɓi kuɗinka</target>
+      </segment>
+    </unit>
+    <unit id="hed1ad4c" name="portal.pay.paid.keep">
+      <segment>
+        <source>portal.pay.paid.keep</source>
+        <target>Wannan ita ce voucher ɗinka. Rubuta ta ko ka ɗauki hoton allo, don ka sake shiga daga baya.</target>
+      </segment>
+    </unit>
+    <unit id="h20321ac" name="portal.pay.paid.connect">
+      <segment>
+        <source>portal.pay.paid.connect</source>
+        <target>Haɗa yanzu</target>
+      </segment>
+    </unit>
+    <unit id="hd009b95" name="portal.pay.pending.title">
+      <segment>
+        <source>portal.pay.pending.title</source>
+        <target>Muna duba biyanka</target>
+      </segment>
+    </unit>
+    <unit id="h08acaac" name="portal.pay.pending.body">
+      <segment>
+        <source>portal.pay.pending.body</source>
+        <target>Ba a tabbatar da biyan ba tukuna. Idan ka biya, jira kaɗan sannan ka sake dubawa.</target>
+      </segment>
+    </unit>
+    <unit id="h481e2ac" name="portal.pay.pending.check">
+      <segment>
+        <source>portal.pay.pending.check</source>
+        <target>Sake dubawa</target>
+      </segment>
+    </unit>
+    <unit id="hea3a9a8" name="portal.pay.failed.title">
+      <segment>
+        <source>portal.pay.failed.title</source>
+        <target>Biyan bai kammala ba</target>
+      </segment>
+    </unit>
+    <unit id="hd2e37f6" name="portal.pay.failed.body">
+      <segment>
+        <source>portal.pay.failed.body</source>
+        <target>Biyan bai wuce ba, kuma wannan hotspot bai cire maka kuɗi ba. Kana iya sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="h9442e29" name="portal.pay.back">
+      <segment>
+        <source>portal.pay.back</source>
+        <target>Koma shafin shiga</target>
+      </segment>
+    </unit>
+    <unit id="h80c4e0c" name="portal.pay.reference">
+      <segment>
+        <source>portal.pay.reference</source>
+        <target>Lambar shaida</target>
+      </segment>
+    </unit>
+    <unit id="h9239d94" name="portal.pay.error_expired">
+      <segment>
+        <source>portal.pay.error_expired</source>
+        <target>Shafin ya ƙare. Koma ka sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="h76417f1" name="portal.pay.error_too_many">
+      <segment>
+        <source>portal.pay.error_too_many</source>
+        <target>Ƙoƙari ya yi yawa. Jira ’yan mintuna ka sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="h55c2cf3" name="portal.pay.error_unavailable">
+      <segment>
+        <source>portal.pay.error_unavailable</source>
+        <target>Ba a iya sayen shiga a yanzu.</target>
+      </segment>
+    </unit>
+    <unit id="h96f9446" name="portal.pay.error_choose_plan">
+      <segment>
+        <source>portal.pay.error_choose_plan</source>
+        <target>Don Allah zaɓi tsari.</target>
+      </segment>
+    </unit>
+    <unit id="hff2e812" name="portal.pay.error_email">
+      <segment>
+        <source>portal.pay.error_email</source>
+        <target>Don Allah shigar da ingantaccen adireshin imel.</target>
+      </segment>
+    </unit>
+    <unit id="h5e44312" name="portal.pay.error_start">
+      <segment>
+        <source>portal.pay.error_start</source>
+        <target>Ba a iya kaiwa ga kamfanin biyan kuɗi ba. Sake gwadawa, ko ka nemi taimakon ma’aikata.</target>
+      </segment>
+    </unit>
+    <unit id="h691c636" name="portal.topup.summary">
+      <segment>
+        <source>portal.topup.summary</source>
+        <target>Ƙara a kan voucher ɗin da nake da ita</target>
+      </segment>
+    </unit>
+    <unit id="h92a324d" name="portal.topup.label">
+      <segment>
+        <source>portal.topup.label</source>
+        <target>Sunan mai amfani na voucher ɗinka</target>
+      </segment>
+    </unit>
+    <unit id="h8524804" name="portal.topup.help">
+      <segment>
+        <source>portal.topup.help</source>
+        <target>Za a ƙara lokaci da data na tsarin a wannan voucher. Bar shi babu komai don samun sabuwar voucher.</target>
+      </segment>
+    </unit>
+    <unit id="haec1ace" name="portal.topup.start">
+      <segment>
+        <source>portal.topup.start</source>
+        <target>Sayi ƙarin lokaci ko data</target>
+      </segment>
+    </unit>
+    <unit id="h1d1cb4b" name="portal.topup.done.title">
+      <segment>
+        <source>portal.topup.done.title</source>
+        <target>An ƙara wa voucher ɗinka</target>
+      </segment>
+    </unit>
+    <unit id="hd3f4ce6" name="portal.topup.done.body">
+      <segment>
+        <source>portal.topup.done.body</source>
+        <target>An ƙara tsarin a voucher {voucher}. Shiga da ita kamar yadda ka saba.</target>
+      </segment>
+    </unit>
+    <unit id="h0b7af6c" name="portal.topup.done.continue">
+      <segment>
+        <source>portal.topup.done.continue</source>
+        <target>Ci gaba</target>
+      </segment>
+    </unit>
+    <unit id="h22a7493" name="portal.pay.error_topup_voucher">
+      <segment>
+        <source>portal.pay.error_topup_voucher</source>
+        <target>Ba mu sami waccan voucher ba. Duba sunan mai amfani, ko bar shi babu komai don samun sabuwar voucher.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Tuna da wannan na’ura</target>
+      </segment>
+    </unit>
+    <unit id="hcd970a4" name="portal.remember.forget">
+      <segment>
+        <source>portal.remember.forget</source>
+        <target>Manta da wannan na’ura</target>
+      </segment>
+    </unit>
+    <unit id="hc699d25" name="portal.footer.site_visits">
+      <segment>
+        <source>portal.footer.site_visits</source>
+        <target>Wannan Wi-Fi yana adana bayanan shafukan yanar gizo da aka ziyarta, na kwanaki {days}.</target>
+      </segment>
+    </unit>
+    <unit id="he862796" name="portal.balance.summary">
+      <segment>
+        <source>portal.balance.summary</source>
+        <target>Duba abin da ya rage a voucher</target>
+      </segment>
+    </unit>
+    <unit id="h0670648" name="portal.balance.check">
+      <segment>
+        <source>portal.balance.check</source>
+        <target>Duba</target>
+      </segment>
+    </unit>
+    <unit id="h9cb135a" name="blocked_sites.page.title">
+      <segment>
+        <source>blocked_sites.page.title</source>
+        <target>An toshe wannan shafi</target>
+      </segment>
+    </unit>
+    <unit id="hec27736" name="blocked_sites.page.site">
+      <segment>
+        <source>blocked_sites.page.site</source>
+        <target>An toshe {site} a wannan Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="hc293f8c" name="blocked_sites.page.text">
+      <segment>
+        <source>blocked_sites.page.text</source>
+        <target>An toshe shafin da ka so buɗewa a wannan Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="h28f902b" name="blocked_sites.page.hint">
+      <segment>
+        <source>blocked_sites.page.hint</source>
+        <target>Sauran shafuka suna aiki kamar yadda aka saba.</target>
+      </segment>
+    </unit>
+    <unit id="h73fa351" name="portal.hours.today">
+      <segment>
+        <source>portal.hours.today</source>
+        <target>A buɗe yau {hours}</target>
+      </segment>
+    </unit>
+    <unit id="h7774ba1" name="portal.hours.closed_today">
+      <segment>
+        <source>portal.hours.closed_today</source>
+        <target>Wi-Fi a rufe yake yau</target>
+      </segment>
+    </unit>
+    <unit id="h4f40920" name="portal.trial.title">
+      <segment>
+        <source>portal.trial.title</source>
+        <target>Gwada kyauta na mintuna {minutes}</target>
+      </segment>
+    </unit>
+    <unit id="hf818326" name="portal.trial.hint">
+      <segment>
+        <source>portal.trial.hint</source>
+        <target>Sau ɗaya a rana ga kowace waya. Kana son ƙari? Yi amfani da voucher ko ka sayi shiga.</target>
+      </segment>
+    </unit>
+    <unit id="hbd31ba9" name="portal.trial.submit">
+      <segment>
+        <source>portal.trial.submit</source>
+        <target>Fara gwaji kyauta</target>
+      </segment>
+    </unit>
+    <unit id="ha98cf54" name="portal.pay.phone">
+      <segment>
+        <source>portal.pay.phone</source>
+        <target>Lambar waya (ba dole ba)</target>
+      </segment>
+    </unit>
+    <unit id="he7dfac2" name="portal.pay.phone.help">
+      <segment>
+        <source>portal.pay.phone.help</source>
+        <target>Za mu kuma aiko maka da voucher ta SMS.</target>
+      </segment>
+    </unit>
+    <unit id="h60c1aa4" name="portal.pay.error_phone">
+      <segment>
+        <source>portal.pay.error_phone</source>
+        <target>Shigar da lambar wayar Najeriya, misali 0803 123 4567, ko bar lambar waya babu komai.</target>
+      </segment>
+    </unit>
+    <unit id="h756a606" name="portal.pay.sms_sent">
+      <segment>
+        <source>portal.pay.sms_sent</source>
+        <target>Mun kuma aika ta ta SMS zuwa {phone}.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

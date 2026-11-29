@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="yo">
+  <file id="messages.yo">
+    <unit id="h5681390" name="portal.voucher.title">
+      <segment>
+        <source>portal.voucher.title</source>
+        <target>Wọlé pẹ̀lú voucher rẹ</target>
+      </segment>
+    </unit>
+    <unit id="hd6ae85b" name="portal.voucher.username">
+      <segment>
+        <source>portal.voucher.username</source>
+        <target>Orúkọ olùmúlò</target>
+      </segment>
+    </unit>
+    <unit id="h9ca5a83" name="portal.voucher.password">
+      <segment>
+        <source>portal.voucher.password</source>
+        <target>Ọ̀rọ̀ aṣínà</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Fihàn</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Fi pamọ́</target>
+      </segment>
+    </unit>
+    <unit id="h7aff9d5" name="portal.voucher.submit">
+      <segment>
+        <source>portal.voucher.submit</source>
+        <target>Sopọ̀</target>
+      </segment>
+    </unit>
+    <unit id="h013291b" name="portal.or">
+      <segment>
+        <source>portal.or</source>
+        <target>tàbí</target>
+      </segment>
+    </unit>
+    <unit id="hbcd7d99" name="portal.free.title">
+      <segment>
+        <source>portal.free.title</source>
+        <target>Ìwọlé ọ̀fẹ́</target>
+      </segment>
+    </unit>
+    <unit id="h9d93c23" name="portal.free.submit">
+      <segment>
+        <source>portal.free.submit</source>
+        <target>Gba ìwọlé ọ̀fẹ́</target>
+      </segment>
+    </unit>
+    <unit id="h17c6c54" name="portal.terms.read">
+      <segment>
+        <source>portal.terms.read</source>
+        <target>Àwọn òfin ìlò</target>
+      </segment>
+    </unit>
+    <unit id="h62f7188" name="portal.terms.accept">
+      <segment>
+        <source>portal.terms.accept</source>
+        <target>Mo gba àwọn òfin ìlò</target>
+      </segment>
+    </unit>
+    <unit id="h37b36dd" name="portal.loading">
+      <segment>
+        <source>portal.loading</source>
+        <target>Ó ń sopọ̀…</target>
+      </segment>
+    </unit>
+    <unit id="h51600c9" name="portal.status.title">
+      <segment>
+        <source>portal.status.title</source>
+        <target>O ti wà lórí ayélujára</target>
+      </segment>
+    </unit>
+    <unit id="ha5a3c7e" name="portal.status.time">
+      <segment>
+        <source>portal.status.time</source>
+        <target>Àkókò</target>
+      </segment>
+    </unit>
+    <unit id="h174ad66" name="portal.status.data">
+      <segment>
+        <source>portal.status.data</source>
+        <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="hfe565fd" name="portal.status.unlimited">
+      <segment>
+        <source>portal.status.unlimited</source>
+        <target>Kò sí òdiwọ̀n àkókò tàbí data fún ìgbà yìí.</target>
+      </segment>
+    </unit>
+    <unit id="hc9ea469" name="portal.status.continue">
+      <segment>
+        <source>portal.status.continue</source>
+        <target>Tẹ̀síwájú sí ojú-ewé rẹ</target>
+      </segment>
+    </unit>
+    <unit id="he852c9e" name="portal.status.logout">
+      <segment>
+        <source>portal.status.logout</source>
+        <target>Ge asopọ̀</target>
+      </segment>
+    </unit>
+    <unit id="h2a54dc3" name="portal.footer.help">
+      <segment>
+        <source>portal.footer.help</source>
+        <target>Ìrànlọ́wọ́</target>
+      </segment>
+    </unit>
+    <unit id="h5d5eb05" name="portal.footer.admin">
+      <segment>
+        <source>portal.footer.admin</source>
+        <target>Alákòóso</target>
+      </segment>
+    </unit>
+    <unit id="h5ff2325" name="portal.footer.powered">
+      <segment>
+        <source>portal.footer.powered</source>
+        <target>HT Hotspot CE ló ń ṣiṣẹ́ rẹ̀</target>
+      </segment>
+    </unit>
+    <unit id="hbef748e" name="portal.pay.title">
+      <segment>
+        <source>portal.pay.title</source>
+        <target>Ra ìwọlé</target>
+      </segment>
+    </unit>
+    <unit id="h0ce190e" name="portal.pay.choose">
+      <segment>
+        <source>portal.pay.choose</source>
+        <target>Yan ètò kan</target>
+      </segment>
+    </unit>
+    <unit id="hc89bea6" name="portal.pay.email">
+      <segment>
+        <source>portal.pay.email</source>
+        <target>Ímeèlì</target>
+      </segment>
+    </unit>
+    <unit id="h11d190c" name="portal.pay.email.help">
+      <segment>
+        <source>portal.pay.email.help</source>
+        <target>Fún ìwé-ẹ̀rí ìsanwó rẹ láti ọ̀dọ̀ ilé-iṣẹ́ ìsanwó.</target>
+      </segment>
+    </unit>
+    <unit id="ha1f52fe" name="portal.pay.provider">
+      <segment>
+        <source>portal.pay.provider</source>
+        <target>Sanwó pẹ̀lú</target>
+      </segment>
+    </unit>
+    <unit id="h49aff51" name="portal.pay.submit">
+      <segment>
+        <source>portal.pay.submit</source>
+        <target>Tẹ̀síwájú sí ìsanwó</target>
+      </segment>
+    </unit>
+    <unit id="hbeca1c4" name="portal.pay.secure">
+      <segment>
+        <source>portal.pay.secure</source>
+        <target>Ìwọ yóò sanwó lórí ojú-ewé ààbò {provider}. Àlàyé káàdì rẹ kò ní dé ọ̀dọ̀ hotspot yìí.</target>
+      </segment>
+    </unit>
+    <unit id="h8d30ac5" name="portal.pay.paid.title">
+      <segment>
+        <source>portal.pay.paid.title</source>
+        <target>A ti gba owó rẹ</target>
+      </segment>
+    </unit>
+    <unit id="hed1ad4c" name="portal.pay.paid.keep">
+      <segment>
+        <source>portal.pay.paid.keep</source>
+        <target>Voucher rẹ nìyí. Kọ ọ́ sílẹ̀ tàbí ya àwòrán ojú-ìbojú, kí o lè wọlé lẹ́ẹ̀kan sí i.</target>
+      </segment>
+    </unit>
+    <unit id="h20321ac" name="portal.pay.paid.connect">
+      <segment>
+        <source>portal.pay.paid.connect</source>
+        <target>Sopọ̀ báyìí</target>
+      </segment>
+    </unit>
+    <unit id="hd009b95" name="portal.pay.pending.title">
+      <segment>
+        <source>portal.pay.pending.title</source>
+        <target>A ń ṣàyẹ̀wò ìsanwó rẹ</target>
+      </segment>
+    </unit>
+    <unit id="h08acaac" name="portal.pay.pending.body">
+      <segment>
+        <source>portal.pay.pending.body</source>
+        <target>A kò tíì fìdí ìsanwó náà múlẹ̀. Bí o bá ti sanwó, dúró díẹ̀ kí o sì tún ṣàyẹ̀wò.</target>
+      </segment>
+    </unit>
+    <unit id="h481e2ac" name="portal.pay.pending.check">
+      <segment>
+        <source>portal.pay.pending.check</source>
+        <target>Tún ṣàyẹ̀wò</target>
+      </segment>
+    </unit>
+    <unit id="hea3a9a8" name="portal.pay.failed.title">
+      <segment>
+        <source>portal.pay.failed.title</source>
+        <target>Ìsanwó kò parí</target>
+      </segment>
+    </unit>
+    <unit id="hd2e37f6" name="portal.pay.failed.body">
+      <segment>
+        <source>portal.pay.failed.body</source>
+        <target>Ìsanwó náà kò lọ, hotspot yìí kò sì gba owó lọ́wọ́ rẹ. O lè tún gbìyànjú.</target>
+      </segment>
+    </unit>
+    <unit id="h9442e29" name="portal.pay.back">
+      <segment>
+        <source>portal.pay.back</source>
+        <target>Padà sí ojú-ewé ìwọlé</target>
+      </segment>
+    </unit>
+    <unit id="h80c4e0c" name="portal.pay.reference">
+      <segment>
+        <source>portal.pay.reference</source>
+        <target>Nọ́mbà ìtọ́kasí</target>
+      </segment>
+    </unit>
+    <unit id="h9239d94" name="portal.pay.error_expired">
+      <segment>
+        <source>portal.pay.error_expired</source>
+        <target>Ojú-ewé yìí ti parí. Padà kí o tún gbìyànjú.</target>
+      </segment>
+    </unit>
+    <unit id="h76417f1" name="portal.pay.error_too_many">
+      <segment>
+        <source>portal.pay.error_too_many</source>
+        <target>Ìgbìyànjú ti pọ̀ jù. Dúró ìṣẹ́jú díẹ̀ kí o tún gbìyànjú.</target>
+      </segment>
+    </unit>
+    <unit id="h55c2cf3" name="portal.pay.error_unavailable">
+      <segment>
+        <source>portal.pay.error_unavailable</source>
+        <target>Kò ṣeé ṣe láti ra ìwọlé báyìí.</target>
+      </segment>
+    </unit>
+    <unit id="h96f9446" name="portal.pay.error_choose_plan">
+      <segment>
+        <source>portal.pay.error_choose_plan</source>
+        <target>Jọ̀wọ́ yan ètò kan.</target>
+      </segment>
+    </unit>
+    <unit id="hff2e812" name="portal.pay.error_email">
+      <segment>
+        <source>portal.pay.error_email</source>
+        <target>Jọ̀wọ́ tẹ ímeèlì tó tọ́.</target>
+      </segment>
+    </unit>
+    <unit id="h5e44312" name="portal.pay.error_start">
+      <segment>
+        <source>portal.pay.error_start</source>
+        <target>A kò rí ilé-iṣẹ́ ìsanwó. Jọ̀wọ́ tún gbìyànjú, tàbí béèrè ìrànlọ́wọ́ lọ́wọ́ òṣìṣẹ́.</target>
+      </segment>
+    </unit>
+    <unit id="h691c636" name="portal.topup.summary">
+      <segment>
+        <source>portal.topup.summary</source>
+        <target>Fi kún voucher tí mo ní tẹ́lẹ̀</target>
+      </segment>
+    </unit>
+    <unit id="h92a324d" name="portal.topup.label">
+      <segment>
+        <source>portal.topup.label</source>
+        <target>Orúkọ olùmúlò voucher rẹ</target>
+      </segment>
+    </unit>
+    <unit id="h8524804" name="portal.topup.help">
+      <segment>
+        <source>portal.topup.help</source>
+        <target>A ó fi àkókò àti data ètò náà kún voucher yìí. Fi sílẹ̀ ní òfo láti gba voucher tuntun.</target>
+      </segment>
+    </unit>
+    <unit id="haec1ace" name="portal.topup.start">
+      <segment>
+        <source>portal.topup.start</source>
+        <target>Ra àkókò tàbí data sí i</target>
+      </segment>
+    </unit>
+    <unit id="h1d1cb4b" name="portal.topup.done.title">
+      <segment>
+        <source>portal.topup.done.title</source>
+        <target>A ti fi kún voucher rẹ</target>
+      </segment>
+    </unit>
+    <unit id="hd3f4ce6" name="portal.topup.done.body">
+      <segment>
+        <source>portal.topup.done.body</source>
+        <target>A ti fi ètò náà kún voucher {voucher}. Wọlé pẹ̀lú rẹ̀ bí o ṣe máa ń ṣe.</target>
+      </segment>
+    </unit>
+    <unit id="h0b7af6c" name="portal.topup.done.continue">
+      <segment>
+        <source>portal.topup.done.continue</source>
+        <target>Tẹ̀síwájú</target>
+      </segment>
+    </unit>
+    <unit id="h22a7493" name="portal.pay.error_topup_voucher">
+      <segment>
+        <source>portal.pay.error_topup_voucher</source>
+        <target>A kò rí voucher yẹn. Ṣàyẹ̀wò orúkọ olùmúlò, tàbí fi sílẹ̀ ní òfo láti gba voucher tuntun.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Rántí ẹ̀rọ yìí</target>
+      </segment>
+    </unit>
+    <unit id="hcd970a4" name="portal.remember.forget">
+      <segment>
+        <source>portal.remember.forget</source>
+        <target>Gbàgbé ẹ̀rọ yìí</target>
+      </segment>
+    </unit>
+    <unit id="hc699d25" name="portal.footer.site_visits">
+      <segment>
+        <source>portal.footer.site_visits</source>
+        <target>Wi-Fi yìí ń tọ́jú àkọsílẹ̀ àwọn ojú-òpó wẹ́ẹ̀bù tí a ṣàbẹ̀wò, fún ọjọ́ {days}.</target>
+      </segment>
+    </unit>
+    <unit id="he862796" name="portal.balance.summary">
+      <segment>
+        <source>portal.balance.summary</source>
+        <target>Wo ohun tó kù lórí voucher</target>
+      </segment>
+    </unit>
+    <unit id="h0670648" name="portal.balance.check">
+      <segment>
+        <source>portal.balance.check</source>
+        <target>Ṣàyẹ̀wò</target>
+      </segment>
+    </unit>
+    <unit id="h9cb135a" name="blocked_sites.page.title">
+      <segment>
+        <source>blocked_sites.page.title</source>
+        <target>A ti dí ojú-òpó yìí</target>
+      </segment>
+    </unit>
+    <unit id="hec27736" name="blocked_sites.page.site">
+      <segment>
+        <source>blocked_sites.page.site</source>
+        <target>A ti dí {site} lórí Wi-Fi yìí.</target>
+      </segment>
+    </unit>
+    <unit id="hc293f8c" name="blocked_sites.page.text">
+      <segment>
+        <source>blocked_sites.page.text</source>
+        <target>A ti dí ojú-òpó tí o fẹ́ ṣí lórí Wi-Fi yìí.</target>
+      </segment>
+    </unit>
+    <unit id="h28f902b" name="blocked_sites.page.hint">
+      <segment>
+        <source>blocked_sites.page.hint</source>
+        <target>Àwọn ojú-òpó mìíràn ń ṣiṣẹ́ bí ó ti yẹ.</target>
+      </segment>
+    </unit>
+    <unit id="h73fa351" name="portal.hours.today">
+      <segment>
+        <source>portal.hours.today</source>
+        <target>A ṣí lónìí {hours}</target>
+      </segment>
+    </unit>
+    <unit id="h7774ba1" name="portal.hours.closed_today">
+      <segment>
+        <source>portal.hours.closed_today</source>
+        <target>Wi-Fi kò ṣí lónìí</target>
+      </segment>
+    </unit>
+    <unit id="h4f40920" name="portal.trial.title">
+      <segment>
+        <source>portal.trial.title</source>
+        <target>Gbìyànjú ọ̀fẹ́ fún ìṣẹ́jú {minutes}</target>
+      </segment>
+    </unit>
+    <unit id="hf818326" name="portal.trial.hint">
+      <segment>
+        <source>portal.trial.hint</source>
+        <target>Ẹ̀ẹ̀kan lójúmọ́ fún fóònù kọ̀ọ̀kan. Ṣé o fẹ́ sí i? Lo voucher tàbí ra ìwọlé.</target>
+      </segment>
+    </unit>
+    <unit id="hbd31ba9" name="portal.trial.submit">
+      <segment>
+        <source>portal.trial.submit</source>
+        <target>Bẹ̀rẹ̀ ìdánwò ọ̀fẹ́</target>
+      </segment>
+    </unit>
+    <unit id="ha98cf54" name="portal.pay.phone">
+      <segment>
+        <source>portal.pay.phone</source>
+        <target>Nọ́mbà fóònù (kò pọn dandan)</target>
+      </segment>
+    </unit>
+    <unit id="he7dfac2" name="portal.pay.phone.help">
+      <segment>
+        <source>portal.pay.phone.help</source>
+        <target>A ó tún fi voucher ránṣẹ́ sí ọ nípasẹ̀ SMS.</target>
+      </segment>
+    </unit>
+    <unit id="h60c1aa4" name="portal.pay.error_phone">
+      <segment>
+        <source>portal.pay.error_phone</source>
+        <target>Tẹ nọ́mbà fóònù Nàìjíríà, bí 0803 123 4567, tàbí fi nọ́mbà fóònù sílẹ̀ ní òfo.</target>
+      </segment>
+    </unit>
+    <unit id="h756a606" name="portal.pay.sms_sent">
+      <segment>
+        <source>portal.pay.sms_sent</source>
+        <target>A tún ti fi ránṣẹ́ nípasẹ̀ SMS sí {phone}.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

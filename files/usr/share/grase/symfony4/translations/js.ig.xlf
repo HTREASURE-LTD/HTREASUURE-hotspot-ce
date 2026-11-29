@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ig">
+  <file id="js.ig">
+    <unit id="h39ca646" name="portal.js.error_server">
+      <segment>
+        <source>portal.js.error_server</source>
+        <target>Enweghị ike iru hotspot ahụ. Hụ na ijikọrọ na Wi-Fi ya, ma nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="hbbdf19d" name="portal.js.error_both_needed">
+      <segment>
+        <source>portal.js.error_both_needed</source>
+        <target>Tinye aha njirimara na okwuntughe gị.</target>
+      </segment>
+    </unit>
+    <unit id="hace37ad" name="portal.js.error_challenge">
+      <segment>
+        <source>portal.js.error_challenge</source>
+        <target>Hotspot ahụ azaghị n’ụzọ nchekwa. Biko nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="hb06c8f8" name="portal.js.error_login">
+      <segment>
+        <source>portal.js.error_login</source>
+        <target>Nbanye emezughị. Nyochaa aha njirimara na okwuntughe gị.</target>
+      </segment>
+    </unit>
+    <unit id="h3ccf5d4" name="portal.js.error_free">
+      <segment>
+        <source>portal.js.error_free</source>
+        <target>Ohere n’efu adịghị ugbu a. Biko jụọ ndị ọrụ maka voucher.</target>
+      </segment>
+    </unit>
+    <unit id="h3e98400" name="portal.js.error_terms">
+      <segment>
+        <source>portal.js.error_terms</source>
+        <target>Biko buru ụzọ kwenye na usoro ojiji.</target>
+      </segment>
+    </unit>
+    <unit id="h467bfa1" name="portal.js.error_logoff">
+      <segment>
+        <source>portal.js.error_logoff</source>
+        <target>Enweghị ike ikwụsị njikọ. Biko nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h21db945" name="portal.js.already">
+      <segment>
+        <source>portal.js.already</source>
+        <target>Ị jikọọla.</target>
+      </segment>
+    </unit>
+    <unit id="h9a36fe9" name="portal.js.success">
+      <segment>
+        <source>portal.js.success</source>
+        <target>Ị jikọọla. Nwee obi ụtọ!</target>
+      </segment>
+    </unit>
+    <unit id="h6df91f1" name="portal.js.logged_in_as">
+      <segment>
+        <source>portal.js.logged_in_as</source>
+        <target>Ị banyere dị ka {username}</target>
+      </segment>
+    </unit>
+    <unit id="h8c4851d" name="portal.js.left">
+      <segment>
+        <source>portal.js.left</source>
+        <target>{amount} fọdụrụ</target>
+      </segment>
+    </unit>
+    <unit id="hfb7cd07" name="portal.js.confirm_logout">
+      <segment>
+        <source>portal.js.confirm_logout</source>
+        <target>Kwụsị njikọ ugbu a? Ị ga-abanye ọzọ iji laghachi n’ịntanetị.</target>
+      </segment>
+    </unit>
+    <unit id="heded2ad" name="portal.js.free_access">
+      <segment>
+        <source>portal.js.free_access</source>
+        <target>Ohere n’efu</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Gosi</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Zoo</target>
+      </segment>
+    </unit>
+    <unit id="h0ccde6a" name="portal.js.remembered">
+      <segment>
+        <source>portal.js.remembered</source>
+        <target>Nnọọ ọzọ. Ị jikọọla.</target>
+      </segment>
+    </unit>
+    <unit id="h32d37bd" name="portal.js.forgotten">
+      <segment>
+        <source>portal.js.forgotten</source>
+        <target>Ngwaọrụ a agaghị abanye n’onwe ya ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Cheta ngwaọrụ a</target>
+      </segment>
+    </unit>
+    <unit id="he862532" name="portal.js.balance_wrong">
+      <segment>
+        <source>portal.js.balance_wrong</source>
+        <target>Voucher ma ọ bụ okwuntughe ezighi ezi.</target>
+      </segment>
+    </unit>
+    <unit id="h76e1531" name="portal.js.balance_too_many">
+      <segment>
+        <source>portal.js.balance_too_many</source>
+        <target>Ọtụtụ nlele. Chere nkeji ole na ole ma nwaa ọzọ.</target>
+      </segment>
+    </unit>
+    <unit id="h9723eb9" name="portal.js.balance_for">
+      <segment>
+        <source>portal.js.balance_for</source>
+        <target>Voucher {voucher}</target>
+      </segment>
+    </unit>
+    <unit id="ha2b1e9e" name="portal.js.balance_time">
+      <segment>
+        <source>portal.js.balance_time</source>
+        <target>Oge fọdụrụ</target>
+      </segment>
+    </unit>
+    <unit id="hd461024" name="portal.js.balance_data">
+      <segment>
+        <source>portal.js.balance_data</source>
+        <target>Data fọdụrụ</target>
+      </segment>
+    </unit>
+    <unit id="h94aa879" name="portal.js.balance_unlimited">
+      <segment>
+        <source>portal.js.balance_unlimited</source>
+        <target>Enweghị oke</target>
+      </segment>
+    </unit>
+    <unit id="hbb98cfd" name="portal.js.balance_expires">
+      <segment>
+        <source>portal.js.balance_expires</source>
+        <target>Ọ dị irè ruo</target>
+      </segment>
+    </unit>
+    <unit id="h77f541e" name="portal.js.balance_starts">
+      <segment>
+        <source>portal.js.balance_starts</source>
+        <target>{period} site mgbe ị banyere nke mbụ</target>
+      </segment>
+    </unit>
+    <unit id="h7148d1a" name="portal.js.balance_expired">
+      <segment>
+        <source>portal.js.balance_expired</source>
+        <target>Voucher a agwụla.</target>
+      </segment>
+    </unit>
+    <unit id="h60171d5" name="portal.js.balance_used_up">
+      <segment>
+        <source>portal.js.balance_used_up</source>
+        <target>Ejirila voucher a mechaa. Zụta oge ma ọ bụ data ọzọ, ma ọ bụ rịọ voucher ọhụrụ.</target>
+      </segment>
+    </unit>
+    <unit id="h68d3a3f" name="portal.js.balance_locked">
+      <segment>
+        <source>portal.js.balance_locked</source>
+        <target>Emechiri voucher a. Jụọ na kaụnta.</target>
+      </segment>
+    </unit>
+    <unit id="h207d969" name="portal.js.balance_use">
+      <segment>
+        <source>portal.js.balance_use</source>
+        <target>Jiri voucher a banye</target>
+      </segment>
+    </unit>
+    <unit id="h71adbbd" name="portal.js.error_devices">
+      <segment>
+        <source>portal.js.error_devices</source>
+        <target>Ngwaọrụ ọzọ na-eji voucher a ugbu a. Buru ụzọ pụọ ebe ahụ, ma ọ bụ chere nkeji ole na ole mgbe ọ kwụsịrị njikọ.</target>
+      </segment>
+    </unit>
+    <unit id="h7bd0f57" name="portal.js.error_closed">
+      <segment>
+        <source>portal.js.error_closed</source>
+        <target>Wi-Fi emechiri ugbu a. Biko lọghachi n’oge anyị mepere.</target>
+      </segment>
+    </unit>
+    <unit id="h5b30484" name="portal.js.error_closed_hours">
+      <segment>
+        <source>portal.js.error_closed_hours</source>
+        <target>Wi-Fi emechiri ugbu a. Oge anyị mepere taa: %hours%.</target>
+      </segment>
+    </unit>
+    <unit id="h0fdf6b5" name="portal.js.error_trial_used">
+      <segment>
+        <source>portal.js.error_trial_used</source>
+        <target>Ị jirila oge n’efu nke taa na ekwentị a. Jiri voucher banye, zụta ohere, ma ọ bụ lọghachi echi.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

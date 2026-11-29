@@ -1,0 +1,14 @@
+{# Language picker: links to this page in another language (keeps the portal's own parameters) #}
+{% set langRoute = app.request.attributes.get('_route') %}
+{% if langRoute and app.request.method == 'GET' %}
+    <nav class="portal__langs" aria-label="Language">
+        {% for code, label in portal_languages() %}
+            {% if code == app.request.locale %}
+                <span class="portal__lang portal__lang--current" lang="{{ code }}" aria-current="true">{{ label }}</span>
+            {% else %}
+                <a class="portal__lang" lang="{{ code }}" hreflang="{{ code }}"
+                   href="{{ path(langRoute, app.request.attributes.get('_route_params', {})|merge(app.request.query.all)|merge({lang: code})) }}">{{ label }}</a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+{% endif %}

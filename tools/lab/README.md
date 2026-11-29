@@ -317,6 +317,19 @@ or pick one cashier. **Print** opens an A4 sheet per cashier with the batches, t
 expected, and lines for the cash counted, the difference and two signatures. Batches made
 without a price are listed but not counted; online payments are on the Payments page.
 
+## Portal languages
+
+The captive portal (login, payment and blocked-site pages) is in English, Nigerian Pidgin,
+Yoruba, Hausa and Igbo. Customers pick a language at the top of the page; the choice is
+remembered on their phone for a year. Without a choice, the phone's own language is used
+when it is one of these, else English. Your own text (business name, welcome message, plan
+names, terms) is shown as you wrote it. Admin pages stay in English.
+
+The Pidgin, Yoruba, Hausa and Igbo wording has not yet been checked by native speakers:
+`docs/portal-translations-review.csv` lists every message with the English and the four
+translations, for a reviewer to correct. The texts are in
+`files/usr/share/grase/symfony4/translations/{messages+intl-icu,js}.<pcm|yo|ha|ig>.xlf`.
+
 ## Diagnostics
 
 ```bash
