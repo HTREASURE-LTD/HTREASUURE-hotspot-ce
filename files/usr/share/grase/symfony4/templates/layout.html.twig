@@ -42,6 +42,16 @@
                 {% endfor %}
             {% endblock %}
 
+            {% if is_granted('ROLE_ADMIN') and app.request.attributes.get('_route') != 'grase_radmin_homepage' %}
+                {% set healthProblems = health_problems() %}
+                {% if healthProblems %}
+                    <div class="alert alert-{{ healthProblems|filter(p => p.level == 'danger') ? 'danger' : 'warning' }} d-flex align-items-center gap-2" role="alert" id="health-banner">
+                        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+                        <span>{{ 'health.banner'|trans({count: healthProblems|length}) }}: {{ healthProblems|first.key|trans(healthProblems|first.params) }}</span>
+                        {% if is_granted('ROLE_USER') %}<a class="alert-link ms-auto text-nowrap" href="{{ path('grase_radmin_homepage') }}#health">{% trans %}health.banner.details{% endtrans %}</a>{% endif %}
+                    </div>
+                {% endif %}
+            {% endif %}
             {% block content %}{% endblock %}
         </div>
     </div>

@@ -8,6 +8,7 @@ use App\Entity\Radius\Group;
 use App\Entity\Radius\Radacct;
 use App\Entity\Radius\User;
 use App\Util\GraseUtil;
+use App\Health\HealthChecks;
 use App\Util\SystemInformation;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -39,7 +40,7 @@ class DefaultController extends AbstractController
      *
      * @return Response
      */
-    public function indexAction()
+    public function indexAction(HealthChecks $healthChecks)
     {
         $systemInformation = new SystemInformation();
 
@@ -48,6 +49,7 @@ class DefaultController extends AbstractController
             [
                 'systemInfo'     => $systemInformation,
                 'stats'          => $this->dashboardStats(),
+                'health'         => $healthChecks->run(),
                 'netdataEnabled' => false, // TODO make this pull from the database settings
             ]
         );
