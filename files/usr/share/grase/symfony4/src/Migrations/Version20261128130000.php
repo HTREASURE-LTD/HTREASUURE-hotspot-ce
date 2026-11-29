@@ -28,12 +28,16 @@ final class Version20261128130000 extends AbstractMigration
             'Migration can only be executed safely on MySQL/MariaDB.'
         );
 
-        $this->addSql('ALTER TABLE `groups` ADD BandwidthDown INT DEFAULT NULL, ADD BandwidthUp INT DEFAULT NULL');
+        // IF NOT EXISTS: a first attempt that stopped later in this migration
+        // (MariaDB commits ALTER TABLE at once) must not block a re-run
+        $this->addSql('ALTER TABLE `groups` ADD COLUMN IF NOT EXISTS BandwidthDown INT DEFAULT NULL, ADD COLUMN IF NOT EXISTS BandwidthUp INT DEFAULT NULL');
         foreach (['Down', 'Up'] as $dir) {
             // GRASE 3 used ChilliSpot-Bandwidth-Max-* (kbit/s); WISPr-Bandwidth-Max-* is bit/s
             foreach (["ChilliSpot-Bandwidth-Max-$dir" => 1, "WISPr-Bandwidth-Max-$dir" => 1000] as $attribute => $divisor) {
                 $this->addSql(sprintf(
-                    "UPDATE `groups` g JOIN radgroupreply r ON r.GroupName = CAST(g.id AS CHAR) AND r.Attribute = '%s'
+                    // Compare as numbers: CAST(g.id AS CHAR) takes the connection's collation,
+                    // which on MariaDB 10.11 (utf8mb4_general_ci) clashes with the table's
+                    "UPDATE `groups` g JOIN radgroupreply r ON r.GroupName REGEXP '^[0-9]+$' AND CAST(r.GroupName AS UNSIGNED) = g.id AND r.Attribute = '%s'
                      SET g.Bandwidth%s = GREATEST(8, ROUND(CAST(r.Value AS UNSIGNED) / %d))
                      WHERE g.Bandwidth%s IS NULL AND r.Value REGEXP '^[0-9]+$' AND CAST(r.Value AS UNSIGNED) > 0",
                     $attribute,
@@ -47,6 +51,6 @@ final class Version20261128130000 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE `groups` DROP BandwidthDown, DROP BandwidthUp');
+        $this->addSql('ALTER TABLE `groups` DROP COLUMN IF EXISTS BandwidthDown, DROP COLUMN IF EXISTS BandwidthUp');
     }
 }
