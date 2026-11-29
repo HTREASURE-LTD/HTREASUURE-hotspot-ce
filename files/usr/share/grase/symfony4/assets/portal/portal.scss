@@ -63,6 +63,35 @@ body.portal {
     padding: max(24px, env(safe-area-inset-top)) 16px 16px;
 }
 
+.portal__notice {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    border: 1px solid transparent;
+    overflow-wrap: anywhere;
+}
+
+.portal__notice--offer {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+    text-align: center;
+}
+
+.portal__notice--info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.portal__notice--warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
 .portal__langs {
     display: flex;
     flex-wrap: wrap;

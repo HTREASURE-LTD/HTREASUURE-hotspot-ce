@@ -330,6 +330,14 @@ The Pidgin, Yoruba, Hausa and Igbo wording has not yet been checked by native sp
 translations, for a reviewer to correct. The texts are in
 `files/usr/share/grase/symfony4/translations/{messages+intl-icu,js}.<pcm|yo|ha|ig>.xlf`.
 
+## Portal announcement
+
+**Settings > Announcement** puts a short message (up to 280 characters) under your name and
+welcome message on the login page: an offer ("Weekend 2 GB now ₦800"), news, or a notice.
+Choose how it looks (offer in your accent colour, information, or notice) and, if you like,
+the first and last day to show it (server time). It is shown as plain text, exactly as
+written, in every portal language.
+
 ## Diagnostics
 
 ```bash

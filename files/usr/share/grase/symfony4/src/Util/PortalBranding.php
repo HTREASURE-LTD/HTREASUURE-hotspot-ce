@@ -54,6 +54,7 @@ class PortalBranding
             'accentContrast' => self::contrastText($accent),
             'hasLogo'        => null !== $this->logoPath(),
             'openToday'      => $this->openToday(),
+            'announcement'   => Announcement::current(Announcement::normalise($this->settingsUtils->getSettingValue(Setting::PORTAL_ANNOUNCEMENT))),
             'siteVisitsDays' => $this->siteVisitsNotice(),
             'headerStyle'    => $this->headerStyle(),
             'terms'          => $this->stringSetting(Setting::PORTAL_TERMS),

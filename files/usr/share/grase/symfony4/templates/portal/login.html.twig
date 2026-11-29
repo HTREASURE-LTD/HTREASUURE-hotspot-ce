@@ -30,6 +30,11 @@
             {% if portal.welcome %}<p class="portal__welcome">{{ portal.welcome }}</p>{% endif %}
         </header>
     {% endif %}
+    {% if portal.announcement %}
+        <aside class="portal__notice portal__notice--{{ portal.announcement.style }}" id="portal-announcement" role="note">
+            {{ portal.announcement.text|nl2br }}
+        </aside>
+    {% endif %}
 
     <div id="messages" class="portal__messages" role="status" aria-live="polite"></div>
 
