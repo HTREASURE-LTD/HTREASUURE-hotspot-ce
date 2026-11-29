@@ -301,5 +301,77 @@
         <target>Remember this device</target>
       </segment>
     </unit>
+    <unit id="he862532" name="portal.js.balance_wrong">
+      <segment>
+        <source>portal.js.balance_wrong</source>
+        <target>Wrong voucher or password.</target>
+      </segment>
+    </unit>
+    <unit id="h76e1531" name="portal.js.balance_too_many">
+      <segment>
+        <source>portal.js.balance_too_many</source>
+        <target>Too many checks. Wait a few minutes and try again.</target>
+      </segment>
+    </unit>
+    <unit id="h9723eb9" name="portal.js.balance_for">
+      <segment>
+        <source>portal.js.balance_for</source>
+        <target>Voucher {voucher}</target>
+      </segment>
+    </unit>
+    <unit id="ha2b1e9e" name="portal.js.balance_time">
+      <segment>
+        <source>portal.js.balance_time</source>
+        <target>Time left</target>
+      </segment>
+    </unit>
+    <unit id="hd461024" name="portal.js.balance_data">
+      <segment>
+        <source>portal.js.balance_data</source>
+        <target>Data left</target>
+      </segment>
+    </unit>
+    <unit id="h94aa879" name="portal.js.balance_unlimited">
+      <segment>
+        <source>portal.js.balance_unlimited</source>
+        <target>No limit</target>
+      </segment>
+    </unit>
+    <unit id="hbb98cfd" name="portal.js.balance_expires">
+      <segment>
+        <source>portal.js.balance_expires</source>
+        <target>Valid until</target>
+      </segment>
+    </unit>
+    <unit id="h77f541e" name="portal.js.balance_starts">
+      <segment>
+        <source>portal.js.balance_starts</source>
+        <target>{period} from your first login</target>
+      </segment>
+    </unit>
+    <unit id="h7148d1a" name="portal.js.balance_expired">
+      <segment>
+        <source>portal.js.balance_expired</source>
+        <target>This voucher has expired.</target>
+      </segment>
+    </unit>
+    <unit id="h60171d5" name="portal.js.balance_used_up">
+      <segment>
+        <source>portal.js.balance_used_up</source>
+        <target>This voucher is used up. Buy more time or data, or ask for a new voucher.</target>
+      </segment>
+    </unit>
+    <unit id="h68d3a3f" name="portal.js.balance_locked">
+      <segment>
+        <source>portal.js.balance_locked</source>
+        <target>This voucher has been disabled. Ask at the counter.</target>
+      </segment>
+    </unit>
+    <unit id="h207d969" name="portal.js.balance_use">
+      <segment>
+        <source>portal.js.balance_use</source>
+        <target>Log in with this voucher</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

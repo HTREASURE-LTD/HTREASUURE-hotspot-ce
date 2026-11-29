@@ -3293,5 +3293,17 @@
         <target>paid access</target>
       </segment>
     </unit>
+    <unit id="he862796" name="portal.balance.summary">
+      <segment>
+        <source>portal.balance.summary</source>
+        <target>Check what is left on a voucher</target>
+      </segment>
+    </unit>
+    <unit id="h0670648" name="portal.balance.check">
+      <segment>
+        <source>portal.balance.check</source>
+        <target>Check</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
