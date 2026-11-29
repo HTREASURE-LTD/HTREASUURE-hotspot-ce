@@ -1,0 +1,110 @@
+#!/bin/sh
+# HT Hotspot CE walled garden (installed by tools/lab/setup-lab.sh).
+#
+# Sites hotspot customers can open before they log in. The admin page
+# (Settings > Walled garden) runs this through sudo; setup runs "render".
+#
+#   ht-hotspot-walled-garden set       entries on stdin, one per line: save, write
+#                                      them into /etc/chilli.conf and reload CoovaChilli
+#   ht-hotspot-walled-garden render    write the saved entries into /etc/chilli.conf (no reload)
+#   ht-hotspot-walled-garden restart   restart CoovaChilli (a removed site stops working only
+#                                      then; everyone has to log in again)
+#   ht-hotspot-walled-garden list      print the saved entries
+#
+# An entry is a domain (example.com: the site and all its subdomains), an IPv4
+# address or an IPv4 network (192.0.2.0/24). Anything else is refused.
+set -eu
+umask 022
+LIST=/etc/ht-hotspot-ce/walled-garden.list
+CONF=/etc/chilli.conf
+BEGIN='# BEGIN HT Hotspot CE walled garden (Settings > Walled garden; do not edit by hand)'
+END='# END HT Hotspot CE walled garden'
+# CoovaChilli's default build takes at most 32 uamdomain lines; 3 are the payment providers'
+MAX=25
+
+die() { echo "ht-hotspot-walled-garden: $*" >&2; exit 1; }
+
+valid_entry() {
+    # domain: labels of a-z0-9 and inner hyphens, a letter TLD, at most 253 characters
+    if printf '%s' "$1" | grep -Eqx '([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}' && [ "${#1}" -le 253 ]; then
+        echo domain; return 0
+    fi
+    # IPv4, optionally /8-/32
+    if printf '%s' "$1" | grep -Eqx '((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(/([89]|[12][0-9]|3[0-2]))?'; then
+        echo ip; return 0
+    fi
+    return 1
+}
+
+render() {
+    [ -f "$CONF" ] || die "$CONF not found"
+    tmp="$(mktemp)"
+    # Everything except our old block, then the new block at the end
+    awk -v b="$BEGIN" -v e="$END" '$0 == b {skip = 1; next} $0 == e {skip = 0; next} !skip' "$CONF" > "$tmp"
+    {
+        echo "$BEGIN"
+        if [ -f "$LIST" ]; then
+            while IFS= read -r entry; do
+                [ -n "$entry" ] || continue
+                case "$(valid_entry "$entry" || true)" in
+                    # No leading dot: CoovaChilli then matches the domain itself and its
+                    # subdomains (x.example.com), never look-alikes (xexample.com)
+                    domain) printf 'uamdomain "%s"\n' "$entry" ;;
+                    ip)     printf 'uamallowed "%s"\n' "$entry" ;;
+                esac
+            done < "$LIST"
+        fi
+        echo "$END"
+    } >> "$tmp"
+    chmod --reference="$CONF" "$tmp" 2>/dev/null || chmod 600 "$tmp"
+    chown --reference="$CONF" "$tmp" 2>/dev/null || true
+    mv "$tmp" "$CONF"
+}
+
+reload() {
+    # CoovaChilli re-reads its configuration on SIGHUP: new sites work at once and
+    # nobody is logged out
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet ht-hotspot-chilli 2>/dev/null; then
+        systemctl kill --kill-whom=main -s HUP ht-hotspot-chilli
+    else
+        pkill -HUP -x chilli || true
+    fi
+}
+
+case "${1:-}" in
+    set)
+        tmp="$(mktemp)"
+        count=0
+        while IFS= read -r entry || [ -n "$entry" ]; do
+            entry="$(printf '%s' "$entry" | tr -d '\r' | tr 'A-Z' 'a-z')"
+            [ -n "$entry" ] || continue
+            valid_entry "$entry" >/dev/null || { rm -f "$tmp"; die "invalid entry: $(printf '%s' "$entry" | head -c 80)"; }
+            grep -qxF "$entry" "$tmp" && continue
+            count=$((count + 1))
+            [ "$count" -le "$MAX" ] || { rm -f "$tmp"; die "at most $MAX entries"; }
+            printf '%s\n' "$entry" >> "$tmp"
+        done
+        install -d -m 0700 "$(dirname "$LIST")"
+        install -m 0644 "$tmp" "$LIST"
+        rm -f "$tmp"
+        render
+        reload
+        ;;
+    render)
+        render
+        ;;
+    restart)
+        if command -v systemctl >/dev/null 2>&1 && systemctl cat ht-hotspot-chilli >/dev/null 2>&1; then
+            systemctl restart ht-hotspot-chilli
+        else
+            die "restart needs systemd (ht-hotspot-chilli.service)"
+        fi
+        ;;
+    list)
+        [ -f "$LIST" ] && cat "$LIST"
+        ;;
+    *)
+        echo "usage: $0 set|render|restart|list" >&2
+        exit 2
+        ;;
+esac

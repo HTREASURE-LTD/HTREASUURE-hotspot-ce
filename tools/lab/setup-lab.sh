@@ -804,6 +804,9 @@ step_chilli() {
     log "Writing /etc/chilli.conf"
     backup_once /etc/chilli.conf
     render "${SCRIPT_DIR}/chilli/chilli.conf" /etc/chilli.conf 0640
+    # Sites reachable before login (Settings > Walled garden), kept across re-runs
+    install -m 0755 "${SCRIPT_DIR}/chilli/ht-hotspot-walled-garden" /usr/local/sbin/ht-hotspot-walled-garden
+    /usr/local/sbin/ht-hotspot-walled-garden render
     install -m 0644 "${SCRIPT_DIR}/chilli/ht-hotspot-chilli.service" /etc/systemd/system/ht-hotspot-chilli.service
     svc daemon-reload
     svc enable ht-hotspot-chilli
@@ -895,6 +898,8 @@ step_web() {
     write_file /etc/sudoers.d/ht-hotspot-ce 0440 <<'EOF'
 # HT Hotspot CE: allow the web app to query/disconnect CoovaChilli sessions
 www-data ALL=(root) NOPASSWD: /usr/sbin/chilli_query
+# ... and to update the walled garden (the script validates every entry)
+www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-walled-garden
 EOF
     visudo -cf /etc/sudoers.d/ht-hotspot-ce >/dev/null || die "sudoers file failed validation"
 

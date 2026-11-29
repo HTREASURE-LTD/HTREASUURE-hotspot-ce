@@ -60,6 +60,10 @@ class Setting
     public const SITE_VISITS_ENABLED = 'siteVisitsEnabled';
     public const SITE_VISITS_DAYS = 'siteVisitsDays';
 
+    /** Sites reachable before login (managed in Settings > Walled garden) */
+    public const WALLED_GARDEN = 'walledGarden';
+    public const WALLED_GARDEN_RESTART_PENDING = 'walledGardenRestartPending';
+
     public const PAYMENTS_ENABLED = 'paymentsEnabled';
     public const PAYMENTS_PAYSTACK_SECRET = 'paymentsPaystackSecret';
     public const PAYMENTS_FLUTTERWAVE_SECRET = 'paymentsFlutterwaveSecret';

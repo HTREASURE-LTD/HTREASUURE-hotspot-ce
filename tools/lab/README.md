@@ -180,6 +180,20 @@ A wired LAN port to a separate access point usually gives better range and speed
 - Superadmins can switch recording off and set how long records are kept (default 90 days).
   While it is on, the login page says: "This Wi-Fi keeps a record of the websites visited,
   for N days." Check what the law requires of you (in Nigeria, the NDPA 2023).
+## Walled garden
+
+**Settings > Walled garden** lists sites customers can open before they log in (your
+website, a menu, a bank's payment page). Enter a domain (it includes its subdomains), a
+link, an IPv4 address or an IPv4 network.
+
+- An added site works at once; nobody is logged out (CoovaChilli reloads its settings).
+- A removed site keeps working until CoovaChilli restarts. The page shows a
+  **Restart gateway now** button for that, which logs everyone out (their time and data
+  are kept; remembered devices reconnect by themselves).
+- Up to 25 sites. The list is kept in `/etc/ht-hotspot-ce/walled-garden.list` and in the
+  database, and re-applied by setup and upgrades.
+- The web app applies changes through `/usr/local/sbin/ht-hotspot-walled-garden` (allowed
+  in `/etc/sudoers.d/ht-hotspot-ce`), which checks every entry again.
 
 ## Diagnostics
 
