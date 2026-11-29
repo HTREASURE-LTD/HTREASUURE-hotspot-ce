@@ -99,6 +99,13 @@
                     <input class="field__input" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
                     <span class="field__help">{% trans %}portal.pay.email.help{% endtrans %}</span>
                 </label>
+                {% if smsVoucher %}
+                    <label class="field">
+                        <span class="field__label">{% trans %}portal.pay.phone{% endtrans %}</span>
+                        <input class="field__input" type="tel" name="phone" id="pay-phone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0803 123 4567">
+                        <span class="field__help">{% trans %}portal.pay.phone.help{% endtrans %}</span>
+                    </label>
+                {% endif %}
                 <details class="topup" id="topup-details">
                     <summary>{% trans %}portal.topup.summary{% endtrans %}</summary>
                     <label class="field">

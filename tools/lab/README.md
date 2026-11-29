@@ -260,6 +260,17 @@ group, limited to N minutes per day (FreeRADIUS `Max-Daily-Session`, reset at mi
 the trial speed you set. When the day's time is used up, the phone is told to use a voucher,
 buy access or come back tomorrow. Customers accept your terms of use first, if you set any.
 
+## Voucher by SMS (Termii)
+
+**Settings > SMS** texts a paid voucher to the customer. Enter your Termii API key (it is
+saved on the hotspot only and never shown again), your approved sender ID and the route
+(DND reaches numbers on Do-Not-Disturb, which most Nigerian lines are). Use "Send test" to
+check it. The pay form on the portal then has an optional phone number; once the payment is
+confirmed the customer gets one SMS with the voucher (or, for a top-up, which voucher was
+topped up). If an SMS fails, the payment still completes and the voucher is on the
+customer's screen; Payments shows "SMS sent" or "SMS failed" for each one. The hotspot
+needs internet access to reach Termii (it is the server that sends, not the customer).
+
 ## Diagnostics
 
 ```bash

@@ -4176,5 +4176,269 @@ another-site.com</target>
         <target>Start free trial</target>
       </segment>
     </unit>
+    <unit id="h51f73c8" name="sms.menu">
+      <segment>
+        <source>sms.menu</source>
+        <target>SMS</target>
+      </segment>
+    </unit>
+    <unit id="h35e63b1" name="sms.title">
+      <segment>
+        <source>sms.title</source>
+        <target>SMS</target>
+      </segment>
+    </unit>
+    <unit id="h122f983" name="sms.subtitle">
+      <segment>
+        <source>sms.subtitle</source>
+        <target>Send vouchers by text message after payment</target>
+      </segment>
+    </unit>
+    <unit id="hb541f76" name="sms.termii.title">
+      <segment>
+        <source>sms.termii.title</source>
+        <target>Termii account</target>
+      </segment>
+    </unit>
+    <unit id="h8cad2d2" name="sms.enabled">
+      <segment>
+        <source>sms.enabled</source>
+        <target>Text the voucher to customers who give a phone number when paying</target>
+      </segment>
+    </unit>
+    <unit id="h158e14d" name="sms.key">
+      <segment>
+        <source>sms.key</source>
+        <target>Termii API key</target>
+      </segment>
+    </unit>
+    <unit id="h8072244" name="sms.key.keep">
+      <segment>
+        <source>sms.key.keep</source>
+        <target>Saved key {saved}: leave empty to keep it</target>
+      </segment>
+    </unit>
+    <unit id="h491054b" name="sms.key.help">
+      <segment>
+        <source>sms.key.help</source>
+        <target>From your Termii dashboard. Saved on this hotspot only and never shown again.</target>
+      </segment>
+    </unit>
+    <unit id="ha183fda" name="sms.key.remove">
+      <segment>
+        <source>sms.key.remove</source>
+        <target>Remove the saved key</target>
+      </segment>
+    </unit>
+    <unit id="hfb8a144" name="sms.sender">
+      <segment>
+        <source>sms.sender</source>
+        <target>Sender ID</target>
+      </segment>
+    </unit>
+    <unit id="h3159a64" name="sms.sender.help">
+      <segment>
+        <source>sms.sender.help</source>
+        <target>The name the SMS comes from, as approved on your Termii account (3 to 11 letters or digits).</target>
+      </segment>
+    </unit>
+    <unit id="h4e36d98" name="sms.channel">
+      <segment>
+        <source>sms.channel</source>
+        <target>Route</target>
+      </segment>
+    </unit>
+    <unit id="hc45898f" name="sms.channel.dnd">
+      <segment>
+        <source>sms.channel.dnd</source>
+        <target>DND (reaches all numbers)</target>
+      </segment>
+    </unit>
+    <unit id="hbfdc2e4" name="sms.channel.generic">
+      <segment>
+        <source>sms.channel.generic</source>
+        <target>Generic (not numbers on Do-Not-Disturb)</target>
+      </segment>
+    </unit>
+    <unit id="hf87af55" name="sms.channel.help">
+      <segment>
+        <source>sms.channel.help</source>
+        <target>Termii's DND route also reaches numbers on Do-Not-Disturb, which is most Nigerian lines. It needs an approved sender ID.</target>
+      </segment>
+    </unit>
+    <unit id="hb80ac12" name="sms.url">
+      <segment>
+        <source>sms.url</source>
+        <target>Termii API address</target>
+      </segment>
+    </unit>
+    <unit id="h2a26eb6" name="sms.url.help">
+      <segment>
+        <source>sms.url.help</source>
+        <target>Shown in your Termii dashboard. Leave as it is unless Termii gave your account a different address.</target>
+      </segment>
+    </unit>
+    <unit id="h5d3ef47" name="sms.save">
+      <segment>
+        <source>sms.save</source>
+        <target>Save SMS settings</target>
+      </segment>
+    </unit>
+    <unit id="h437fac4" name="sms.saved">
+      <segment>
+        <source>sms.saved</source>
+        <target>SMS settings saved.</target>
+      </segment>
+    </unit>
+    <unit id="h59a4cde" name="sms.error.sender">
+      <segment>
+        <source>sms.error.sender</source>
+        <target>The sender ID must be 3 to 11 letters, digits or spaces.</target>
+      </segment>
+    </unit>
+    <unit id="h0b96330" name="sms.error.channel">
+      <segment>
+        <source>sms.error.channel</source>
+        <target>Choose a route.</target>
+      </segment>
+    </unit>
+    <unit id="h8263edd" name="sms.error.url">
+      <segment>
+        <source>sms.error.url</source>
+        <target>The Termii address must start with https:// and be on termii.com.</target>
+      </segment>
+    </unit>
+    <unit id="hed0c50a" name="sms.error.key">
+      <segment>
+        <source>sms.error.key</source>
+        <target>That API key does not look right. Copy it again from the Termii dashboard.</target>
+      </segment>
+    </unit>
+    <unit id="hee670a9" name="sms.error.incomplete">
+      <segment>
+        <source>sms.error.incomplete</source>
+        <target>To switch SMS on, enter the API key and the sender ID.</target>
+      </segment>
+    </unit>
+    <unit id="hf0fefad" name="sms.error.phone">
+      <segment>
+        <source>sms.error.phone</source>
+        <target>Enter a Nigerian mobile number, for example 0803 123 4567.</target>
+      </segment>
+    </unit>
+    <unit id="h8184189" name="sms.test.title">
+      <segment>
+        <source>sms.test.title</source>
+        <target>Send a test SMS</target>
+      </segment>
+    </unit>
+    <unit id="hc334d4a" name="sms.test.phone">
+      <segment>
+        <source>sms.test.phone</source>
+        <target>Phone number</target>
+      </segment>
+    </unit>
+    <unit id="hb42aa06" name="sms.test.help">
+      <segment>
+        <source>sms.test.help</source>
+        <target>Sends one SMS from your Termii balance. Save the settings first.</target>
+      </segment>
+    </unit>
+    <unit id="h839f339" name="sms.test.button">
+      <segment>
+        <source>sms.test.button</source>
+        <target>Send test</target>
+      </segment>
+    </unit>
+    <unit id="he5a19b6" name="sms.test.text">
+      <segment>
+        <source>sms.test.text</source>
+        <target>{name} Wi-Fi: test message. SMS vouchers are working.</target>
+      </segment>
+    </unit>
+    <unit id="heedeac3" name="sms.test.sent">
+      <segment>
+        <source>sms.test.sent</source>
+        <target>Test SMS sent to {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="ha7605dd" name="sms.test.failed">
+      <segment>
+        <source>sms.test.failed</source>
+        <target>The test SMS was not sent: {error}</target>
+      </segment>
+    </unit>
+    <unit id="h6a3e9dd" name="sms.test_audit">
+      <segment>
+        <source>sms.test_audit</source>
+        <target>Test SMS sent</target>
+      </segment>
+    </unit>
+    <unit id="h69fe1ed" name="sms.about.title">
+      <segment>
+        <source>sms.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="hab2224f" name="sms.about.text">
+      <segment>
+        <source>sms.about.text</source>
+        <target>When SMS is on, the pay form on the portal has an optional phone number. Once the payment is confirmed, the customer gets one SMS with their voucher, or for a top-up, which voucher was topped up.</target>
+      </segment>
+    </unit>
+    <unit id="h817776a" name="sms.about.example">
+      <segment>
+        <source>sms.about.example</source>
+        <target>Example: "Mama Put Cafe Wi-Fi voucher (1 hour). Username: kxuea Password: gnj3d6". Accented letters are sent plain, so it fits one SMS.</target>
+      </segment>
+    </unit>
+    <unit id="hafd6d5f" name="sms.about.cost">
+      <segment>
+        <source>sms.about.cost</source>
+        <target>Each SMS is charged to your Termii balance. If an SMS fails, the payment still goes through and the voucher is on the customer's screen; the payments list shows the SMS status.</target>
+      </segment>
+    </unit>
+    <unit id="h3f32c69" name="payments.sms.sent">
+      <segment>
+        <source>payments.sms.sent</source>
+        <target>SMS sent</target>
+      </segment>
+    </unit>
+    <unit id="h97221ea" name="payments.sms.failed">
+      <segment>
+        <source>payments.sms.failed</source>
+        <target>SMS failed</target>
+      </segment>
+    </unit>
+    <unit id="hd269296" name="payments.sms.sending">
+      <segment>
+        <source>payments.sms.sending</source>
+        <target>SMS sending</target>
+      </segment>
+    </unit>
+    <unit id="ha98cf54" name="portal.pay.phone">
+      <segment>
+        <source>portal.pay.phone</source>
+        <target>Phone number (optional)</target>
+      </segment>
+    </unit>
+    <unit id="he7dfac2" name="portal.pay.phone.help">
+      <segment>
+        <source>portal.pay.phone.help</source>
+        <target>We'll text you the voucher too.</target>
+      </segment>
+    </unit>
+    <unit id="h60c1aa4" name="portal.pay.error_phone">
+      <segment>
+        <source>portal.pay.error_phone</source>
+        <target>Enter a Nigerian mobile number, for example 0803 123 4567, or leave the phone number empty.</target>
+      </segment>
+    </unit>
+    <unit id="h756a606" name="portal.pay.sms_sent">
+      <segment>
+        <source>portal.pay.sms_sent</source>
+        <target>We've also sent it by SMS to {phone}.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

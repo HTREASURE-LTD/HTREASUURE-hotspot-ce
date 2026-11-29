@@ -1,0 +1,83 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}sms.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}sms.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('sms-settings') %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error|trans }}</div>{% endfor %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}sms.termii.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <form method="post" id="sms-form" autocomplete="off">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="sms-enabled" name="enabled" value="1" {{ values.enabled ? 'checked' }}>
+                            <label class="form-check-label" for="sms-enabled">{% trans %}sms.enabled{% endtrans %}</label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="sms-key">{% trans %}sms.key{% endtrans %}</label>
+                            <input class="form-control font-monospace" type="password" id="sms-key" name="key" maxlength="200" autocomplete="new-password"
+                                   placeholder="{{ savedKey ? 'sms.key.keep'|trans({saved: savedKey}) : '' }}">
+                            <div class="form-text">{% trans %}sms.key.help{% endtrans %}</div>
+                            {% if savedKey %}
+                                <div class="form-check mt-1">
+                                    <input class="form-check-input" type="checkbox" id="sms-remove-key" name="remove_key" value="1">
+                                    <label class="form-check-label small" for="sms-remove-key">{% trans %}sms.key.remove{% endtrans %}</label>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="sms-sender">{% trans %}sms.sender{% endtrans %}</label>
+                                <input class="form-control" id="sms-sender" name="sender" maxlength="11" value="{{ values.sender }}">
+                                <div class="form-text">{% trans %}sms.sender.help{% endtrans %}</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="sms-channel">{% trans %}sms.channel{% endtrans %}</label>
+                                <select class="form-select" id="sms-channel" name="channel">
+                                    {% for channel in channels %}
+                                        <option value="{{ channel }}" {{ values.channel == channel ? 'selected' }}>{{ ('sms.channel.' ~ channel)|trans }}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="form-text">{% trans %}sms.channel.help{% endtrans %}</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="sms-url">{% trans %}sms.url{% endtrans %}</label>
+                            <input class="form-control font-monospace" id="sms-url" name="url" maxlength="100" value="{{ values.url }}" placeholder="{{ defaultUrl }}">
+                            <div class="form-text">{% trans %}sms.url.help{% endtrans %}</div>
+                        </div>
+                        <button class="btn btn-primary">{% trans %}sms.save{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}sms.test.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <form method="post" action="{{ path('grase_settings_sms_test') }}" class="row g-2 align-items-start" id="sms-test-form">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <div class="col-12 col-md">
+                            <label class="visually-hidden" for="sms-test-phone">{% trans %}sms.test.phone{% endtrans %}</label>
+                            <input class="form-control" type="tel" id="sms-test-phone" name="phone" maxlength="20" placeholder="0803 123 4567" required {{ configured ? '' : 'disabled' }}>
+                            <div class="form-text">{% trans %}sms.test.help{% endtrans %}</div>
+                        </div>
+                        <div class="col-12 col-md-auto">
+                            <button class="btn btn-outline-primary" {{ configured ? '' : 'disabled' }}><span class="material-symbols-outlined" aria-hidden="true">send</span> {% trans %}sms.test.button{% endtrans %}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}sms.about.title{% endtrans %}</h2>
+                <p>{% trans %}sms.about.text{% endtrans %}</p>
+                <p class="mb-2">{% trans %}sms.about.example{% endtrans %}</p>
+                <p class="mb-0 text-body-secondary">{% trans %}sms.about.cost{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
