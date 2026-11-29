@@ -79,19 +79,36 @@ class SystemInformation
         if (!self::isValidInterfaceName($iface)) {
             return null;
         }
-        exec('ip -br address show ' . escapeshellarg($iface) . ' 2>/dev/null', $ipAndNetmask, $exitCode);
+        // IPv4 only: an interface with just an IPv6 link-local address (e.g. a hotspot
+        // LAN, which must have no IPv4 address) would otherwise give "fe80::…/64"
+        exec('ip -4 -br address show ' . escapeshellarg($iface) . ' 2>/dev/null', $ipAndNetmask, $exitCode);
         if (0 !== $exitCode || sizeof($ipAndNetmask) === 0) {
             return null;
         }
-        $ipAndNetmask = preg_split('/\s+/', $ipAndNetmask[0])[2] ?? '';
 
-        if (!str_contains($ipAndNetmask, '/')) {
-            return null;
+        return self::parseIpv4Brief($ipAndNetmask[0]);
+    }
+
+    /**
+     * Parse one line of `ip -br address show` into [ip, netmask], using the first IPv4 address
+     *
+     * @return array{0: string, 1: string}|null
+     */
+    public static function parseIpv4Brief(string $line): ?array
+    {
+        foreach (array_slice(preg_split('/\s+/', trim($line)) ?: [], 2) as $address) {
+            if (1 !== preg_match('#^(\d{1,3}(?:\.\d{1,3}){3})/(\d{1,2})$#D', $address, $m)) {
+                continue;
+            }
+            $cidr = (int) $m[2];
+            if (false === filter_var($m[1], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) || $cidr < 1 || $cidr > 32) {
+                continue;
+            }
+
+            return [$m[1], GraseUtil::CIDRtoMask($cidr)];
         }
-        [$ip, $cidr] = explode('/', $ipAndNetmask, 2);
-        $netmask = GraseUtil::CIDRtoMask($cidr);
 
-        return [$ip, $netmask];
+        return null;
     }
 
     /**
