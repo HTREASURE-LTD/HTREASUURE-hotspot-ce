@@ -9,6 +9,7 @@ use App\Entity\Radius\Radacct;
 use App\Entity\Radius\User;
 use App\Util\GraseUtil;
 use App\Util\SystemInformation;
+use App\Util\UsageReports;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,7 +30,7 @@ class DefaultController extends AbstractController
      *
      * @param TranslatorInterface $translator
      */
-    public function __construct(TranslatorInterface $translator, private readonly ManagerRegistry $doctrine)
+    public function __construct(TranslatorInterface $translator, private readonly ManagerRegistry $doctrine, private readonly UsageReports $usageReports)
     {
         $this->translator = $translator;
     }
@@ -63,17 +64,12 @@ class DefaultController extends AbstractController
     private function dashboardStats(): array
     {
         $db = $this->doctrine->getConnection();
-        $today = (new \DateTimeImmutable('today'))->format('Y-m-d H:i:s');
 
         return [
             'online'    => (int) $db->fetchOne('SELECT COUNT(*) FROM radacct WHERE AcctStopTime IS NULL'),
             'users'     => (int) $db->fetchOne('SELECT COUNT(*) FROM users'),
             'groups'    => (int) $db->fetchOne('SELECT COUNT(*) FROM `groups`'),
-            'dataToday' => (int) $db->fetchOne(
-                'SELECT COALESCE(SUM(AcctInputOctets + AcctOutputOctets), 0) FROM radacct
-                 WHERE AcctStartTime >= ? OR AcctStopTime IS NULL OR AcctStopTime >= ?',
-                [$today, $today]
-            ),
+            'dataToday' => $this->usageReports->dataToday(),
         ];
     }
 
