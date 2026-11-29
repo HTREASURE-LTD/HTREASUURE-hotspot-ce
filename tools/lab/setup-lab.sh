@@ -730,6 +730,17 @@ EOF
     sed "s|'%{%{User-Password}:-%{Chap-Password}}'|'[redacted]'|" \
         "${FR_DIR}/mods-config/sql/main/mysql/queries.conf" > "${FR_DIR}/mods-config/sql/main/mysql/queries-hotspot.conf"
     grep -q "'\[redacted\]'" "${FR_DIR}/mods-config/sql/main/mysql/queries-hotspot.conf" || die "Could not redact password logging in FreeRADIUS queries"
+    # Devices per voucher: our own simultaneous-use count (see freeradius/simul-queries.conf)
+    local q="${FR_DIR}/mods-config/sql/main/mysql/queries-hotspot.conf" tmpq
+    tmpq="$(mktemp)"
+    awk -v f="${src}/simul-queries.conf" '
+        /^simul_count_query = / { while ((getline line < f) > 0) print line; close(f); skip = 1 }
+        /^simul_verify_query = / { skip = 1 }
+        skip { if ($0 ~ /"$/ && $0 !~ /\\$/) skip = 0; next }
+        { print }' "$q" > "$tmpq"
+    grep -q "COUNT(DISTINCT callingstationid)" "$tmpq" || die "Could not set the devices-per-voucher query in FreeRADIUS"
+    install -m 0644 "$tmpq" "$q"
+    rm -f "$tmpq"
 
     render "${src}/mods-available/hotspot-sql" "${FR_DIR}/mods-available/hotspot-sql" 0640
     chown root:freerad "${FR_DIR}/mods-available/hotspot-sql"

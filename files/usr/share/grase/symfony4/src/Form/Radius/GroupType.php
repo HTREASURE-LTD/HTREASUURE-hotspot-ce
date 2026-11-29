@@ -46,6 +46,12 @@ class GroupType extends AbstractType
                 'label'    => 'grase.form.group.bandwidth-up',
                 'attr'     => ['min' => 8, 'step' => 1, 'placeholder' => 'grase.form.group.bandwidth.unlimited'],
             ])
+            ->add('maxDevices', IntegerType::class, [
+                'required' => false,
+                'label'    => 'grase.form.group.max-devices',
+                'help'     => 'grase.form.group.max-devices.help',
+                'attr'     => ['min' => 1, 'max' => 50, 'step' => 1, 'placeholder' => 'grase.form.group.max-devices.unlimited'],
+            ])
             ->add('comment')
             ->add('save', SubmitType::class);
 

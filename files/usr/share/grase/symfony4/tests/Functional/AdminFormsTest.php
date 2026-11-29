@@ -180,6 +180,49 @@ class AdminFormsTest extends WebTestCase
         self::assertSame(['Session-Timeout' => '3600', 'WISPr-Bandwidth-Max-Down' => '2000000'], $reply());
     }
 
+    public function testGroupDeviceLimitGoesToRadius(): void
+    {
+        $crawler = $this->client->request('GET', '/group/new');
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[name]'] = self::NEW_GROUP;
+        $form['group[maxDevices]'] = '1';
+        $this->client->submit($form);
+        self::assertResponseRedirects('/groups/');
+
+        $groupId = (string) $this->db->fetchOne('SELECT id FROM `groups` WHERE name = ?', [self::NEW_GROUP]);
+        $check = fn () => $this->db->fetchAllAssociative(
+            "SELECT Attribute, op, Value FROM radgroupcheck WHERE GroupName = ? AND Attribute = 'Simultaneous-Use'",
+            [$groupId]
+        );
+        self::assertSame([['Attribute' => 'Simultaneous-Use', 'op' => ':=', 'Value' => '1']], $check());
+        $this->client->request('GET', '/groups/');
+        self::assertSelectorTextContains('#groupsTable', '1 device');
+
+        // Changing it replaces the row; clearing it removes the limit
+        $crawler = $this->client->request('GET', "/group/$groupId/edit");
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[maxDevices]'] = '3';
+        $this->client->submit($form);
+        self::assertSame('3', $check()[0]['Value']);
+        self::assertCount(1, $check());
+
+        $crawler = $this->client->request('GET', "/group/$groupId/edit");
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[maxDevices]'] = '';
+        $this->client->submit($form);
+        self::assertSame([], $check());
+    }
+
+    public function testGroupDeviceLimitIsValidated(): void
+    {
+        $crawler = $this->client->request('GET', '/group/new');
+        $form = $crawler->filter('form[name="group"]')->form();
+        $form['group[name]'] = self::NEW_GROUP;
+        $form['group[maxDevices]'] = '500';
+        $this->client->submit($form);
+        self::assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM `groups` WHERE name = ?', [self::NEW_GROUP]));
+    }
+
     public function testGroupSpeedLimitIsValidated(): void
     {
         $crawler = $this->client->request('GET', '/group/new');
