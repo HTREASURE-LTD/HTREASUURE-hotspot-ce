@@ -1,0 +1,88 @@
+#!/bin/sh
+# HT Hotspot CE blocked sites (installed by tools/lab/setup-lab.sh).
+#
+# Domains hotspot customers cannot open: the hotspot DNS (ht-hotspot-dns,
+# dnsmasq) answers them, and all their subdomains, with the gateway @LAN_IP@,
+# which shows a "blocked" page for plain-HTTP sites. The admin page
+# (Settings > Blocked sites) runs this through sudo; setup runs "render".
+#
+#   ht-hotspot-blocklist set      domains on stdin, one per line: save, write the
+#                                 dnsmasq list, check it and restart the hotspot DNS
+#   ht-hotspot-blocklist render   write the dnsmasq list from the saved domains
+#   ht-hotspot-blocklist list     print the saved domains
+set -eu
+umask 022
+LIST=/etc/ht-hotspot-ce/blocked-sites.list
+CONF=/etc/ht-hotspot-ce/dnsmasq-blocked.conf
+MAIN=/etc/ht-hotspot-ce/dnsmasq.conf
+GATEWAY='@LAN_IP@'
+MAX=2000
+
+die() { echo "ht-hotspot-blocklist: $*" >&2; exit 1; }
+
+valid_domain() {
+    printf '%s' "$1" | grep -Eqx '([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}' && [ "${#1}" -le 253 ]
+}
+
+render() {
+    tmp="$(mktemp)"
+    echo "# HT Hotspot CE blocked sites (Settings > Blocked sites; do not edit by hand)" > "$tmp"
+    if [ -f "$LIST" ]; then
+        while IFS= read -r entry; do
+            valid_domain "$entry" && printf 'address=/%s/%s\n' "$entry" "$GATEWAY" >> "$tmp"
+        done < "$LIST"
+    fi
+    install -m 0644 "$tmp" "$CONF"
+    rm -f "$tmp"
+}
+
+restart_dns() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet ht-hotspot-dns 2>/dev/null; then
+        systemctl restart ht-hotspot-dns
+    elif pgrep -x dnsmasq >/dev/null 2>&1; then
+        # no systemd (test containers)
+        pkill -x dnsmasq || true
+        sleep 1
+        dnsmasq --conf-file="$MAIN" --pid-file= --user="$(id -un dnsmasq 2>/dev/null || echo nobody)"
+    fi
+}
+
+case "${1:-}" in
+    set)
+        tmp="$(mktemp)"
+        count=0
+        while IFS= read -r entry || [ -n "$entry" ]; do
+            entry="$(printf '%s' "$entry" | tr -d '\r' | tr 'A-Z' 'a-z')"
+            [ -n "$entry" ] || continue
+            valid_domain "$entry" || { rm -f "$tmp"; die "invalid domain: $(printf '%s' "$entry" | head -c 80)"; }
+            grep -qxF "$entry" "$tmp" && continue
+            count=$((count + 1))
+            [ "$count" -le "$MAX" ] || { rm -f "$tmp"; die "at most $MAX domains"; }
+            printf '%s\n' "$entry" >> "$tmp"
+        done
+        install -d -m 0700 "$(dirname "$LIST")"
+        old="$(mktemp)"
+        [ -f "$CONF" ] && cp "$CONF" "$old"
+        install -m 0644 "$tmp" "$LIST"
+        rm -f "$tmp"
+        render
+        # Never restart the hotspot DNS with a configuration it refuses
+        if ! dnsmasq --test --conf-file="$MAIN" >/dev/null 2>&1; then
+            [ -s "$old" ] && install -m 0644 "$old" "$CONF"
+            rm -f "$old"
+            die "dnsmasq rejected the new list; nothing changed"
+        fi
+        rm -f "$old"
+        restart_dns
+        ;;
+    render)
+        render
+        ;;
+    list)
+        [ -f "$LIST" ] && cat "$LIST"
+        ;;
+    *)
+        echo "usage: $0 set|render|list" >&2
+        exit 2
+        ;;
+esac

@@ -135,6 +135,12 @@ body.portal {
     overflow-wrap: anywhere;
 }
 
+/* Small grey note inside a card (blocked page) */
+.card__hint {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
 .portal__messages:empty { display: none; }
 .portal__messages { margin-bottom: 12px; }
 

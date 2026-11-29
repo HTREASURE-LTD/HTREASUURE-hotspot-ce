@@ -1,0 +1,95 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}blocked_sites.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}blocked_sites.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('blocked-sites') %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}blocked_sites.add.title{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <form method="post" action="{{ path('grase_blocked_sites_add') }}" id="blocked-add">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <label class="form-label" for="bs-domains">{% trans %}blocked_sites.add.label{% endtrans %}</label>
+                        <textarea class="form-control" id="bs-domains" name="domains" rows="3" required
+                                  placeholder="{{ 'blocked_sites.add.placeholder'|trans }}"></textarea>
+                        <div class="form-text mb-2">{% trans %}blocked_sites.add.help{% endtrans %}</div>
+                        <button class="btn btn-danger"><span class="material-symbols-outlined" aria-hidden="true">block</span> {% trans %}blocked_sites.add.button{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+                    <h3 class="card-title mb-0">{% trans %}blocked_sites.list.title{% endtrans %}</h3>
+                    <span class="small text-body-secondary">{{ 'blocked_sites.list.count'|trans({count: total, max: max}) }}</span>
+                    <form method="get" class="ms-auto" role="search">
+                        <input class="form-control form-control-sm" type="search" name="q" value="{{ search }}" placeholder="{{ 'blocked_sites.list.search'|trans }}" aria-label="{{ 'blocked_sites.list.search'|trans }}">
+                    </form>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover table-sm align-middle mb-0" id="blocked-table">
+                        <tbody>
+                        {% for s in sites %}
+                            <tr>
+                                <td class="ps-3">
+                                    <strong>{{ s.domain }}</strong>
+                                    <span class="small text-body-secondary ms-1">{{ 'walled_garden.list.subdomains'|trans({entry: s.domain}) }}</span>
+                                </td>
+                                <td class="small text-body-secondary">
+                                    {% if s.category %}<span class="badge text-bg-light border">{{ ('blocked_sites.preset.' ~ s.category)|trans }}</span>{% endif %}
+                                    {{ s.created_by }}
+                                </td>
+                                <td class="text-end pe-3">
+                                    <form method="post" action="{{ path('grase_blocked_sites_remove') }}" class="d-inline">
+                                        <input type="hidden" name="_token" value="{{ token }}">
+                                        <input type="hidden" name="domain" value="{{ s.domain }}">
+                                        <button class="btn btn-outline-secondary btn-sm" aria-label="{{ 'blocked_sites.remove.label'|trans({domain: s.domain}) }}" title="{{ 'blocked_sites.remove.label'|trans({domain: s.domain}) }}"><span class="material-symbols-outlined">lock_open</span></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td class="text-center text-body-secondary py-4">{{ search ? 'blocked_sites.list.no_match'|trans : 'blocked_sites.list.empty'|trans }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}blocked_sites.presets.title{% endtrans %}</h3></div>
+                <ul class="list-group list-group-flush" id="blocked-presets">
+                    {% for key, domains in presets %}
+                        <li class="list-group-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="me-auto">
+                                    <div class="fw-semibold">{{ ('blocked_sites.preset.' ~ key)|trans }}</div>
+                                    <div class="small text-body-secondary">{{ ('blocked_sites.preset.' ~ key ~ '.help')|trans }}</div>
+                                </div>
+                                <form method="post" action="{{ path(counts[key] == domains|length ? 'grase_blocked_sites_remove' : 'grase_blocked_sites_add') }}">
+                                    <input type="hidden" name="_token" value="{{ token }}">
+                                    <input type="hidden" name="preset" value="{{ key }}">
+                                    {% if counts[key] == domains|length %}
+                                        <button class="btn btn-outline-secondary btn-sm text-nowrap">{% trans %}blocked_sites.presets.unblock{% endtrans %}</button>
+                                    {% else %}
+                                        <button class="btn btn-outline-danger btn-sm text-nowrap">{{ counts[key] ? 'blocked_sites.presets.block_rest'|trans : 'blocked_sites.presets.block'|trans }}</button>
+                                    {% endif %}
+                                </form>
+                            </div>
+                            <div class="small text-body-secondary mt-1">{{ domains|join(', ') }}</div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}blocked_sites.about.title{% endtrans %}</h2>
+                <p>{% trans %}blocked_sites.about.text{% endtrans %}</p>
+                <p>{% trans %}blocked_sites.about.https{% endtrans %}</p>
+                <p class="mb-0">{% trans %}blocked_sites.about.family{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
