@@ -53,6 +53,7 @@ class PortalBranding
             'accent'         => $accent,
             'accentContrast' => self::contrastText($accent),
             'hasLogo'        => null !== $this->logoPath(),
+            'headerStyle'    => $this->headerStyle(),
             'terms'          => $this->stringSetting(Setting::PORTAL_TERMS),
             'showAdminLink'  => (bool) $this->settingsUtils->getSettingValue(Setting::PORTAL_SHOW_ADMIN_LINK),
             'supportName'    => $this->supportName(),
@@ -64,6 +65,14 @@ class PortalBranding
      * The support contact shown to customers. The GRASE defaults (its original
      * author) are treated as "not set" so customers never see them.
      */
+    public function headerStyle(): string
+    {
+        // The welcome message can only replace the logo when there is one
+        $style = $this->stringSetting(Setting::PORTAL_HEADER_STYLE);
+
+        return 'welcome' === $style && null !== $this->stringSetting(Setting::PORTAL_WELCOME_MESSAGE) ? 'welcome' : 'logo';
+    }
+
     public function supportName(): ?string
     {
         $name = $this->stringSetting(Setting::SUPPORT_CONTACT_NAME);

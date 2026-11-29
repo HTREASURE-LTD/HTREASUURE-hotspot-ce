@@ -12,15 +12,23 @@
 </head>
 <body class="portal{{ preview ? ' portal--preview' : '' }}" data-preview="{{ preview ? '1' : '0' }}">
 <main class="portal__main">
-    <header class="portal__brand">
-        {% if portal.hasLogo %}
-            <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">
-        {% else %}
-            <div class="portal__monogram" aria-hidden="true">{{ portal.name|slice(0, 1)|upper }}</div>
-        {% endif %}
-        <h1 class="portal__name">{{ portal.name }}</h1>
-        {% if portal.welcome %}<p class="portal__welcome">{{ portal.welcome }}</p>{% endif %}
-    </header>
+    {% if portal.headerStyle == 'welcome' %}
+        {# The welcome message replaces the logo #}
+        <header class="portal__brand portal__brand--welcome">
+            <p class="portal__eyebrow">{{ portal.name }}</p>
+            <h1 class="portal__headline">{{ portal.welcome }}</h1>
+        </header>
+    {% else %}
+        <header class="portal__brand">
+            {% if portal.hasLogo %}
+                <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">
+            {% else %}
+                <div class="portal__monogram" aria-hidden="true">{{ portal.name|slice(0, 1)|upper }}</div>
+            {% endif %}
+            <h1 class="portal__name">{{ portal.name }}</h1>
+            {% if portal.welcome %}<p class="portal__welcome">{{ portal.welcome }}</p>{% endif %}
+        </header>
+    {% endif %}
 
     <div id="messages" class="portal__messages" role="status" aria-live="polite"></div>
 
