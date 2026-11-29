@@ -379,5 +379,11 @@
         <target>This voucher is already in use on another device. Log out there first, or wait a few minutes after it disconnects.</target>
       </segment>
     </unit>
+    <unit id="h0fdf6b5" name="portal.js.error_trial_used">
+      <segment>
+        <source>portal.js.error_trial_used</source>
+        <target>You have used today's free time on this phone. Log in with a voucher, buy access, or come back tomorrow.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

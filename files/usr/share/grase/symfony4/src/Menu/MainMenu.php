@@ -110,6 +110,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_blocked_sites', 'blocked_sites.menu', 1))
             ->setRoute('grase_blocked_sites')
             ->setIcon('block');
+        $settings->addChild(new MenuItem('nav_config_free_trial', 'free_trial.menu', 1))
+            ->setRoute('grase_free_trial')
+            ->setIcon('redeem');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings');

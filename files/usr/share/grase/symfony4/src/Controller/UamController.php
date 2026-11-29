@@ -109,6 +109,9 @@ class UamController extends AbstractController
         return $this->render('portal/login.html.twig', [
             'portal'           => $branding->forPortal(),
             'freeLoginEnabled' => $freeLoginEnabled,
+            // "Try free for N minutes" when the free login is the daily trial
+            'freeTrialMinutes' => $freeLoginEnabled && \App\Util\FreeTrial::GROUP_NAME === $this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)
+                ? (int) ($this->settingsUtils->getSettingValue(Setting::FREE_TRIAL_MINUTES) ?: \App\Util\FreeTrial::DEFAULT_MINUTES) : null,
             'preview'          => $preview,
             'plans'            => $plans,
             'gateways'         => $plans ? $payments->availableGateways() : [],

@@ -252,8 +252,12 @@ function handleReply(resp) {
         challenge = resp.challenge;
     }
     if (typeof resp.message === 'string' && resp.clientState !== STATE.AUTH) {
-        // FreeRADIUS: "You are already logged in - access denied" = the group's device limit
-        message(/already logged in/i.test(resp.message) ? t('error_devices') : resp.message, 'error');
+        // FreeRADIUS: "You are already logged in - access denied" = the group's device limit;
+        // "...daily time limit" = today's free trial (or a daily allowance) is used up
+        let text = resp.message;
+        if (/already logged in/i.test(text)) text = t('error_devices');
+        else if (/daily time limit/i.test(text)) text = t('error_trial_used');
+        message(text, 'error');
     }
 
     switch (resp.clientState) {
