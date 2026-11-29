@@ -25,6 +25,7 @@ let clientState = STATE.UNKNOWN;
 let pending = false;
 let refreshTimer = null;
 let jsonpCounter = 0;
+let statusUser = null; // voucher of the logged-in session (for top-ups)
 let triedRemembered = false;   // ask the gateway once per page whether this device is remembered
 let rememberAfterLogin = false; // voucher login with "Remember this device" ticked
 let deviceLogin = false;        // the current login attempt is the remembered one
@@ -226,6 +227,7 @@ function renderStatus(resp) {
     const session = resp.session || {};
     const accounting = resp.accounting || {};
 
+    statusUser = session.userName || null;
     if (session.userName) {
         // Free-access accounts are named after the device (12 hex digits); that
         // means nothing to the customer, so say "Free access" instead
@@ -342,6 +344,18 @@ async function logout() {
 $('voucher-form').addEventListener('submit', voucherLogin);
 $('free-form')?.addEventListener('submit', freeLogin);
 $('logout').addEventListener('click', logout);
+// "Buy more time or data": the buy form, with this session's voucher filled in
+$('topup-start')?.addEventListener('click', () => {
+    clearTimeout(refreshTimer);
+    show('login');
+    const field = $('topup-username');
+    if (field && statusUser && !/^[0-9a-f]{12}$/.test(statusUser)) {
+        field.value = statusUser;
+        $('topup-details').open = true;
+    }
+    $('pay-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 $('forget-device')?.addEventListener('click', async () => {
     try {
         const resp = await post(i18n.device_forget_url);

@@ -73,6 +73,15 @@
                     <input class="field__input" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
                     <span class="field__help">{% trans %}portal.pay.email.help{% endtrans %}</span>
                 </label>
+                <details class="topup" id="topup-details">
+                    <summary>{% trans %}portal.topup.summary{% endtrans %}</summary>
+                    <label class="field">
+                        <span class="field__label">{% trans %}portal.topup.label{% endtrans %}</span>
+                        <input class="field__input" type="text" name="topup" id="topup-username" maxlength="64"
+                               autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+                        <span class="field__help">{% trans %}portal.topup.help{% endtrans %}</span>
+                    </label>
+                </details>
                 {% if gateways|length > 1 %}
                     <fieldset class="providers">
                         <legend class="field__label">{% trans %}portal.pay.provider{% endtrans %}</legend>
@@ -142,6 +151,9 @@
         </div>
         <p class="status__unlimited" id="status-unlimited" hidden>{% trans %}portal.status.unlimited{% endtrans %}</p>
         <a class="btn btn--primary" id="continue-link" href="#" hidden>{% trans %}portal.status.continue{% endtrans %}</a>
+        {% if plans %}
+            <button type="button" class="btn btn--secondary" id="topup-start">{% trans %}portal.topup.start{% endtrans %}</button>
+        {% endif %}
         <button type="button" class="btn btn--ghost" id="logout">{% trans %}portal.status.logout{% endtrans %}</button>
         {% if rememberDevices %}
             <button type="button" class="link-button" id="forget-device" hidden>{% trans %}portal.remember.forget{% endtrans %}</button>

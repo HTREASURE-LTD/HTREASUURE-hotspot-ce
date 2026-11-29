@@ -290,6 +290,79 @@ class PaymentTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testTopUpAddsThePlanToAnExistingVoucher(): void
+    {
+        $this->enable();
+        $this->mockPaystack();
+        // A plan whose group gives 1 GiB and 30 minutes
+        $this->db->insert('`groups`', ['name' => 'PHPUnit top-up', 'MaxOctets' => 1073741824, 'MaxSeconds' => 1800, 'lastUpdated' => date('Y-m-d H:i:s')]);
+        $groupId = (int) $this->db->lastInsertId();
+        $topupGroup = static::getContainer()->get('doctrine')->getRepository(Group::class)->find($groupId);
+        $this->planId = $this->payments()->savePlan(null, 'PHPUnit top-up plan', null, 50000, $topupGroup, true, 0);
+        // An existing voucher that has run out and expired
+        $voucher = 'zztopup1';
+        foreach (['radcheck'] as $t) {
+            $this->db->delete($t, ['UserName' => $voucher]);
+        }
+        $this->db->delete('users', ['username' => $voucher]);
+        $this->db->insert('users', ['username' => $voucher, 'comment' => 'top-up test']);
+        foreach (['Cleartext-Password' => 'oldpass1', 'Max-Octets' => (string) (100 * 1048576), 'Max-All-Session' => '3600', 'Expiration' => 'January 01 2020 00:00:00'] as $attr => $value) {
+            $this->db->insert('radcheck', ['UserName' => $voucher, 'Attribute' => $attr, 'op' => ':=', 'Value' => $value]);
+        }
+
+        try {
+            $crawler = $this->client->request('GET', self::PORTAL_URL);
+            $form = $crawler->filter('form#pay-form')->form();
+            $form['email'] = self::EMAIL;
+            $form['plan']->select((string) $this->planId);
+            $form['provider']->select('paystack');
+            $form['topup'] = $voucher;
+            $this->client->submit($form);
+            self::assertResponseRedirects('https://checkout.paystack.com/phpunit');
+            $reference = $this->db->fetchOne('SELECT reference FROM payment WHERE email = ? ORDER BY id DESC LIMIT 1', [self::EMAIL]);
+
+            $usersBefore = (int) $this->db->fetchOne('SELECT COUNT(*) FROM users');
+            $this->client->request('GET', '/uam/pay/' . $reference);
+            self::assertResponseIsSuccessful();
+            self::assertSelectorTextContains('.payment', 'Voucher topped up');
+            self::assertSelectorNotExists('#paid-password', 'a top-up never shows the voucher password');
+
+            $check = fn (string $attr) => $this->db->fetchOne('SELECT Value FROM radcheck WHERE UserName = ? AND Attribute = ?', [$voucher, $attr]);
+            self::assertSame((string) (100 * 1048576 + 1073741824), $check('Max-Octets'));
+            self::assertSame('5400', $check('Max-All-Session'));
+            self::assertFalse($check('Expiration'), 'an expiry in the past is removed');
+            self::assertSame('oldpass1', $check('Cleartext-Password'));
+            self::assertSame($usersBefore, (int) $this->db->fetchOne('SELECT COUNT(*) FROM users'), 'no new voucher');
+            $paid = $this->payments()->payment($reference);
+            self::assertSame('paid', $paid['status']);
+            self::assertSame($voucher, $paid['username']);
+
+            // Coming back again does not add it twice
+            $this->client->request('GET', '/uam/pay/' . $reference);
+            self::assertSame('5400', $check('Max-All-Session'));
+        } finally {
+            $this->db->delete('radcheck', ['UserName' => $voucher]);
+            $this->db->delete('users', ['username' => $voucher]);
+            $this->db->executeStatement('DELETE FROM payment WHERE email = ?', [self::EMAIL]);
+            $this->db->delete('payment_plan', ['id' => $this->planId]);
+            $this->db->delete('`groups`', ['id' => $groupId]);
+        }
+    }
+
+    public function testTopUpOfUnknownVoucherIsRefused(): void
+    {
+        $this->enable();
+        $this->mockPaystack();
+        $crawler = $this->client->request('GET', self::PORTAL_URL);
+        $form = $crawler->filter('form#pay-form')->form();
+        $form['email'] = self::EMAIL;
+        $form['topup'] = 'no-such-voucher';
+        $this->client->submit($form);
+        self::assertResponseStatusCodeSame(400);
+        self::assertSelectorTextContains('.payment', 'could not find that voucher');
+        self::assertSame(0, (int) $this->db->fetchOne('SELECT COUNT(*) FROM payment WHERE email = ?', [self::EMAIL]));
+    }
+
     public function testPaystackWebhookIsSigned(): void
     {
         $this->enable();

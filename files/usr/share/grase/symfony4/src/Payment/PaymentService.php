@@ -106,7 +106,7 @@ class PaymentService
      * Record a pending payment for a plan; the reference is random (it is also
      * what lets the customer see their voucher after paying)
      */
-    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp): array
+    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp, ?string $topupUsername = null): array
     {
         $payment = [
             'reference'   => 'HT-' . strtoupper(bin2hex(random_bytes(10))),
@@ -121,6 +121,7 @@ class PaymentService
             'client_ip'   => $clientIp && filter_var($clientIp, FILTER_VALIDATE_IP) ? $clientIp : null,
             'status'      => self::STATUS_PENDING,
             'created_at'  => date('Y-m-d H:i:s'),
+            'topup_username' => $topupUsername,
         ];
         $this->db->insert('payment', $payment);
 
@@ -198,7 +199,16 @@ class PaymentService
 
                 return;
             }
-            [$username] = $this->vouchers->createAccount($group, sprintf('Paid %s (%s)', $locked['plan_name'], $reference));
+            if (!empty($locked['topup_username'])) {
+                $username = $this->applyTopup((string) $locked['topup_username'], $group);
+                if (null === $username) {
+                    $db->update('payment', ['status' => self::STATUS_FAILED, 'message' => 'Voucher to top up no longer exists; refund the customer'], ['reference' => $reference]);
+
+                    return;
+                }
+            } else {
+                [$username] = $this->vouchers->createAccount($group, sprintf('Paid %s (%s)', $locked['plan_name'], $reference));
+            }
             $db->update('payment', [
                 'status'       => self::STATUS_PAID,
                 'provider_ref' => $result->providerRef,
@@ -211,10 +221,48 @@ class PaymentService
         return $this->payment($reference);
     }
 
+    /** A voucher that can be topped up: an existing account with a password */
+    public function canTopUp(string $username): bool
+    {
+        return false !== $this->db->fetchOne(
+            "SELECT 1 FROM radcheck WHERE UserName = ? AND Attribute = 'Cleartext-Password'",
+            [$username]
+        );
+    }
+
+    /**
+     * Add the plan group's data and time to a voucher's own limits. A limit the
+     * voucher does not have (unlimited) stays unlimited. An expiry date in the
+     * past is removed, so the voucher can be used again.
+     *
+     * @return string|null the username, or null when the voucher is gone
+     */
+    private function applyTopup(string $username, Group $group): ?string
+    {
+        if (!$this->canTopUp($username)) {
+            return null;
+        }
+        foreach (['Max-Octets' => $group->getMaxOctets(), 'Max-All-Session' => $group->getMaxSeconds()] as $attribute => $add) {
+            if ($add > 0) {
+                $this->db->executeStatement(
+                    'UPDATE radcheck SET Value = CAST(CAST(Value AS UNSIGNED) + ? AS CHAR) WHERE UserName = ? AND Attribute = ?',
+                    [(int) $add, $username, $attribute]
+                );
+            }
+        }
+        $this->db->executeStatement(
+            "DELETE FROM radcheck WHERE UserName = ? AND Attribute = 'Expiration' AND STR_TO_DATE(Value, '%M %d %Y %H:%i:%s') < NOW()",
+            [$username]
+        );
+
+        return $username;
+    }
+
     /** The voucher password for a paid payment (shown to the customer once paid) */
     public function voucherPassword(array $payment): ?string
     {
-        if (self::STATUS_PAID !== $payment['status'] || !$payment['username']) {
+        // A top-up customer already has their voucher; never show its password from a payment page
+        if (self::STATUS_PAID !== $payment['status'] || !$payment['username'] || !empty($payment['topup_username'])) {
             return null;
         }
         $password = $this->db->fetchOne(

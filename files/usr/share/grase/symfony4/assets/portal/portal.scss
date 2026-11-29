@@ -407,6 +407,17 @@ body.portal {
     code { font-size: .8rem; }
 }
 
+.topup {
+    margin: 0 0 14px;
+    summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: .92rem;
+        margin-bottom: 8px;
+    }
+}
+
 .link-button {
     display: block;
     margin: 12px auto 0;
