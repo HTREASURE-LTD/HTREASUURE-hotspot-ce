@@ -294,6 +294,19 @@ enough disk space), and the same line goes to the system log (`journalctl -t ht-
 A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
 and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
 
+## Portal languages
+
+The captive portal (login, payment and blocked-site pages) is in English, Nigerian Pidgin,
+Yoruba, Hausa and Igbo. Customers pick a language at the top of the page; the choice is
+remembered on their phone for a year. Without a choice, the phone's own language is used
+when it is one of these, else English. Your own text (business name, welcome message, plan
+names, terms) is shown as you wrote it. Admin pages stay in English.
+
+The Pidgin, Yoruba, Hausa and Igbo wording has not yet been checked by native speakers:
+`docs/portal-translations-review.csv` lists every message with the English and the four
+translations, for a reviewer to correct. The texts are in
+`files/usr/share/grase/symfony4/translations/{messages+intl-icu,js}.<pcm|yo|ha|ig>.xlf`.
+
 ## Diagnostics
 
 ```bash

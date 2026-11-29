@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ha">
+  <file id="js.ha">
+    <unit id="h39ca646" name="portal.js.error_server">
+      <segment>
+        <source>portal.js.error_server</source>
+        <target>Ba a iya kaiwa ga hotspot ba. Tabbatar kana haɗe da Wi-Fi ɗinsa, sannan ka sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="hbbdf19d" name="portal.js.error_both_needed">
+      <segment>
+        <source>portal.js.error_both_needed</source>
+        <target>Shigar da sunan mai amfani da kalmar sirri.</target>
+      </segment>
+    </unit>
+    <unit id="hace37ad" name="portal.js.error_challenge">
+      <segment>
+        <source>portal.js.error_challenge</source>
+        <target>Hotspot bai amsa cikin tsaro ba. Don Allah sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="hb06c8f8" name="portal.js.error_login">
+      <segment>
+        <source>portal.js.error_login</source>
+        <target>Shiga bai yi nasara ba. Duba sunan mai amfani da kalmar sirri.</target>
+      </segment>
+    </unit>
+    <unit id="h3ccf5d4" name="portal.js.error_free">
+      <segment>
+        <source>portal.js.error_free</source>
+        <target>Shiga kyauta ba ya samuwa yanzu. Don Allah nemi voucher daga ma’aikata.</target>
+      </segment>
+    </unit>
+    <unit id="h3e98400" name="portal.js.error_terms">
+      <segment>
+        <source>portal.js.error_terms</source>
+        <target>Don Allah ka fara yarda da sharuɗɗan amfani.</target>
+      </segment>
+    </unit>
+    <unit id="h467bfa1" name="portal.js.error_logoff">
+      <segment>
+        <source>portal.js.error_logoff</source>
+        <target>Ba a iya cire haɗi ba. Don Allah sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="h21db945" name="portal.js.already">
+      <segment>
+        <source>portal.js.already</source>
+        <target>Ka riga ka haɗu.</target>
+      </segment>
+    </unit>
+    <unit id="h9a36fe9" name="portal.js.success">
+      <segment>
+        <source>portal.js.success</source>
+        <target>Ka haɗu. Ji daɗi!</target>
+      </segment>
+    </unit>
+    <unit id="h6df91f1" name="portal.js.logged_in_as">
+      <segment>
+        <source>portal.js.logged_in_as</source>
+        <target>An shiga a matsayin {username}</target>
+      </segment>
+    </unit>
+    <unit id="h8c4851d" name="portal.js.left">
+      <segment>
+        <source>portal.js.left</source>
+        <target>Saura {amount}</target>
+      </segment>
+    </unit>
+    <unit id="hfb7cd07" name="portal.js.confirm_logout">
+      <segment>
+        <source>portal.js.confirm_logout</source>
+        <target>Cire haɗi yanzu? Za ka sake shiga kafin ka dawo kan intanet.</target>
+      </segment>
+    </unit>
+    <unit id="heded2ad" name="portal.js.free_access">
+      <segment>
+        <source>portal.js.free_access</source>
+        <target>Shiga kyauta</target>
+      </segment>
+    </unit>
+    <unit id="h6e7ded5" name="portal.voucher.show">
+      <segment>
+        <source>portal.voucher.show</source>
+        <target>Nuna</target>
+      </segment>
+    </unit>
+    <unit id="h72ba293" name="portal.voucher.hide">
+      <segment>
+        <source>portal.voucher.hide</source>
+        <target>Ɓoye</target>
+      </segment>
+    </unit>
+    <unit id="h0ccde6a" name="portal.js.remembered">
+      <segment>
+        <source>portal.js.remembered</source>
+        <target>Barka da dawowa. Ka haɗu.</target>
+      </segment>
+    </unit>
+    <unit id="h32d37bd" name="portal.js.forgotten">
+      <segment>
+        <source>portal.js.forgotten</source>
+        <target>Wannan na’ura ba za ta sake shiga da kanta ba.</target>
+      </segment>
+    </unit>
+    <unit id="hac75ddd" name="portal.remember.label">
+      <segment>
+        <source>portal.remember.label</source>
+        <target>Tuna da wannan na’ura</target>
+      </segment>
+    </unit>
+    <unit id="he862532" name="portal.js.balance_wrong">
+      <segment>
+        <source>portal.js.balance_wrong</source>
+        <target>Voucher ko kalmar sirri ba daidai ba ne.</target>
+      </segment>
+    </unit>
+    <unit id="h76e1531" name="portal.js.balance_too_many">
+      <segment>
+        <source>portal.js.balance_too_many</source>
+        <target>Dubawa ya yi yawa. Jira ’yan mintuna ka sake gwadawa.</target>
+      </segment>
+    </unit>
+    <unit id="h9723eb9" name="portal.js.balance_for">
+      <segment>
+        <source>portal.js.balance_for</source>
+        <target>Voucher {voucher}</target>
+      </segment>
+    </unit>
+    <unit id="ha2b1e9e" name="portal.js.balance_time">
+      <segment>
+        <source>portal.js.balance_time</source>
+        <target>Lokacin da ya rage</target>
+      </segment>
+    </unit>
+    <unit id="hd461024" name="portal.js.balance_data">
+      <segment>
+        <source>portal.js.balance_data</source>
+        <target>Data da ya rage</target>
+      </segment>
+    </unit>
+    <unit id="h94aa879" name="portal.js.balance_unlimited">
+      <segment>
+        <source>portal.js.balance_unlimited</source>
+        <target>Babu iyaka</target>
+      </segment>
+    </unit>
+    <unit id="hbb98cfd" name="portal.js.balance_expires">
+      <segment>
+        <source>portal.js.balance_expires</source>
+        <target>Tana aiki har zuwa</target>
+      </segment>
+    </unit>
+    <unit id="h77f541e" name="portal.js.balance_starts">
+      <segment>
+        <source>portal.js.balance_starts</source>
+        <target>{period} daga lokacin da ka fara shiga</target>
+      </segment>
+    </unit>
+    <unit id="h7148d1a" name="portal.js.balance_expired">
+      <segment>
+        <source>portal.js.balance_expired</source>
+        <target>Wannan voucher ta ƙare.</target>
+      </segment>
+    </unit>
+    <unit id="h60171d5" name="portal.js.balance_used_up">
+      <segment>
+        <source>portal.js.balance_used_up</source>
+        <target>An gama amfani da wannan voucher. Sayi ƙarin lokaci ko data, ko ka nemi sabuwar voucher.</target>
+      </segment>
+    </unit>
+    <unit id="h68d3a3f" name="portal.js.balance_locked">
+      <segment>
+        <source>portal.js.balance_locked</source>
+        <target>An kashe wannan voucher. Tambayi a kanta.</target>
+      </segment>
+    </unit>
+    <unit id="h207d969" name="portal.js.balance_use">
+      <segment>
+        <source>portal.js.balance_use</source>
+        <target>Shiga da wannan voucher</target>
+      </segment>
+    </unit>
+    <unit id="h71adbbd" name="portal.js.error_devices">
+      <segment>
+        <source>portal.js.error_devices</source>
+        <target>Wata na’ura tana amfani da wannan voucher yanzu. Fita a can tukuna, ko jira ’yan mintuna bayan ta cire haɗi.</target>
+      </segment>
+    </unit>
+    <unit id="h7bd0f57" name="portal.js.error_closed">
+      <segment>
+        <source>portal.js.error_closed</source>
+        <target>Wi-Fi a rufe yake yanzu. Don Allah dawo a lokacin buɗewa.</target>
+      </segment>
+    </unit>
+    <unit id="h5b30484" name="portal.js.error_closed_hours">
+      <segment>
+        <source>portal.js.error_closed_hours</source>
+        <target>Wi-Fi a rufe yake yanzu. Lokacin buɗewa yau: %hours%.</target>
+      </segment>
+    </unit>
+    <unit id="h0fdf6b5" name="portal.js.error_trial_used">
+      <segment>
+        <source>portal.js.error_trial_used</source>
+        <target>Ka yi amfani da lokacin kyauta na yau a wannan waya. Shiga da voucher, sayi shiga, ko ka dawo gobe.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

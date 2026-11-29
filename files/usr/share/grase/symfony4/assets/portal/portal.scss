@@ -63,6 +63,32 @@ body.portal {
     padding: max(24px, env(safe-area-inset-top)) 16px 16px;
 }
 
+.portal__langs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 6px;
+    margin: 0 0 8px;
+    font-size: 0.8125rem;
+}
+
+.portal__lang {
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.75;
+
+    &:hover, &:focus-visible { opacity: 1; text-decoration: underline; }
+}
+
+.portal__lang--current {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    opacity: 1;
+    font-weight: 600;
+}
+
 .portal__brand {
     text-align: center;
     margin: 8px 0 20px;
