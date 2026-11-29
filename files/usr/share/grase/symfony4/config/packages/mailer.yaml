@@ -1,0 +1,5 @@
+# The daily sales email builds its own SMTP transport from Settings > Daily email;
+# nothing sends through this default transport.
+framework:
+    mailer:
+        dsn: 'null://null'

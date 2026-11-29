@@ -1,0 +1,66 @@
+{% macro naira(k) %}₦{{ (k / 100)|number_format(k % 100 ? 2 : 0) }}{% endmacro %}
+{% macro mb(b) %}{{ b >= 1073741824 ? (b / 1073741824)|number_format(1) ~ ' GB' : (b / 1048576)|number_format(0) ~ ' MB' }}{% endmacro %}
+{% import _self as m %}
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ name }}</title></head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#111827">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6">
+<tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px;overflow:hidden">
+    <tr><td style="padding:24px 24px 8px">
+        <p style="margin:0;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em">{{ name }} · {{ 'daily_email.heading'|trans }}</p>
+        <h1 style="margin:6px 0 0;font-size:22px">{{ day|date('l j F Y') }}</h1>
+    </td></tr>
+    <tr><td style="padding:16px 24px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="padding:14px;background:#ecfdf3;border-radius:8px" width="50%">
+                    <div style="font-size:13px;color:#067647">{{ 'daily_email.sales'|trans }}</div>
+                    <div style="font-size:26px;font-weight:bold;color:#067647" id="total">{{ m.naira(s.sales.total_kobo) }}</div>
+                    <div style="font-size:13px;color:#374151">{{ 'daily_email.payments'|trans({count: s.sales.count}) }}{% if s.sales.topups %} · {{ 'daily_email.topups'|trans({count: s.sales.topups}) }}{% endif %}</div>
+                </td>
+                <td width="12"></td>
+                <td style="padding:14px;background:#eff6ff;border-radius:8px" width="50%">
+                    <div style="font-size:13px;color:#1d4ed8">{{ 'daily_email.customers'|trans }}</div>
+                    <div style="font-size:26px;font-weight:bold;color:#1d4ed8">{{ s.usage.users }}</div>
+                    <div style="font-size:13px;color:#374151">{{ 'daily_email.sessions'|trans({count: s.usage.sessions}) }} · {{ m.mb(s.usage.bytes) }}</div>
+                </td>
+            </tr>
+        </table>
+        <p style="margin:12px 0 0;font-size:13px;color:#4b5563">
+            {{ 'daily_email.yesterday'|trans({total: m.naira(s.previous_total_kobo) ~ ''}) }}
+            {% if s.usage.busiest_hour is not null %} · {{ 'daily_email.busiest'|trans({from: '%02d:00'|format(s.usage.busiest_hour), to: '%02d:00'|format((s.usage.busiest_hour + 1) % 24)}) }}{% endif %}
+        </p>
+    </td></tr>
+    {% if s.plans %}
+    <tr><td style="padding:8px 24px">
+        <h2 style="font-size:15px;margin:8px 0">{{ 'daily_email.by_plan'|trans }}</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
+            {% for p in s.plans %}
+                <tr><td style="padding:6px 0;border-top:1px solid #e5e7eb">{{ p.plan }}</td>
+                    <td style="padding:6px 0;border-top:1px solid #e5e7eb;color:#6b7280" align="right">× {{ p.count }}</td>
+                    <td style="padding:6px 0 6px 16px;border-top:1px solid #e5e7eb" align="right"><strong>{{ m.naira(p.total_kobo) }}</strong></td></tr>
+            {% endfor %}
+        </table>
+        {% if s.providers|length > 1 %}
+            <p style="font-size:13px;color:#6b7280;margin:8px 0 0">{% for p in s.providers %}{{ p.provider|capitalize }} {{ m.naira(p.total_kobo) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        {% endif %}
+    </td></tr>
+    {% else %}
+    <tr><td style="padding:8px 24px;font-size:14px;color:#6b7280">{{ 'daily_email.no_sales'|trans }}</td></tr>
+    {% endif %}
+    {% if s.sales.failed or s.sms.failed %}
+    <tr><td style="padding:8px 24px">
+        <p style="margin:0;padding:10px 12px;background:#fffbeb;border-radius:8px;font-size:13px;color:#92400e">
+            {% if s.sales.failed %}{{ 'daily_email.failed'|trans({count: s.sales.failed}) }}{% endif %}
+            {% if s.sms.failed %}{{ 'daily_email.sms_failed'|trans({count: s.sms.failed}) }}{% endif %}
+        </p>
+    </td></tr>
+    {% endif %}
+    <tr><td style="padding:16px 24px 24px;font-size:12px;color:#9ca3af">{{ 'daily_email.footer'|trans }}</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
