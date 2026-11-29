@@ -1,0 +1,24 @@
+{% macro naira(k) %}N{{ (k / 100)|number_format(k % 100 ? 2 : 0) }}{% endmacro %}
+{% macro mb(b) %}{{ b >= 1073741824 ? (b / 1073741824)|number_format(1) ~ ' GB' : (b / 1048576)|number_format(0) ~ ' MB' }}{% endmacro %}
+{% import _self as m %}
+{{ name }} - {{ 'daily_email.heading'|trans }} - {{ day|date('l j F Y') }}
+
+{{ 'daily_email.sales'|trans }}: {{ m.naira(s.sales.total_kobo) }} ({{ 'daily_email.payments'|trans({count: s.sales.count}) }}{% if s.sales.topups %}, {{ 'daily_email.topups'|trans({count: s.sales.topups}) }}{% endif %})
+{{ 'daily_email.yesterday'|trans({total: m.naira(s.previous_total_kobo) ~ ''}) }}
+{{ 'daily_email.customers'|trans }}: {{ s.usage.users }} ({{ 'daily_email.sessions'|trans({count: s.usage.sessions}) }}, {{ m.mb(s.usage.bytes) }})
+{% if s.plans %}
+
+{{ 'daily_email.by_plan'|trans }}:
+{% for p in s.plans %}
+  {{ p.plan }} x {{ p.count }}: {{ m.naira(p.total_kobo) }}
+{% endfor %}
+{% else %}
+
+{{ 'daily_email.no_sales'|trans }}
+{% endif %}
+{% if s.sales.failed %}{{ 'daily_email.failed'|trans({count: s.sales.failed}) }}
+{% endif %}
+{% if s.sms.failed %}{{ 'daily_email.sms_failed'|trans({count: s.sms.failed}) }}
+{% endif %}
+
+{{ 'daily_email.footer'|trans }}

@@ -271,6 +271,19 @@ topped up). If an SMS fails, the payment still completes and the voucher is on t
 customer's screen; Payments shows "SMS sent" or "SMS failed" for each one. The hotspot
 needs internet access to reach Termii (it is the server that sends, not the customer).
 
+## Daily sales email
+
+**Settings > Daily email** emails the day's sales to up to 5 addresses at a time you choose
+(server time). The email has the day's total and payments, top-ups, sales by plan, the day
+before for comparison, customers, sessions and data used, and any failed payments or
+voucher SMS. It is sent through your own email account over SMTP. For Gmail: server
+`smtp.gmail.com`, STARTTLS, port 587, your Gmail address, and an app password (Google
+Account > Security > App passwords). The password is saved on the hotspot only and never
+shown again. "Preview" shows today's email and "Send today's email now" sends it at once.
+Cron checks every 5 minutes and sends it once a day; if sending fails (no internet, wrong
+password) it tries again on the next run. From the command line:
+`sudo -u www-data php bin/console grase:daily-email:send --now [--date YYYY-MM-DD]`.
+
 ## Diagnostics
 
 ```bash

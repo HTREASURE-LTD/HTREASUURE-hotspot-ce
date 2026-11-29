@@ -87,8 +87,20 @@ class Setting
     public const SMS_TERMII_CHANNEL = 'smsTermiiChannel';
     public const SMS_TERMII_URL = 'smsTermiiUrl';
 
-    /** Never shown or logged: edited only in Settings > Payments and Settings > SMS */
-    public const SECRET_SETTINGS = [self::PAYMENTS_PAYSTACK_SECRET, self::PAYMENTS_FLUTTERWAVE_SECRET, self::PAYMENTS_FLUTTERWAVE_HASH, self::SMS_TERMII_KEY];
+    /** Daily sales email (Settings > Daily email) and the SMTP server it is sent through */
+    public const DAILY_EMAIL_ENABLED = 'dailyEmailEnabled';
+    public const DAILY_EMAIL_TO = 'dailyEmailTo';
+    public const DAILY_EMAIL_TIME = 'dailyEmailTime';
+    public const DAILY_EMAIL_LAST_SENT = 'dailyEmailLastSent';
+    public const SMTP_HOST = 'smtpHost';
+    public const SMTP_PORT = 'smtpPort';
+    public const SMTP_SECURITY = 'smtpSecurity';
+    public const SMTP_USER = 'smtpUser';
+    public const SMTP_PASSWORD = 'smtpPassword';
+    public const SMTP_FROM = 'smtpFrom';
+
+    /** Never shown or logged: edited only in Settings > Payments, SMS and Daily email */
+    public const SECRET_SETTINGS = [self::PAYMENTS_PAYSTACK_SECRET, self::PAYMENTS_FLUTTERWAVE_SECRET, self::PAYMENTS_FLUTTERWAVE_HASH, self::SMS_TERMII_KEY, self::SMTP_PASSWORD];
 
     public static function isSecret(string $name): bool
     {

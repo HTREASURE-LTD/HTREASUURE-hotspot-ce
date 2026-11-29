@@ -4440,5 +4440,341 @@ another-site.com</target>
         <target>We've also sent it by SMS to {phone}.</target>
       </segment>
     </unit>
+    <unit id="h71631f5" name="daily_email.menu">
+      <segment>
+        <source>daily_email.menu</source>
+        <target>Daily email</target>
+      </segment>
+    </unit>
+    <unit id="h97bcc71" name="daily_email.title">
+      <segment>
+        <source>daily_email.title</source>
+        <target>Daily email</target>
+      </segment>
+    </unit>
+    <unit id="h2a4fc25" name="daily_email.subtitle">
+      <segment>
+        <source>daily_email.subtitle</source>
+        <target>The day's sales, emailed to you every evening</target>
+      </segment>
+    </unit>
+    <unit id="h28edf0d" name="daily_email.card.report">
+      <segment>
+        <source>daily_email.card.report</source>
+        <target>Daily sales email</target>
+      </segment>
+    </unit>
+    <unit id="hae7cabb" name="daily_email.enabled">
+      <segment>
+        <source>daily_email.enabled</source>
+        <target>Email the day's sales summary every day</target>
+      </segment>
+    </unit>
+    <unit id="h65760bd" name="daily_email.to">
+      <segment>
+        <source>daily_email.to</source>
+        <target>Send to</target>
+      </segment>
+    </unit>
+    <unit id="h6089d18" name="daily_email.to.help">
+      <segment>
+        <source>daily_email.to.help</source>
+        <target>Up to 5 email addresses, separated by commas.</target>
+      </segment>
+    </unit>
+    <unit id="hb85bd2c" name="daily_email.time">
+      <segment>
+        <source>daily_email.time</source>
+        <target>Send at</target>
+      </segment>
+    </unit>
+    <unit id="h02f0af9" name="daily_email.time.help">
+      <segment>
+        <source>daily_email.time.help</source>
+        <target>Server time. The email covers the day so far.</target>
+      </segment>
+    </unit>
+    <unit id="hac31e34" name="daily_email.last_sent">
+      <segment>
+        <source>daily_email.last_sent</source>
+        <target>Last sent for {date}.</target>
+      </segment>
+    </unit>
+    <unit id="hea41669" name="daily_email.card.smtp">
+      <segment>
+        <source>daily_email.card.smtp</source>
+        <target>Email account it is sent from (SMTP)</target>
+      </segment>
+    </unit>
+    <unit id="h6db8e3a" name="daily_email.host">
+      <segment>
+        <source>daily_email.host</source>
+        <target>SMTP server</target>
+      </segment>
+    </unit>
+    <unit id="h8f6d58f" name="daily_email.security">
+      <segment>
+        <source>daily_email.security</source>
+        <target>Security</target>
+      </segment>
+    </unit>
+    <unit id="h23dfa63" name="daily_email.security.tls">
+      <segment>
+        <source>daily_email.security.tls</source>
+        <target>STARTTLS</target>
+      </segment>
+    </unit>
+    <unit id="hcee99cb" name="daily_email.security.ssl">
+      <segment>
+        <source>daily_email.security.ssl</source>
+        <target>SSL/TLS</target>
+      </segment>
+    </unit>
+    <unit id="hd15706d" name="daily_email.security.none">
+      <segment>
+        <source>daily_email.security.none</source>
+        <target>None</target>
+      </segment>
+    </unit>
+    <unit id="h72fbe72" name="daily_email.port">
+      <segment>
+        <source>daily_email.port</source>
+        <target>Port</target>
+      </segment>
+    </unit>
+    <unit id="h5a92116" name="daily_email.user">
+      <segment>
+        <source>daily_email.user</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="h4d8b3c3" name="daily_email.password">
+      <segment>
+        <source>daily_email.password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="hf1ba66c" name="daily_email.password.keep">
+      <segment>
+        <source>daily_email.password.keep</source>
+        <target>Saved: leave empty to keep it</target>
+      </segment>
+    </unit>
+    <unit id="he2dce46" name="daily_email.password.remove">
+      <segment>
+        <source>daily_email.password.remove</source>
+        <target>Remove the saved password</target>
+      </segment>
+    </unit>
+    <unit id="h125b9e0" name="daily_email.from">
+      <segment>
+        <source>daily_email.from</source>
+        <target>From address</target>
+      </segment>
+    </unit>
+    <unit id="h7da534a" name="daily_email.from.help">
+      <segment>
+        <source>daily_email.from.help</source>
+        <target>Usually the same as the username.</target>
+      </segment>
+    </unit>
+    <unit id="h75883ec" name="daily_email.save">
+      <segment>
+        <source>daily_email.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h3de2a2e" name="daily_email.saved">
+      <segment>
+        <source>daily_email.saved</source>
+        <target>Daily email settings saved.</target>
+      </segment>
+    </unit>
+    <unit id="h779fef2" name="daily_email.preview">
+      <segment>
+        <source>daily_email.preview</source>
+        <target>Preview</target>
+      </segment>
+    </unit>
+    <unit id="h1f0b0ac" name="daily_email.test.button">
+      <segment>
+        <source>daily_email.test.button</source>
+        <target>Send today's email now</target>
+      </segment>
+    </unit>
+    <unit id="h45615c1" name="daily_email.test.sent">
+      <segment>
+        <source>daily_email.test.sent</source>
+        <target>Email sent to {to}. Check the inbox (and the spam folder).</target>
+      </segment>
+    </unit>
+    <unit id="h25ad024" name="daily_email.test.failed">
+      <segment>
+        <source>daily_email.test.failed</source>
+        <target>The email was not sent: {error}</target>
+      </segment>
+    </unit>
+    <unit id="hfbf92df" name="daily_email.test_audit">
+      <segment>
+        <source>daily_email.test_audit</source>
+        <target>Daily email sent now</target>
+      </segment>
+    </unit>
+    <unit id="h341976c" name="daily_email.about.title">
+      <segment>
+        <source>daily_email.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="hd20364e" name="daily_email.about.text">
+      <segment>
+        <source>daily_email.about.text</source>
+        <target>Every day at the time you choose, the hotspot emails the day's sales by plan, the number of customers, sessions and data used. It needs internet access and an email account to send from.</target>
+      </segment>
+    </unit>
+    <unit id="he5a6fd8" name="daily_email.about.gmail">
+      <segment>
+        <source>daily_email.about.gmail</source>
+        <target>Gmail: server smtp.gmail.com, STARTTLS, port 587, your Gmail address as username, and an app password (Google Account &gt; Security &gt; App passwords), not your normal password. The password is saved on this hotspot only and never shown again.</target>
+      </segment>
+    </unit>
+    <unit id="hca839c6" name="daily_email.error.to">
+      <segment>
+        <source>daily_email.error.to</source>
+        <target>One of the addresses to send to is not an email address.</target>
+      </segment>
+    </unit>
+    <unit id="hcadc5ec" name="daily_email.error.too_many">
+      <segment>
+        <source>daily_email.error.too_many</source>
+        <target>Send to at most {max} addresses.</target>
+      </segment>
+    </unit>
+    <unit id="h070611b" name="daily_email.error.time">
+      <segment>
+        <source>daily_email.error.time</source>
+        <target>Choose the time to send at.</target>
+      </segment>
+    </unit>
+    <unit id="h0d1a3eb" name="daily_email.error.host">
+      <segment>
+        <source>daily_email.error.host</source>
+        <target>Enter the SMTP server's name only, for example smtp.gmail.com.</target>
+      </segment>
+    </unit>
+    <unit id="h2bb897f" name="daily_email.error.security">
+      <segment>
+        <source>daily_email.error.security</source>
+        <target>Choose the security.</target>
+      </segment>
+    </unit>
+    <unit id="hccc1fb3" name="daily_email.error.port">
+      <segment>
+        <source>daily_email.error.port</source>
+        <target>The port is a number from 1 to 65535.</target>
+      </segment>
+    </unit>
+    <unit id="hf4369f6" name="daily_email.error.from">
+      <segment>
+        <source>daily_email.error.from</source>
+        <target>The from address is not an email address.</target>
+      </segment>
+    </unit>
+    <unit id="hbd4b106" name="daily_email.error.login">
+      <segment>
+        <source>daily_email.error.login</source>
+        <target>The username or password is too long.</target>
+      </segment>
+    </unit>
+    <unit id="h89a365b" name="daily_email.error.incomplete">
+      <segment>
+        <source>daily_email.error.incomplete</source>
+        <target>To switch the daily email on, enter who to send to, the SMTP server and the from address.</target>
+      </segment>
+    </unit>
+    <unit id="h8de5460" name="daily_email.subject">
+      <segment>
+        <source>daily_email.subject</source>
+        <target>{name}: {total} sales on {date}</target>
+      </segment>
+    </unit>
+    <unit id="h01048c8" name="daily_email.heading">
+      <segment>
+        <source>daily_email.heading</source>
+        <target>Daily sales</target>
+      </segment>
+    </unit>
+    <unit id="h4b20804" name="daily_email.sales">
+      <segment>
+        <source>daily_email.sales</source>
+        <target>Sales</target>
+      </segment>
+    </unit>
+    <unit id="h85f6d13" name="daily_email.payments">
+      <segment>
+        <source>daily_email.payments</source>
+        <target>{count, plural, one {# payment} other {# payments}}</target>
+      </segment>
+    </unit>
+    <unit id="h3ddabda" name="daily_email.topups">
+      <segment>
+        <source>daily_email.topups</source>
+        <target>{count, plural, one {# top-up} other {# top-ups}}</target>
+      </segment>
+    </unit>
+    <unit id="h9c08fd6" name="daily_email.customers">
+      <segment>
+        <source>daily_email.customers</source>
+        <target>Customers online</target>
+      </segment>
+    </unit>
+    <unit id="h588f656" name="daily_email.sessions">
+      <segment>
+        <source>daily_email.sessions</source>
+        <target>{count, plural, one {# session} other {# sessions}}</target>
+      </segment>
+    </unit>
+    <unit id="h9a3ddeb" name="daily_email.yesterday">
+      <segment>
+        <source>daily_email.yesterday</source>
+        <target>Day before: {total}</target>
+      </segment>
+    </unit>
+    <unit id="h070d1fe" name="daily_email.busiest">
+      <segment>
+        <source>daily_email.busiest</source>
+        <target>Busiest hour: {from}–{to}</target>
+      </segment>
+    </unit>
+    <unit id="h8029ef6" name="daily_email.by_plan">
+      <segment>
+        <source>daily_email.by_plan</source>
+        <target>Sales by plan</target>
+      </segment>
+    </unit>
+    <unit id="hca6a4b8" name="daily_email.no_sales">
+      <segment>
+        <source>daily_email.no_sales</source>
+        <target>No paid sales today.</target>
+      </segment>
+    </unit>
+    <unit id="h92cb1ae" name="daily_email.failed">
+      <segment>
+        <source>daily_email.failed</source>
+        <target>{count, plural, one {# payment failed or was not completed.} other {# payments failed or were not completed.}} </target>
+      </segment>
+    </unit>
+    <unit id="hf4103f2" name="daily_email.sms_failed">
+      <segment>
+        <source>daily_email.sms_failed</source>
+        <target>{count, plural, one {# voucher SMS was not sent.} other {# voucher SMS were not sent.}}</target>
+      </segment>
+    </unit>
+    <unit id="h6bd5857" name="daily_email.footer">
+      <segment>
+        <source>daily_email.footer</source>
+        <target>Sent by your HT Hotspot CE gateway. Change or stop it in Settings &gt; Daily email.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
