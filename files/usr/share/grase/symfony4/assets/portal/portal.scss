@@ -417,3 +417,18 @@ body.portal {
         margin-bottom: 8px;
     }
 }
+
+.link-button {
+    display: block;
+    margin: 12px auto 0;
+    padding: 6px;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+#voucher-form .check { margin: 4px 0 14px; }

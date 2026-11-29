@@ -26,6 +26,9 @@ let pending = false;
 let refreshTimer = null;
 let jsonpCounter = 0;
 let statusUser = null; // voucher of the logged-in session (for top-ups)
+let triedRemembered = false;   // ask the gateway once per page whether this device is remembered
+let rememberAfterLogin = false; // voucher login with "Remember this device" ticked
+let deviceLogin = false;        // the current login attempt is the remembered one
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -51,6 +54,37 @@ function message(text, kind = 'info') {
     div.className = `alert alert--${kind}`;
     div.textContent = text;
     box.appendChild(div);
+}
+
+/** POST to the portal's own endpoints (same origin as this page) */
+async function post(url, params = {}) {
+    const response = await fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        body: new URLSearchParams({ ...params, _token: i18n.device_token }),
+    });
+    return response.ok ? response.json() : { success: false };
+}
+
+function showForget(visible) {
+    const button = $('forget-device');
+    if (button) button.hidden = !visible;
+}
+
+/* A remembered device logs in by itself: the gateway (which knows the device
+   from CoovaChilli, not from anything sent here) answers the challenge. */
+async function tryRememberedLogin() {
+    triedRemembered = true;
+    try {
+        const resp = await post(i18n.device_login_url, { challenge });
+        if (!resp.success || typeof resp.username !== 'string' || typeof resp.response !== 'string') return;
+        show('loading');
+        pending = true;
+        deviceLogin = true;
+        handleReply(await chilli('logon', { username: resp.username, response: resp.response }));
+    } catch {
+        // Not remembered or not reachable: the normal login form stays
+    }
 }
 
 function jsonp(url, params = {}) {
@@ -151,9 +185,15 @@ function handleReply(resp) {
     switch (resp.clientState) {
         case STATE.AUTH:
             if (pending) {
-                message(t('success'), 'success');
+                message(t(deviceLogin ? 'remembered' : 'success'), 'success');
+                if (deviceLogin) showForget(true);
+                if (rememberAfterLogin && i18n.remember) {
+                    post(i18n.device_remember_url).then((r) => showForget(r.success === true)).catch(() => {});
+                }
             }
             pending = false;
+            deviceLogin = false;
+            rememberAfterLogin = false;
             renderStatus(resp);
             break;
         case STATE.AUTH_PENDING:
@@ -163,12 +203,17 @@ function handleReply(resp) {
         case STATE.AUTH_SPLASH:
             if (pending) {
                 pending = false;
-                if (typeof resp.message !== 'string') message(t('error_login'), 'error');
+                // A remembered voucher that has run out just shows the login form
+                if (typeof resp.message !== 'string' && !deviceLogin) message(t('error_login'), 'error');
+                if (deviceLogin) message('');
+                deviceLogin = false;
             }
             show('login');
             if (autoLogin) {
                 autoLogin = false;
                 $('voucher-form').requestSubmit();
+            } else if (i18n.remember && !triedRemembered && challenge) {
+                tryRememberedLogin();
             }
             break;
         default:
@@ -241,6 +286,7 @@ async function voucherLogin(event) {
         message(t('error_both_needed'), 'error');
         return;
     }
+    rememberAfterLogin = Boolean($('remember-device')?.checked);
     await login(async (chal) => ({
         username,
         response: new ChilliMD5().chap('00', password, chal),
@@ -308,6 +354,18 @@ $('topup-start')?.addEventListener('click', () => {
         $('topup-details').open = true;
     }
     $('pay-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('forget-device')?.addEventListener('click', async () => {
+    try {
+        const resp = await post(i18n.device_forget_url);
+        if (resp.success) {
+            showForget(false);
+            message(t('forgotten'), 'info');
+        }
+    } catch {
+        message(t('error_server'), 'error');
+    }
 });
 $('toggle-password').addEventListener('click', (event) => {
     const input = $('password');

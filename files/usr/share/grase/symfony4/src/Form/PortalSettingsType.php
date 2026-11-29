@@ -52,6 +52,11 @@ class PortalSettingsType extends AbstractType
                 'help'     => 'grase.form.portal.wifi-name.help',
                 'required' => false,
             ])
+            ->add('rememberDevices', CheckboxType::class, [
+                'label'    => 'grase.form.portal.remember-devices',
+                'help'     => 'grase.form.portal.remember-devices.help',
+                'required' => false,
+            ])
             ->add('supportName', TextType::class, [
                 'label'    => 'grase.form.portal.support-name',
                 'required' => false,

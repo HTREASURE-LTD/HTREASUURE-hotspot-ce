@@ -42,6 +42,12 @@
                             aria-controls="password" aria-pressed="false">{% trans %}portal.voucher.show{% endtrans %}</button>
                 </span>
             </label>
+            {% if rememberDevices %}
+                <label class="check">
+                    <input type="checkbox" id="remember-device" checked>
+                    <span>{% trans %}portal.remember.label{% endtrans %}</span>
+                </label>
+            {% endif %}
             <button type="submit" class="btn btn--primary">{% trans %}portal.voucher.submit{% endtrans %}</button>
         </form>
 
@@ -149,6 +155,9 @@
             <button type="button" class="btn btn--secondary" id="topup-start">{% trans %}portal.topup.start{% endtrans %}</button>
         {% endif %}
         <button type="button" class="btn btn--ghost" id="logout">{% trans %}portal.status.logout{% endtrans %}</button>
+        {% if rememberDevices %}
+            <button type="button" class="link-button" id="forget-device" hidden>{% trans %}portal.remember.forget{% endtrans %}</button>
+        {% endif %}
     </section>
 </main>
 
@@ -179,6 +188,13 @@
     show: 'portal.voucher.show'|trans({}, 'js'),
     hide: 'portal.voucher.hide'|trans({}, 'js'),
     toslogin_url: path('grase_uam_toslogin'),
+    remember: rememberDevices and not preview,
+    device_login_url: path('grase_uam_device_login'),
+    device_remember_url: path('grase_uam_device_remember'),
+    device_forget_url: path('grase_uam_device_forget'),
+    device_token: csrf_token('portal-device'),
+    remembered: 'portal.js.remembered'|trans({}, 'js'),
+    forgotten: 'portal.js.forgotten'|trans({}, 'js'),
 }|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>
 {{ encore_entry_script_tags('uam') }}
 </body>

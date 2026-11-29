@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Setting;
 use App\Payment\PaymentService;
+use App\Util\RememberedDevices;
 use App\Util\AutoCreateUser;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
@@ -53,7 +54,7 @@ class UamController extends AbstractController
      *
      * @return RedirectResponse|\Symfony\Component\HttpFoundation\Response
      */
-    public function uamAction(Request $request, PortalBranding $branding, PaymentService $payments)
+    public function uamAction(Request $request, PortalBranding $branding, PaymentService $payments, RememberedDevices $devices)
     {
         $result = $request->query->get('res');
         $userUrl = $this->cleanUserUrl($request->query->get('userurl'));
@@ -71,15 +72,15 @@ class UamController extends AbstractController
             return new RedirectResponse('http://' . $lanIp . ':3990/prelogin');
         }
 
-        return $this->renderPortal($branding, false, $payments, $request);
+        return $this->renderPortal($branding, false, $payments, $request, $devices);
     }
 
     /**
      * Admin-only preview of the portal (Settings > Portal), never talks to CoovaChilli
      */
-    public function previewAction(PortalBranding $branding, PaymentService $payments): Response
+    public function previewAction(PortalBranding $branding, PaymentService $payments, RememberedDevices $devices): Response
     {
-        return $this->renderPortal($branding, true, $payments);
+        return $this->renderPortal($branding, true, $payments, null, $devices);
     }
 
     /**
@@ -100,7 +101,7 @@ class UamController extends AbstractController
         return $response;
     }
 
-    private function renderPortal(PortalBranding $branding, bool $preview, PaymentService $payments, ?Request $request = null): Response
+    private function renderPortal(PortalBranding $branding, bool $preview, PaymentService $payments, ?Request $request = null, ?RememberedDevices $devices = null): Response
     {
         $freeLoginEnabled = strlen((string) $this->settingsUtils->getSettingValue(Setting::AUTO_CREATE_GROUP)) > 0;
         $plans = $payments->isEnabled() ? $payments->plans(true) : [];
@@ -113,6 +114,7 @@ class UamController extends AbstractController
             'gateways'         => $plans ? $payments->availableGateways() : [],
             // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment
             'client'           => ['mac' => (string) $request?->query->get('mac'), 'ip' => (string) $request?->query->get('ip')],
+            'rememberDevices'  => (bool) $devices?->isEnabled(),
         ]);
     }
 
