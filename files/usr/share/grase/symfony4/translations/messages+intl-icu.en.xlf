@@ -3581,5 +3581,252 @@
         <target>{username} logged in with a recovery code ({left} left)</target>
       </segment>
     </unit>
+    <unit id="h250b1ff" name="blocked_sites.menu">
+      <segment>
+        <source>blocked_sites.menu</source>
+        <target>Blocked sites</target>
+      </segment>
+    </unit>
+    <unit id="h51258c2" name="blocked_sites.title">
+      <segment>
+        <source>blocked_sites.title</source>
+        <target>Blocked sites</target>
+      </segment>
+    </unit>
+    <unit id="hbd134bf" name="blocked_sites.subtitle">
+      <segment>
+        <source>blocked_sites.subtitle</source>
+        <target>Sites customers cannot open on this Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="hd956b4b" name="blocked_sites.add.title">
+      <segment>
+        <source>blocked_sites.add.title</source>
+        <target>Block sites</target>
+      </segment>
+    </unit>
+    <unit id="he61aff5" name="blocked_sites.add.label">
+      <segment>
+        <source>blocked_sites.add.label</source>
+        <target>Sites to block</target>
+      </segment>
+    </unit>
+    <unit id="h46676df" name="blocked_sites.add.placeholder">
+      <segment>
+        <source>blocked_sites.add.placeholder</source>
+        <target>e.g. example.com
+another-site.com</target>
+      </segment>
+    </unit>
+    <unit id="hdaf0269" name="blocked_sites.add.help">
+      <segment>
+        <source>blocked_sites.add.help</source>
+        <target>One per line (or separated by spaces or commas). A domain includes all its subdomains; a pasted link works too. Applies at once, nobody is logged out.</target>
+      </segment>
+    </unit>
+    <unit id="hf622d3e" name="blocked_sites.add.button">
+      <segment>
+        <source>blocked_sites.add.button</source>
+        <target>Block</target>
+      </segment>
+    </unit>
+    <unit id="h8f60108" name="blocked_sites.list.title">
+      <segment>
+        <source>blocked_sites.list.title</source>
+        <target>Blocked</target>
+      </segment>
+    </unit>
+    <unit id="h250d7e5" name="blocked_sites.list.count">
+      <segment>
+        <source>blocked_sites.list.count</source>
+        <target>{count, plural, one {# site} other {# sites}} (max {max})</target>
+      </segment>
+    </unit>
+    <unit id="h05ed41b" name="blocked_sites.list.search">
+      <segment>
+        <source>blocked_sites.list.search</source>
+        <target>Search</target>
+      </segment>
+    </unit>
+    <unit id="hda5603d" name="blocked_sites.list.empty">
+      <segment>
+        <source>blocked_sites.list.empty</source>
+        <target>Nothing is blocked. Add sites above or use a ready-made list.</target>
+      </segment>
+    </unit>
+    <unit id="h1293bb6" name="blocked_sites.list.no_match">
+      <segment>
+        <source>blocked_sites.list.no_match</source>
+        <target>No blocked site matches your search.</target>
+      </segment>
+    </unit>
+    <unit id="he58f524" name="blocked_sites.remove.label">
+      <segment>
+        <source>blocked_sites.remove.label</source>
+        <target>Unblock {domain}</target>
+      </segment>
+    </unit>
+    <unit id="hfad9b5a" name="blocked_sites.added">
+      <segment>
+        <source>blocked_sites.added</source>
+        <target>{count, plural, one {# site blocked} other {# sites blocked}}.</target>
+      </segment>
+    </unit>
+    <unit id="h50ddd4c" name="blocked_sites.removed">
+      <segment>
+        <source>blocked_sites.removed</source>
+        <target>{count, plural, =0 {Nothing to unblock} one {# site unblocked} other {# sites unblocked}}.</target>
+      </segment>
+    </unit>
+    <unit id="h2377027" name="blocked_sites.added_audit">
+      <segment>
+        <source>blocked_sites.added_audit</source>
+        <target>Blocked {count} site(s): {domains}</target>
+      </segment>
+    </unit>
+    <unit id="h6e57ebd" name="blocked_sites.removed_audit">
+      <segment>
+        <source>blocked_sites.removed_audit</source>
+        <target>Unblocked {count} site(s): {domains}</target>
+      </segment>
+    </unit>
+    <unit id="h67039b2" name="blocked_sites.error.invalid">
+      <segment>
+        <source>blocked_sites.error.invalid</source>
+        <target>Not a domain, not blocked: {list}</target>
+      </segment>
+    </unit>
+    <unit id="h28dcd65" name="blocked_sites.error.protected">
+      <segment>
+        <source>blocked_sites.error.protected</source>
+        <target>Not blocked, it is needed for paid access or is in the walled garden: {list}</target>
+      </segment>
+    </unit>
+    <unit id="hc0d1b59" name="blocked_sites.error.duplicate">
+      <segment>
+        <source>blocked_sites.error.duplicate</source>
+        <target>Already blocked: {list}</target>
+      </segment>
+    </unit>
+    <unit id="h1d3b662" name="blocked_sites.error.full">
+      <segment>
+        <source>blocked_sites.error.full</source>
+        <target>At most {max} blocked sites. Unblock some first.</target>
+      </segment>
+    </unit>
+    <unit id="hb79fc5c" name="blocked_sites.error.apply">
+      <segment>
+        <source>blocked_sites.error.apply</source>
+        <target>The change could not be applied to the hotspot DNS, so nothing was saved. Check that setup-lab.sh has been run on this version (it installs /usr/local/sbin/ht-hotspot-blocklist).</target>
+      </segment>
+    </unit>
+    <unit id="h2b08768" name="blocked_sites.presets.title">
+      <segment>
+        <source>blocked_sites.presets.title</source>
+        <target>Ready-made lists</target>
+      </segment>
+    </unit>
+    <unit id="h66db550" name="blocked_sites.presets.block">
+      <segment>
+        <source>blocked_sites.presets.block</source>
+        <target>Block all</target>
+      </segment>
+    </unit>
+    <unit id="ha57254b" name="blocked_sites.presets.block_rest">
+      <segment>
+        <source>blocked_sites.presets.block_rest</source>
+        <target>Block the rest</target>
+      </segment>
+    </unit>
+    <unit id="h724ead4" name="blocked_sites.presets.unblock">
+      <segment>
+        <source>blocked_sites.presets.unblock</source>
+        <target>Unblock all</target>
+      </segment>
+    </unit>
+    <unit id="h7bfb14a" name="blocked_sites.preset.betting">
+      <segment>
+        <source>blocked_sites.preset.betting</source>
+        <target>Betting</target>
+      </segment>
+    </unit>
+    <unit id="hc18c918" name="blocked_sites.preset.betting.help">
+      <segment>
+        <source>blocked_sites.preset.betting.help</source>
+        <target>Popular betting sites in Nigeria.</target>
+      </segment>
+    </unit>
+    <unit id="hfed7174" name="blocked_sites.preset.video">
+      <segment>
+        <source>blocked_sites.preset.video</source>
+        <target>Video streaming</target>
+      </segment>
+    </unit>
+    <unit id="h89af660" name="blocked_sites.preset.video.help">
+      <segment>
+        <source>blocked_sites.preset.video.help</source>
+        <target>YouTube, Netflix, TikTok and others that use a lot of data.</target>
+      </segment>
+    </unit>
+    <unit id="hc5f22ee" name="blocked_sites.preset.updates">
+      <segment>
+        <source>blocked_sites.preset.updates</source>
+        <target>Computer and phone updates</target>
+      </segment>
+    </unit>
+    <unit id="hb133948" name="blocked_sites.preset.updates.help">
+      <segment>
+        <source>blocked_sites.preset.updates.help</source>
+        <target>Windows and Apple system updates, which can download gigabytes.</target>
+      </segment>
+    </unit>
+    <unit id="h2178d7a" name="blocked_sites.about.title">
+      <segment>
+        <source>blocked_sites.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="hdc5f32e" name="blocked_sites.about.text">
+      <segment>
+        <source>blocked_sites.about.text</source>
+        <target>The hotspot's DNS server answers blocked names with this gateway, so the site does not open. Apps and sites often use more than one domain (YouTube also uses googlevideo.com); the ready-made lists include the main ones.</target>
+      </segment>
+    </unit>
+    <unit id="h625ff66" name="blocked_sites.about.https">
+      <segment>
+        <source>blocked_sites.about.https</source>
+        <target>For plain http:// sites customers see a 'blocked' page. Most sites use https://, and there the browser shows its own 'cannot connect' or security error instead.</target>
+      </segment>
+    </unit>
+    <unit id="hf4632b0" name="blocked_sites.about.family">
+      <segment>
+        <source>blocked_sites.about.family</source>
+        <target>Adult and known malware sites are already filtered by the default DNS servers (Cloudflare for Families, 1.1.1.3 and 1.0.0.3).</target>
+      </segment>
+    </unit>
+    <unit id="h9cb135a" name="blocked_sites.page.title">
+      <segment>
+        <source>blocked_sites.page.title</source>
+        <target>This site is blocked</target>
+      </segment>
+    </unit>
+    <unit id="hec27736" name="blocked_sites.page.site">
+      <segment>
+        <source>blocked_sites.page.site</source>
+        <target>{site} is blocked on this Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="hc293f8c" name="blocked_sites.page.text">
+      <segment>
+        <source>blocked_sites.page.text</source>
+        <target>The site you tried to open is blocked on this Wi-Fi.</target>
+      </segment>
+    </unit>
+    <unit id="h28f902b" name="blocked_sites.page.hint">
+      <segment>
+        <source>blocked_sites.page.hint</source>
+        <target>Other sites work as usual.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

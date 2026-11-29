@@ -76,6 +76,7 @@ class AdminPagesSmokeTest extends WebTestCase
         yield 'two-step login' => ['/account/two-step'];
         yield 'site visits' => ['/site-visits'];
         yield 'walled garden' => ['/settings/walled-garden'];
+        yield 'blocked sites' => ['/settings/blocked-sites'];
         yield 'new staff' => ['/staff/new'];
         yield 'payment plans' => ['/payments/plans'];
         yield 'new payment plan' => ['/payments/plans/new'];
@@ -99,7 +100,7 @@ class AdminPagesSmokeTest extends WebTestCase
                 static fn ($body) => preg_replace('#<script\b.*?</script>#is', '', $body->html())
             )[0] ?? '';
             $text = strip_tags($text);
-            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login|vouchers|reports|payments|staff|health|site_visits|walled_garden)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
+            self::assertDoesNotMatchRegularExpression('/(?<![\w\/.])(grase|admin|portal|login|vouchers|reports|payments|staff|health|site_visits|walled_garden|blocked_sites)\.[a-z][\w-]*\.[\w.%-]+/', $text, "$url shows an untranslated key");
             self::assertStringNotContainsString('__grase', $text, "$url shows a translation placeholder");
         }
     }
