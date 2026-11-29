@@ -68,6 +68,14 @@ class Group
     private ?int $bandwidthUp = null;
 
     /**
+     * How many devices may use one account of this group at the same time (null =
+     * no limit); sent to FreeRADIUS as Simultaneous-Use
+     */
+    #[ORM\Column(name: 'MaxDevices', type: 'integer', nullable: true)]
+    #[Assert\Range(min: 1, max: 50)]
+    private ?int $maxDevices = null;
+
+    /**
      * @var string
      */
     #[ORM\Column(name: 'Comment', type: 'string', length: 300, nullable: true)]
@@ -311,6 +319,18 @@ class Group
     public function setBandwidthDown(?int $kbps): self
     {
         $this->bandwidthDown = $kbps ?: null;
+
+        return $this;
+    }
+
+    public function getMaxDevices(): ?int
+    {
+        return $this->maxDevices;
+    }
+
+    public function setMaxDevices(?int $devices): self
+    {
+        $this->maxDevices = $devices ?: null;
 
         return $this;
     }
