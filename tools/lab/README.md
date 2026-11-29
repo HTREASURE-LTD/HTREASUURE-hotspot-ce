@@ -284,6 +284,16 @@ Cron checks every 5 minutes and sends it once a day; if sending fails (no intern
 password) it tries again on the next run. From the command line:
 `sudo -u www-data php bin/console grase:daily-email:send --now [--date YYYY-MM-DD]`.
 
+## Nightly backup
+
+Every night at 02:17, `/usr/local/sbin/ht-hotspot-backup` saves the database and the
+configuration to `/var/backups/ht-hotspot-ce/nightly/<date-time>/` and keeps the newest 14.
+The dashboard's System health panel shows the last result. When a backup fails, the panel
+shows the reason (for example `Unknown database`, `Can't connect to local server`, or not
+enough disk space), and the same line goes to the system log (`journalctl -t ht-hotspot-backup`).
+A failed attempt leaves nothing behind, so it never pushes out a good backup. To run one now
+and see the result: `sudo /usr/local/sbin/ht-hotspot-backup`.
+
 ## Diagnostics
 
 ```bash
