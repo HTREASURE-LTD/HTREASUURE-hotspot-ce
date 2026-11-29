@@ -14,7 +14,9 @@
 <body class="portal">
 <main class="portal__main">
     <header class="portal__brand">
-        {% if portal.hasLogo %}
+        {% if portal.headerStyle == 'welcome' %}
+            {# Welcome-message style: no logo here either #}
+        {% elseif portal.hasLogo %}
             <img class="portal__logo" src="{{ path('grase_uam_logo') }}" alt="{{ portal.name }}">
         {% else %}
             <div class="portal__monogram" aria-hidden="true">{{ portal.name|slice(0, 1)|upper }}</div>

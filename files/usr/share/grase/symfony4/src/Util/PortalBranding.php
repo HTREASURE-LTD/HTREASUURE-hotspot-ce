@@ -54,6 +54,7 @@ class PortalBranding
             'accentContrast' => self::contrastText($accent),
             'hasLogo'        => null !== $this->logoPath(),
             'siteVisitsDays' => $this->siteVisitsNotice(),
+            'headerStyle'    => $this->headerStyle(),
             'terms'          => $this->stringSetting(Setting::PORTAL_TERMS),
             'showAdminLink'  => (bool) $this->settingsUtils->getSettingValue(Setting::PORTAL_SHOW_ADMIN_LINK),
             'supportName'    => $this->supportName(),
@@ -77,6 +78,14 @@ class PortalBranding
         $days = (int) $this->settingsUtils->getSettingValue(Setting::SITE_VISITS_DAYS);
 
         return $days >= 1 && $days <= \App\Network\SiteVisits::MAX_DAYS ? $days : \App\Network\SiteVisits::DEFAULT_DAYS;
+    }
+
+    public function headerStyle(): string
+    {
+        // The welcome message can only replace the logo when there is one
+        $style = $this->stringSetting(Setting::PORTAL_HEADER_STYLE);
+
+        return 'welcome' === $style && null !== $this->stringSetting(Setting::PORTAL_WELCOME_MESSAGE) ? 'welcome' : 'logo';
     }
 
     public function supportName(): ?string

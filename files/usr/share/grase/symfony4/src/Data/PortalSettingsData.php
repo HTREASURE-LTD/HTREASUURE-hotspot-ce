@@ -20,6 +20,9 @@ class PortalSettingsData
     #[Assert\Length(max: 300)]
     public ?string $welcomeMessage = null;
 
+    #[Assert\Choice(choices: ['logo', 'welcome'])]
+    public string $headerStyle = 'logo';
+
     #[Assert\NotBlank]
     #[Assert\Regex(pattern: '/^#[0-9a-fA-F]{6}$/', message: 'Use a colour like #0f766e')]
     public ?string $accentColour = null;
@@ -52,12 +55,24 @@ class PortalSettingsData
     #[Assert\Regex(pattern: '#^(https?://|mailto:|tel:)#i', message: 'Start with https://, mailto: or tel:')]
     public ?string $supportLink = null;
 
+    #[Assert\Callback]
+    public function validateHeader(\Symfony\Component\Validator\Context\ExecutionContextInterface $context): void
+    {
+        if ('welcome' === $this->headerStyle && '' === trim((string) $this->welcomeMessage)) {
+            $context->buildViolation('grase.form.portal.header-style.needs-welcome')
+                ->setTranslationDomain('messages')
+                ->atPath('welcomeMessage')
+                ->addViolation();
+        }
+    }
+
     public static function load(SettingsUtils $settingsUtils, PortalBranding $branding): self
     {
         $portal = $branding->forPortal();
         $data = new self();
         $data->businessName = $portal['name'];
         $data->welcomeMessage = $portal['welcome'];
+        $data->headerStyle = 'welcome' === $settingsUtils->getSettingValue(Setting::PORTAL_HEADER_STYLE) ? 'welcome' : 'logo';
         $data->accentColour = $portal['accent'];
         $data->terms = $portal['terms'];
         $data->showAdminLink = $portal['showAdminLink'];
@@ -74,6 +89,7 @@ class PortalSettingsData
     {
         $branding->setValue(Setting::PORTAL_BUSINESS_NAME, trim((string) $this->businessName));
         $branding->setValue(Setting::PORTAL_WELCOME_MESSAGE, trim((string) $this->welcomeMessage));
+        $branding->setValue(Setting::PORTAL_HEADER_STYLE, $this->headerStyle);
         $branding->setValue(Setting::PORTAL_ACCENT_COLOUR, strtolower((string) $this->accentColour));
         $branding->setValue(Setting::PORTAL_TERMS, trim((string) $this->terms));
         $branding->setValue(Setting::PORTAL_SHOW_ADMIN_LINK, $this->showAdminLink);
