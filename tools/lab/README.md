@@ -206,6 +206,20 @@ voucher is already in use on another device" on the login page.
   devices with a session that reported in the last 3 minutes, so a phone that reconnects
   is never refused because of its own old session, and a session that died without
   logging off stops counting after 3 minutes.
+## Blocked sites
+
+**Settings > Blocked sites** lists domains hotspot customers cannot open (each includes
+its subdomains). Add several at once, or use the ready-made lists (betting, video
+streaming, computer and phone updates). Adult and malware sites are already filtered by
+the default DNS servers (1.1.1.3 / 1.0.0.3).
+
+- The hotspot DNS (`ht-hotspot-dns`) answers blocked names with the gateway. Plain
+  `http://` sites then show a "blocked" page; `https://` sites fail with the browser's own
+  error (a certificate can't be faked).
+- Changes apply at once: `/usr/local/sbin/ht-hotspot-blocklist` (sudo, validates every
+  domain) writes `/etc/ht-hotspot-ce/dnsmasq-blocked.conf`, checks it with
+  `dnsmasq --test` and restarts the hotspot DNS (under a second; nobody is logged out).
+- Payment providers and walled-garden sites can't be blocked. Up to 2000 domains.
 
 ## Diagnostics
 

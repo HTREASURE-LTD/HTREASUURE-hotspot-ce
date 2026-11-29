@@ -842,6 +842,9 @@ EOF
     render "${SCRIPT_DIR}/dns/ht-hotspot-dns.service" /etc/systemd/system/ht-hotspot-dns.service 0644
     install -m 0644 "${SCRIPT_DIR}/dns/ht-hotspot-dns.logrotate" /etc/logrotate.d/ht-hotspot-dns
     render "${SCRIPT_DIR}/dns/ht-hotspot-site-visits" /usr/local/sbin/ht-hotspot-site-visits 0755
+    # Settings > Blocked sites, kept across re-runs (/etc/ht-hotspot-ce/blocked-sites.list)
+    render "${SCRIPT_DIR}/dns/ht-hotspot-blocklist" /usr/local/sbin/ht-hotspot-blocklist 0755
+    /usr/local/sbin/ht-hotspot-blocklist render
     render "${SCRIPT_DIR}/chilli/ht-hotspot-nat.service" /etc/systemd/system/ht-hotspot-nat.service 0644
 
     # LAN interface: up, no addresses (CoovaChilli serves DHCP and owns the gateway IP)
@@ -911,6 +914,8 @@ step_web() {
 www-data ALL=(root) NOPASSWD: /usr/sbin/chilli_query
 # ... and to update the walled garden (the script validates every entry)
 www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-walled-garden
+# ... and the blocked sites (the script validates every domain)
+www-data ALL=(root) NOPASSWD: /usr/local/sbin/ht-hotspot-blocklist
 EOF
     visudo -cf /etc/sudoers.d/ht-hotspot-ce >/dev/null || die "sudoers file failed validation"
 
