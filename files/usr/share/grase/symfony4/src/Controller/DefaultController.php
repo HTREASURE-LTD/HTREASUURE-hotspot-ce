@@ -8,6 +8,7 @@ use App\Entity\Radius\Group;
 use App\Entity\Radius\Radacct;
 use App\Entity\Radius\User;
 use App\Util\GraseUtil;
+use App\Health\HealthChecks;
 use App\Util\SystemInformation;
 use App\Util\UsageReports;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -40,7 +41,7 @@ class DefaultController extends AbstractController
      *
      * @return Response
      */
-    public function indexAction()
+    public function indexAction(HealthChecks $healthChecks)
     {
         // Cashier accounts only sell vouchers: their home page is Vouchers
         if (!$this->isGranted('ROLE_USER')) {
@@ -53,6 +54,7 @@ class DefaultController extends AbstractController
             [
                 'systemInfo'     => $systemInformation,
                 'stats'          => $this->dashboardStats(),
+                'health'         => $healthChecks->run(),
                 'netdataEnabled' => false, // TODO make this pull from the database settings
             ]
         );

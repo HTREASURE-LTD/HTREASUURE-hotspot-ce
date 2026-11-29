@@ -1,0 +1,42 @@
+#!/bin/bash
+# HT Hotspot CE nightly backup (installed by tools/lab/setup-lab.sh, run by cron).
+# Saves the database and the configuration to /var/backups/ht-hotspot-ce/nightly/<time>/,
+# keeps the newest KEEP backups, and records the result for the admin's health panel.
+set -uo pipefail
+DB_NAME='@DB_NAME@'
+APP_DIR='@APP_DIR@'
+readonly ROOT=/var/backups/ht-hotspot-ce/nightly
+readonly STATUS=/var/lib/ht-hotspot-ce/backup-status.json
+KEEP="${KEEP:-14}"
+[[ "$KEEP" =~ ^[1-9][0-9]*$ ]] || KEEP=14
+
+status() { # status <ok:true|false> <message> [dir] [db_bytes]
+    install -d -m 0755 "$(dirname "$STATUS")"
+    printf '{"time":"%s","ok":%s,"message":"%s","dir":"%s","db_bytes":%s}\n' \
+        "$(date -Is)" "$1" "${2//\"/\'}" "${3:-}" "${4:-0}" > "${STATUS}.tmp" && mv "${STATUS}.tmp" "$STATUS"
+    chmod 0644 "$STATUS"
+}
+fail() { status false "$1"; echo "ht-hotspot-backup: $1" >&2; exit 1; }
+
+DIR="${ROOT}/$(date +%Y%m%d-%H%M%S)"
+install -d -m 0700 "$ROOT" "$DIR" || fail "cannot create ${DIR}"
+
+mariadb-dump --single-transaction --routines --triggers "$DB_NAME" 2>/dev/null | gzip > "${DIR}/grase.sql.gz" \
+    || fail "database dump failed"
+gzip -t "${DIR}/grase.sql.gz" && zgrep -q 'CREATE TABLE' "${DIR}/grase.sql.gz" || fail "database dump is empty or damaged"
+
+paths=()
+for p in /etc/ht-hotspot-ce /etc/chilli.conf /etc/freeradius/3.0 /etc/grase "${APP_DIR}/.env.local" "${APP_DIR}/var/portal"; do
+    [[ -e "$p" ]] && paths+=("${p#/}")
+done
+tar -C / -czf "${DIR}/config.tgz" "${paths[@]}" 2>/dev/null || fail "configuration archive failed"
+chmod 0600 "${DIR}"/*
+
+# Keep the newest $KEEP backups. Only folders named like ROOT/20YYMMDD-HHMMSS are ever removed.
+while IFS= read -r old; do
+    if [[ "$old" =~ ^/var/backups/ht-hotspot-ce/nightly/20[0-9]{6}-[0-9]{6}$ ]]; then
+        rm -r -- "$old"
+    fi
+done < <(find "$ROOT" -mindepth 1 -maxdepth 1 -type d -name '20*' | sort -r | tail -n +"$((KEEP + 1))")
+
+status true "ok" "$DIR" "$(stat -c %s "${DIR}/grase.sql.gz")"
