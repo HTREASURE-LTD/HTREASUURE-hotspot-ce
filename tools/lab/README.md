@@ -308,6 +308,15 @@ sudo ./tools/lab/upgrade.sh --restore /var/backups/ht-hotspot-ce/restore
 Nightly backups made before this version have no `commit` file, so upgrade.sh will not
 restore them as they are (the page marks them "older format").
 
+## Cashier end-of-day report
+
+**Vouchers > End of day** shows, for a day, every voucher batch each staff account made:
+time, plan, how many, price each and value, and how many have been used. The total per
+cashier is the cash they should hand over. Cashiers see only their own; admins see everyone
+or pick one cashier. **Print** opens an A4 sheet per cashier with the batches, the cash
+expected, and lines for the cash counted, the difference and two signatures. Batches made
+without a price are listed but not counted; online payments are on the Payments page.
+
 ## Diagnostics
 
 ```bash
