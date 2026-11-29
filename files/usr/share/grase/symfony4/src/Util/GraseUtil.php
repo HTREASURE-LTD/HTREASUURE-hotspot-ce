@@ -366,10 +366,12 @@ class GraseUtil
      */
     public static function CIDRtoMask($int)
     {
-        assert($int <= 32, 'CIDR Must be between 0 and 32');
-        assert($int > 0, 'CIDR Must be between 0 and 32');
+        $int = (int) $int;
+        if ($int < 1 || $int > 32) {
+            throw new \InvalidArgumentException('CIDR prefix must be between 1 and 32, got ' . $int);
+        }
 
-        return long2ip(-1 << (32 - (int) $int));
+        return long2ip((-1 << (32 - $int)) & 0xFFFFFFFF);
     }
 
     /**
