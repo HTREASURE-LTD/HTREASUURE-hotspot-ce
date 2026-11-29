@@ -2393,5 +2393,59 @@
         <target>The payment provider could not be reached. Please try again, or ask staff for help.</target>
       </segment>
     </unit>
+    <unit id="t691c636" name="portal.topup.summary">
+      <segment>
+        <source>portal.topup.summary</source>
+        <target>Add to my existing voucher instead</target>
+      </segment>
+    </unit>
+    <unit id="t92a324d" name="portal.topup.label">
+      <segment>
+        <source>portal.topup.label</source>
+        <target>Your voucher username</target>
+      </segment>
+    </unit>
+    <unit id="t8524804" name="portal.topup.help">
+      <segment>
+        <source>portal.topup.help</source>
+        <target>The plan's time and data are added to this voucher. Leave empty to get a new voucher.</target>
+      </segment>
+    </unit>
+    <unit id="taec1ace" name="portal.topup.start">
+      <segment>
+        <source>portal.topup.start</source>
+        <target>Buy more time or data</target>
+      </segment>
+    </unit>
+    <unit id="t1d1cb4b" name="portal.topup.done.title">
+      <segment>
+        <source>portal.topup.done.title</source>
+        <target>Voucher topped up</target>
+      </segment>
+    </unit>
+    <unit id="td3f4ce6" name="portal.topup.done.body">
+      <segment>
+        <source>portal.topup.done.body</source>
+        <target>The plan has been added to voucher {voucher}. Log in with it as usual.</target>
+      </segment>
+    </unit>
+    <unit id="t0b7af6c" name="portal.topup.done.continue">
+      <segment>
+        <source>portal.topup.done.continue</source>
+        <target>Continue</target>
+      </segment>
+    </unit>
+    <unit id="t22a7493" name="portal.pay.error_topup_voucher">
+      <segment>
+        <source>portal.pay.error_topup_voucher</source>
+        <target>We could not find that voucher. Check the username, or leave the field empty to get a new voucher.</target>
+      </segment>
+    </unit>
+    <unit id="tb5df58a" name="payments.topup_of">
+      <segment>
+        <source>payments.topup_of</source>
+        <target>Top-up of {voucher}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

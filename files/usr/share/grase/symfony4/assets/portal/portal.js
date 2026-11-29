@@ -25,6 +25,7 @@ let clientState = STATE.UNKNOWN;
 let pending = false;
 let refreshTimer = null;
 let jsonpCounter = 0;
+let statusUser = null; // voucher of the logged-in session (for top-ups)
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -181,6 +182,7 @@ function renderStatus(resp) {
     const session = resp.session || {};
     const accounting = resp.accounting || {};
 
+    statusUser = session.userName || null;
     if (session.userName) {
         // Free-access accounts are named after the device (12 hex digits); that
         // means nothing to the customer, so say "Free access" instead
@@ -296,6 +298,17 @@ async function logout() {
 $('voucher-form').addEventListener('submit', voucherLogin);
 $('free-form')?.addEventListener('submit', freeLogin);
 $('logout').addEventListener('click', logout);
+// "Buy more time or data": the buy form, with this session's voucher filled in
+$('topup-start')?.addEventListener('click', () => {
+    clearTimeout(refreshTimer);
+    show('login');
+    const field = $('topup-username');
+    if (field && statusUser && !/^[0-9a-f]{12}$/.test(statusUser)) {
+        field.value = statusUser;
+        $('topup-details').open = true;
+    }
+    $('pay-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 $('toggle-password').addEventListener('click', (event) => {
     const input = $('password');
     const showing = input.type === 'text';

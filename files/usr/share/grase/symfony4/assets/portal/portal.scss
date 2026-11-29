@@ -406,3 +406,14 @@ body.portal {
     font-size: .8rem;
     code { font-size: .8rem; }
 }
+
+.topup {
+    margin: 0 0 14px;
+    summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: .92rem;
+        margin-bottom: 8px;
+    }
+}

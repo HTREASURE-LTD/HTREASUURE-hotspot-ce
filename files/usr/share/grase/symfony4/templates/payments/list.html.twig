@@ -81,7 +81,10 @@
                         </td>
                         <td>{{ p.provider|capitalize }}</td>
                         <td>{{ p.email }}</td>
-                        <td>{% if p.username %}<a class="font-monospace" href="{{ path('grase_user_edit', {id: p.username}) }}">{{ p.username }}</a>{% endif %}</td>
+                        <td>
+                            {% if p.username %}<a class="font-monospace" href="{{ path('grase_user_edit', {id: p.username}) }}">{{ p.username }}</a>{% endif %}
+                            {% if p.topup_username %}<div class="small text-body-secondary">{{ 'payments.topup_of'|trans({voucher: p.topup_username}) }}</div>{% endif %}
+                        </td>
                         <td class="font-monospace small">{{ p.reference }}</td>
                     </tr>
                 {% endfor %}

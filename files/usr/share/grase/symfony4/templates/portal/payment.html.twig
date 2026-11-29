@@ -24,7 +24,19 @@
 
     {% set status = payment.status ?? 'error' %}
     <section class="card payment payment--{{ error ? 'error' : status }}">
-        {% if not error and status == 'paid' and password %}
+        {% if not error and status == 'paid' and payment.topup_username %}
+            <div class="status__head">
+                <div class="status__tick" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                </div>
+                <div>
+                    <h2 class="card__title">{% trans %}portal.topup.done.title{% endtrans %}</h2>
+                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}</p>
+                </div>
+            </div>
+            <p>{% trans with {voucher: payment.topup_username} %}portal.topup.done.body{% endtrans %}</p>
+            <a class="btn btn--primary" href="{{ path('grase_uam_login') }}">{% trans %}portal.topup.done.continue{% endtrans %}</a>
+        {% elseif not error and status == 'paid' and password %}
             <div class="status__head">
                 <div class="status__tick" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>

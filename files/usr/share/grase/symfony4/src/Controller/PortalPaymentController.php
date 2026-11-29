@@ -57,6 +57,11 @@ class PortalPaymentController extends AbstractController
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 254) {
             return $this->result(null, 'error_email', Response::HTTP_BAD_REQUEST);
         }
+        // Optional: add the plan to an existing voucher instead of a new one
+        $topup = trim((string) $request->request->get('topup'));
+        if ('' !== $topup && (mb_strlen($topup) > 64 || !$this->payments->canTopUp($topup))) {
+            return $this->result(null, 'error_topup_voucher', Response::HTTP_BAD_REQUEST);
+        }
 
         $payment = $this->payments->createPayment(
             $plan,
@@ -64,6 +69,7 @@ class PortalPaymentController extends AbstractController
             $email,
             (string) $request->request->get('mac'),
             (string) $request->request->get('ip') ?: $request->getClientIp(),
+            '' === $topup ? null : $topup,
         );
         $returnUrl = $this->generateUrl('grase_uam_pay_return', ['reference' => $payment['reference']], UrlGeneratorInterface::ABSOLUTE_URL);
         $returnUrl = $this->onLanAddress($returnUrl, $request);
