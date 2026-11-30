@@ -8,7 +8,8 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Texts a paid voucher (or a top-up confirmation) to the phone number the
- * customer gave on the portal. At most one SMS per payment.
+ * customer gave on the portal, by SMS, WhatsApp or both (Settings > SMS).
+ * At most one send per payment.
  */
 class VoucherSms
 {
@@ -46,7 +47,7 @@ class VoucherSms
             }
             $payment = $this->db->fetchAssociative('SELECT * FROM payment WHERE reference = ?', [$reference]);
             $text = false === $payment ? null : $this->text($payment);
-            $result = null === $text ? ['ok' => false, 'message' => 'Voucher not found'] : $this->termii->send((string) $payment['phone'], $text);
+            $result = null === $text ? ['ok' => false, 'message' => 'Voucher not found'] : $this->termii->sendAll((string) $payment['phone'], $text);
         } catch (\Throwable $e) {
             $result = ['ok' => false, 'message' => mb_substr($e->getMessage(), 0, 250)];
         }

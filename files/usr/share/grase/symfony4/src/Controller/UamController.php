@@ -40,7 +40,7 @@ class UamController extends AbstractController
      * @param SettingsUtils          $settingsUtils
      * @param EntityManagerInterface $entityManager
      */
-    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils, EntityManagerInterface $entityManager)
+    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils, EntityManagerInterface $entityManager, private readonly \App\Sms\TermiiSms $termii)
     {
         $this->translator = $translator;
         $this->settingsUtils = $settingsUtils;
@@ -104,9 +104,7 @@ class UamController extends AbstractController
     /** Voucher by SMS is on (Settings > SMS): the pay form asks for a phone number */
     private function smsEnabled(): bool
     {
-        return (bool) $this->settingsUtils->getSettingValue(Setting::SMS_ENABLED)
-            && '' !== trim((string) $this->settingsUtils->getSettingValue(Setting::SMS_TERMII_KEY))
-            && '' !== trim((string) $this->settingsUtils->getSettingValue(Setting::SMS_TERMII_SENDER));
+        return $this->termii->isEnabled();
     }
 
     private function renderPortal(PortalBranding $branding, bool $preview, PaymentService $payments, ?Request $request = null, ?RememberedDevices $devices = null): Response
@@ -126,6 +124,7 @@ class UamController extends AbstractController
             // Customer feedback is on unless switched off in Reports > Feedback
             'feedbackEnabled'  => !$preview && (null === $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED) || (bool) $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED)),
             'smsVoucher'       => $plans && $this->smsEnabled(),
+            'smsDelivery'      => $this->termii->delivery(),
             // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment
             'client'           => ['mac' => (string) $request?->query->get('mac'), 'ip' => (string) $request?->query->get('ip')],
             'rememberDevices'  => (bool) $devices?->isEnabled(),

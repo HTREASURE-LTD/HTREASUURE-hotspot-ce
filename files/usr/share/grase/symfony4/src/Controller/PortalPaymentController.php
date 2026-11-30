@@ -138,6 +138,8 @@ class PortalPaymentController extends AbstractController
             'password' => $password,
             'error'    => $error,
             'smsTo'    => $payment && VoucherSms::SENT === ($payment['sms_status'] ?? null) ? TermiiSms::maskPhone((string) $payment['phone']) : null,
+            // sms, whatsapp or both: what got through
+            'smsVia'   => $payment ? implode('_', TermiiSms::sentChannels($payment['sms_message'] ?? null)) : null,
         ], new Response(status: $status));
         // Credentials on the page: keep it out of caches
         $response->headers->set('Cache-Control', 'no-store');

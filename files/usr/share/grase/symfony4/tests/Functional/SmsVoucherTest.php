@@ -24,7 +24,7 @@ class SmsVoucherTest extends WebTestCase
     private const SEND_URL = 'POST https://api.ng.termii.com/api/sms/send';
     private const SETTINGS = [Setting::PAYMENTS_ENABLED, Setting::PAYMENTS_PAYSTACK_SECRET, Setting::PAYMENTS_FLUTTERWAVE_SECRET,
         Setting::PAYMENTS_FLUTTERWAVE_HASH, Setting::NETWORK_LAN_IP, Setting::SMS_ENABLED, Setting::SMS_TERMII_KEY,
-        Setting::SMS_TERMII_SENDER, Setting::SMS_TERMII_CHANNEL, Setting::SMS_TERMII_URL];
+        Setting::SMS_TERMII_SENDER, Setting::SMS_TERMII_CHANNEL, Setting::SMS_TERMII_URL, Setting::SMS_DELIVERY, Setting::SMS_WHATSAPP_FROM];
 
     private KernelBrowser $client;
     private Connection $db;
@@ -50,7 +50,7 @@ class SmsVoucherTest extends WebTestCase
         $this->set(Setting::PAYMENTS_ENABLED, true);
         $this->set(Setting::PAYMENTS_PAYSTACK_SECRET, self::PAYSTACK_KEY);
         $this->set(Setting::PAYMENTS_FLUTTERWAVE_SECRET, '');
-        foreach ([Setting::SMS_ENABLED, Setting::SMS_TERMII_KEY, Setting::SMS_TERMII_SENDER, Setting::SMS_TERMII_CHANNEL, Setting::SMS_TERMII_URL] as $name) {
+        foreach ([Setting::SMS_ENABLED, Setting::SMS_TERMII_KEY, Setting::SMS_TERMII_SENDER, Setting::SMS_TERMII_CHANNEL, Setting::SMS_TERMII_URL, Setting::SMS_DELIVERY, Setting::SMS_WHATSAPP_FROM] as $name) {
             $this->db->delete('settings', ['setting' => $name]);
         }
         $group = static::getContainer()->get('doctrine')->getRepository(Group::class)->findOneBy([], ['id' => 'ASC']);
@@ -247,7 +247,7 @@ class SmsVoucherTest extends WebTestCase
         $form['phone'] = '0803 123 4567';
         $this->client->submit($form);
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.alert-success', 'Test SMS sent to 0803•••4567');
+        self::assertSelectorTextContains('.alert-success', 'Test message sent to 0803•••4567');
         self::assertSame('generic', $this->sent()[0]['body']['channel']);
 
         // Not in the audit log, not on the Advanced settings page
@@ -265,5 +265,95 @@ class SmsVoucherTest extends WebTestCase
         $this->client->submit($form);
         self::assertSelectorTextContains('.alert-danger', 'enter the API key');
         self::assertFalse($this->db->fetchOne('SELECT value FROM settings WHERE setting = ?', [Setting::SMS_ENABLED]));
+    }
+
+    public function testVoucherByWhatsApp(): void
+    {
+        $this->smsOn();
+        $this->set(Setting::SMS_DELIVERY, 'whatsapp');
+        $this->set(Setting::SMS_WHATSAPP_FROM, 'MamaPut WA');
+        MockPaymentApi::$routes[self::SEND_URL] = static fn () => [200, ['message_id' => 'wa-1']];
+
+        $this->client->request('GET', self::PORTAL_URL);
+        self::assertSelectorTextContains('#pay-form', 'on WhatsApp too');
+
+        $paid = $this->buyAndReturn('08031234567');
+        self::assertSame('sent', $paid['sms_status']);
+        self::assertSame('WhatsApp: wa-1', $paid['sms_message']);
+        self::assertSelectorTextContains('#sms-sent', 'on WhatsApp to 0803•••4567');
+        $sent = $this->sent();
+        self::assertCount(1, $sent);
+        self::assertSame('whatsapp', $sent[0]['body']['channel']);
+        self::assertSame('MamaPut WA', $sent[0]['body']['from']);
+        self::assertSame('2348031234567', $sent[0]['body']['to']);
+
+        $this->login();
+        $this->client->request('GET', '/payments');
+        self::assertSelectorTextContains('table', 'WhatsApp sent');
+    }
+
+    public function testBothChannelsAndOneFails(): void
+    {
+        $this->smsOn();
+        $this->set(Setting::SMS_DELIVERY, 'both');
+        $this->set(Setting::SMS_WHATSAPP_FROM, 'MamaPut WA');
+        MockPaymentApi::$routes[self::SEND_URL] = static fn (string $m, string $u, array $o) => 'whatsapp' === json_decode($o['body'], true)['channel']
+            ? [400, ['message' => 'Device not connected']] : [200, ['message_id' => 'sms-1']];
+
+        $paid = $this->buyAndReturn('08031234567');
+        $sent = $this->sent();
+        self::assertSame(['dnd', 'whatsapp'], array_map(static fn (array $r) => $r['body']['channel'], $sent));
+        self::assertSame(['MamaPut', 'MamaPut WA'], array_map(static fn (array $r) => $r['body']['from'], $sent));
+        // One got through: sent, with what happened to each
+        self::assertSame('sent', $paid['sms_status']);
+        self::assertSame('SMS: sms-1; WhatsApp failed: Termii: Device not connected', $paid['sms_message']);
+        self::assertSelectorTextContains('#sms-sent', 'by SMS to 0803•••4567');
+        $this->login();
+        $this->client->request('GET', '/payments');
+        self::assertSelectorTextContains('table', 'SMS sent');
+    }
+
+    public function testBothChannelsSent(): void
+    {
+        $this->smsOn();
+        $this->set(Setting::SMS_DELIVERY, 'both');
+        $this->set(Setting::SMS_WHATSAPP_FROM, 'MamaPut WA');
+        MockPaymentApi::$routes[self::SEND_URL] = static fn (string $m, string $u, array $o) => [200, ['message_id' => json_decode($o['body'], true)['channel'] . '-1']];
+        $paid = $this->buyAndReturn('08031234567');
+        self::assertSame('SMS: dnd-1; WhatsApp: whatsapp-1', $paid['sms_message']);
+        self::assertSelectorTextContains('#sms-sent', 'by SMS and WhatsApp to');
+        $this->login();
+        $this->client->request('GET', '/payments');
+        self::assertSelectorTextContains('table', 'SMS + WhatsApp sent');
+    }
+
+    public function testWhatsAppSettings(): void
+    {
+        $this->login();
+        $form = $this->client->request('GET', '/settings/sms')->filter('#sms-form')->form();
+        $form['enabled']->tick();
+        $form['key'] = self::TERMII_KEY;
+        $form['delivery']->select('whatsapp');
+        $this->client->submit($form);
+        self::assertSelectorTextContains('.alert-danger', 'WhatsApp device name');
+
+        $form['whatsapp'] = 'Bad<name>';
+        $this->client->submit($form);
+        self::assertSelectorTextContains('.alert-danger', 'only have letters');
+
+        // WhatsApp alone needs no SMS sender ID
+        $form['whatsapp'] = 'MamaPut WA';
+        $this->client->submit($form);
+        self::assertResponseRedirects('/settings/sms');
+        self::assertSame('"whatsapp"', $this->db->fetchOne('SELECT value FROM settings WHERE setting = ?', [Setting::SMS_DELIVERY]));
+
+        MockPaymentApi::$routes[self::SEND_URL] = static fn () => [200, ['message_id' => 'wa-test']];
+        $form = $this->client->request('GET', '/settings/sms')->filter('#sms-test-form')->form();
+        $form['phone'] = '0803 123 4567';
+        $this->client->submit($form);
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.alert-success', 'Test message sent');
+        self::assertSame('whatsapp', $this->sent()[0]['body']['channel']);
+        self::assertSame('MamaPut WA', $this->sent()[0]['body']['from']);
     }
 }

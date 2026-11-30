@@ -421,6 +421,30 @@
         <target>A tún ti fi ránṣẹ́ nípasẹ̀ SMS sí {phone}.</target>
       </segment>
     </unit>
+    <unit id="hbbeb403" name="portal.pay.phone.help_whatsapp">
+      <segment>
+        <source>portal.pay.phone.help_whatsapp</source>
+        <target>A ó tún fi voucher ránṣẹ́ sí ọ lórí WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="hac7e96d" name="portal.pay.phone.help_both">
+      <segment>
+        <source>portal.pay.phone.help_both</source>
+        <target>A ó tún fi voucher ránṣẹ́ sí ọ nípasẹ̀ SMS àti WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="h21b8b78" name="portal.pay.whatsapp_sent">
+      <segment>
+        <source>portal.pay.whatsapp_sent</source>
+        <target>A tún ti fi ránṣẹ́ lórí WhatsApp sí {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="h2f99939" name="portal.pay.both_sent">
+      <segment>
+        <source>portal.pay.both_sent</source>
+        <target>A tún ti fi ránṣẹ́ nípasẹ̀ SMS àti WhatsApp sí {phone}.</target>
+      </segment>
+    </unit>
     <unit id="h2a3c62f" name="portal.feedback.title">
       <segment>
         <source>portal.feedback.title</source>

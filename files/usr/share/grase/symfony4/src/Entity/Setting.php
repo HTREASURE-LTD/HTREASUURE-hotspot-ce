@@ -94,6 +94,10 @@ class Setting
     public const SMS_TERMII_SENDER = 'smsTermiiSender';
     public const SMS_TERMII_CHANNEL = 'smsTermiiChannel';
     public const SMS_TERMII_URL = 'smsTermiiUrl';
+    /** How vouchers go out: sms, whatsapp or both */
+    public const SMS_DELIVERY = 'smsDelivery';
+    /** The WhatsApp device name on the Termii account */
+    public const SMS_WHATSAPP_FROM = 'smsWhatsappFrom';
 
     /** Daily sales email (Settings > Daily email) and the SMTP server it is sent through */
     public const DAILY_EMAIL_ENABLED = 'dailyEmailEnabled';
