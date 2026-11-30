@@ -25,6 +25,15 @@ VM users: give the VM two NICs. The LAN NIC needs a bridged or internal network 
 
 The script detects the release and picks the matching packages. Other releases are refused.
 
+## Install with apt (recommended)
+
+HT Hotspot CE is packaged for Ubuntu 24.04 and 26.04: add its signed apt repository, then
+`sudo apt install ht-hotspot-ce` and `sudo ht-hotspot-setup --wan <internet> --lan <hotspot>`.
+Updates come with `sudo apt upgrade` (backup first, then the new version is applied and
+checked). See [packaging/README.md](../../packaging/README.md) for the repository, the
+commands and how the packages are built and published. The steps below install from a git
+checkout instead.
+
 ## Install
 
 ```bash

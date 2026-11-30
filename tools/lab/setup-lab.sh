@@ -83,6 +83,11 @@ LOG_FILE="/var/log/ht-hotspot-ce-setup.log"
 # For automated testing in containers without systemd (not for normal use)
 NO_SYSTEMD="${LAB_NO_SYSTEMD:-0}"
 
+# Set by the ht-hotspot-ce package (ht-hotspot-setup): its dependencies install every
+# package, the app comes pre-built (PHP libraries and web assets) and CoovaChilli
+# comes from the coova-chilli package, so this script never runs apt, composer or npm
+PACKAGED="${HT_PACKAGED:-0}"
+
 # ----------------------------------------------------------------------------
 # Helpers
 # ----------------------------------------------------------------------------
@@ -438,6 +443,10 @@ apt_update() {
 }
 
 apt_install() {
+    if [[ "$PACKAGED" == "1" ]]; then
+        # apt is busy installing this package; it cannot be called from here
+        die "Missing package(s): $*. Install them with: sudo apt install $*  (then run ht-hotspot-setup again)"
+    fi
     wait_for_apt
     DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -q "$@"
 }
@@ -489,7 +498,7 @@ check_tun() {
 
 preflight() {
     [[ $EUID -eq 0 ]] || die "Run as root (sudo)."
-    [[ "$CHECK_ONLY" == "1" || ( -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ) ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh)."
+    [[ "$CHECK_ONLY" == "1" || ( -f "$INSTALL_SQL" && -d "$APP_SRC/symfony4" ) ]] || die "Run this script from a checkout of HTREASURE-LTD/ht-hotspot-ce (tools/lab/setup-lab.sh), or install the ht-hotspot-ce package."
 
     if [[ -r /etc/os-release ]]; then
         # shellcheck disable=SC1091
@@ -595,6 +604,10 @@ EOF
 # Steps
 # ----------------------------------------------------------------------------
 step_packages() {
+    if [[ "$PACKAGED" == "1" ]]; then
+        log "Packages: installed with the ht-hotspot-ce package"
+        return 0
+    fi
     log "Installing packages"
     export DEBIAN_FRONTEND=noninteractive
     apt_update
@@ -633,11 +646,18 @@ SQL
 step_app() {
     log "Installing HT Hotspot CE application to ${APP_ROOT}"
     mkdir -p "$APP_ROOT"
-    rsync -a --delete \
-        --exclude 'symfony4/vendor/' --exclude 'symfony4/node_modules/' \
-        --exclude 'symfony4/var/' --exclude 'symfony4/public/build/' \
-        --exclude 'symfony4/.env.local' --exclude 'symfony4/.env.local.php' \
-        "${APP_SRC}/" "${APP_ROOT}/"
+    if [[ "$PACKAGED" == "1" ]]; then
+        # The package ships the app with its PHP libraries and web assets already built
+        rsync -a --delete \
+            --exclude 'symfony4/var/' --exclude 'symfony4/.env.local' --exclude 'symfony4/.env.local.php' \
+            "${APP_SRC}/" "${APP_ROOT}/"
+    else
+        rsync -a --delete \
+            --exclude 'symfony4/vendor/' --exclude 'symfony4/node_modules/' \
+            --exclude 'symfony4/var/' --exclude 'symfony4/public/build/' \
+            --exclude 'symfony4/.env.local' --exclude 'symfony4/.env.local.php' \
+            "${APP_SRC}/" "${APP_ROOT}/"
+    fi
 
     cd "$APP_DIR"
     # Tell Doctrine the real server version (10.11 on 24.04, 11.8 on 26.04)
@@ -659,25 +679,27 @@ EOF
     fi
     chmod 640 .env.local
 
-    log "Installing PHP dependencies (composer)"
-    COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts
-    # --no-scripts skips Symfony's assets:install, so publish bundle assets (e.g. the
-    # JS router used by the admin) here; without them Routing.generate() is undefined
-    php bin/console assets:install public --no-interaction --quiet
+    if [[ "$PACKAGED" != "1" ]]; then
+        log "Installing PHP dependencies (composer)"
+        COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts
+        # --no-scripts skips Symfony's assets:install, so publish bundle assets (e.g. the
+        # JS router used by the admin) here; without them Routing.generate() is undefined
+        php bin/console assets:install public --no-interaction --quiet
 
-    # Build as www-data, not root: npm running as root tries to restore the file
-    # owners recorded in package tarballs, which fails with "fchown EINVAL" in
-    # unprivileged containers (LXC/LXD/Incus/Proxmox CT) where those IDs are unmapped.
-    log "Building front-end assets (npm + Encore) as www-data"
-    local build_home="/var/cache/ht-hotspot-ce/build"
-    install -d -o www-data -g www-data -m 0750 "$build_home"
-    chown -R www-data:www-data "$APP_DIR"
-    as_builder() {
-        runuser -u www-data -- env HOME="$build_home" npm_config_cache="${build_home}/npm" \
-            npm_config_update_notifier=false "$@"
-    }
-    as_builder npm ci --ignore-scripts --no-audit --no-fund
-    as_builder npx encore production
+        # Build as www-data, not root: npm running as root tries to restore the file
+        # owners recorded in package tarballs, which fails with "fchown EINVAL" in
+        # unprivileged containers (LXC/LXD/Incus/Proxmox CT) where those IDs are unmapped.
+        log "Building front-end assets (npm + Encore) as www-data"
+        local build_home="/var/cache/ht-hotspot-ce/build"
+        install -d -o www-data -g www-data -m 0750 "$build_home"
+        chown -R www-data:www-data "$APP_DIR"
+        as_builder() {
+            runuser -u www-data -- env HOME="$build_home" npm_config_cache="${build_home}/npm" \
+                npm_config_update_notifier=false "$@"
+        }
+        as_builder npm ci --ignore-scripts --no-audit --no-fund
+        as_builder npx encore production
+    fi
 
     log "Preparing database and cache"
     php bin/console grase:generate-secret
@@ -782,10 +804,12 @@ EOF
 }
 
 step_chilli() {
-    log "Building CoovaChilli ${CHILLI_VERSION} from source"
+    log "CoovaChilli ${CHILLI_VERSION}"
     local build=/usr/local/src/coova-chilli
     if [[ -x /usr/sbin/chilli ]] && /usr/sbin/chilli --version 2>/dev/null | grep -q "${CHILLI_VERSION}"; then
         log "CoovaChilli ${CHILLI_VERSION} already installed"
+    elif [[ "$PACKAGED" == "1" ]]; then
+        die "CoovaChilli ${CHILLI_VERSION} is missing. Install it with: sudo apt install coova-chilli"
     else
         rm -rf "$build"
         git clone --depth 1 --branch "${CHILLI_VERSION}" https://github.com/coova/coova-chilli.git "$build"
