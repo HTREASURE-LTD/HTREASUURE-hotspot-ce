@@ -77,6 +77,11 @@ class MainMenu
             ->setRoute('grase_reports')
             ->setIcon('bar_chart');
 
+        $menu->addChild(new MenuItem('nav_feedback', 'feedback.menu', 16))
+            ->setRole('ROLE_ADMIN')
+            ->setRoute('grase_feedback')
+            ->setIcon('reviews');
+
         $menu->addChild(new MenuItem('nav_site_visits', 'site_visits.menu', 16))
             ->setRole('ROLE_ADMIN')
             ->setRoute('grase_site_visits')

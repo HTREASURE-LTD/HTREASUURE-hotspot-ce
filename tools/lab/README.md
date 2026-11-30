@@ -338,6 +338,16 @@ Choose how it looks (offer in your accent colour, information, or notice) and, i
 the first and last day to show it (server time). It is shown as plain text, exactly as
 written, in every portal language.
 
+## Customer feedback
+
+After logging in, customers see "How is the Wi-Fi?" with five stars and an optional comment
+(once a day per phone, in their portal language). Only customers who are online can send it:
+the hotspot finds their session from the address the request comes from, so every rating
+belongs to a real voucher, and sending again the same day replaces the earlier rating.
+**Reports > Feedback** shows the average and number of ratings for the last 30 days (with the
+30 days before), how many of each star, the average per week, and recent feedback (all, with
+comments, or 1–2 stars only). A superadmin can switch the question off there.
+
 ## Diagnostics
 
 ```bash

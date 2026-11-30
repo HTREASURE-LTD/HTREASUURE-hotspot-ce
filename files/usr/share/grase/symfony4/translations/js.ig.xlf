@@ -205,5 +205,11 @@
         <target>Ị jirila oge n’efu nke taa na ekwentị a. Jiri voucher banye, zụta ohere, ma ọ bụ lọghachi echi.</target>
       </segment>
     </unit>
+    <unit id="hf94c9e3" name="portal.js.feedback_failed">
+      <segment>
+        <source>portal.js.feedback_failed</source>
+        <target>Enweghị ike izipu echiche gị. Biko nwaa ọzọ.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -205,5 +205,11 @@
         <target>You don use today free time for this phone. Log in with voucher, buy access, or come back tomorrow.</target>
       </segment>
     </unit>
+    <unit id="hf94c9e3" name="portal.js.feedback_failed">
+      <segment>
+        <source>portal.js.feedback_failed</source>
+        <target>We no fit send your feedback. Abeg try again.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

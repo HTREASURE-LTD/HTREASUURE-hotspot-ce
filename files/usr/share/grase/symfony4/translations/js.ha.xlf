@@ -205,5 +205,11 @@
         <target>Ka yi amfani da lokacin kyauta na yau a wannan waya. Shiga da voucher, sayi shiga, ko ka dawo gobe.</target>
       </segment>
     </unit>
+    <unit id="hf94c9e3" name="portal.js.feedback_failed">
+      <segment>
+        <source>portal.js.feedback_failed</source>
+        <target>Ba a iya aika ra’ayinka ba. Don Allah sake gwadawa.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

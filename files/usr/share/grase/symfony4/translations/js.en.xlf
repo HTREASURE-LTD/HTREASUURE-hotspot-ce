@@ -397,5 +397,11 @@
         <target>You have used today's free time on this phone. Log in with a voucher, buy access, or come back tomorrow.</target>
       </segment>
     </unit>
+    <unit id="hf94c9e3" name="portal.js.feedback_failed">
+      <segment>
+        <source>portal.js.feedback_failed</source>
+        <target>Your feedback could not be sent. Please try again.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
