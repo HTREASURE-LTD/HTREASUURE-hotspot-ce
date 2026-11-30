@@ -110,6 +110,14 @@ class Setting
     public const SMTP_USER = 'smtpUser';
     public const SMTP_PASSWORD = 'smtpPassword';
     public const SMTP_FROM = 'smtpFrom';
+    /** Email alerts (Settings > Email alerts) */
+    public const ALERTS_ENABLED = 'alertsEnabled';
+    public const ALERTS_TO = 'alertsTo';
+    public const ALERTS_SALES_PERCENT = 'alertsSalesPercent';
+    /** What has been emailed and is not fixed yet (JSON) */
+    public const ALERTS_STATE = 'alertsState';
+    /** The last alert emails sent (JSON) */
+    public const ALERTS_LOG = 'alertsLog';
 
     /** Never shown or logged: edited only in Settings > Payments, SMS and Daily email */
     public const SECRET_SETTINGS = [self::PAYMENTS_PAYSTACK_SECRET, self::PAYMENTS_FLUTTERWAVE_SECRET, self::PAYMENTS_FLUTTERWAVE_HASH, self::SMS_TERMII_KEY, self::SMTP_PASSWORD];

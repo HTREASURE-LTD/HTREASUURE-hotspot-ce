@@ -17,6 +17,8 @@ class GraseExtension extends AbstractExtension
             new TwigFilter('format_bytes', [self::class, 'formatBytes']),
             new TwigFilter('truncate', [self::class, 'truncate']),
             new TwigFilter('format_kbps', [self::class, 'formatKbps']),
+            // 250000 → ₦2,500
+            new TwigFilter('naira_kobo', [\App\Alert\EmailAlerts::class, 'naira']),
             // Which channels (sms, whatsapp) a voucher send got through on
             new TwigFilter('sent_channels', [\App\Sms\TermiiSms::class, 'sentChannels']),
         ];

@@ -5268,6 +5268,360 @@ another-site.com</target>
         <target>Restoring replaces everything since the backup. Copy the downloaded file to the hotspot (or a new machine set up with setup-lab.sh), then run:</target>
       </segment>
     </unit>
+    <unit id="h6b6fb5e" name="alerts.menu">
+      <segment>
+        <source>alerts.menu</source>
+        <target>Email alerts</target>
+      </segment>
+    </unit>
+    <unit id="hf08626a" name="alerts.title">
+      <segment>
+        <source>alerts.title</source>
+        <target>Email alerts</target>
+      </segment>
+    </unit>
+    <unit id="hf464d22" name="alerts.subtitle">
+      <segment>
+        <source>alerts.subtitle</source>
+        <target>Get an email when something goes wrong</target>
+      </segment>
+    </unit>
+    <unit id="h68c115e" name="alerts.card.settings">
+      <segment>
+        <source>alerts.card.settings</source>
+        <target>Alerts</target>
+      </segment>
+    </unit>
+    <unit id="hb177236" name="alerts.enabled">
+      <segment>
+        <source>alerts.enabled</source>
+        <target>Email me when something goes wrong</target>
+      </segment>
+    </unit>
+    <unit id="hf2f0d82" name="alerts.to">
+      <segment>
+        <source>alerts.to</source>
+        <target>Send alerts to</target>
+      </segment>
+    </unit>
+    <unit id="h540c421" name="alerts.to.help">
+      <segment>
+        <source>alerts.to.help</source>
+        <target>Up to 5 addresses. Leave empty to use the daily email's recipients.</target>
+      </segment>
+    </unit>
+    <unit id="hbe4c074" name="alerts.sales">
+      <segment>
+        <source>alerts.sales</source>
+        <target>Low sales alert</target>
+      </segment>
+    </unit>
+    <unit id="he4f84dc" name="alerts.sales.help">
+      <segment>
+        <source>alerts.sales.help</source>
+        <target>Alert when today's online sales so far are under this share of normal for the day and time. 0 switches it off.</target>
+      </segment>
+    </unit>
+    <unit id="h5afddb3" name="alerts.save">
+      <segment>
+        <source>alerts.save</source>
+        <target>Save alerts</target>
+      </segment>
+    </unit>
+    <unit id="h2594541" name="alerts.saved">
+      <segment>
+        <source>alerts.saved</source>
+        <target>Alert settings saved.</target>
+      </segment>
+    </unit>
+    <unit id="h2e16a3d" name="alerts.saved_audit">
+      <segment>
+        <source>alerts.saved_audit</source>
+        <target>Email alert settings changed</target>
+      </segment>
+    </unit>
+    <unit id="h1d490f1" name="alerts.test.button">
+      <segment>
+        <source>alerts.test.button</source>
+        <target>Send a test alert</target>
+      </segment>
+    </unit>
+    <unit id="hb4f8cf4" name="alerts.test.sent">
+      <segment>
+        <source>alerts.test.sent</source>
+        <target>Test alert sent to {to}.</target>
+      </segment>
+    </unit>
+    <unit id="h5ed2c6e" name="alerts.test.failed">
+      <segment>
+        <source>alerts.test.failed</source>
+        <target>The test alert was not sent: {error}</target>
+      </segment>
+    </unit>
+    <unit id="h12e3be3" name="alerts.test_audit">
+      <segment>
+        <source>alerts.test_audit</source>
+        <target>Test alert email sent</target>
+      </segment>
+    </unit>
+    <unit id="hfbdb28d" name="alerts.no_smtp">
+      <segment>
+        <source>alerts.no_smtp</source>
+        <target>Alerts are sent through the email server set on the Daily email page. Set it up there first:</target>
+      </segment>
+    </unit>
+    <unit id="h9f63216" name="alerts.error.sales">
+      <segment>
+        <source>alerts.error.sales</source>
+        <target>The low sales alert must be a whole number from 0 to 90.</target>
+      </segment>
+    </unit>
+    <unit id="h76e3d6c" name="alerts.error.smtp">
+      <segment>
+        <source>alerts.error.smtp</source>
+        <target>To switch alerts on, first set up the email server on the Daily email page.</target>
+      </segment>
+    </unit>
+    <unit id="hcd03f94" name="alerts.error.to">
+      <segment>
+        <source>alerts.error.to</source>
+        <target>To switch alerts on, enter who gets them (or set the daily email's recipients).</target>
+      </segment>
+    </unit>
+    <unit id="h01dfafb" name="alerts.card.now">
+      <segment>
+        <source>alerts.card.now</source>
+        <target>Right now</target>
+      </segment>
+    </unit>
+    <unit id="h2d5014e" name="alerts.all_fine">
+      <segment>
+        <source>alerts.all_fine</source>
+        <target>Nothing needs attention.</target>
+      </segment>
+    </unit>
+    <unit id="h444e9c5" name="alerts.emailed">
+      <segment>
+        <source>alerts.emailed</source>
+        <target>Emailed {when}</target>
+      </segment>
+    </unit>
+    <unit id="h1a08d95" name="alerts.sales.now">
+      <segment>
+        <source>alerts.sales.now</source>
+        <target>Online sales today so far: {today}. Normal by this time: {normal} (average of the last {weeks} weeks on this weekday).</target>
+      </segment>
+    </unit>
+    <unit id="h4235cd1" name="alerts.sales.off">
+      <segment>
+        <source>alerts.sales.off</source>
+        <target>The low sales alert is off.</target>
+      </segment>
+    </unit>
+    <unit id="h07053ff" name="alerts.sales.no_history">
+      <segment>
+        <source>alerts.sales.no_history</source>
+        <target>The low sales alert starts once there are 2 weeks of online sales to compare with.</target>
+      </segment>
+    </unit>
+    <unit id="hd658f8a" name="alerts.card.log">
+      <segment>
+        <source>alerts.card.log</source>
+        <target>Alerts sent</target>
+      </segment>
+    </unit>
+    <unit id="hdc605c0" name="alerts.log.time">
+      <segment>
+        <source>alerts.log.time</source>
+        <target>When</target>
+      </segment>
+    </unit>
+    <unit id="h1b6094f" name="alerts.log.subject">
+      <segment>
+        <source>alerts.log.subject</source>
+        <target>Subject</target>
+      </segment>
+    </unit>
+    <unit id="hb23932e" name="alerts.log.sent">
+      <segment>
+        <source>alerts.log.sent</source>
+        <target>Sent</target>
+      </segment>
+    </unit>
+    <unit id="hfa61ccd" name="alerts.log.failed">
+      <segment>
+        <source>alerts.log.failed</source>
+        <target>Not sent</target>
+      </segment>
+    </unit>
+    <unit id="hf99b334" name="alerts.log.none">
+      <segment>
+        <source>alerts.log.none</source>
+        <target>No alerts sent yet.</target>
+      </segment>
+    </unit>
+    <unit id="h6b92afb" name="alerts.about.title">
+      <segment>
+        <source>alerts.about.title</source>
+        <target>What is checked</target>
+      </segment>
+    </unit>
+    <unit id="h710f2b2" name="alerts.about.backup">
+      <segment>
+        <source>alerts.about.backup</source>
+        <target>The nightly backup failed, or the last one is more than 36 hours old.</target>
+      </segment>
+    </unit>
+    <unit id="hccf6521" name="alerts.about.disk">
+      <segment>
+        <source>alerts.about.disk</source>
+        <target>Disk space is running low.</target>
+      </segment>
+    </unit>
+    <unit id="h9b96e89" name="alerts.about.service">
+      <segment>
+        <source>alerts.about.service</source>
+        <target>CoovaChilli, FreeRADIUS or MariaDB stopped. If MariaDB itself is down the hotspot cannot read its settings, so no email can go out until it is back.</target>
+      </segment>
+    </unit>
+    <unit id="h7810ae9" name="alerts.about.payments">
+      <segment>
+        <source>alerts.about.payments</source>
+        <target>Online payments keep failing (3 or more in 24 hours and none succeeded).</target>
+      </segment>
+    </unit>
+    <unit id="h5622501" name="alerts.about.sales">
+      <segment>
+        <source>alerts.about.sales</source>
+        <target>Online sales today are far below normal for this weekday and time (compared with the last 4 weeks; only when normal is at least ₦2,000 by then).</target>
+      </segment>
+    </unit>
+    <unit id="h86044c9" name="alerts.about.when">
+      <segment>
+        <source>alerts.about.when</source>
+        <target>Checked every 5 minutes. You get an email when a problem starts, a reminder once a day while it lasts, and an email when it is fixed.</target>
+      </segment>
+    </unit>
+    <unit id="h4adbe09" name="alerts.heading">
+      <segment>
+        <source>alerts.heading</source>
+        <target>Alert</target>
+      </segment>
+    </unit>
+    <unit id="hebf9869" name="alerts.subject.problem">
+      <segment>
+        <source>alerts.subject.problem</source>
+        <target>{name}: {first}{more, plural, =0 {} one { and # more problem} other { and # more problems}}</target>
+      </segment>
+    </unit>
+    <unit id="h9afd5af" name="alerts.subject.fixed">
+      <segment>
+        <source>alerts.subject.fixed</source>
+        <target>{name}: fixed: {first}{more, plural, =0 {} one { and # more} other { and # more}}</target>
+      </segment>
+    </unit>
+    <unit id="h366651b" name="alerts.subject.test">
+      <segment>
+        <source>alerts.subject.test</source>
+        <target>{name}: test alert</target>
+      </segment>
+    </unit>
+    <unit id="hb8856a5" name="alerts.email.test">
+      <segment>
+        <source>alerts.email.test</source>
+        <target>This is a test alert from Settings &gt; Email alerts. Real alerts look like this.</target>
+      </segment>
+    </unit>
+    <unit id="h6ed11da" name="alerts.email.new">
+      <segment>
+        <source>alerts.email.new</source>
+        <target>Needs attention</target>
+      </segment>
+    </unit>
+    <unit id="h962db53" name="alerts.email.reminders">
+      <segment>
+        <source>alerts.email.reminders</source>
+        <target>Still not fixed</target>
+      </segment>
+    </unit>
+    <unit id="h8fbe6d9" name="alerts.email.fixed">
+      <segment>
+        <source>alerts.email.fixed</source>
+        <target>Fixed</target>
+      </segment>
+    </unit>
+    <unit id="h24912b2" name="alerts.email.still">
+      <segment>
+        <source>alerts.email.still</source>
+        <target>Also still open</target>
+      </segment>
+    </unit>
+    <unit id="h4851afc" name="alerts.email.now">
+      <segment>
+        <source>alerts.email.now</source>
+        <target>Right now</target>
+      </segment>
+    </unit>
+    <unit id="hf75bab5" name="alerts.email.since">
+      <segment>
+        <source>alerts.email.since</source>
+        <target>Since {since}</target>
+      </segment>
+    </unit>
+    <unit id="hd0ba6a9" name="alerts.email.all_fine">
+      <segment>
+        <source>alerts.email.all_fine</source>
+        <target>Right now nothing needs attention.</target>
+      </segment>
+    </unit>
+    <unit id="h1ecdd10" name="alerts.email.footer">
+      <segment>
+        <source>alerts.email.footer</source>
+        <target>Sent by HT Hotspot CE. Change who gets these in Settings &gt; Email alerts.</target>
+      </segment>
+    </unit>
+    <unit id="h8957940" name="alerts.title.service">
+      <segment>
+        <source>alerts.title.service</source>
+        <target>{service} is not running</target>
+      </segment>
+    </unit>
+    <unit id="h51e4f1b" name="alerts.title.disk">
+      <segment>
+        <source>alerts.title.disk</source>
+        <target>Disk space is low</target>
+      </segment>
+    </unit>
+    <unit id="h57182f9" name="alerts.title.backup_failed">
+      <segment>
+        <source>alerts.title.backup_failed</source>
+        <target>The backup failed</target>
+      </segment>
+    </unit>
+    <unit id="hf52dca3" name="alerts.title.backup_old">
+      <segment>
+        <source>alerts.title.backup_old</source>
+        <target>The backup is out of date</target>
+      </segment>
+    </unit>
+    <unit id="h8100978" name="alerts.title.payments">
+      <segment>
+        <source>alerts.title.payments</source>
+        <target>Payments are failing</target>
+      </segment>
+    </unit>
+    <unit id="h8c8e68e" name="alerts.title.sales">
+      <segment>
+        <source>alerts.title.sales</source>
+        <target>Sales are far below normal</target>
+      </segment>
+    </unit>
+    <unit id="hbe6da83" name="alerts.sales.low">
+      <segment>
+        <source>alerts.sales.low</source>
+        <target>Online sales so far today are {today}, against a normal {normal} by {time} on a {day}. Check that the portal and payments work.</target>
+      </segment>
+    </unit>
     <unit id="h4a205de" name="sms.delivery">
       <segment>
         <source>sms.delivery</source>
