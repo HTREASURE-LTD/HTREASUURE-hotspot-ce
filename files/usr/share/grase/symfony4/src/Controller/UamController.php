@@ -121,6 +121,8 @@ class UamController extends AbstractController
             'preview'          => $preview,
             'plans'            => $plans,
             'gateways'         => $plans ? $payments->availableGateways() : [],
+            // Customer feedback is on unless switched off in Reports > Feedback
+            'feedbackEnabled'  => !$preview && (null === $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED) || (bool) $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED)),
             'smsVoucher'       => $plans && $this->smsEnabled(),
             'smsDelivery'      => $this->termii->delivery(),
             // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment

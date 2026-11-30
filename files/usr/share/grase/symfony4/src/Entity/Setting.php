@@ -72,6 +72,11 @@ class Setting
     /** Wi-Fi opening hours (Settings > Opening hours), written to groups as Login-Time */
     public const OPENING_HOURS = 'openingHours';
 
+    /** Slow heavy users (Settings > Fair use) */
+    public const FAIR_USE = 'fairUse';
+    /** Ask logged-in customers to rate the Wi-Fi (Reports > Feedback); on unless switched off */
+    public const FEEDBACK_ENABLED = 'feedbackEnabled';
+
     /** A short message or offer on the login page (Settings > Announcement) */
     public const PORTAL_ANNOUNCEMENT = 'portalAnnouncement';
 

@@ -205,5 +205,11 @@
         <target>O ti lo àkókò ọ̀fẹ́ ti òní lórí fóònù yìí. Wọlé pẹ̀lú voucher, ra ìwọlé, tàbí padà wá lọ́la.</target>
       </segment>
     </unit>
+    <unit id="hf94c9e3" name="portal.js.feedback_failed">
+      <segment>
+        <source>portal.js.feedback_failed</source>
+        <target>A kò lè fi èrò rẹ ránṣẹ́. Jọ̀wọ́ tún gbìyànjú.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

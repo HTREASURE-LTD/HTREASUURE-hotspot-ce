@@ -25,6 +25,15 @@ VM users: give the VM two NICs. The LAN NIC needs a bridged or internal network 
 
 The script detects the release and picks the matching packages. Other releases are refused.
 
+## Install with apt (recommended)
+
+HT Hotspot CE is packaged for Ubuntu 24.04 and 26.04: add its signed apt repository, then
+`sudo apt install ht-hotspot-ce` and `sudo ht-hotspot-setup --wan <internet> --lan <hotspot>`.
+Updates come with `sudo apt upgrade` (backup first, then the new version is applied and
+checked). See [packaging/README.md](../../packaging/README.md) for the repository, the
+commands and how the packages are built and published. The steps below install from a git
+checkout instead.
+
 ## Install
 
 ```bash
@@ -347,6 +356,27 @@ welcome message on the login page: an offer ("Weekend 2 GB now ₦800"), news, o
 Choose how it looks (offer in your accent colour, information, or notice) and, if you like,
 the first and last day to show it (server time). It is shown as plain text, exactly as
 written, in every portal language.
+
+## Fair use
+
+**Settings > Fair use** slows customers who use a lot of data in an hour, so one heavy user
+cannot fill the internet line. Set the allowance per hour (e.g. 500 MB), the slow speed
+(e.g. 512/256 kbps) and for how long (e.g. 30 minutes); apply it always, or only while the
+line is busy (its download rate above a share of the line speed you enter). Every minute
+`grase:fair-use:run` (cron) samples each logged-in session's data use, slows sessions over
+the allowance with `chilli_query update` and puts the plan's own speed back when the time is
+up. A slowed customer keeps their time and data limits; after a slowdown their allowance
+starts again. The page lists who is slowed now (with "Restore now") and recent slowdowns.
+
+## Customer feedback
+
+After logging in, customers see "How is the Wi-Fi?" with five stars and an optional comment
+(once a day per phone, in their portal language). Only customers who are online can send it:
+the hotspot finds their session from the address the request comes from, so every rating
+belongs to a real voucher, and sending again the same day replaces the earlier rating.
+**Reports > Feedback** shows the average and number of ratings for the last 30 days (with the
+30 days before), how many of each star, the average per week, and recent feedback (all, with
+comments, or 1–2 stars only). A superadmin can switch the question off there.
 
 ## Diagnostics
 

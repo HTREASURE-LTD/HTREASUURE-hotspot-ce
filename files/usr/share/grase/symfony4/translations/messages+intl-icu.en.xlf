@@ -5364,5 +5364,353 @@ another-site.com</target>
         <target>We've also sent it by SMS and WhatsApp to {phone}.</target>
       </segment>
     </unit>
+    <unit id="h7355def" name="fair_use.menu">
+      <segment>
+        <source>fair_use.menu</source>
+        <target>Fair use</target>
+      </segment>
+    </unit>
+    <unit id="he14638e" name="fair_use.title">
+      <segment>
+        <source>fair_use.title</source>
+        <target>Fair use</target>
+      </segment>
+    </unit>
+    <unit id="h7cd8aec" name="fair_use.subtitle">
+      <segment>
+        <source>fair_use.subtitle</source>
+        <target>Slow heavy users so everyone keeps a usable speed</target>
+      </segment>
+    </unit>
+    <unit id="h4dea4b0" name="fair_use.rule">
+      <segment>
+        <source>fair_use.rule</source>
+        <target>Fair-use rule</target>
+      </segment>
+    </unit>
+    <unit id="h1bdfcb0" name="fair_use.enabled">
+      <segment>
+        <source>fair_use.enabled</source>
+        <target>Slow customers who use a lot of data in an hour</target>
+      </segment>
+    </unit>
+    <unit id="he4c5854" name="fair_use.mb_per_hour">
+      <segment>
+        <source>fair_use.mb_per_hour</source>
+        <target>Allowance per hour</target>
+      </segment>
+    </unit>
+    <unit id="hc067e3f" name="fair_use.mb_per_hour.help">
+      <segment>
+        <source>fair_use.mb_per_hour.help</source>
+        <target>Data a customer can use in any 60 minutes at full speed (download and upload together).</target>
+      </segment>
+    </unit>
+    <unit id="hc10474b" name="fair_use.slow_minutes">
+      <segment>
+        <source>fair_use.slow_minutes</source>
+        <target>Slow them for</target>
+      </segment>
+    </unit>
+    <unit id="h67136d8" name="fair_use.minutes">
+      <segment>
+        <source>fair_use.minutes</source>
+        <target>minutes</target>
+      </segment>
+    </unit>
+    <unit id="hc583254" name="fair_use.slow_down">
+      <segment>
+        <source>fair_use.slow_down</source>
+        <target>Slow download speed</target>
+      </segment>
+    </unit>
+    <unit id="hf7ca94f" name="fair_use.slow_up">
+      <segment>
+        <source>fair_use.slow_up</source>
+        <target>Slow upload speed</target>
+      </segment>
+    </unit>
+    <unit id="h5286cf2" name="fair_use.when">
+      <segment>
+        <source>fair_use.when</source>
+        <target>When</target>
+      </segment>
+    </unit>
+    <unit id="h1b5cf34" name="fair_use.when.always">
+      <segment>
+        <source>fair_use.when.always</source>
+        <target>Always</target>
+      </segment>
+    </unit>
+    <unit id="h0cbd39d" name="fair_use.when.busy">
+      <segment>
+        <source>fair_use.when.busy</source>
+        <target>Only when the internet line is busy</target>
+      </segment>
+    </unit>
+    <unit id="h7a758ef" name="fair_use.line_mbps">
+      <segment>
+        <source>fair_use.line_mbps</source>
+        <target>Line download speed</target>
+      </segment>
+    </unit>
+    <unit id="ha0310ba" name="fair_use.busy_percent">
+      <segment>
+        <source>fair_use.busy_percent</source>
+        <target>Busy above</target>
+      </segment>
+    </unit>
+    <unit id="h36f2710" name="fair_use.save">
+      <segment>
+        <source>fair_use.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h9cd7c91" name="fair_use.saved">
+      <segment>
+        <source>fair_use.saved</source>
+        <target>Fair-use settings saved. They apply within a minute.</target>
+      </segment>
+    </unit>
+    <unit id="h0935ca7" name="fair_use.active">
+      <segment>
+        <source>fair_use.active</source>
+        <target>Slowed right now</target>
+      </segment>
+    </unit>
+    <unit id="h5dbb71a" name="fair_use.active.none">
+      <segment>
+        <source>fair_use.active.none</source>
+        <target>Nobody is slowed.</target>
+      </segment>
+    </unit>
+    <unit id="h69bee77" name="fair_use.active.detail">
+      <segment>
+        <source>fair_use.active.detail</source>
+        <target>{mb} MB in an hour · until {until}</target>
+      </segment>
+    </unit>
+    <unit id="h928aa52" name="fair_use.restore">
+      <segment>
+        <source>fair_use.restore</source>
+        <target>Restore now</target>
+      </segment>
+    </unit>
+    <unit id="hb4ac3ba" name="fair_use.restored">
+      <segment>
+        <source>fair_use.restored</source>
+        <target>Speed restored.</target>
+      </segment>
+    </unit>
+    <unit id="h4a9edad" name="fair_use.restore_failed">
+      <segment>
+        <source>fair_use.restore_failed</source>
+        <target>The speed could not be restored. Try again in a minute.</target>
+      </segment>
+    </unit>
+    <unit id="h8b61317" name="fair_use.recent">
+      <segment>
+        <source>fair_use.recent</source>
+        <target>Recent slowdowns</target>
+      </segment>
+    </unit>
+    <unit id="h4459e3e" name="fair_use.recent.none">
+      <segment>
+        <source>fair_use.recent.none</source>
+        <target>No slowdowns yet.</target>
+      </segment>
+    </unit>
+    <unit id="h3e1f6ee" name="fair_use.reason.active">
+      <segment>
+        <source>fair_use.reason.active</source>
+        <target>slowed</target>
+      </segment>
+    </unit>
+    <unit id="ha0514bf" name="fair_use.reason.time_up">
+      <segment>
+        <source>fair_use.reason.time_up</source>
+        <target>restored</target>
+      </segment>
+    </unit>
+    <unit id="he81e09e" name="fair_use.reason.ended">
+      <segment>
+        <source>fair_use.reason.ended</source>
+        <target>logged out</target>
+      </segment>
+    </unit>
+    <unit id="h1041f5e" name="fair_use.reason.switched_off">
+      <segment>
+        <source>fair_use.reason.switched_off</source>
+        <target>rule switched off</target>
+      </segment>
+    </unit>
+    <unit id="h6c395af" name="fair_use.reason.by_admin">
+      <segment>
+        <source>fair_use.reason.by_admin</source>
+        <target>restored by admin</target>
+      </segment>
+    </unit>
+    <unit id="h5f20dbc" name="fair_use.about.title">
+      <segment>
+        <source>fair_use.about.title</source>
+        <target>How it works</target>
+      </segment>
+    </unit>
+    <unit id="h18f1861" name="fair_use.about.text">
+      <segment>
+        <source>fair_use.about.text</source>
+        <target>Every minute the hotspot checks how much each logged-in customer used in the last hour. Anyone over the allowance gets the slow speed for the time you set, then their plan's own speed back. Their time and data limits do not change. With "only when busy", this happens only while the internet line runs above the share you set of its speed, so at quiet times everyone keeps full speed.</target>
+      </segment>
+    </unit>
+    <unit id="h1dd28e1" name="fair_use.slowed_audit">
+      <segment>
+        <source>fair_use.slowed_audit</source>
+        <target>Customer slowed (fair use)</target>
+      </segment>
+    </unit>
+    <unit id="haa2fca5" name="fair_use.restored_audit">
+      <segment>
+        <source>fair_use.restored_audit</source>
+        <target>Fair-use slowdown ended by an admin</target>
+      </segment>
+    </unit>
+    <unit id="h25f8b02" name="feedback.menu">
+      <segment>
+        <source>feedback.menu</source>
+        <target>Feedback</target>
+      </segment>
+    </unit>
+    <unit id="h949f1ec" name="feedback.title">
+      <segment>
+        <source>feedback.title</source>
+        <target>Customer feedback</target>
+      </segment>
+    </unit>
+    <unit id="ha4cacaa" name="feedback.subtitle">
+      <segment>
+        <source>feedback.subtitle</source>
+        <target>What customers say about the Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="he7ae4c7" name="feedback.off">
+      <segment>
+        <source>feedback.off</source>
+        <target>Customers are not being asked for feedback right now.</target>
+      </segment>
+    </unit>
+    <unit id="h3bffc87" name="feedback.kpi.average">
+      <segment>
+        <source>feedback.kpi.average</source>
+        <target>Average rating, last 30 days</target>
+      </segment>
+    </unit>
+    <unit id="h04e72e4" name="feedback.kpi.previous">
+      <segment>
+        <source>feedback.kpi.previous</source>
+        <target>{average} the 30 days before</target>
+      </segment>
+    </unit>
+    <unit id="hfc590f8" name="feedback.kpi.count">
+      <segment>
+        <source>feedback.kpi.count</source>
+        <target>Ratings, last 30 days</target>
+      </segment>
+    </unit>
+    <unit id="h35c36f8" name="feedback.recent">
+      <segment>
+        <source>feedback.recent</source>
+        <target>Recent feedback</target>
+      </segment>
+    </unit>
+    <unit id="ha36a9fa" name="feedback.filter.all">
+      <segment>
+        <source>feedback.filter.all</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="h9c53ff7" name="feedback.filter.comments">
+      <segment>
+        <source>feedback.filter.comments</source>
+        <target>With comments</target>
+      </segment>
+    </unit>
+    <unit id="h96f4034" name="feedback.filter.low">
+      <segment>
+        <source>feedback.filter.low</source>
+        <target>1–2 stars</target>
+      </segment>
+    </unit>
+    <unit id="hdca9370" name="feedback.empty">
+      <segment>
+        <source>feedback.empty</source>
+        <target>No feedback yet.</target>
+      </segment>
+    </unit>
+    <unit id="hb88b908" name="feedback.weekly">
+      <segment>
+        <source>feedback.weekly</source>
+        <target>Average per week</target>
+      </segment>
+    </unit>
+    <unit id="h8e0a626" name="feedback.week_of">
+      <segment>
+        <source>feedback.week_of</source>
+        <target>Week of {date}</target>
+      </segment>
+    </unit>
+    <unit id="h6361e39" name="feedback.enabled">
+      <segment>
+        <source>feedback.enabled</source>
+        <target>Ask customers to rate the Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="h19abb50" name="feedback.enabled.help">
+      <segment>
+        <source>feedback.enabled.help</source>
+        <target>After logging in, customers see "How is the Wi-Fi?" with five stars and an optional comment, once a day per phone.</target>
+      </segment>
+    </unit>
+    <unit id="ha497694" name="feedback.save">
+      <segment>
+        <source>feedback.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h234d09a" name="feedback.saved">
+      <segment>
+        <source>feedback.saved</source>
+        <target>Feedback setting saved.</target>
+      </segment>
+    </unit>
+    <unit id="h2a3c62f" name="portal.feedback.title">
+      <segment>
+        <source>portal.feedback.title</source>
+        <target>How is the Wi-Fi?</target>
+      </segment>
+    </unit>
+    <unit id="hdcc3e66" name="portal.feedback.star">
+      <segment>
+        <source>portal.feedback.star</source>
+        <target>{count, plural, one {# star} other {# stars}}</target>
+      </segment>
+    </unit>
+    <unit id="h74d859c" name="portal.feedback.comment">
+      <segment>
+        <source>portal.feedback.comment</source>
+        <target>Anything to add? (optional)</target>
+      </segment>
+    </unit>
+    <unit id="h733d96a" name="portal.feedback.send">
+      <segment>
+        <source>portal.feedback.send</source>
+        <target>Send</target>
+      </segment>
+    </unit>
+    <unit id="h9b3d2a5" name="portal.feedback.thanks">
+      <segment>
+        <source>portal.feedback.thanks</source>
+        <target>Thank you for your feedback!</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

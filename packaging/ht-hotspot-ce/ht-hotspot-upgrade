@@ -1,0 +1,4 @@
+#!/bin/sh
+# Apply the installed HT Hotspot CE package to this machine (apt runs this after an upgrade),
+# or restore a backup with --restore DIR. Run with --help for the options.
+exec bash /usr/share/ht-hotspot-ce/tools/lab/package-upgrade.sh "$@"
