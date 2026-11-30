@@ -5268,5 +5268,143 @@ another-site.com</target>
         <target>Restoring replaces everything since the backup. Copy the downloaded file to the hotspot (or a new machine set up with setup-lab.sh), then run:</target>
       </segment>
     </unit>
+    <unit id="h25f8b02" name="feedback.menu">
+      <segment>
+        <source>feedback.menu</source>
+        <target>Feedback</target>
+      </segment>
+    </unit>
+    <unit id="h949f1ec" name="feedback.title">
+      <segment>
+        <source>feedback.title</source>
+        <target>Customer feedback</target>
+      </segment>
+    </unit>
+    <unit id="ha4cacaa" name="feedback.subtitle">
+      <segment>
+        <source>feedback.subtitle</source>
+        <target>What customers say about the Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="he7ae4c7" name="feedback.off">
+      <segment>
+        <source>feedback.off</source>
+        <target>Customers are not being asked for feedback right now.</target>
+      </segment>
+    </unit>
+    <unit id="h3bffc87" name="feedback.kpi.average">
+      <segment>
+        <source>feedback.kpi.average</source>
+        <target>Average rating, last 30 days</target>
+      </segment>
+    </unit>
+    <unit id="h04e72e4" name="feedback.kpi.previous">
+      <segment>
+        <source>feedback.kpi.previous</source>
+        <target>{average} the 30 days before</target>
+      </segment>
+    </unit>
+    <unit id="hfc590f8" name="feedback.kpi.count">
+      <segment>
+        <source>feedback.kpi.count</source>
+        <target>Ratings, last 30 days</target>
+      </segment>
+    </unit>
+    <unit id="h35c36f8" name="feedback.recent">
+      <segment>
+        <source>feedback.recent</source>
+        <target>Recent feedback</target>
+      </segment>
+    </unit>
+    <unit id="ha36a9fa" name="feedback.filter.all">
+      <segment>
+        <source>feedback.filter.all</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="h9c53ff7" name="feedback.filter.comments">
+      <segment>
+        <source>feedback.filter.comments</source>
+        <target>With comments</target>
+      </segment>
+    </unit>
+    <unit id="h96f4034" name="feedback.filter.low">
+      <segment>
+        <source>feedback.filter.low</source>
+        <target>1–2 stars</target>
+      </segment>
+    </unit>
+    <unit id="hdca9370" name="feedback.empty">
+      <segment>
+        <source>feedback.empty</source>
+        <target>No feedback yet.</target>
+      </segment>
+    </unit>
+    <unit id="hb88b908" name="feedback.weekly">
+      <segment>
+        <source>feedback.weekly</source>
+        <target>Average per week</target>
+      </segment>
+    </unit>
+    <unit id="h8e0a626" name="feedback.week_of">
+      <segment>
+        <source>feedback.week_of</source>
+        <target>Week of {date}</target>
+      </segment>
+    </unit>
+    <unit id="h6361e39" name="feedback.enabled">
+      <segment>
+        <source>feedback.enabled</source>
+        <target>Ask customers to rate the Wi-Fi</target>
+      </segment>
+    </unit>
+    <unit id="h19abb50" name="feedback.enabled.help">
+      <segment>
+        <source>feedback.enabled.help</source>
+        <target>After logging in, customers see "How is the Wi-Fi?" with five stars and an optional comment, once a day per phone.</target>
+      </segment>
+    </unit>
+    <unit id="ha497694" name="feedback.save">
+      <segment>
+        <source>feedback.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h234d09a" name="feedback.saved">
+      <segment>
+        <source>feedback.saved</source>
+        <target>Feedback setting saved.</target>
+      </segment>
+    </unit>
+    <unit id="h2a3c62f" name="portal.feedback.title">
+      <segment>
+        <source>portal.feedback.title</source>
+        <target>How is the Wi-Fi?</target>
+      </segment>
+    </unit>
+    <unit id="hdcc3e66" name="portal.feedback.star">
+      <segment>
+        <source>portal.feedback.star</source>
+        <target>{count, plural, one {# star} other {# stars}}</target>
+      </segment>
+    </unit>
+    <unit id="h74d859c" name="portal.feedback.comment">
+      <segment>
+        <source>portal.feedback.comment</source>
+        <target>Anything to add? (optional)</target>
+      </segment>
+    </unit>
+    <unit id="h733d96a" name="portal.feedback.send">
+      <segment>
+        <source>portal.feedback.send</source>
+        <target>Send</target>
+      </segment>
+    </unit>
+    <unit id="h9b3d2a5" name="portal.feedback.thanks">
+      <segment>
+        <source>portal.feedback.thanks</source>
+        <target>Thank you for your feedback!</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

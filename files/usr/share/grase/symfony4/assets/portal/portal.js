@@ -337,12 +337,63 @@ function renderStatus(resp) {
     }
     $('status-unlimited').hidden = limited;
 
+    showFeedback();
+
     const url = userUrl();
     const link = $('continue-link');
     link.hidden = !url;
     if (url) link.href = url;
 
     show('status');
+}
+
+/* "How is the Wi-Fi?": once a day per phone, after logging in */
+function feedbackKey() {
+    return 'ht_feedback_' + new Date().toISOString().slice(0, 10);
+}
+
+function showFeedback() {
+    const form = $('feedback-form');
+    if (!form || !i18n.feedback_url || preview) return;
+    let done = false;
+    try { done = localStorage.getItem(feedbackKey()) === '1'; } catch { /* private mode */ }
+    form.hidden = done || !$('feedback-thanks').hidden;
+}
+
+function initFeedback() {
+    const form = $('feedback-form');
+    if (!form) return;
+    let rating = 0;
+    const stars = form.querySelectorAll('.feedback__star');
+    stars.forEach((star) => star.addEventListener('click', () => {
+        rating = Number(star.dataset.rating);
+        stars.forEach((s) => {
+            const on = Number(s.dataset.rating) <= rating;
+            s.classList.toggle('feedback__star--on', on);
+            s.setAttribute('aria-checked', String(Number(s.dataset.rating) === rating));
+        });
+        form.querySelector('.feedback__more').hidden = false;
+    }));
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!rating) return;
+        let ok = false;
+        try {
+            const response = await fetch(i18n.feedback_url, {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: new URLSearchParams({ rating: String(rating), comment: form.comment.value, _token: i18n.feedback_token }),
+            });
+            ok = (await response.json()).ok === true;
+        } catch { /* shown below */ }
+        if (!ok) {
+            message(i18n.feedback_failed, 'error');
+            return;
+        }
+        try { localStorage.setItem(feedbackKey(), '1'); } catch { /* private mode */ }
+        form.hidden = true;
+        $('feedback-thanks').hidden = false;
+    });
 }
 
 async function getChallenge() {
@@ -421,6 +472,7 @@ async function logout() {
 
 /* ------------------------------------------------------------------ setup */
 
+initFeedback();
 $('voucher-form').addEventListener('submit', voucherLogin);
 $('free-form')?.addEventListener('submit', freeLogin);
 $('balance-form')?.addEventListener('submit', checkBalance);

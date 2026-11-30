@@ -118,6 +118,52 @@ body.portal {
     font-weight: 600;
 }
 
+.feedback {
+    margin: 16px 0 8px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.feedback__title {
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.feedback__stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.feedback__star {
+    border: 0;
+    background: none;
+    font-size: 2rem;
+    line-height: 1;
+    padding: 4px;
+    color: #d1d5db;
+    cursor: pointer;
+
+    &:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+}
+
+.feedback__star--on {
+    color: #f59e0b;
+}
+
+.feedback__more {
+    margin-top: 10px;
+    text-align: left;
+}
+
+.feedback__thanks {
+    margin: 16px 0 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
 .portal__brand {
     text-align: center;
     margin: 8px 0 20px;
