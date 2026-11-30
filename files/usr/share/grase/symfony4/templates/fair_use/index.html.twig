@@ -1,0 +1,113 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}fair_use.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}fair_use.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('fair-use') %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-7">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}fair_use.rule{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <form method="post" id="fair-use-form">
+                        <input type="hidden" name="_token" value="{{ token }}">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="fu-enabled" name="enabled" value="1" {{ config.enabled ? 'checked' }}>
+                            <label class="form-check-label" for="fu-enabled">{% trans %}fair_use.enabled{% endtrans %}</label>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="fu-mb">{% trans %}fair_use.mb_per_hour{% endtrans %}</label>
+                                <div class="input-group"><input class="form-control" type="number" min="10" max="100000" id="fu-mb" name="mb_per_hour" value="{{ config.mb_per_hour }}"><span class="input-group-text">MB</span></div>
+                                <div class="form-text">{% trans %}fair_use.mb_per_hour.help{% endtrans %}</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="fu-minutes">{% trans %}fair_use.slow_minutes{% endtrans %}</label>
+                                <div class="input-group"><input class="form-control" type="number" min="5" max="1440" id="fu-minutes" name="slow_minutes" value="{{ config.slow_minutes }}"><span class="input-group-text">{% trans %}fair_use.minutes{% endtrans %}</span></div>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="fu-down">{% trans %}fair_use.slow_down{% endtrans %}</label>
+                                <div class="input-group"><input class="form-control" type="number" min="64" max="100000" id="fu-down" name="slow_down_kbps" value="{{ config.slow_down_kbps }}"><span class="input-group-text">kbps</span></div>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" for="fu-up">{% trans %}fair_use.slow_up{% endtrans %}</label>
+                                <div class="input-group"><input class="form-control" type="number" min="32" max="100000" id="fu-up" name="slow_up_kbps" value="{{ config.slow_up_kbps }}"><span class="input-group-text">kbps</span></div>
+                            </div>
+                        </div>
+                        <fieldset class="mt-3">
+                            <legend class="form-label fs-6">{% trans %}fair_use.when{% endtrans %}</legend>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="when" id="fu-always" value="always" {{ config.when == 'always' ? 'checked' }}>
+                                <label class="form-check-label" for="fu-always">{% trans %}fair_use.when.always{% endtrans %}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="when" id="fu-busy" value="busy" {{ config.when == 'busy' ? 'checked' }}>
+                                <label class="form-check-label" for="fu-busy">{% trans %}fair_use.when.busy{% endtrans %}</label>
+                            </div>
+                            <div class="row g-3 mt-0 ps-4">
+                                <div class="col-6">
+                                    <label class="form-label small" for="fu-line">{% trans %}fair_use.line_mbps{% endtrans %}</label>
+                                    <div class="input-group input-group-sm"><input class="form-control" type="number" min="1" max="10000" id="fu-line" name="line_mbps" value="{{ config.line_mbps }}"><span class="input-group-text">Mbps</span></div>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small" for="fu-busy-pct">{% trans %}fair_use.busy_percent{% endtrans %}</label>
+                                    <div class="input-group input-group-sm"><input class="form-control" type="number" min="10" max="100" id="fu-busy-pct" name="busy_percent" value="{{ config.busy_percent }}"><span class="input-group-text">%</span></div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <button class="btn btn-primary mt-3">{% trans %}fair_use.save{% endtrans %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-5">
+            <div class="card mb-3">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mb-0 h6">{% trans %}fair_use.active{% endtrans %}</h3>
+                    <span class="badge text-bg-{{ active ? 'warning' : 'light border' }} ms-auto" id="fair-use-active-count">{{ active|length }}</span>
+                </div>
+                <ul class="list-group list-group-flush small" id="fair-use-active">
+                    {% for e in active %}
+                        <li class="list-group-item d-flex align-items-center gap-2">
+                            <div class="me-auto">
+                                <a class="font-monospace" href="{{ path('grase_user_edit', {id: e.username}) }}">{{ e.username }}</a>
+                                <div class="text-body-secondary">{{ 'fair_use.active.detail'|trans({mb: (e.used_bytes / 1048576)|round, until: e.ends_at|date('H:i')}) }}</div>
+                            </div>
+                            <form method="post" action="{{ path('grase_fair_use_restore') }}">
+                                <input type="hidden" name="_token" value="{{ token }}">
+                                <input type="hidden" name="id" value="{{ e.id }}">
+                                <button class="btn btn-outline-secondary btn-sm">{% trans %}fair_use.restore{% endtrans %}</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-body-secondary">{% trans %}fair_use.active.none{% endtrans %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0 h6">{% trans %}fair_use.recent{% endtrans %}</h3></div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-sm align-middle mb-0 small" id="fair-use-recent">
+                        <tbody>
+                        {% for e in recent %}
+                            <tr>
+                                <td class="text-nowrap text-body-secondary">{{ e.started_at|date('j M, H:i') }}</td>
+                                <td class="font-monospace">{{ e.username }}</td>
+                                <td class="text-end text-nowrap">{{ (e.used_bytes / 1048576)|round }} MB</td>
+                                <td class="text-nowrap">{{ e.restored_at ? ('fair_use.reason.' ~ e.restore_reason)|trans : 'fair_use.reason.active'|trans }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td class="text-body-secondary text-center py-3">{% trans %}fair_use.recent.none{% endtrans %}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}fair_use.about.title{% endtrans %}</h2>
+                <p class="mb-0">{% trans %}fair_use.about.text{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
