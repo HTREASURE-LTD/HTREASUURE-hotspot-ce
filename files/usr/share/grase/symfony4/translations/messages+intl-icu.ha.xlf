@@ -421,5 +421,29 @@
         <target>Mun kuma aika ta ta SMS zuwa {phone}.</target>
       </segment>
     </unit>
+    <unit id="hbbeb403" name="portal.pay.phone.help_whatsapp">
+      <segment>
+        <source>portal.pay.phone.help_whatsapp</source>
+        <target>Za mu kuma aiko maka da voucher ta WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="hac7e96d" name="portal.pay.phone.help_both">
+      <segment>
+        <source>portal.pay.phone.help_both</source>
+        <target>Za mu kuma aiko maka da voucher ta SMS da WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="h21b8b78" name="portal.pay.whatsapp_sent">
+      <segment>
+        <source>portal.pay.whatsapp_sent</source>
+        <target>Mun kuma aika ta ta WhatsApp zuwa {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="h2f99939" name="portal.pay.both_sent">
+      <segment>
+        <source>portal.pay.both_sent</source>
+        <target>Mun kuma aika ta ta SMS da WhatsApp zuwa {phone}.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

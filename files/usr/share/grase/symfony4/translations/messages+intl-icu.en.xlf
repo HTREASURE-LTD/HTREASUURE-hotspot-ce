@@ -4191,7 +4191,7 @@ another-site.com</target>
     <unit id="h122f983" name="sms.subtitle">
       <segment>
         <source>sms.subtitle</source>
-        <target>Send vouchers by text message after payment</target>
+        <target>Send vouchers by SMS or WhatsApp after payment</target>
       </segment>
     </unit>
     <unit id="hb541f76" name="sms.termii.title">
@@ -4203,7 +4203,7 @@ another-site.com</target>
     <unit id="h8cad2d2" name="sms.enabled">
       <segment>
         <source>sms.enabled</source>
-        <target>Text the voucher to customers who give a phone number when paying</target>
+        <target>Send the voucher to customers who give a phone number when paying</target>
       </segment>
     </unit>
     <unit id="h158e14d" name="sms.key">
@@ -4317,7 +4317,7 @@ another-site.com</target>
     <unit id="hee670a9" name="sms.error.incomplete">
       <segment>
         <source>sms.error.incomplete</source>
-        <target>To switch SMS on, enter the API key and the sender ID.</target>
+        <target>To switch sending on, enter the API key, and the sender ID for SMS.</target>
       </segment>
     </unit>
     <unit id="hf0fefad" name="sms.error.phone">
@@ -4329,7 +4329,7 @@ another-site.com</target>
     <unit id="h8184189" name="sms.test.title">
       <segment>
         <source>sms.test.title</source>
-        <target>Send a test SMS</target>
+        <target>Send a test message</target>
       </segment>
     </unit>
     <unit id="hc334d4a" name="sms.test.phone">
@@ -4341,7 +4341,7 @@ another-site.com</target>
     <unit id="hb42aa06" name="sms.test.help">
       <segment>
         <source>sms.test.help</source>
-        <target>Sends one SMS from your Termii balance. Save the settings first.</target>
+        <target>Sends one message each way you chose (SMS, WhatsApp or both) from your Termii balance. Save the settings first.</target>
       </segment>
     </unit>
     <unit id="h839f339" name="sms.test.button">
@@ -4353,19 +4353,19 @@ another-site.com</target>
     <unit id="he5a19b6" name="sms.test.text">
       <segment>
         <source>sms.test.text</source>
-        <target>{name} Wi-Fi: test message. SMS vouchers are working.</target>
+        <target>{name} Wi-Fi: test message. Voucher messages are working.</target>
       </segment>
     </unit>
     <unit id="heedeac3" name="sms.test.sent">
       <segment>
         <source>sms.test.sent</source>
-        <target>Test SMS sent to {phone}.</target>
+        <target>Test message sent to {phone}.</target>
       </segment>
     </unit>
     <unit id="ha7605dd" name="sms.test.failed">
       <segment>
         <source>sms.test.failed</source>
-        <target>The test SMS was not sent: {error}</target>
+        <target>The test message was not sent: {error}</target>
       </segment>
     </unit>
     <unit id="h6a3e9dd" name="sms.test_audit">
@@ -4383,7 +4383,7 @@ another-site.com</target>
     <unit id="hab2224f" name="sms.about.text">
       <segment>
         <source>sms.about.text</source>
-        <target>When SMS is on, the pay form on the portal has an optional phone number. Once the payment is confirmed, the customer gets one SMS with their voucher, or for a top-up, which voucher was topped up.</target>
+        <target>When SMS is on, the pay form on the portal has an optional phone number. Once the payment is confirmed, the customer gets their voucher (or, for a top-up, which voucher was topped up) by SMS, WhatsApp or both, as chosen under Send vouchers by.</target>
       </segment>
     </unit>
     <unit id="h817776a" name="sms.about.example">
@@ -4395,7 +4395,7 @@ another-site.com</target>
     <unit id="hafd6d5f" name="sms.about.cost">
       <segment>
         <source>sms.about.cost</source>
-        <target>Each SMS is charged to your Termii balance. If an SMS fails, the payment still goes through and the voucher is on the customer's screen; the payments list shows the SMS status.</target>
+        <target>Each SMS or WhatsApp message is charged to your Termii balance. If sending fails, the payment still goes through and the voucher is on the customer's screen; the payments list shows what was sent.</target>
       </segment>
     </unit>
     <unit id="h3f32c69" name="payments.sms.sent">
@@ -5266,6 +5266,102 @@ another-site.com</target>
       <segment>
         <source>backups.restore.text</source>
         <target>Restoring replaces everything since the backup. Copy the downloaded file to the hotspot (or a new machine set up with setup-lab.sh), then run:</target>
+      </segment>
+    </unit>
+    <unit id="h4a205de" name="sms.delivery">
+      <segment>
+        <source>sms.delivery</source>
+        <target>Send vouchers by</target>
+      </segment>
+    </unit>
+    <unit id="ha8e51d2" name="sms.delivery.sms">
+      <segment>
+        <source>sms.delivery.sms</source>
+        <target>SMS</target>
+      </segment>
+    </unit>
+    <unit id="h7c1fa6b" name="sms.delivery.whatsapp">
+      <segment>
+        <source>sms.delivery.whatsapp</source>
+        <target>WhatsApp</target>
+      </segment>
+    </unit>
+    <unit id="h62f8441" name="sms.delivery.both">
+      <segment>
+        <source>sms.delivery.both</source>
+        <target>SMS and WhatsApp</target>
+      </segment>
+    </unit>
+    <unit id="h014daf5" name="sms.delivery.help">
+      <segment>
+        <source>sms.delivery.help</source>
+        <target>WhatsApp messages come from the WhatsApp number linked to your Termii account. With both, the customer gets the voucher twice, and it counts as sent if either one arrives.</target>
+      </segment>
+    </unit>
+    <unit id="h3e0bf17" name="sms.whatsapp">
+      <segment>
+        <source>sms.whatsapp</source>
+        <target>WhatsApp device name</target>
+      </segment>
+    </unit>
+    <unit id="hbb4018d" name="sms.whatsapp.help">
+      <segment>
+        <source>sms.whatsapp.help</source>
+        <target>The name of the WhatsApp device on your Termii account, as shown in the Termii dashboard. Needed for WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="ha487457" name="sms.error.delivery">
+      <segment>
+        <source>sms.error.delivery</source>
+        <target>Choose how vouchers are sent.</target>
+      </segment>
+    </unit>
+    <unit id="ha657eee" name="sms.error.whatsapp">
+      <segment>
+        <source>sms.error.whatsapp</source>
+        <target>The WhatsApp device name can only have letters, digits, spaces, hyphens and underscores (up to 50).</target>
+      </segment>
+    </unit>
+    <unit id="h032f21f" name="sms.error.whatsapp_missing">
+      <segment>
+        <source>sms.error.whatsapp_missing</source>
+        <target>To send vouchers by WhatsApp, enter the WhatsApp device name.</target>
+      </segment>
+    </unit>
+    <unit id="h11e4f97" name="payments.sms.sent_whatsapp">
+      <segment>
+        <source>payments.sms.sent_whatsapp</source>
+        <target>WhatsApp sent</target>
+      </segment>
+    </unit>
+    <unit id="he20ff32" name="payments.sms.sent_both">
+      <segment>
+        <source>payments.sms.sent_both</source>
+        <target>SMS + WhatsApp sent</target>
+      </segment>
+    </unit>
+    <unit id="hbbeb403" name="portal.pay.phone.help_whatsapp">
+      <segment>
+        <source>portal.pay.phone.help_whatsapp</source>
+        <target>We'll send you the voucher on WhatsApp too.</target>
+      </segment>
+    </unit>
+    <unit id="hac7e96d" name="portal.pay.phone.help_both">
+      <segment>
+        <source>portal.pay.phone.help_both</source>
+        <target>We'll send you the voucher by SMS and WhatsApp too.</target>
+      </segment>
+    </unit>
+    <unit id="h21b8b78" name="portal.pay.whatsapp_sent">
+      <segment>
+        <source>portal.pay.whatsapp_sent</source>
+        <target>We've also sent it on WhatsApp to {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="h2f99939" name="portal.pay.both_sent">
+      <segment>
+        <source>portal.pay.both_sent</source>
+        <target>We've also sent it by SMS and WhatsApp to {phone}.</target>
       </segment>
     </unit>
   </file>

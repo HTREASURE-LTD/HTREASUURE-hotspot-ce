@@ -47,4 +47,22 @@ class TermiiSmsTest extends TestCase
         self::assertSame('Mama Put Cafe Wi-Fi: N200', TermiiSms::plain('Mama Put Café Wi-Fi: ₦200'));
         self::assertSame("Ade's Shop", TermiiSms::plain('Adé’s Shop'));
     }
+
+    public function testDeviceName(): void
+    {
+        self::assertTrue(TermiiSms::validDevice('MamaPut WA'));
+        self::assertTrue(TermiiSms::validDevice('device_1-main'));
+        self::assertFalse(TermiiSms::validDevice(''));
+        self::assertFalse(TermiiSms::validDevice('<script>'));
+        self::assertFalse(TermiiSms::validDevice(str_repeat('a', 51)));
+    }
+
+    public function testSentChannels(): void
+    {
+        self::assertSame(['sms'], TermiiSms::sentChannels('termii-1'));
+        self::assertSame(['whatsapp'], TermiiSms::sentChannels('WhatsApp: wa-1'));
+        self::assertSame(['sms', 'whatsapp'], TermiiSms::sentChannels('SMS: a; WhatsApp: b'));
+        self::assertSame(['sms'], TermiiSms::sentChannels('SMS: a; WhatsApp failed: Termii: no device'));
+        self::assertSame(['whatsapp'], TermiiSms::sentChannels('SMS failed: Termii: x; WhatsApp: b'));
+    }
 }

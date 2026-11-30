@@ -86,7 +86,8 @@
                                 <div class="small text-nowrap">
                                     <span class="text-body-secondary">{{ p.phone }}</span>
                                     {% if p.sms_status %}
-                                        <span class="badge {{ {sent: 'text-bg-success', failed: 'text-bg-danger'}[p.sms_status] ?? 'text-bg-secondary' }}"{% if p.sms_status == 'failed' and p.sms_message %} title="{{ p.sms_message }}"{% endif %}>{{ ('payments.sms.' ~ p.sms_status)|trans }}</span>
+                                        {% set via = p.sms_status == 'sent' ? p.sms_message|sent_channels : [] %}
+                                        <span class="badge {{ {sent: 'text-bg-success', failed: 'text-bg-danger'}[p.sms_status] ?? 'text-bg-secondary' }}"{% if p.sms_message %} title="{{ p.sms_message }}"{% endif %}>{{ (via == ['whatsapp'] ? 'payments.sms.sent_whatsapp' : (via|length == 2 ? 'payments.sms.sent_both' : 'payments.sms.' ~ p.sms_status))|trans }}</span>
                                     {% endif %}
                                 </div>
                             {% endif %}

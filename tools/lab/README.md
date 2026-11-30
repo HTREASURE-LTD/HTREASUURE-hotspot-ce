@@ -271,6 +271,16 @@ topped up). If an SMS fails, the payment still completes and the voucher is on t
 customer's screen; Payments shows "SMS sent" or "SMS failed" for each one. The hotspot
 needs internet access to reach Termii (it is the server that sends, not the customer).
 
+### By WhatsApp
+
+**Send vouchers by** chooses SMS, WhatsApp, or both. WhatsApp messages go through Termii's
+WhatsApp channel from the WhatsApp number linked to your Termii account: first connect a
+WhatsApp device in the Termii dashboard, then enter its **WhatsApp device name** exactly as
+the dashboard shows it. WhatsApp alone needs no SMS sender ID. With both, the customer gets
+the voucher twice and it counts as sent if either one arrives; Payments shows "SMS sent",
+"WhatsApp sent" or "SMS + WhatsApp sent", and the badge's tooltip has each one's result.
+WhatsApp messages keep accented letters (SMS turns them plain to fit one message).
+
 ## Daily sales email
 
 **Settings > Daily email** emails the day's sales to up to 5 addresses at a time you choose
