@@ -13,7 +13,9 @@ APP_DIR='@APP_DIR@'
 exec 9>/run/ht-hotspot-site-visits.lock
 flock -n 9 || exit 0
 [ -f "$LOG" ] || exit 0
-install -d -m 0700 "$(dirname "$STATE")"
+# The folder is shared with the backup status, which the admin pages read: it must stay
+# readable (0755). Only this script's own position file is private.
+install -d -m 0755 "$(dirname "$STATE")"
 
 pos=0
 [ -r "$STATE" ] && read -r pos < "$STATE" 2>/dev/null || true
@@ -49,4 +51,4 @@ elif [ "$(date +%M)" = "07" ]; then
     # nothing new; still delete expired visits once an hour
     runuser -u www-data -- php "$APP_DIR/bin/console" grase:site-visits:import --no-interaction < /dev/null
 fi
-echo "$((pos + consumed))" > "$STATE"
+(umask 077; echo "$((pos + consumed))" > "$STATE")

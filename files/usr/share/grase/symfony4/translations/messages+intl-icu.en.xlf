@@ -2528,7 +2528,7 @@
     <unit id="hb49993c" name="health.backup.none">
       <segment>
         <source>health.backup.none</source>
-        <target>No nightly backup has run yet. It runs at 02:17; run sudo /usr/local/sbin/ht-hotspot-backup to make one now.</target>
+        <target>No backup has been made yet. It runs nightly at 02:17; make one now with Back up now on the Backups page, or sudo /usr/local/sbin/ht-hotspot-backup.</target>
       </segment>
     </unit>
     <unit id="h0ba6f67" name="health.backup.old">
@@ -6064,6 +6064,12 @@ another-site.com</target>
       <segment>
         <source>portal.feedback.thanks</source>
         <target>Thank you for your feedback!</target>
+      </segment>
+    </unit>
+    <unit id="h5c2030e" name="health.backup.unreadable">
+      <segment>
+        <source>health.backup.unreadable</source>
+        <target>The web server cannot read the backup status in {dir}, so backups may be running without showing here. Fix: sudo chmod 755 /var/lib/ht-hotspot-ce (the upgrade does this for you).</target>
       </segment>
     </unit>
   </file>
