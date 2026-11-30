@@ -42,3 +42,4 @@ files/usr/share/grase/www/vendor/
 
 # Backup files
 *~
+packaging/dist/

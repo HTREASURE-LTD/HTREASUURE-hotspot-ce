@@ -25,6 +25,15 @@ VM users: give the VM two NICs. The LAN NIC needs a bridged or internal network 
 
 The script detects the release and picks the matching packages. Other releases are refused.
 
+## Install with apt (recommended)
+
+HT Hotspot CE is packaged for Ubuntu 24.04 and 26.04: add its signed apt repository, then
+`sudo apt install ht-hotspot-ce` and `sudo ht-hotspot-setup --wan <internet> --lan <hotspot>`.
+Updates come with `sudo apt upgrade` (backup first, then the new version is applied and
+checked). See [packaging/README.md](../../packaging/README.md) for the repository, the
+commands and how the packages are built and published. The steps below install from a git
+checkout instead.
+
 ## Install
 
 ```bash
@@ -348,6 +357,16 @@ line is busy (its download rate above a share of the line speed you enter). Ever
 the allowance with `chilli_query update` and puts the plan's own speed back when the time is
 up. A slowed customer keeps their time and data limits; after a slowdown their allowance
 starts again. The page lists who is slowed now (with "Restore now") and recent slowdowns.
+
+## Customer feedback
+
+After logging in, customers see "How is the Wi-Fi?" with five stars and an optional comment
+(once a day per phone, in their portal language). Only customers who are online can send it:
+the hotspot finds their session from the address the request comes from, so every rating
+belongs to a real voucher, and sending again the same day replaces the earlier rating.
+**Reports > Feedback** shows the average and number of ratings for the last 30 days (with the
+30 days before), how many of each star, the average per week, and recent feedback (all, with
+comments, or 1–2 stars only). A superadmin can switch the question off there.
 
 ## Diagnostics
 
