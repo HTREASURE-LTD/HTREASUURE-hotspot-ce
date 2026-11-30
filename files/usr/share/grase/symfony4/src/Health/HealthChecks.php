@@ -122,6 +122,14 @@ class HealthChecks
     private function backup(): array
     {
         $file = self::$backupStatusFile ?? self::BACKUP_STATUS_FILE;
+        $dir = dirname($file);
+        if (is_dir($dir) && !is_executable($dir)) {
+            // The backups may be fine: the web server just cannot look in the folder
+            return ['check' => 'backup', 'level' => self::WARNING, 'key' => 'health.backup.unreadable', 'params' => ['dir' => $dir]];
+        }
+        if (file_exists($file) && !is_readable($file)) {
+            return ['check' => 'backup', 'level' => self::WARNING, 'key' => 'health.backup.unreadable', 'params' => ['dir' => $file]];
+        }
         $status = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
         if (!is_array($status) || !isset($status['time'])) {
             return ['check' => 'backup', 'level' => self::WARNING, 'key' => 'health.backup.none', 'params' => []];
