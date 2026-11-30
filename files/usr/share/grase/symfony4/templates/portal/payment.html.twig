@@ -38,7 +38,7 @@
                 </div>
             </div>
             <p>{% trans with {voucher: payment.topup_username} %}portal.topup.done.body{% endtrans %}</p>
-            {% if smsTo %}<p class="field__help" id="sms-sent">{% trans with {phone: smsTo} %}portal.pay.sms_sent{% endtrans %}</p>{% endif %}
+            {% if smsTo %}<p class="field__help" id="sms-sent">{{ (smsVia == 'whatsapp' ? 'portal.pay.whatsapp_sent' : (smsVia == 'sms_whatsapp' ? 'portal.pay.both_sent' : 'portal.pay.sms_sent'))|trans({phone: smsTo}) }}</p>{% endif %}
             <a class="btn btn--primary" href="{{ path('grase_uam_login') }}">{% trans %}portal.topup.done.continue{% endtrans %}</a>
         {% elseif not error and status == 'paid' and password %}
             <div class="status__head">
@@ -54,7 +54,7 @@
                 <div><span class="voucher__label">{% trans %}portal.voucher.username{% endtrans %}</span><span class="voucher__value" id="paid-username">{{ payment.username }}</span></div>
                 <div><span class="voucher__label">{% trans %}portal.voucher.password{% endtrans %}</span><span class="voucher__value" id="paid-password">{{ password }}</span></div>
             </div>
-            {% if smsTo %}<p class="field__help" id="sms-sent">{% trans with {phone: smsTo} %}portal.pay.sms_sent{% endtrans %}</p>{% endif %}
+            {% if smsTo %}<p class="field__help" id="sms-sent">{{ (smsVia == 'whatsapp' ? 'portal.pay.whatsapp_sent' : (smsVia == 'sms_whatsapp' ? 'portal.pay.both_sent' : 'portal.pay.sms_sent'))|trans({phone: smsTo}) }}</p>{% endif %}
             <p class="field__help">{% trans %}portal.pay.paid.keep{% endtrans %}</p>
             <a class="btn btn--primary" id="connect-now"
                href="{{ path('grase_uam_login') }}#u={{ payment.username|url_encode }}&amp;p={{ password|url_encode }}&amp;go=1">{% trans %}portal.pay.paid.connect{% endtrans %}</a>

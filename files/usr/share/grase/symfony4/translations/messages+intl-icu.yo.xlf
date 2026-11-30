@@ -421,5 +421,59 @@
         <target>A tún ti fi ránṣẹ́ nípasẹ̀ SMS sí {phone}.</target>
       </segment>
     </unit>
+    <unit id="hbbeb403" name="portal.pay.phone.help_whatsapp">
+      <segment>
+        <source>portal.pay.phone.help_whatsapp</source>
+        <target>A ó tún fi voucher ránṣẹ́ sí ọ lórí WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="hac7e96d" name="portal.pay.phone.help_both">
+      <segment>
+        <source>portal.pay.phone.help_both</source>
+        <target>A ó tún fi voucher ránṣẹ́ sí ọ nípasẹ̀ SMS àti WhatsApp.</target>
+      </segment>
+    </unit>
+    <unit id="h21b8b78" name="portal.pay.whatsapp_sent">
+      <segment>
+        <source>portal.pay.whatsapp_sent</source>
+        <target>A tún ti fi ránṣẹ́ lórí WhatsApp sí {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="h2f99939" name="portal.pay.both_sent">
+      <segment>
+        <source>portal.pay.both_sent</source>
+        <target>A tún ti fi ránṣẹ́ nípasẹ̀ SMS àti WhatsApp sí {phone}.</target>
+      </segment>
+    </unit>
+    <unit id="h2a3c62f" name="portal.feedback.title">
+      <segment>
+        <source>portal.feedback.title</source>
+        <target>Báwo ni Wi-Fi ṣe rí?</target>
+      </segment>
+    </unit>
+    <unit id="hdcc3e66" name="portal.feedback.star">
+      <segment>
+        <source>portal.feedback.star</source>
+        <target>{count, plural, other {Ìràwọ̀ #}}</target>
+      </segment>
+    </unit>
+    <unit id="h74d859c" name="portal.feedback.comment">
+      <segment>
+        <source>portal.feedback.comment</source>
+        <target>Ṣé o ní nǹkan láti fi kún un? (kò pọn dandan)</target>
+      </segment>
+    </unit>
+    <unit id="h733d96a" name="portal.feedback.send">
+      <segment>
+        <source>portal.feedback.send</source>
+        <target>Fi ránṣẹ́</target>
+      </segment>
+    </unit>
+    <unit id="h9b3d2a5" name="portal.feedback.thanks">
+      <segment>
+        <source>portal.feedback.thanks</source>
+        <target>A dúpẹ́ fún èrò rẹ!</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

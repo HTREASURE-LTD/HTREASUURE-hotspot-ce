@@ -77,6 +77,11 @@ class MainMenu
             ->setRoute('grase_reports')
             ->setIcon('bar_chart');
 
+        $menu->addChild(new MenuItem('nav_feedback', 'feedback.menu', 16))
+            ->setRole('ROLE_ADMIN')
+            ->setRoute('grase_feedback')
+            ->setIcon('reviews');
+
         $menu->addChild(new MenuItem('nav_site_visits', 'site_visits.menu', 16))
             ->setRole('ROLE_ADMIN')
             ->setRoute('grase_site_visits')
@@ -128,6 +133,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_alerts', 'alerts.menu', 1))
             ->setRoute('grase_alerts')
             ->setIcon('notifications');
+        $settings->addChild(new MenuItem('nav_config_fair_use', 'fair_use.menu', 1))
+            ->setRoute('grase_fair_use')
+            ->setIcon('speed');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings');

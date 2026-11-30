@@ -72,6 +72,11 @@ class Setting
     /** Wi-Fi opening hours (Settings > Opening hours), written to groups as Login-Time */
     public const OPENING_HOURS = 'openingHours';
 
+    /** Slow heavy users (Settings > Fair use) */
+    public const FAIR_USE = 'fairUse';
+    /** Ask logged-in customers to rate the Wi-Fi (Reports > Feedback); on unless switched off */
+    public const FEEDBACK_ENABLED = 'feedbackEnabled';
+
     /** A short message or offer on the login page (Settings > Announcement) */
     public const PORTAL_ANNOUNCEMENT = 'portalAnnouncement';
 
@@ -89,6 +94,10 @@ class Setting
     public const SMS_TERMII_SENDER = 'smsTermiiSender';
     public const SMS_TERMII_CHANNEL = 'smsTermiiChannel';
     public const SMS_TERMII_URL = 'smsTermiiUrl';
+    /** How vouchers go out: sms, whatsapp or both */
+    public const SMS_DELIVERY = 'smsDelivery';
+    /** The WhatsApp device name on the Termii account */
+    public const SMS_WHATSAPP_FROM = 'smsWhatsappFrom';
 
     /** Daily sales email (Settings > Daily email) and the SMTP server it is sent through */
     public const DAILY_EMAIL_ENABLED = 'dailyEmailEnabled';

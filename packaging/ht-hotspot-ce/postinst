@@ -1,0 +1,29 @@
+#!/bin/sh
+# ht-hotspot-ce postinst: on a machine that is already set up, apply this version
+# (backup, setup with the saved settings, health check). On a new machine, say what to run.
+set -e
+
+case "$1" in
+    configure)
+        if [ -r /etc/ht-hotspot-ce/lab.env ]; then
+            if ! /usr/sbin/ht-hotspot-upgrade --yes; then
+                echo "ht-hotspot-ce: applying the new version failed (see above and /var/log/ht-hotspot-ce-upgrade.log)." >&2
+                echo "Fix the problem and run: sudo ht-hotspot-upgrade" >&2
+                exit 1
+            fi
+        else
+            cat <<'MSG'
+
+HT Hotspot CE is installed. Set this machine up once (it reconfigures the hotspot LAN):
+
+  sudo ht-hotspot-setup --wan <internet interface> --lan <hotspot interface>
+
+  for example: sudo ht-hotspot-setup --wan eth0 --lan eth1
+  Check first without changing anything: sudo ht-hotspot-setup --check --wan eth0 --lan eth1
+  See: /usr/share/doc/ht-hotspot-ce/README.md
+
+MSG
+        fi
+        ;;
+esac
+exit 0

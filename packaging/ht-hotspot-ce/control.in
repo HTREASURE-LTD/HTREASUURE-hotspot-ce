@@ -1,0 +1,21 @@
+Package: ht-hotspot-ce
+Version: @VERSION@
+Architecture: all
+Maintainer: HTREASURE LTD <205366726+ifeoluwaopeyemioladejo@users.noreply.github.com>
+Section: net
+Priority: optional
+Homepage: https://github.com/HTREASURE-LTD/ht-hotspot-ce
+Installed-Size: @SIZE@
+Depends: coova-chilli (>= 1.10), mariadb-server, freeradius, freeradius-mysql, freeradius-utils,
+ libconfig-simple-perl, libdbi-perl, libdbd-mysql-perl, libtime-parsedate-perl, libxml-simple-perl,
+ apache2, php-fpm, php-cli, php-mysql, php-intl, php-xml, php-mbstring, php-curl,
+ iptables, iproute2, net-tools, openssl, sudo, rsync, curl, cron, dnsmasq-base, gzip, tar
+Recommends: hostapd, iw
+Description: Wi-Fi hotspot with vouchers, payments and a captive portal
+ HT Hotspot CE (based on GRASE Hotspot) turns an Ubuntu machine with two network
+ interfaces into a Wi-Fi hotspot: captive portal, vouchers, Paystack and
+ Flutterwave payments, speed and time limits, reports and an admin web interface.
+ .
+ After installing, set the machine up once with:
+   sudo ht-hotspot-setup --wan <internet interface> --lan <hotspot interface>
+ Later versions are applied by apt upgrade (with a backup first).

@@ -109,7 +109,7 @@
                     <label class="field">
                         <span class="field__label">{% trans %}portal.pay.phone{% endtrans %}</span>
                         <input class="field__input" type="tel" name="phone" id="pay-phone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0803 123 4567">
-                        <span class="field__help">{% trans %}portal.pay.phone.help{% endtrans %}</span>
+                        <span class="field__help">{{ (smsDelivery == 'whatsapp' ? 'portal.pay.phone.help_whatsapp' : (smsDelivery == 'both' ? 'portal.pay.phone.help_both' : 'portal.pay.phone.help'))|trans }}</span>
                     </label>
                 {% endif %}
                 <details class="topup" id="topup-details">
@@ -194,6 +194,24 @@
             <div class="meter__bar" role="progressbar" aria-label="{% trans %}portal.status.data{% endtrans %}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
         </div>
         <p class="status__unlimited" id="status-unlimited" hidden>{% trans %}portal.status.unlimited{% endtrans %}</p>
+        {% if feedbackEnabled %}
+            <form class="feedback" id="feedback-form" hidden>
+                <p class="feedback__title" id="feedback-title">{% trans %}portal.feedback.title{% endtrans %}</p>
+                <div class="feedback__stars" role="radiogroup" aria-labelledby="feedback-title">
+                    {% for i in 1..5 %}
+                        <button type="button" class="feedback__star" role="radio" aria-checked="false" data-rating="{{ i }}" aria-label="{{ 'portal.feedback.star'|trans({count: i}) }}">★</button>
+                    {% endfor %}
+                </div>
+                <div class="feedback__more" hidden>
+                    <label class="field">
+                        <span class="field__label">{% trans %}portal.feedback.comment{% endtrans %}</span>
+                        <textarea class="field__input" name="comment" rows="2" maxlength="500"></textarea>
+                    </label>
+                    <button type="submit" class="btn btn--secondary">{% trans %}portal.feedback.send{% endtrans %}</button>
+                </div>
+            </form>
+            <p class="feedback__thanks" id="feedback-thanks" hidden>{% trans %}portal.feedback.thanks{% endtrans %}</p>
+        {% endif %}
         <a class="btn btn--primary" id="continue-link" href="#" hidden>{% trans %}portal.status.continue{% endtrans %}</a>
         {% if plans %}
             <button type="button" class="btn btn--secondary" id="topup-start">{% trans %}portal.topup.start{% endtrans %}</button>
@@ -228,6 +246,9 @@
     error_login: 'portal.js.error_login'|trans({}, 'js'),
     error_closed: portal.openToday and portal.openToday != 'closed' ? 'portal.js.error_closed_hours'|trans({'%hours%': portal.openToday}, 'js') : 'portal.js.error_closed'|trans({}, 'js'),
     error_trial_used: 'portal.js.error_trial_used'|trans({}, 'js'),
+    feedback_url: feedbackEnabled ? path('grase_uam_feedback') : null,
+    feedback_token: feedbackEnabled ? csrf_token('portal-feedback') : null,
+    feedback_failed: 'portal.js.feedback_failed'|trans({}, 'js'),
     balance_url: path('grase_uam_balance'),
     balance_token: csrf_token('portal-balance'),
     balance_wrong: 'portal.js.balance_wrong'|trans({}, 'js'),

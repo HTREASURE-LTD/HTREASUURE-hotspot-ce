@@ -51,11 +51,13 @@ security:
         - { path: ^/payment-webhook/(paystack|flutterwave)$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/device/(login|remember|forget)$, roles: PUBLIC_ACCESS }
         - { path: ^/uam/balance$, roles: PUBLIC_ACCESS }
+        - { path: ^/uam/feedback$, roles: PUBLIC_ACCESS }   # checked against the customer's open session
         - { path: ^/blocked$, roles: PUBLIC_ACCESS }
         - { path: ^/groups, roles: ROLE_ADMIN }
         - { path: ^/vouchers, roles: ROLE_CASHIER }
         - { path: ^/reports, roles: ROLE_ADMIN }
         - { path: ^/site-visits, roles: ROLE_ADMIN }
+        - { path: ^/feedback$, roles: ROLE_ADMIN }   # /feedback/settings stays superadmin
         - { path: ^/payments, roles: ROLE_ADMIN }
         - { path: ^/$, roles: ROLE_CASHIER }   # cashiers are sent on to Vouchers
         - { path: ^/(login|account)/two-step, roles: ROLE_CASHIER }   # every staff role

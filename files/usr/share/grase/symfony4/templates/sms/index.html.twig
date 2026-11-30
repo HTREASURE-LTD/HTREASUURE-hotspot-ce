@@ -45,6 +45,22 @@
                                 <div class="form-text">{% trans %}sms.channel.help{% endtrans %}</div>
                             </div>
                         </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="sms-delivery">{% trans %}sms.delivery{% endtrans %}</label>
+                                <select class="form-select" id="sms-delivery" name="delivery">
+                                    {% for delivery in deliveries %}
+                                        <option value="{{ delivery }}" {{ values.delivery == delivery ? 'selected' }}>{{ ('sms.delivery.' ~ delivery)|trans }}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="form-text">{% trans %}sms.delivery.help{% endtrans %}</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label" for="sms-whatsapp">{% trans %}sms.whatsapp{% endtrans %}</label>
+                                <input class="form-control" id="sms-whatsapp" name="whatsapp" maxlength="50" value="{{ values.whatsapp }}">
+                                <div class="form-text">{% trans %}sms.whatsapp.help{% endtrans %}</div>
+                            </div>
+                        </div>
                         <div class="mb-3">
                             <label class="form-label" for="sms-url">{% trans %}sms.url{% endtrans %}</label>
                             <input class="form-control font-monospace" id="sms-url" name="url" maxlength="100" value="{{ values.url }}" placeholder="{{ defaultUrl }}">

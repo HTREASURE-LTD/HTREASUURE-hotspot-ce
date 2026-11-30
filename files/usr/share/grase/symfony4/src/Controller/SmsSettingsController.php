@@ -37,16 +37,20 @@ class SmsSettingsController extends AbstractController
         $values = [
             'enabled' => (bool) $this->settings->getSettingValue(Setting::SMS_ENABLED),
             'sender'  => $this->termii->sender(),
-            'channel' => $this->termii->channel(),
-            'url'     => $this->termii->baseUrl(),
+            'channel'  => $this->termii->channel(),
+            'url'      => $this->termii->baseUrl(),
+            'delivery' => $this->termii->delivery(),
+            'whatsapp' => $this->termii->whatsappFrom(),
         ];
         if ($request->isMethod('POST')) {
             $this->checkToken($request);
             $values = [
                 'enabled' => $request->request->getBoolean('enabled'),
                 'sender'  => trim((string) $request->request->get('sender')),
-                'channel' => (string) $request->request->get('channel'),
-                'url'     => trim((string) $request->request->get('url')),
+                'channel'  => (string) $request->request->get('channel'),
+                'url'      => trim((string) $request->request->get('url')),
+                'delivery' => (string) $request->request->get('delivery', 'sms'),
+                'whatsapp' => trim((string) $request->request->get('whatsapp')),
             ];
             $key = trim((string) $request->request->get('key'));
             $removeKey = $request->request->getBoolean('remove_key');
@@ -56,6 +60,12 @@ class SmsSettingsController extends AbstractController
             if (!in_array($values['channel'], TermiiSms::CHANNELS, true)) {
                 $errors[] = 'sms.error.channel';
             }
+            if (!in_array($values['delivery'], TermiiSms::DELIVERY, true)) {
+                $errors[] = 'sms.error.delivery';
+            }
+            if ('' !== $values['whatsapp'] && !TermiiSms::validDevice($values['whatsapp'])) {
+                $errors[] = 'sms.error.whatsapp';
+            }
             $url = TermiiSms::validUrl('' === $values['url'] ? TermiiSms::DEFAULT_URL : $values['url']);
             if (null === $url) {
                 $errors[] = 'sms.error.url';
@@ -64,14 +74,19 @@ class SmsSettingsController extends AbstractController
                 $errors[] = 'sms.error.key';
             }
             $hasKey = !$removeKey && ('' !== $key || '' !== $this->termii->key());
-            if ($values['enabled'] && (!$hasKey || '' === $values['sender'])) {
+            if ($values['enabled'] && (!$hasKey || ('whatsapp' !== $values['delivery'] && '' === $values['sender']))) {
                 $errors[] = 'sms.error.incomplete';
+            }
+            if ($values['enabled'] && 'sms' !== $values['delivery'] && '' === $values['whatsapp']) {
+                $errors[] = 'sms.error.whatsapp_missing';
             }
             if ([] === $errors) {
                 $this->settings->setSettingValue(Setting::SMS_ENABLED, $values['enabled']);
                 $this->settings->setSettingValue(Setting::SMS_TERMII_SENDER, $values['sender']);
                 $this->settings->setSettingValue(Setting::SMS_TERMII_CHANNEL, $values['channel']);
                 $this->settings->setSettingValue(Setting::SMS_TERMII_URL, $url);
+                $this->settings->setSettingValue(Setting::SMS_DELIVERY, $values['delivery']);
+                $this->settings->setSettingValue(Setting::SMS_WHATSAPP_FROM, $values['whatsapp']);
                 // The key is write-only: an empty field keeps what is saved
                 if ($removeKey) {
                     $this->settings->setSettingValue(Setting::SMS_TERMII_KEY, '');
@@ -92,6 +107,7 @@ class SmsSettingsController extends AbstractController
             'savedKey'   => '' === $key ? null : '••••' . substr($key, -4),
             'configured' => $this->termii->isConfigured(),
             'channels'   => TermiiSms::CHANNELS,
+            'deliveries' => TermiiSms::DELIVERY,
             'defaultUrl' => TermiiSms::DEFAULT_URL,
         ]);
     }
@@ -104,8 +120,8 @@ class SmsSettingsController extends AbstractController
         if (null === $phone) {
             $this->addFlash('danger', $this->translator->trans('sms.error.phone'));
         } else {
-            $result = $this->termii->send($phone, $this->translator->trans('sms.test.text', ['name' => mb_substr($branding->forPortal()['name'], 0, 40)]));
-            $this->auditLogger->info('sms.test_audit', ['phone' => TermiiSms::maskPhone($phone), 'ok' => $result['ok']]);
+            $result = $this->termii->sendAll($phone, $this->translator->trans('sms.test.text', ['name' => mb_substr($branding->forPortal()['name'], 0, 40)]));
+            $this->auditLogger->info('sms.test_audit', ['phone' => TermiiSms::maskPhone($phone), 'ok' => $result['ok'], 'sent' => implode(',', $result['sent'])]);
             $this->addFlash(
                 $result['ok'] ? 'success' : 'danger',
                 $result['ok'] ? $this->translator->trans('sms.test.sent', ['phone' => TermiiSms::maskPhone($phone)])
