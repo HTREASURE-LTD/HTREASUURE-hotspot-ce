@@ -284,6 +284,27 @@ Cron checks every 5 minutes and sends it once a day; if sending fails (no intern
 password) it tries again on the next run. From the command line:
 `sudo -u www-data php bin/console grase:daily-email:send --now [--date YYYY-MM-DD]`.
 
+
+## Email alerts
+
+**Settings > Email alerts** emails you when something goes wrong, through the same SMTP
+server as the daily email (set that up first). Checked every 5 minutes by cron
+(`grase:alerts:run`):
+
+- the nightly backup failed, or the last one is more than 36 hours old;
+- disk space is running low;
+- CoovaChilli, FreeRADIUS or MariaDB stopped (if MariaDB itself is down the hotspot cannot
+  read its settings, so that email only goes out if it comes back);
+- online payments keep failing (3 or more in 24 hours and none succeeded);
+- online sales today are far below normal: under the share you set (default 30%) of the
+  average for the same weekday up to the same time over the last 4 weeks. It needs 2 weeks
+  of online sales, and stays quiet while normal by that time is under N2,000. Cashier
+  voucher sales are not counted (the hotspot does not know which printed vouchers were sold).
+
+You get one email when a problem starts (or gets worse), a reminder once a day while it
+lasts, and one when it is fixed. Leave "Send alerts to" empty to use the daily email's
+recipients. "Send a test alert" sends a sample with whatever is wrong right now.
+
 ## Nightly backup
 
 Every night at 02:17, `/usr/local/sbin/ht-hotspot-backup` saves the database and the

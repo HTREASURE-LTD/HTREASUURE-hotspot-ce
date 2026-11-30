@@ -4,6 +4,8 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin
 */5 * * * * www-data cd @APP_DIR@ && php bin/console grase:cron:runner --no-interaction --quiet
 # Daily sales email when it is due (Settings > Daily email; does nothing while it is off)
 */5 * * * * www-data cd @APP_DIR@ && php bin/console grase:daily-email:send --no-interaction --quiet
+# Email alerts: failed backup, low disk, stopped service, failing payments, low sales (Settings > Email alerts)
+*/5 * * * * www-data cd @APP_DIR@ && php bin/console grase:alerts:run --no-interaction --quiet
 # Site visits: new hotspot DNS queries into the database (Sessions > Site visits)
 * * * * * root /usr/local/sbin/ht-hotspot-site-visits
 # Nightly backup of the database and configuration (status shown on the admin dashboard)

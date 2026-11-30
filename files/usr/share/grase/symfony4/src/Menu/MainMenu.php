@@ -125,6 +125,9 @@ class MainMenu
         $settings->addChild(new MenuItem('nav_config_daily_email', 'daily_email.menu', 1))
             ->setRoute('grase_daily_email')
             ->setIcon('mail');
+        $settings->addChild(new MenuItem('nav_config_alerts', 'alerts.menu', 1))
+            ->setRoute('grase_alerts')
+            ->setIcon('notifications');
         $settings->addChild(new MenuItem('nav_config_advanced_settings', 'grase.menu.settings.advanced', 1))
             ->setRoute('grase_settings_advanced')
             ->setIcon('settings');

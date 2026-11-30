@@ -1,0 +1,38 @@
+{{ name }} - {{ 'alerts.heading'|trans }} - {{ now|date('l j F Y, H:i') }}
+{% if test %}
+
+{{ 'alerts.email.test'|trans }}
+{% endif %}
+{% if new %}
+
+{{ 'alerts.email.new'|trans }}
+{% for p in new %}
+- {{ p.title }}: {{ p.text }}
+{% endfor %}
+{% endif %}
+{% if reminders %}
+
+{{ 'alerts.email.reminders'|trans }}
+{% for p in reminders %}
+- {{ p.title }}: {{ p.text }} ({{ 'alerts.email.since'|trans({since: p.since|date('j M, H:i')}) }})
+{% endfor %}
+{% endif %}
+{% if fixed %}
+
+{{ 'alerts.email.fixed'|trans }}
+{% for p in fixed %}
+- {{ p.title }}
+{% endfor %}
+{% endif %}
+{% if still %}
+
+{{ (test ? 'alerts.email.now' : 'alerts.email.still')|trans }}
+{% for p in still %}
+- {{ p.title }}: {{ p.text }}
+{% endfor %}
+{% elseif test %}
+
+{{ 'alerts.email.all_fine'|trans }}
+{% endif %}
+
+{{ 'alerts.email.footer'|trans }}

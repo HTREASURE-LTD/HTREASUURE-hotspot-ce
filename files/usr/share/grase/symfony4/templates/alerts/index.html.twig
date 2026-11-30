@@ -1,0 +1,107 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}alerts.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}alerts.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('alerts') %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error|trans({max: 5}) }}</div>{% endfor %}
+    {% if not smtpReady %}
+        <div class="alert alert-warning" id="alerts-no-smtp">{{ 'alerts.no_smtp'|trans }} <a href="{{ path('grase_daily_email') }}" class="alert-link">{% trans %}daily_email.menu{% endtrans %}</a></div>
+    {% endif %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <form method="post" id="alerts-form" class="card mb-3" autocomplete="off">
+                <input type="hidden" name="_token" value="{{ token }}">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}alerts.card.settings{% endtrans %}</h3></div>
+                <div class="card-body">
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="alerts-enabled" name="enabled" value="1" {{ values.enabled ? 'checked' }}>
+                        <label class="form-check-label" for="alerts-enabled">{% trans %}alerts.enabled{% endtrans %}</label>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-8">
+                            <label class="form-label" for="alerts-to">{% trans %}alerts.to{% endtrans %}</label>
+                            <input class="form-control" id="alerts-to" name="to" maxlength="600" value="{{ values.to }}"
+                                   placeholder="{{ dailyTo ? dailyTo|join(', ') : 'owner@example.com' }}">
+                            <div class="form-text">{% trans %}alerts.to.help{% endtrans %}</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label" for="alerts-sales">{% trans %}alerts.sales{% endtrans %}</label>
+                            <div class="input-group" style="max-width: 9rem">
+                                <input class="form-control" id="alerts-sales" name="sales" inputmode="numeric" maxlength="2" value="{{ values.sales }}">
+                                <span class="input-group-text">%</span>
+                            </div>
+                            <div class="form-text">{% trans %}alerts.sales.help{% endtrans %}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary">{% trans %}alerts.save{% endtrans %}</button>
+                    <button class="btn btn-outline-primary" form="alerts-test" {{ smtpReady and recipients ? '' : 'disabled' }}>
+                        <span class="material-symbols-outlined" aria-hidden="true">send</span> {% trans %}alerts.test.button{% endtrans %}</button>
+                </div>
+            </form>
+            <form method="post" action="{{ path('grase_alerts_test') }}" id="alerts-test"><input type="hidden" name="_token" value="{{ token }}"></form>
+
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}alerts.card.now{% endtrans %}</h3></div>
+                <ul class="list-group list-group-flush" id="alerts-now">
+                    {% for id, p in problems %}
+                        <li class="list-group-item d-flex gap-2">
+                            <span class="material-symbols-outlined text-{{ p.level == 'danger' ? 'danger' : 'warning' }}" aria-hidden="true">{{ p.level == 'danger' ? 'error' : 'warning' }}</span>
+                            <div><strong>{{ p.title }}</strong><div class="small text-body-secondary">{{ p.text }}</div>
+                                {% if open[id] is defined %}<div class="small text-body-secondary">{{ 'alerts.emailed'|trans({when: open[id].sent|date('j M, H:i')}) }}</div>{% endif %}</div>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-success"><span class="material-symbols-outlined align-middle" aria-hidden="true">check_circle</span> {% trans %}alerts.all_fine{% endtrans %}</li>
+                    {% endfor %}
+                </ul>
+                <div class="card-footer small text-body-secondary" id="alerts-sales-now">
+                    {% if sales %}
+                        {{ 'alerts.sales.now'|trans({today: sales.today_kobo|naira_kobo, normal: sales.normal_kobo|naira_kobo, weeks: sales.weeks}) }}
+                    {% elseif values.sales == '0' %}
+                        {% trans %}alerts.sales.off{% endtrans %}
+                    {% else %}
+                        {% trans %}alerts.sales.no_history{% endtrans %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}alerts.card.log{% endtrans %}</h3></div>
+                {% if log %}
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0" id="alerts-log">
+                            <thead><tr><th>{% trans %}alerts.log.time{% endtrans %}</th><th>{% trans %}alerts.log.subject{% endtrans %}</th><th></th></tr></thead>
+                            <tbody>
+                            {% for entry in log %}
+                                <tr>
+                                    <td class="text-nowrap">{{ entry.time|date('j M, H:i') }}</td>
+                                    <td>{{ entry.subject }}</td>
+                                    <td>{% if entry.error %}<span class="badge text-bg-danger" title="{{ entry.error }}">{% trans %}alerts.log.failed{% endtrans %}</span>{% else %}<span class="badge text-bg-success">{% trans %}alerts.log.sent{% endtrans %}</span>{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="card-body text-body-secondary">{% trans %}alerts.log.none{% endtrans %}</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info small">
+                <h2 class="h6">{% trans %}alerts.about.title{% endtrans %}</h2>
+                <ul class="ps-3">
+                    <li>{% trans %}alerts.about.backup{% endtrans %}</li>
+                    <li>{% trans %}alerts.about.disk{% endtrans %}</li>
+                    <li>{% trans %}alerts.about.service{% endtrans %}</li>
+                    <li>{% trans %}alerts.about.payments{% endtrans %}</li>
+                    <li>{% trans %}alerts.about.sales{% endtrans %}</li>
+                </ul>
+                <p class="mb-0">{% trans %}alerts.about.when{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
