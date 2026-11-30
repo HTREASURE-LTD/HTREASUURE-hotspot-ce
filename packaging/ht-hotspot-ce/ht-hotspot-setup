@@ -1,0 +1,13 @@
+#!/bin/sh
+# Set up this machine as an HT Hotspot CE gateway (from the ht-hotspot-ce package).
+# Same options as tools/lab/setup-lab.sh; run with --help to see them.
+HT_PACKAGED=1 bash /usr/share/ht-hotspot-ce/tools/lab/setup-lab.sh "$@"
+status=$?
+if [ "$status" -eq 0 ] && [ -r /usr/share/ht-hotspot-ce/COMMIT ] && [ -d /etc/ht-hotspot-ce ]; then
+    case " $* " in
+        *" --check "*|*" -h "*|*" --help "*) ;;
+        # Record the version this machine now runs (backups keep it, for restoring)
+        *) install -m 0644 /usr/share/ht-hotspot-ce/COMMIT /etc/ht-hotspot-ce/installed-commit ;;
+    esac
+fi
+exit "$status"

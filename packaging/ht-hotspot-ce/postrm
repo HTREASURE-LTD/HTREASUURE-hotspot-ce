@@ -1,0 +1,10 @@
+#!/bin/sh
+# ht-hotspot-ce postrm: removing the package leaves the hotspot's data, settings and
+# backups in place (/etc/ht-hotspot-ce, the grase database, /var/backups/ht-hotspot-ce)
+set -e
+case "$1" in
+    purge)
+        echo "ht-hotspot-ce: the database 'grase', /etc/ht-hotspot-ce and /var/backups/ht-hotspot-ce are kept; remove them by hand if you no longer need them." >&2
+        ;;
+esac
+exit 0
