@@ -27,7 +27,7 @@
                             <tr>
                                 <td><strong>{{ account.username }}</strong>{% if isMe %} <span class="badge text-bg-secondary">{% trans %}staff.you{% endtrans %}</span>{% endif %}</td>
                                 <td>
-                                    {% set colour = {ROLE_SUPERADMIN: 'danger', ROLE_ADMIN: 'primary', ROLE_USER: 'info', ROLE_CASHIER: 'success'}[account.role] ?? 'secondary' %}
+                                    {% set colour = {ROLE_SUPERADMIN: 'danger', ROLE_ADMIN: 'primary', ROLE_USER: 'info', ROLE_CASHIER: 'success', ROLE_AGENT: 'warning'}[account.role] ?? 'secondary' %}
                                     <span class="badge text-bg-{{ colour }}">{{ roles[account.role] is defined ? roles[account.role]|trans : account.role }}</span>
                                 </td>
                                 <td class="small">
@@ -77,7 +77,7 @@
             <div class="callout callout-info">
                 <h2 class="h6">{% trans %}staff.roles.title{% endtrans %}</h2>
                 <dl class="small mb-0">
-                    {% for key in ['cashier', 'viewer', 'admin', 'superadmin'] %}
+                    {% for key in ['cashier', 'agent', 'viewer', 'admin', 'superadmin'] %}
                         <dt>{{ ('staff.role.' ~ key)|trans }}</dt>
                         <dd>{{ ('staff.role.' ~ key ~ '.help')|trans }}</dd>
                     {% endfor %}

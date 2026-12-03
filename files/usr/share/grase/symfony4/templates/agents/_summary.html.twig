@@ -1,0 +1,19 @@
+{% import 'agents/_macros.html.twig' as m %}
+<div class="row g-3 mb-3">
+    {% for tile in [
+        {id: 'tile-balance', label: 'agents.balance'|trans, value: m.naira(agent.balance_kobo), icon: 'account_balance_wallet', colour: agent.balance_kobo > 0 ? 'success' : 'danger'},
+        {id: 'tile-commission', label: 'agents.commission'|trans, value: m.percent(agent.commission_bp), icon: 'percent', colour: 'info'},
+        {id: 'tile-sold', label: 'agents.sold_period'|trans, value: sold.vouchers ~ ' · ' ~ m.naira(sold.retail_kobo), icon: 'confirmation_number', colour: 'primary'},
+        {id: 'tile-earned', label: 'agents.earned_period'|trans, value: m.naira(sold.commission_kobo), icon: 'savings', colour: 'warning'},
+    ] %}
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="info-box mb-0 h-100" id="{{ tile.id }}">
+                <span class="info-box-icon text-bg-{{ tile.colour }} shadow-sm"><span class="material-symbols-outlined fs-2">{{ tile.icon }}</span></span>
+                <span class="info-box-content">
+                    <span class="info-box-text">{{ tile.label }}</span>
+                    <span class="info-box-number fs-5">{{ tile.value }}</span>
+                </span>
+            </div>
+        </div>
+    {% endfor %}
+</div>

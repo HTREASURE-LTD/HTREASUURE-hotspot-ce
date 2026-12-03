@@ -44,6 +44,11 @@ class MainMenu
             ->setRoute('grase_vouchers')
             ->setIcon('confirmation_number');
 
+        $menu->addChild(new MenuItem('nav_agents', 'agents.menu', 5))
+            ->setRole('ROLE_ADMIN')
+            ->setRoute('grase_agents')
+            ->setIcon('storefront');
+
         $menu->addChild(new MenuItem('nav_payments', 'payments.menu', 5))
             ->setRole('ROLE_ADMIN')
             ->setRoute('grase_payments')

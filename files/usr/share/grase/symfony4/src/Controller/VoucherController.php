@@ -6,6 +6,8 @@ use App\Data\VoucherBatchData;
 use App\Entity\Radius\Group;
 use App\Entity\Setting;
 use App\Form\Voucher\VoucherBatchType;
+use App\Payment\PaymentService;
+use App\Util\Agents;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
 use App\Util\VoucherQr;
@@ -34,7 +36,7 @@ class VoucherController extends AbstractController
     }
 
     #[Route('', name: '')]
-    public function listAction(): Response
+    public function listAction(Agents $agents): Response
     {
         // Admins see every batch; cashiers only the ones they made
         $owner = $this->ownerFilter();
@@ -43,6 +45,7 @@ class VoucherController extends AbstractController
             'batches'  => $this->vouchers->listBatches($owner),
             'sales'    => $this->vouchers->todaysSales($owner),
             'allStaff' => null === $owner,
+            'agent'    => $this->isGranted(Agents::ROLE) ? $agents->get((string) $owner) : null,
         ]);
     }
 
@@ -81,8 +84,11 @@ class VoucherController extends AbstractController
     }
 
     #[Route('/new', name: '_new')]
-    public function newAction(Request $request, SettingsUtils $settings): Response
+    public function newAction(Request $request, SettingsUtils $settings, Agents $agents, PaymentService $payments): Response
     {
+        if ($this->isGranted(Agents::ROLE)) {
+            return $this->agentNew($request, $settings, $agents, $payments);
+        }
         $data = new VoucherBatchData();
         $data->name = $this->translator->trans('vouchers.form.name.default', ['date' => date('j M Y')]);
         $data->usernameLength = max(4, (int) ($settings->getSettingValue(Setting::USERNAME_LENGTH) ?: 6));
@@ -108,6 +114,76 @@ class VoucherController extends AbstractController
 
         // Passing the form (not its view) gives 422 on invalid input
         return $this->render('vouchers/new.html.twig', ['form' => $form]);
+    }
+
+    /**
+     * Agents sell the plans of Payments > Plans at their price; the balance
+     * pays the price less the agent's commission
+     */
+    private function agentNew(Request $request, SettingsUtils $settings, Agents $agents, PaymentService $payments): Response
+    {
+        $username = (string) $this->getUser()?->getUserIdentifier();
+        $plans = $payments->plans(true);
+        $values = ['plan' => (string) ($plans[0]['id'] ?? ''), 'quantity' => '1'];
+        $errors = [];
+        $status = Response::HTTP_OK;
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('agent-sell', (string) $request->request->get('_token'))) {
+                throw $this->createAccessDeniedException('Invalid CSRF token');
+            }
+            $values = ['plan' => (string) $request->request->get('plan'), 'quantity' => trim((string) $request->request->get('quantity'))];
+            $plan = null;
+            foreach ($plans as $p) {
+                if ((string) $p['id'] === $values['plan']) {
+                    $plan = $p;
+                }
+            }
+            $quantity = ctype_digit($values['quantity']) ? (int) $values['quantity'] : 0;
+            if (null === $plan) {
+                $errors[] = $this->translator->trans('agents.sell.error.plan');
+            }
+            if ($quantity < 1 || $quantity > VoucherService::MAX_PER_BATCH) {
+                $errors[] = $this->translator->trans('agents.sell.error.quantity', ['max' => VoucherService::MAX_PER_BATCH]);
+            }
+            if ([] === $errors) {
+                $result = $agents->sell(
+                    $username,
+                    $plan,
+                    $quantity,
+                    sprintf('%s · %s', $plan['name'], date('j M Y, H:i')),
+                    max(4, (int) ($settings->getSettingValue(Setting::USERNAME_LENGTH) ?: 6)),
+                    max(4, (int) ($settings->getSettingValue(Setting::PASSWORD_LENGTH) ?: 6)),
+                );
+                if (isset($result['batch_id'])) {
+                    $this->addFlash('success', $this->translator->trans('agents.sell.done', [
+                        'count'   => $quantity,
+                        'cost'    => self::naira($result['cost_kobo']),
+                        'balance' => self::naira($result['balance_kobo']),
+                    ]));
+
+                    return $this->redirectToRoute('grase_vouchers_show', ['id' => $result['batch_id']]);
+                }
+                $errors[] = $this->translator->trans('agents.sell.error.balance', [
+                    'cost'    => self::naira($result['cost_kobo']),
+                    'balance' => self::naira($result['balance_kobo']),
+                    'short'   => self::naira($result['short_kobo']),
+                ]);
+            }
+            $status = Response::HTTP_UNPROCESSABLE_ENTITY;
+        }
+
+        return $this->render('vouchers/new_agent.html.twig', [
+            'agent'  => $agents->get($username),
+            'plans'  => $plans,
+            'values' => $values,
+            'errors' => $errors,
+            'max'    => VoucherService::MAX_PER_BATCH,
+        ], new Response(null, $status));
+    }
+
+    private static function naira(int $kobo): string
+    {
+        return '₦' . number_format($kobo / 100, $kobo % 100 ? 2 : 0);
     }
 
     #[Route('/{id}', name: '_show', requirements: ['id' => '\d+'])]

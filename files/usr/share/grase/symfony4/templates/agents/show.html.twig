@@ -1,0 +1,61 @@
+{% extends "layout.html.twig" %}
+{% import 'agents/_macros.html.twig' as m %}
+
+{% block page_title %}{% trans %}agents.agent{% endtrans %}{% endblock %}
+{% block page_subtitle %}{{ agent.username }}{% endblock %}
+
+{% block content %}
+    {% set token = csrf_token('agent-' ~ agent.username) %}
+    <div class="mb-3">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_agents') }}"><span class="material-symbols-outlined">arrow_back</span> {% trans %}agents.title{% endtrans %}</a>
+    </div>
+    {% include 'agents/_summary.html.twig' %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header">{% include 'agents/_period.html.twig' %}</div>
+                <div class="card-body p-0">{% include 'agents/_statement.html.twig' %}</div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}agents.balance_form.title{% endtrans %}</h3></div>
+                <form class="card-body" method="post" action="{{ path('grase_agent_balance', {username: agent.username}) }}" id="balance-form">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <div class="btn-group w-100 mb-3" role="group">
+                        <input type="radio" class="btn-check" name="direction" id="direction-topup" value="topup" checked>
+                        <label class="btn btn-outline-success" for="direction-topup">{% trans %}agents.balance_form.topup{% endtrans %}</label>
+                        <input type="radio" class="btn-check" name="direction" id="direction-deduct" value="deduct">
+                        <label class="btn btn-outline-warning" for="direction-deduct">{% trans %}agents.balance_form.deduct{% endtrans %}</label>
+                    </div>
+                    <label class="form-label" for="amount">{% trans %}agents.balance_form.amount{% endtrans %}</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">₦</span>
+                        <input class="form-control" id="amount" name="amount" inputmode="decimal" required pattern="[0-9,]+(\.[0-9]{1,2})?">
+                    </div>
+                    <label class="form-label" for="balance-note">{% trans %}agents.balance_form.note{% endtrans %}</label>
+                    <input class="form-control mb-1" id="balance-note" name="note" maxlength="255">
+                    <div class="form-text mb-3">{% trans %}agents.balance_form.note_help{% endtrans %}</div>
+                    <button class="btn btn-primary w-100">{% trans %}agents.balance_form.save{% endtrans %}</button>
+                </form>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3 class="card-title mb-0">{% trans %}agents.settings.title{% endtrans %}</h3></div>
+                <form class="card-body" method="post" action="{{ path('grase_agent_settings', {username: agent.username}) }}" id="agent-settings">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <label class="form-label" for="commission">{% trans %}agents.commission{% endtrans %}</label>
+                    <div class="input-group mb-1">
+                        <input class="form-control" id="commission" name="commission" inputmode="decimal" value="{{ (agent.commission_bp / 100)|number_format(agent.commission_bp % 100 ? 2 : 0, '.', '') }}" required>
+                        <span class="input-group-text">%</span>
+                    </div>
+                    <div class="form-text mb-3">{% trans %}agents.settings.commission_help{% endtrans %}</div>
+                    <label class="form-label" for="phone">{% trans %}agents.settings.phone{% endtrans %}</label>
+                    <input class="form-control mb-3" id="phone" name="phone" type="tel" value="{{ agent.phone }}" maxlength="20">
+                    <label class="form-label" for="agent-note">{% trans %}agents.settings.note{% endtrans %}</label>
+                    <input class="form-control mb-3" id="agent-note" name="note" value="{{ agent.note }}" maxlength="255" placeholder="{% trans %}agents.settings.note_placeholder{% endtrans %}">
+                    <button class="btn btn-outline-primary w-100">{% trans %}agents.settings.save{% endtrans %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
