@@ -81,6 +81,25 @@
             {% endif %}
 
         </div>
+
+        {% if user.password and is_granted('ROLE_ADMIN') %}
+        <div class="card mt-3" id="user-ticket">
+            <div class="card-header"><h3 class="card-title mb-0">{% trans %}vouchers.qr.card{% endtrans %}</h3></div>
+            <div class="card-body d-flex flex-wrap gap-4 align-items-center">
+                <img src="{{ path('grase_vouchers_ticket_qr', {username: user.username}) }}" alt="{{ 'vouchers.qr.show_for'|trans({username: user.username}) }}"
+                     width="168" height="168" class="bg-white p-1 border rounded" style="image-rendering: pixelated">
+                <div>
+                    <p class="mb-3">{% trans %}vouchers.qr.card.help{% endtrans %}</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary btn-sm" href="{{ path('grase_vouchers_ticket', {username: user.username}) }}" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined">receipt_long</span> {% trans %}vouchers.qr.print{% endtrans %}</a>
+                        <a class="btn btn-outline-primary btn-sm" href="{{ path('grase_vouchers_ticket', {username: user.username, size: 'a4'}) }}" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined">print</span> {% trans %}vouchers.qr.print_a4{% endtrans %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
     </div>
 
 {% endblock %}

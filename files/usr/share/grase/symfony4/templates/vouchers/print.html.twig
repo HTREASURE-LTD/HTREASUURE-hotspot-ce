@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ batch.name }} · {% trans %}vouchers.print.title{% endtrans %}</title>
+    <title>{{ title }} · {% trans %}vouchers.print.title{% endtrans %}</title>
     <style>
         :root { --accent: {{ portal.accent }}; --accent-contrast: {{ portal.accentContrast }}; }
         @page { size: A4; margin: 10mm; }
@@ -34,7 +34,7 @@
 </head>
 <body>
 <div class="toolbar">
-    <strong>{{ batch.name }} · {% trans with {count: vouchers|length} %}vouchers.print.count{% endtrans %}</strong>
+    <strong>{{ title }} · {% trans with {count: vouchers|length} %}vouchers.print.count{% endtrans %}</strong>
     <span>{% trans %}vouchers.print.hint{% endtrans %}</span>
     <button type="button" onclick="window.print()">{% trans %}vouchers.print{% endtrans %}</button>
 </div>
