@@ -1,0 +1,70 @@
+{% extends "layout.html.twig" %}
+{% import 'agents/_macros.html.twig' as m %}
+
+{% block page_title %}{% trans %}agents.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}agents.subtitle{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header d-flex flex-wrap gap-2 align-items-end">
+            {% include 'agents/_period.html.twig' %}
+            <a class="btn btn-outline-secondary btn-sm ms-auto" id="agents-csv" href="{{ path('grase_agents_csv', {from: from|date('Y-m-d'), to: to|date('Y-m-d')}) }}"><span class="material-symbols-outlined">download</span> CSV</a>
+        </div>
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover align-middle mb-0" id="agents-report">
+                <thead>
+                <tr>
+                    <th>{% trans %}agents.col.agent{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.commission{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.col.vouchers{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.col.sales{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.col.commission{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.col.paid{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.col.topups{% endtrans %}</th>
+                    <th class="text-end">{% trans %}agents.balance{% endtrans %}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for r in rows %}
+                    <tr data-agent="{{ r.username }}">
+                        <td>
+                            <a href="{{ path('grase_agent', {username: r.username}) }}">{{ r.username }}</a>
+                            {% if r.phone %}<div class="small text-body-secondary">{{ r.phone }}</div>{% endif %}
+                        </td>
+                        <td class="text-end">{{ m.percent(r.commission_bp) }}</td>
+                        <td class="text-end">{{ r.vouchers }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(r.retail_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(r.commission_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(r.cost_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(r.topups_kobo) }}</td>
+                        <td class="text-end text-nowrap fw-bold {{ r.balance_kobo <= 0 ? 'text-danger' }}" data-balance="{{ r.balance_kobo }}">
+                            {{ m.naira(r.balance_kobo) }}
+                            {% if r.last_topup %}<div class="small fw-normal text-body-secondary">{% trans with {date: r.last_topup|date('j M')} %}agents.last_topup{% endtrans %}</div>{% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8" class="text-center text-body-secondary py-4">
+                        {% trans %}agents.none{% endtrans %}
+                        {% if is_granted('ROLE_SUPERADMIN') %}<div class="mt-2"><a class="btn btn-primary btn-sm" href="{{ path('grase_staff_new') }}">{% trans %}agents.add{% endtrans %}</a></div>{% endif %}
+                    </td></tr>
+                {% endfor %}
+                </tbody>
+                {% if rows|length > 1 %}
+                    <tfoot>
+                    <tr class="fw-bold" id="agents-total">
+                        <td>{% trans %}agents.total{% endtrans %}</td>
+                        <td></td>
+                        <td class="text-end">{{ totals.vouchers }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(totals.retail_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(totals.commission_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(totals.cost_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(totals.topups_kobo) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(totals.balance_kobo) }}</td>
+                    </tr>
+                    </tfoot>
+                {% endif %}
+            </table>
+        </div>
+        <div class="card-footer small text-body-secondary">{% trans %}agents.list.help{% endtrans %}</div>
+    </div>
+{% endblock %}

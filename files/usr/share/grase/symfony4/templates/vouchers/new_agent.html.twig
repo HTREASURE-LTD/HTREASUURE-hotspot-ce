@@ -1,0 +1,83 @@
+{% extends "layout.html.twig" %}
+{% import 'agents/_macros.html.twig' as m %}
+
+{% block page_title %}{% trans %}agents.sell.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                {% if plans is empty %}
+                    <div class="card-body"><p class="mb-0 text-body-secondary" id="no-plans">{% trans %}agents.sell.no_plans{% endtrans %}</p></div>
+                {% else %}
+                    <form class="card-body" method="post" id="sell-form" data-commission-bp="{{ agent.commission_bp }}" data-balance="{{ agent.balance_kobo }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('agent-sell') }}">
+                        {% for e in errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+                        <fieldset class="mb-3">
+                            <legend class="form-label fs-6">{% trans %}agents.sell.plan{% endtrans %}</legend>
+                            <div class="row g-2">
+                                {% for p in plans %}
+                                    <div class="col-12 col-md-6">
+                                        <input type="radio" class="btn-check" name="plan" id="plan-{{ p.id }}" value="{{ p.id }}" data-price="{{ p.price_kobo }}" {{ values.plan == p.id ~ '' ? 'checked' }} required>
+                                        <label class="btn btn-outline-primary w-100 text-start d-flex justify-content-between align-items-center" for="plan-{{ p.id }}">
+                                            <span>{{ p.name }}{% if p.description %}<span class="d-block small opacity-75">{{ p.description }}</span>{% endif %}</span>
+                                            <strong class="ms-2">{{ m.naira(p.price_kobo) }}</strong>
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+                        <label class="form-label" for="quantity">{% trans %}vouchers.form.quantity{% endtrans %}</label>
+                        <input class="form-control mb-3" style="max-width: 10rem" type="number" id="quantity" name="quantity" min="1" max="{{ max }}" value="{{ values.quantity }}" required>
+                        <dl class="row mb-3" id="sell-cost">
+                            <dt class="col-7">{% trans %}agents.sell.customers_pay{% endtrans %}</dt><dd class="col-5 text-end" data-out="retail">—</dd>
+                            <dt class="col-7">{% trans %}agents.sell.you_keep{% endtrans %}</dt><dd class="col-5 text-end" data-out="commission">—</dd>
+                            <dt class="col-7 border-top pt-2">{% trans %}agents.sell.from_balance{% endtrans %}</dt><dd class="col-5 text-end border-top pt-2 fw-bold" data-out="cost">—</dd>
+                            <dt class="col-7">{% trans %}agents.sell.balance_after{% endtrans %}</dt><dd class="col-5 text-end" data-out="after">—</dd>
+                        </dl>
+                        <div class="alert alert-warning d-none" id="sell-short">{% trans %}agents.sell.short{% endtrans %}</div>
+                        <button class="btn btn-primary" id="sell-submit">{% trans %}agents.sell.submit{% endtrans %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="info-box mb-3" id="tile-balance">
+                <span class="info-box-icon text-bg-{{ agent.balance_kobo > 0 ? 'success' : 'danger' }} shadow-sm"><span class="material-symbols-outlined fs-2">account_balance_wallet</span></span>
+                <span class="info-box-content">
+                    <span class="info-box-text">{% trans %}agents.balance{% endtrans %}</span>
+                    <span class="info-box-number fs-4">{{ m.naira(agent.balance_kobo) }}</span>
+                    <span class="small text-body-secondary">{% trans with {percent: m.percent(agent.commission_bp)} %}agents.sell.commission_line{% endtrans %}</span>
+                </span>
+            </div>
+            <div class="callout callout-info small">{% trans %}agents.sell.help{% endtrans %}</div>
+        </div>
+    </div>
+    {% if plans is not empty %}
+    <script>
+        (() => {
+            const form = document.getElementById('sell-form');
+            const bp = Number(form.dataset.commissionBp), balance = Number(form.dataset.balance);
+            const naira = k => (k < 0 ? '−' : '') + '₦' + (Math.abs(k) / 100).toLocaleString('en-NG', {minimumFractionDigits: k % 100 ? 2 : 0, maximumFractionDigits: 2});
+            const out = name => form.querySelector('[data-out="' + name + '"]');
+            const update = () => {
+                const plan = form.querySelector('input[name=plan]:checked');
+                const qty = parseInt(form.quantity.value, 10);
+                if (!plan || !(qty > 0)) { return; }
+                const retail = Number(plan.dataset.price) * qty;
+                const commission = Math.floor(retail * bp / 10000);
+                const cost = retail - commission;
+                out('retail').textContent = naira(retail);
+                out('commission').textContent = naira(commission);
+                out('cost').textContent = naira(cost);
+                out('after').textContent = naira(balance - cost);
+                document.getElementById('sell-short').classList.toggle('d-none', cost <= balance);
+                document.getElementById('sell-submit').disabled = cost > balance;
+            };
+            form.addEventListener('input', update);
+            form.addEventListener('change', update);
+            update();
+        })();
+    </script>
+    {% endif %}
+{% endblock %}

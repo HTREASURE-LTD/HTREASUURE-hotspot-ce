@@ -1,0 +1,2 @@
+{% macro naira(kobo) %}{{ kobo < 0 ? '−' }}₦{{ (kobo|abs / 100)|number_format(kobo % 100 ? 2 : 0) }}{% endmacro %}
+{% macro percent(bp) %}{{ (bp / 100)|number_format(bp % 100 ? (bp % 10 ? 2 : 1) : 0) }}%{% endmacro %}

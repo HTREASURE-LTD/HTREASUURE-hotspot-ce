@@ -1,0 +1,12 @@
+{# Date range picker: from, to, today, route, route params #}
+<form method="get" class="d-flex flex-wrap gap-2 align-items-end" id="period">
+    <div>
+        <label class="form-label small mb-1" for="period-from">{% trans %}agents.period.from{% endtrans %}</label>
+        <input type="date" class="form-control form-control-sm" id="period-from" name="from" value="{{ from|date('Y-m-d') }}" max="{{ today|date('Y-m-d') }}">
+    </div>
+    <div>
+        <label class="form-label small mb-1" for="period-to">{% trans %}agents.period.to{% endtrans %}</label>
+        <input type="date" class="form-control form-control-sm" id="period-to" name="to" value="{{ to|date('Y-m-d') }}" max="{{ today|date('Y-m-d') }}">
+    </div>
+    <button class="btn btn-outline-secondary btn-sm">{% trans %}agents.period.show{% endtrans %}</button>
+</form>

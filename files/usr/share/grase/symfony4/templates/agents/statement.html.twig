@@ -1,0 +1,16 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}agents.statement.title{% endtrans %}{% endblock %}
+
+{% block content %}
+    <div class="mb-3 d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_vouchers') }}"><span class="material-symbols-outlined">arrow_back</span> {% trans %}vouchers.title{% endtrans %}</a>
+        <a class="btn btn-primary btn-sm ms-auto" href="{{ path('grase_vouchers_new') }}"><span class="material-symbols-outlined">add</span> {% trans %}agents.sell.title{% endtrans %}</a>
+    </div>
+    {% include 'agents/_summary.html.twig' %}
+    <div class="card">
+        <div class="card-header">{% include 'agents/_period.html.twig' %}</div>
+        <div class="card-body p-0">{% include 'agents/_statement.html.twig' %}</div>
+        <div class="card-footer small text-body-secondary">{% trans %}agents.statement.help{% endtrans %}</div>
+    </div>
+{% endblock %}

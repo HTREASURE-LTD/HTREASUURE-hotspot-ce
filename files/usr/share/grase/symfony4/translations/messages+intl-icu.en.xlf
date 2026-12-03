@@ -6528,5 +6528,461 @@ another-site.com</target>
         <target>A phone on the hotspot's Wi-Fi that scans this code opens the login page with this username and password filled in.</target>
       </segment>
     </unit>
+    <unit id="ha7dde75" name="staff.role.agent">
+      <segment>
+        <source>staff.role.agent</source>
+        <target>Agent</target>
+      </segment>
+    </unit>
+    <unit id="h42f99d1" name="staff.role.agent.help">
+      <segment>
+        <source>staff.role.agent.help</source>
+        <target>A shop or kiosk that sells vouchers from a prepaid balance you top up, and keeps a commission on each sale. Sells the plans of Payments &gt; Plans at their price; sees only their own vouchers and statement.</target>
+      </segment>
+    </unit>
+    <unit id="h1498c99" name="agents.menu">
+      <segment>
+        <source>agents.menu</source>
+        <target>Agents</target>
+      </segment>
+    </unit>
+    <unit id="h1928ba0" name="agents.title">
+      <segment>
+        <source>agents.title</source>
+        <target>Agents</target>
+      </segment>
+    </unit>
+    <unit id="h39a9856" name="agents.subtitle">
+      <segment>
+        <source>agents.subtitle</source>
+        <target>Shops and kiosks selling vouchers from a prepaid balance</target>
+      </segment>
+    </unit>
+    <unit id="ha81fb2a" name="agents.agent">
+      <segment>
+        <source>agents.agent</source>
+        <target>Agent</target>
+      </segment>
+    </unit>
+    <unit id="hb0827de" name="agents.balance">
+      <segment>
+        <source>agents.balance</source>
+        <target>Balance</target>
+      </segment>
+    </unit>
+    <unit id="h1747a2c" name="agents.commission">
+      <segment>
+        <source>agents.commission</source>
+        <target>Commission</target>
+      </segment>
+    </unit>
+    <unit id="h3471bd9" name="agents.sold_period">
+      <segment>
+        <source>agents.sold_period</source>
+        <target>Sold in this period</target>
+      </segment>
+    </unit>
+    <unit id="h1baf2e4" name="agents.earned_period">
+      <segment>
+        <source>agents.earned_period</source>
+        <target>Commission in this period</target>
+      </segment>
+    </unit>
+    <unit id="h439535a" name="agents.period.from">
+      <segment>
+        <source>agents.period.from</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="h87f076f" name="agents.period.to">
+      <segment>
+        <source>agents.period.to</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="h66b01dc" name="agents.period.show">
+      <segment>
+        <source>agents.period.show</source>
+        <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="h0629d11" name="agents.col.agent">
+      <segment>
+        <source>agents.col.agent</source>
+        <target>Agent</target>
+      </segment>
+    </unit>
+    <unit id="hc9db0bf" name="agents.col.when">
+      <segment>
+        <source>agents.col.when</source>
+        <target>When</target>
+      </segment>
+    </unit>
+    <unit id="h713ffcf" name="agents.col.what">
+      <segment>
+        <source>agents.col.what</source>
+        <target>What</target>
+      </segment>
+    </unit>
+    <unit id="hdb80242" name="agents.col.vouchers">
+      <segment>
+        <source>agents.col.vouchers</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h6d7f60a" name="agents.col.sales">
+      <segment>
+        <source>agents.col.sales</source>
+        <target>Sales value</target>
+      </segment>
+    </unit>
+    <unit id="h6e62dff" name="agents.col.commission">
+      <segment>
+        <source>agents.col.commission</source>
+        <target>Commission</target>
+      </segment>
+    </unit>
+    <unit id="h631e3ff" name="agents.col.paid">
+      <segment>
+        <source>agents.col.paid</source>
+        <target>Paid from balance</target>
+      </segment>
+    </unit>
+    <unit id="h1ad23d1" name="agents.col.topups">
+      <segment>
+        <source>agents.col.topups</source>
+        <target>Top-ups</target>
+      </segment>
+    </unit>
+    <unit id="h630fa9e" name="agents.col.amount">
+      <segment>
+        <source>agents.col.amount</source>
+        <target>Balance change</target>
+      </segment>
+    </unit>
+    <unit id="hb88b339" name="agents.total">
+      <segment>
+        <source>agents.total</source>
+        <target>Total</target>
+      </segment>
+    </unit>
+    <unit id="ha8e98b4" name="agents.last_topup">
+      <segment>
+        <source>agents.last_topup</source>
+        <target>last top-up {date}</target>
+      </segment>
+    </unit>
+    <unit id="hc865dee" name="agents.none">
+      <segment>
+        <source>agents.none</source>
+        <target>No agents yet. An agent is a staff account with the role Agent.</target>
+      </segment>
+    </unit>
+    <unit id="ha949aa9" name="agents.add">
+      <segment>
+        <source>agents.add</source>
+        <target>Add an agent account</target>
+      </segment>
+    </unit>
+    <unit id="h68e7887" name="agents.list.help">
+      <segment>
+        <source>agents.list.help</source>
+        <target>Sales value is what customers pay at the plan's price. The agent keeps the commission and the balance pays the rest. Top-ups include corrections taken off. The balance is now, whatever the dates.</target>
+      </segment>
+    </unit>
+    <unit id="hce163ce" name="agents.kind.sale">
+      <segment>
+        <source>agents.kind.sale</source>
+        <target>Vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h627ead2" name="agents.kind.topup">
+      <segment>
+        <source>agents.kind.topup</source>
+        <target>Top-up</target>
+      </segment>
+    </unit>
+    <unit id="h6e229eb" name="agents.kind.deduct">
+      <segment>
+        <source>agents.kind.deduct</source>
+        <target>Correction</target>
+      </segment>
+    </unit>
+    <unit id="h12c645c" name="agents.opening">
+      <segment>
+        <source>agents.opening</source>
+        <target>Balance at the start of {date}</target>
+      </segment>
+    </unit>
+    <unit id="h51ac463" name="agents.closing">
+      <segment>
+        <source>agents.closing</source>
+        <target>Balance at the end of {date}</target>
+      </segment>
+    </unit>
+    <unit id="h6046c77" name="agents.no_entries">
+      <segment>
+        <source>agents.no_entries</source>
+        <target>Nothing in this period.</target>
+      </segment>
+    </unit>
+    <unit id="h4e0f366" name="agents.balance_form.title">
+      <segment>
+        <source>agents.balance_form.title</source>
+        <target>Top up the balance</target>
+      </segment>
+    </unit>
+    <unit id="hb2cc8b6" name="agents.balance_form.topup">
+      <segment>
+        <source>agents.balance_form.topup</source>
+        <target>Money paid in</target>
+      </segment>
+    </unit>
+    <unit id="heab71bf" name="agents.balance_form.deduct">
+      <segment>
+        <source>agents.balance_form.deduct</source>
+        <target>Take off</target>
+      </segment>
+    </unit>
+    <unit id="h08be264" name="agents.balance_form.amount">
+      <segment>
+        <source>agents.balance_form.amount</source>
+        <target>Amount</target>
+      </segment>
+    </unit>
+    <unit id="h1145316" name="agents.balance_form.note">
+      <segment>
+        <source>agents.balance_form.note</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="hd43d82e" name="agents.balance_form.note_help">
+      <segment>
+        <source>agents.balance_form.note_help</source>
+        <target>e.g. bank transfer reference. Required when taking money off (why).</target>
+      </segment>
+    </unit>
+    <unit id="h792c35f" name="agents.balance_form.save">
+      <segment>
+        <source>agents.balance_form.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="heab352c" name="agents.settings.title">
+      <segment>
+        <source>agents.settings.title</source>
+        <target>Agent settings</target>
+      </segment>
+    </unit>
+    <unit id="hdb3a6e5" name="agents.settings.commission_help">
+      <segment>
+        <source>agents.settings.commission_help</source>
+        <target>The agent's share of each sale, 0 to 50%. A change applies to the next sales, not to vouchers already made.</target>
+      </segment>
+    </unit>
+    <unit id="h519c2f5" name="agents.settings.phone">
+      <segment>
+        <source>agents.settings.phone</source>
+        <target>Phone</target>
+      </segment>
+    </unit>
+    <unit id="hc4a513f" name="agents.settings.note">
+      <segment>
+        <source>agents.settings.note</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="h0a9d5f8" name="agents.settings.note_placeholder">
+      <segment>
+        <source>agents.settings.note_placeholder</source>
+        <target>e.g. Mama Chidi's shop, by the bus stop</target>
+      </segment>
+    </unit>
+    <unit id="h4a43062" name="agents.settings.save">
+      <segment>
+        <source>agents.settings.save</source>
+        <target>Save settings</target>
+      </segment>
+    </unit>
+    <unit id="he7f4703" name="agents.saved">
+      <segment>
+        <source>agents.saved</source>
+        <target>Saved the settings of {username}.</target>
+      </segment>
+    </unit>
+    <unit id="h01b2a5e" name="agents.topped_up">
+      <segment>
+        <source>agents.topped_up</source>
+        <target>Added {amount}. The balance is now {balance}.</target>
+      </segment>
+    </unit>
+    <unit id="he7fbb20" name="agents.deducted">
+      <segment>
+        <source>agents.deducted</source>
+        <target>Took off {amount}. The balance is now {balance}.</target>
+      </segment>
+    </unit>
+    <unit id="h930bf30" name="agents.error.commission">
+      <segment>
+        <source>agents.error.commission</source>
+        <target>The commission must be a number from 0 to 50.</target>
+      </segment>
+    </unit>
+    <unit id="hbdbe9ef" name="agents.error.phone">
+      <segment>
+        <source>agents.error.phone</source>
+        <target>That doesn't look like a phone number.</target>
+      </segment>
+    </unit>
+    <unit id="h6a8d07d" name="agents.error.note">
+      <segment>
+        <source>agents.error.note</source>
+        <target>The note is too long (255 characters at most).</target>
+      </segment>
+    </unit>
+    <unit id="h07870a6" name="agents.error.amount">
+      <segment>
+        <source>agents.error.amount</source>
+        <target>Enter an amount from ₦0.01 to ₦1,000,000.</target>
+      </segment>
+    </unit>
+    <unit id="haaceac6" name="agents.error.deduct_note">
+      <segment>
+        <source>agents.error.deduct_note</source>
+        <target>Say why you are taking money off the balance.</target>
+      </segment>
+    </unit>
+    <unit id="hcb7ccae" name="agents.error.deduct_balance">
+      <segment>
+        <source>agents.error.deduct_balance</source>
+        <target>The balance is smaller than that amount.</target>
+      </segment>
+    </unit>
+    <unit id="he2f6504" name="agents.saved_audit">
+      <segment>
+        <source>agents.saved_audit</source>
+        <target>Agent settings saved</target>
+      </segment>
+    </unit>
+    <unit id="hc28b3b2" name="agents.topup_audit">
+      <segment>
+        <source>agents.topup_audit</source>
+        <target>Agent balance topped up</target>
+      </segment>
+    </unit>
+    <unit id="h1f77a3a" name="agents.deducted_audit">
+      <segment>
+        <source>agents.deducted_audit</source>
+        <target>Agent balance corrected</target>
+      </segment>
+    </unit>
+    <unit id="h520e001" name="agents.banner">
+      <segment>
+        <source>agents.banner</source>
+        <target>Balance {balance} · your commission {percent}</target>
+      </segment>
+    </unit>
+    <unit id="ha4a1411" name="agents.statement.title">
+      <segment>
+        <source>agents.statement.title</source>
+        <target>My balance and sales</target>
+      </segment>
+    </unit>
+    <unit id="hf5f489c" name="agents.statement.help">
+      <segment>
+        <source>agents.statement.help</source>
+        <target>Your balance pays for the vouchers you make, less your commission. Ask the hotspot owner to top it up when you pay in.</target>
+      </segment>
+    </unit>
+    <unit id="hdab1642" name="agents.sell.title">
+      <segment>
+        <source>agents.sell.title</source>
+        <target>Sell vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h5c57034" name="agents.sell.plan">
+      <segment>
+        <source>agents.sell.plan</source>
+        <target>Plan</target>
+      </segment>
+    </unit>
+    <unit id="h1f64a82" name="agents.sell.customers_pay">
+      <segment>
+        <source>agents.sell.customers_pay</source>
+        <target>Customers pay you</target>
+      </segment>
+    </unit>
+    <unit id="h0014200" name="agents.sell.you_keep">
+      <segment>
+        <source>agents.sell.you_keep</source>
+        <target>You keep (commission)</target>
+      </segment>
+    </unit>
+    <unit id="hea0602d" name="agents.sell.from_balance">
+      <segment>
+        <source>agents.sell.from_balance</source>
+        <target>Taken from your balance</target>
+      </segment>
+    </unit>
+    <unit id="hbcad6f9" name="agents.sell.balance_after">
+      <segment>
+        <source>agents.sell.balance_after</source>
+        <target>Balance after</target>
+      </segment>
+    </unit>
+    <unit id="h72a4887" name="agents.sell.short">
+      <segment>
+        <source>agents.sell.short</source>
+        <target>Your balance is too small for this. Make fewer vouchers or ask for a top-up.</target>
+      </segment>
+    </unit>
+    <unit id="h804be0b" name="agents.sell.submit">
+      <segment>
+        <source>agents.sell.submit</source>
+        <target>Make the vouchers</target>
+      </segment>
+    </unit>
+    <unit id="h4fc24c7" name="agents.sell.no_plans">
+      <segment>
+        <source>agents.sell.no_plans</source>
+        <target>There are no plans to sell yet. Ask the hotspot owner to add plans.</target>
+      </segment>
+    </unit>
+    <unit id="hff7096f" name="agents.sell.commission_line">
+      <segment>
+        <source>agents.sell.commission_line</source>
+        <target>Your commission: {percent} of each sale</target>
+      </segment>
+    </unit>
+    <unit id="h59e0480" name="agents.sell.help">
+      <segment>
+        <source>agents.sell.help</source>
+        <target>Sell each voucher at the plan's price. Your balance pays the price less your commission, when you make the vouchers.</target>
+      </segment>
+    </unit>
+    <unit id="h19a887c" name="agents.sell.done">
+      <segment>
+        <source>agents.sell.done</source>
+        <target>{count, plural, one {Made # voucher} other {Made # vouchers}}: {cost} taken from your balance, {balance} left.</target>
+      </segment>
+    </unit>
+    <unit id="h2e1455a" name="agents.sell.error.plan">
+      <segment>
+        <source>agents.sell.error.plan</source>
+        <target>Choose a plan.</target>
+      </segment>
+    </unit>
+    <unit id="hf22481a" name="agents.sell.error.quantity">
+      <segment>
+        <source>agents.sell.error.quantity</source>
+        <target>Make from 1 to {max} vouchers at a time.</target>
+      </segment>
+    </unit>
+    <unit id="he1d795e" name="agents.sell.error.balance">
+      <segment>
+        <source>agents.sell.error.balance</source>
+        <target>Not enough balance: this costs {cost} and your balance is {balance} ({short} short). Ask the hotspot owner for a top-up.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

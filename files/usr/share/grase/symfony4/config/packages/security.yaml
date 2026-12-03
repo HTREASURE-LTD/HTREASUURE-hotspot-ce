@@ -18,6 +18,8 @@ security:
 
     role_hierarchy:
         # ROLE_CASHIER: sells vouchers (create, print, today's sales); nothing else
+        # ROLE_AGENT: a cashier who pays for vouchers from a prepaid balance (shops, kiosks)
+        ROLE_AGENT: [ROLE_CASHIER]
         ROLE_USER: [ROLE_CREATE, ROLE_REPORTS, ROLE_CASHIER]
         ROLE_ADMIN: ROLE_USER
         ROLE_SUPERADMIN: [ROLE_USER, ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH]
@@ -56,6 +58,7 @@ security:
         - { path: ^/groups, roles: ROLE_ADMIN }
         - { path: ^/vouchers, roles: ROLE_CASHIER }
         - { path: ^/reports, roles: ROLE_ADMIN }
+        - { path: ^/agents, roles: ROLE_ADMIN }
         - { path: ^/site-visits, roles: ROLE_ADMIN }
         - { path: ^/feedback$, roles: ROLE_ADMIN }   # /feedback/settings stays superadmin
         - { path: ^/payments, roles: ROLE_ADMIN }

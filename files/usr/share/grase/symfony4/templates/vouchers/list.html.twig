@@ -3,6 +3,14 @@
 {% block page_title %}{% trans %}vouchers.title{% endtrans %}{% endblock %}
 
 {% block content %}
+    {% if agent %}
+        {% import 'agents/_macros.html.twig' as am %}
+        <div class="alert {{ agent.balance_kobo > 0 ? 'alert-success' : 'alert-danger' }} d-flex flex-wrap align-items-center gap-2" id="agent-balance">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span>{% trans with {balance: am.naira(agent.balance_kobo), percent: am.percent(agent.commission_bp)} %}agents.banner{% endtrans %}</span>
+            <a class="btn btn-sm btn-outline-dark ms-auto" href="{{ path('grase_agent_statement') }}" id="statement-link">{% trans %}agents.statement.title{% endtrans %}</a>
+        </div>
+    {% endif %}
     {% set todayVouchers = sales|reduce((c, r) => c + r.vouchers, 0) %}
     {% set todayValue = sales|reduce((c, r) => c + r.value_kobo, 0) %}
     {% set todayUsed = sales|reduce((c, r) => c + r.used, 0) %}

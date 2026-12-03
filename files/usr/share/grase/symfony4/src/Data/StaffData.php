@@ -11,6 +11,7 @@ class StaffData
 {
     public const ROLES = [
         'staff.role.cashier'    => 'ROLE_CASHIER',
+        'staff.role.agent'      => 'ROLE_AGENT',
         'staff.role.viewer'     => 'ROLE_USER',
         'staff.role.admin'      => 'ROLE_ADMIN',
         'staff.role.superadmin' => 'ROLE_SUPERADMIN',
