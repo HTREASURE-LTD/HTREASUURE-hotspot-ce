@@ -67,7 +67,8 @@ class AlertsTest extends WebTestCase
     protected function tearDown(): void
     {
         SmtpMailer::$sender = null;
-        HealthChecks::$backupStatusFile = HealthChecks::$serviceStates = HealthChecks::$disk = null;
+        HealthChecks::$backupStatusFile = HealthChecks::$disk = null;
+        HealthChecks::$serviceStates = []; // as tests/bootstrap.php sets it
         @unlink($this->statusFile);
         $this->cleanup();
         foreach ($this->saved as $name => $value) {
