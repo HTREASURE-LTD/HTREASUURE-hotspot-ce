@@ -19,6 +19,7 @@ use Symfony\Component\Mime\Email;
  */
 class AlertsTest extends WebTestCase
 {
+    private array $savedHooks = [];
     private const ADMIN = 'phpunit-alerts';
     private const BUYER = 'alerts@phpunit.test';
     private const SETTINGS = [Setting::ALERTS_ENABLED, Setting::ALERTS_TO, Setting::ALERTS_SALES_PERCENT, Setting::ALERTS_STATE, Setting::ALERTS_LOG,
@@ -48,6 +49,8 @@ class AlertsTest extends WebTestCase
         $this->cleanup();
         $this->db->insert('auth', ['username' => self::ADMIN, 'password' => 'unused', 'role' => 'ROLE_SUPERADMIN']);
         $this->statusFile = sys_get_temp_dir() . '/' . uniqid('alerts-backup', true) . '.json';
+        // Put back as found (tests/bootstrap.php sets the default)
+        $this->savedHooks = [HealthChecks::$backupStatusFile, HealthChecks::$serviceStates, HealthChecks::$disk];
         HealthChecks::$backupStatusFile = $this->statusFile;
         HealthChecks::$serviceStates = ['ht-hotspot-chilli' => 'active', 'freeradius' => 'active', 'mariadb' => 'active'];
         HealthChecks::$disk = ['free' => 50e9, 'total' => 100e9];
@@ -67,8 +70,7 @@ class AlertsTest extends WebTestCase
     protected function tearDown(): void
     {
         SmtpMailer::$sender = null;
-        HealthChecks::$backupStatusFile = HealthChecks::$disk = null;
-        HealthChecks::$serviceStates = []; // as tests/bootstrap.php sets it
+        [HealthChecks::$backupStatusFile, HealthChecks::$serviceStates, HealthChecks::$disk] = $this->savedHooks;
         @unlink($this->statusFile);
         $this->cleanup();
         foreach ($this->saved as $name => $value) {

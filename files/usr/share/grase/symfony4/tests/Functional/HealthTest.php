@@ -16,6 +16,7 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 class HealthTest extends WebTestCase
 {
+    private array $savedHooks = [];
     private const ADMIN = 'phpunit-health';
     private const EMAIL = 'health@phpunit.test';
 
@@ -34,6 +35,8 @@ class HealthTest extends WebTestCase
             self::markTestSkipped('Test database not available: ' . $e->getMessage());
         }
         $this->statusFile = sys_get_temp_dir() . '/' . uniqid('backup-status', true) . '.json';
+        // Put back as found (tests/bootstrap.php sets the default)
+        $this->savedHooks = [HealthChecks::$backupStatusFile, HealthChecks::$serviceStates, HealthChecks::$disk];
         HealthChecks::$backupStatusFile = $this->statusFile;
         HealthChecks::$serviceStates = ['ht-hotspot-chilli' => 'active', 'freeradius' => 'active', 'mariadb' => 'active'];
         HealthChecks::$disk = ['free' => 50e9, 'total' => 100e9];
@@ -47,7 +50,7 @@ class HealthTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        HealthChecks::$backupStatusFile = HealthChecks::$serviceStates = HealthChecks::$disk = null;
+        [HealthChecks::$backupStatusFile, HealthChecks::$serviceStates, HealthChecks::$disk] = $this->savedHooks;
         @unlink($this->statusFile);
         $this->db->executeStatement('DELETE FROM payment WHERE email = ?', [self::EMAIL]);
         $this->db->delete('settings', ['setting' => Setting::PAYMENTS_ENABLED]);
