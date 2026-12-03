@@ -475,5 +475,59 @@
         <target>Mun gode da ra’ayinka!</target>
       </segment>
     </unit>
+    <unit id="h1e86b79" name="portal.promo.summary">
+      <segment>
+        <source>portal.promo.summary</source>
+        <target>Kana da lambar rangwame?</target>
+      </segment>
+    </unit>
+    <unit id="h1d05a06" name="portal.promo.label">
+      <segment>
+        <source>portal.promo.label</source>
+        <target>Lambar rangwame</target>
+      </segment>
+    </unit>
+    <unit id="hb1849e4" name="portal.promo.help">
+      <segment>
+        <source>portal.promo.help</source>
+        <target>Za a cire rangwamen kafin ka biya.</target>
+      </segment>
+    </unit>
+    <unit id="h6b533a8" name="portal.promo.saved">
+      <segment>
+        <source>portal.promo.saved</source>
+        <target>Rangwamen {amount} da {code}</target>
+      </segment>
+    </unit>
+    <unit id="h10c987a" name="portal.pay.error_promo_unknown">
+      <segment>
+        <source>portal.pay.error_promo_unknown</source>
+        <target>Ba mu san waccan lambar rangwame ba. Duba yadda ka rubuta ta, ko bar ta babu komai don biyan cikakken farashi.</target>
+      </segment>
+    </unit>
+    <unit id="h3a018aa" name="portal.pay.error_promo_not_started">
+      <segment>
+        <source>portal.pay.error_promo_not_started</source>
+        <target>Ba za a iya amfani da waccan lambar rangwame ba tukuna.</target>
+      </segment>
+    </unit>
+    <unit id="h7831856" name="portal.pay.error_promo_ended">
+      <segment>
+        <source>portal.pay.error_promo_ended</source>
+        <target>Waccan lambar rangwame ta ƙare.</target>
+      </segment>
+    </unit>
+    <unit id="hce0df0a" name="portal.pay.error_promo_used_up">
+      <segment>
+        <source>portal.pay.error_promo_used_up</source>
+        <target>An gama amfani da waccan lambar rangwame.</target>
+      </segment>
+    </unit>
+    <unit id="h2d343c1" name="portal.pay.error_promo_other_plan">
+      <segment>
+        <source>portal.pay.error_promo_other_plan</source>
+        <target>Waccan lambar rangwame ta wani tsari ce daban. Zaɓi wannan tsarin, ko bar lambar babu komai.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

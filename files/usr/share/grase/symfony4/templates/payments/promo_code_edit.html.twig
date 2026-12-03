@@ -1,0 +1,77 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{{ (isNew ? 'promo.new' : 'promo.edit')|trans }}{% endblock %}
+
+{% block content %}
+    {% for error in errors %}<div class="alert alert-danger">{{ error|trans }}</div>{% endfor %}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <form method="post" class="card" id="promo-form" autocomplete="off" novalidate>
+                <input type="hidden" name="_token" value="{{ csrf_token('promo-code') }}">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-code">{% trans %}promo.code{% endtrans %}</label>
+                            <input class="form-control text-uppercase font-monospace" id="promo-code" name="code" maxlength="32" required value="{{ values.code }}" placeholder="WEEKEND20">
+                            <div class="form-text">{% trans %}promo.code.help{% endtrans %}</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-value">{% trans %}promo.discount{% endtrans %}</label>
+                            <div class="input-group">
+                                <select class="form-select flex-grow-0 w-auto" name="kind" id="promo-kind" aria-label="{% trans %}promo.kind{% endtrans %}">
+                                    <option value="percent" {{ values.kind == 'percent' ? 'selected' }}>% {% trans %}promo.kind.percent{% endtrans %}</option>
+                                    <option value="amount" {{ values.kind == 'amount' ? 'selected' }}>₦ {% trans %}promo.kind.amount{% endtrans %}</option>
+                                </select>
+                                <input class="form-control" id="promo-value" name="value" inputmode="decimal" maxlength="10" required value="{{ values.value }}" placeholder="20">
+                            </div>
+                            <div class="form-text">{% trans %}promo.discount.help{% endtrans %}</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-plan">{% trans %}promo.plan{% endtrans %}</label>
+                            <select class="form-select" id="promo-plan" name="plan">
+                                <option value="">{% trans %}promo.all_plans{% endtrans %}</option>
+                                {% for plan in plans %}
+                                    <option value="{{ plan.id }}" {{ values.plan == plan.id ~ '' ? 'selected' }}>{{ plan.name }} (₦{{ (plan.price_kobo / 100)|number_format(plan.price_kobo % 100 ? 2 : 0) }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-max">{% trans %}promo.max_uses{% endtrans %}</label>
+                            <input class="form-control" id="promo-max" name="max_uses" inputmode="numeric" maxlength="7" value="{{ values.max_uses }}" placeholder="{% trans %}promo.unlimited{% endtrans %}">
+                            <div class="form-text">{{ isNew ? 'promo.max_uses.help'|trans : 'promo.max_uses.used'|trans({uses: uses}) }}</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-starts">{% trans %}promo.starts{% endtrans %}</label>
+                            <input class="form-control" type="datetime-local" id="promo-starts" name="starts" value="{{ values.starts }}">
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="promo-ends">{% trans %}promo.ends{% endtrans %}</label>
+                            <input class="form-control" type="datetime-local" id="promo-ends" name="ends" value="{{ values.ends }}">
+                        </div>
+                        <div class="col-12"><div class="form-text mt-0">{% trans %}promo.dates.help{% endtrans %}</div></div>
+                        <div class="col-12">
+                            <label class="form-label" for="promo-note">{% trans %}promo.note{% endtrans %}</label>
+                            <input class="form-control" id="promo-note" name="note" maxlength="255" value="{{ values.note }}" placeholder="{% trans %}promo.note.placeholder{% endtrans %}">
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="promo-active" name="active" value="1" {{ values.active ? 'checked' }}>
+                                <label class="form-check-label" for="promo-active">{% trans %}promo.active{% endtrans %}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <button class="btn btn-primary">{% trans %}promo.save{% endtrans %}</button>
+                    <a class="btn btn-outline-secondary" href="{{ path('grase_promo_codes') }}">{% trans %}promo.cancel{% endtrans %}</a>
+                </div>
+            </form>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="callout callout-info">
+                <h2 class="h6">{% trans %}promo.help.title{% endtrans %}</h2>
+                <p class="mb-0 small">{% trans %}promo.help.body{% endtrans %}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

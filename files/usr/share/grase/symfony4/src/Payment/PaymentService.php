@@ -105,10 +105,11 @@ class PaymentService
     /* ------------------------------------------------------------- payments */
 
     /**
-     * Record a pending payment for a plan; the reference is random (it is also
+     * Record a pending payment for a plan (at the price after a promo code,
+     * from PromoCodes::apply()); the reference is random (it is also
      * what lets the customer see their voucher after paying)
      */
-    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp, ?string $topupUsername = null, ?string $phone = null): array
+    public function createPayment(array $plan, string $provider, string $email, ?string $mac, ?string $clientIp, ?string $topupUsername = null, ?string $phone = null, ?array $promo = null): array
     {
         $payment = [
             'reference'   => 'HT-' . strtoupper(bin2hex(random_bytes(10))),
@@ -116,7 +117,7 @@ class PaymentService
             'plan_id'     => (int) $plan['id'],
             'plan_name'   => (string) $plan['name'],
             'group_id'    => (int) $plan['group_id'],
-            'amount_kobo' => (int) $plan['price_kobo'],
+            'amount_kobo' => null !== $promo ? $promo['amount_kobo'] : (int) $plan['price_kobo'],
             'currency'    => 'NGN',
             'email'       => $email,
             'mac'         => $mac && preg_match('/^([0-9A-F]{2}-){5}[0-9A-F]{2}$/i', $mac) ? strtoupper($mac) : null,
@@ -125,6 +126,8 @@ class PaymentService
             'created_at'  => date('Y-m-d H:i:s'),
             'topup_username' => $topupUsername,
             'phone'       => $phone,
+            'promo_code'  => $promo['code'] ?? null,
+            'discount_kobo' => $promo['discount_kobo'] ?? 0,
         ];
         $this->db->insert('payment', $payment);
 

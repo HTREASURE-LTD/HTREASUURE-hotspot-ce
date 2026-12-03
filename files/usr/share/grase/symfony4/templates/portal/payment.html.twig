@@ -34,7 +34,7 @@
                 </div>
                 <div>
                     <h2 class="card__title">{% trans %}portal.topup.done.title{% endtrans %}</h2>
-                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}</p>
+                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}{% if payment.promo_code %} · {{ 'portal.promo.saved'|trans({code: payment.promo_code, amount: '₦' ~ (payment.discount_kobo / 100)|number_format(payment.discount_kobo % 100 ? 2 : 0)}) }}{% endif %}</p>
                 </div>
             </div>
             <p>{% trans with {voucher: payment.topup_username} %}portal.topup.done.body{% endtrans %}</p>
@@ -47,7 +47,7 @@
                 </div>
                 <div>
                     <h2 class="card__title">{% trans %}portal.pay.paid.title{% endtrans %}</h2>
-                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}</p>
+                    <p class="status__user">{{ payment.plan_name }} · ₦{{ (payment.amount_kobo / 100)|number_format(payment.amount_kobo % 100 ? 2 : 0) }}{% if payment.promo_code %} · {{ 'portal.promo.saved'|trans({code: payment.promo_code, amount: '₦' ~ (payment.discount_kobo / 100)|number_format(payment.discount_kobo % 100 ? 2 : 0)}) }}{% endif %}</p>
                 </div>
             </div>
             <div class="voucher">

@@ -1,0 +1,56 @@
+{% extends "layout.html.twig" %}
+
+{% block page_title %}{% trans %}promo.title{% endtrans %}{% endblock %}
+{% block page_subtitle %}{% trans %}promo.subtitle{% endtrans %}{% endblock %}
+
+{% macro naira(kobo) %}₦{{ (kobo / 100)|number_format(kobo % 100 ? 2 : 0) }}{% endmacro %}
+
+{% block content %}
+    {% import _self as m %}
+    <div class="card">
+        <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_payments') }}"><span class="material-symbols-outlined">arrow_back</span> {% trans %}payments.title{% endtrans %}</a>
+            <a class="btn btn-primary btn-sm ms-auto" href="{{ path('grase_promo_code_new') }}" id="promo-new"><span class="material-symbols-outlined">add</span> {% trans %}promo.new{% endtrans %}</a>
+        </div>
+        <div class="card-body p-0 table-responsive">
+            <table class="table table-hover align-middle mb-0" id="promo-list">
+                <thead>
+                <tr>
+                    <th>{% trans %}promo.code{% endtrans %}</th>
+                    <th>{% trans %}promo.discount{% endtrans %}</th>
+                    <th>{% trans %}promo.plan{% endtrans %}</th>
+                    <th>{% trans %}promo.valid{% endtrans %}</th>
+                    <th class="text-end">{% trans %}promo.uses{% endtrans %}</th>
+                    <th class="text-end">{% trans %}promo.given{% endtrans %}</th>
+                    <th class="text-end">{% trans %}promo.sales{% endtrans %}</th>
+                    <th>{% trans %}payments.col.status{% endtrans %}</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for c in codes %}
+                    {% set state = not c.active ? 'off' : (c.starts_at and c.starts_at > now ? 'scheduled' : (c.ends_at and c.ends_at <= now ? 'ended' : (c.max_uses and c.uses >= c.max_uses ? 'used_up' : 'on'))) %}
+                    <tr data-code="{{ c.code }}">
+                        <td><code class="fs-6">{{ c.code }}</code>{% if c.note %}<div class="small text-body-secondary">{{ c.note }}</div>{% endif %}</td>
+                        <td class="text-nowrap">{{ c.kind == 'percent' ? 'promo.percent_off'|trans({value: c.value}) : 'promo.amount_off'|trans({value: m.naira(c.value)}) }}</td>
+                        <td>{{ c.plan_id ? (c.plan_name ?? '—') : 'promo.all_plans'|trans }}</td>
+                        <td class="small text-nowrap">
+                            {%- if c.starts_at or c.ends_at -%}
+                                {{ c.starts_at ? c.starts_at|date('j M Y, H:i') : '…' }} – {{ c.ends_at ? c.ends_at|date('j M Y, H:i') : '…' }}
+                            {%- else -%}<span class="text-body-secondary">{% trans %}promo.no_dates{% endtrans %}</span>{%- endif -%}
+                        </td>
+                        <td class="text-end text-nowrap">{{ c.uses }}{% if c.max_uses %} / {{ c.max_uses }}{% endif %}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(c.discount_total) }}</td>
+                        <td class="text-end text-nowrap">{{ m.naira(c.paid_total) }}</td>
+                        <td><span class="badge {{ {on: 'text-bg-success', scheduled: 'text-bg-info', ended: 'text-bg-secondary', used_up: 'text-bg-warning', off: 'text-bg-secondary'}[state] }}">{{ ('promo.state.' ~ state)|trans }}</span></td>
+                        <td class="text-end"><a class="btn btn-outline-secondary btn-sm" href="{{ path('grase_promo_code_edit', {id: c.id}) }}" title="{% trans %}promo.edit{% endtrans %}"><span class="material-symbols-outlined">edit</span></a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="9" class="text-center text-body-secondary py-4">{% trans %}promo.none{% endtrans %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer small text-body-secondary">{% trans %}promo.list.help{% endtrans %}</div>
+    </div>
+{% endblock %}
