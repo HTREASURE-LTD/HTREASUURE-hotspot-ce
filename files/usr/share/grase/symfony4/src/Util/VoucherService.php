@@ -235,6 +235,23 @@ class VoucherService
             SQL, [$batchId]);
     }
 
+    /** One account with a password, in the shape of getVouchers() rows; null when there is none */
+    public function getVoucher(string $username): ?array
+    {
+        return $this->db->fetchAssociative(<<<'SQL'
+            SELECT u.UserName AS username,
+                   c.Value AS password,
+                   (SELECT x.Value FROM radcheck x WHERE x.UserName = u.UserName AND x.Attribute = 'Max-Octets' LIMIT 1) AS max_octets,
+                   (SELECT x.Value FROM radcheck x WHERE x.UserName = u.UserName AND x.Attribute = 'Max-All-Session' LIMIT 1) AS max_seconds,
+                   (SELECT g.name FROM radusergroup ug JOIN `groups` g ON g.id = ug.GroupName WHERE ug.UserName = u.UserName ORDER BY ug.priority LIMIT 1) AS group_name,
+                   EXISTS (SELECT 1 FROM radacct a WHERE a.UserName = u.UserName) AS used
+            FROM users u
+            JOIN radcheck c ON c.UserName = u.UserName AND c.Attribute = 'Cleartext-Password'
+            WHERE u.UserName = ?
+            LIMIT 1
+            SQL, [$username]) ?: null;
+    }
+
     private function uniqueUsername(string $prefix, int $length, array $taken): string
     {
         for ($attempt = 0; $attempt < 50; $attempt++) {

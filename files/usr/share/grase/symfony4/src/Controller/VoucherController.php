@@ -8,10 +8,8 @@ use App\Entity\Setting;
 use App\Form\Voucher\VoucherBatchType;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
+use App\Util\VoucherQr;
 use App\Util\VoucherService;
-use chillerlan\QRCode\Output\QRMarkupSVG;
-use chillerlan\QRCode\QRCode;
-use chillerlan\QRCode\QROptions;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -124,47 +122,97 @@ class VoucherController extends AbstractController
     }
 
     /**
-     * Printable A4 tickets with a QR code that fills in the portal login
+     * Printable tickets with a QR code that fills in the portal login: an A4
+     * sheet of 21 (default) or receipt-printer tickets (?size=receipt, 58 mm
+     * wide, one per voucher). ?unused=1 leaves out used vouchers; ?only=<username>
+     * prints one voucher of the batch.
      */
     #[Route('/{id}/print', name: '_print', requirements: ['id' => '\d+'])]
-    public function printAction(int $id, Request $request, PortalBranding $branding, SettingsUtils $settings): Response
+    public function printAction(int $id, Request $request, PortalBranding $branding, SettingsUtils $settings, VoucherQr $qr): Response
     {
         $batch = $this->batchOr404($id);
         $vouchers = $this->vouchers->getVouchers($id);
         if ($request->query->getBoolean('unused')) {
             $vouchers = array_values(array_filter($vouchers, static fn (array $v) => !$v['used']));
         }
+        $only = (string) $request->query->get('only');
+        if ('' !== $only) {
+            $vouchers = array_values(array_filter($vouchers, static fn (array $v) => $v['username'] === $only));
+            if ([] === $vouchers) {
+                throw $this->createNotFoundException();
+            }
+        }
 
-        $lanIp = (string) $settings->getSettingValue(Setting::NETWORK_LAN_IP);
-        $lanIp = filter_var($lanIp, FILTER_VALIDATE_IP) ? $lanIp : '10.1.0.1';
-        $qrOptions = new QROptions([
-            'outputInterface' => QRMarkupSVG::class,
-            'outputBase64'    => false,
-            'eccLevel'        => \chillerlan\QRCode\Common\EccLevel::M,
-            'addQuietzone'    => true,
-            'quietzoneSize'   => 1,
-            'svgAddXmlHeader' => false,
-            'drawLightModules' => false,
+        return $this->renderTickets($vouchers, $batch['name'], $batch['price_kobo'], 'receipt' === $request->query->get('size'), $branding, $settings, $qr);
+    }
+
+    /**
+     * The QR code of one voucher, large on screen: the customer scans it from the
+     * cashier's screen instead of a printed ticket
+     */
+    #[Route('/{id}/qr/{username}.svg', name: '_qr', requirements: ['id' => '\d+', 'username' => '[^/]{1,64}'], methods: ['GET'])]
+    public function qrAction(int $id, string $username, VoucherQr $qr): Response
+    {
+        $this->batchOr404($id);
+        foreach ($this->vouchers->getVouchers($id) as $voucher) {
+            if ($voucher['username'] === $username && null !== $voucher['password']) {
+                return $this->svgResponse($qr->svg($username, (string) $voucher['password']));
+            }
+        }
+        throw $this->createNotFoundException();
+    }
+
+    /** A receipt ticket for any account with a password (admins, from the user's page) */
+    #[Route('/ticket/{username}', name: '_ticket', requirements: ['username' => '[^/]{1,64}'], methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function ticketAction(string $username, Request $request, PortalBranding $branding, SettingsUtils $settings, VoucherQr $qr): Response
+    {
+        $voucher = $this->vouchers->getVoucher($username) ?? throw $this->createNotFoundException();
+
+        return $this->renderTickets([$voucher], $username, null, 'a4' !== $request->query->get('size'), $branding, $settings, $qr);
+    }
+
+    /** The QR code of any account with a password (admins, on the user's page) */
+    #[Route('/ticket/{username}/qr.svg', name: '_ticket_qr', requirements: ['username' => '[^/]{1,64}'], methods: ['GET'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function ticketQrAction(string $username, VoucherQr $qr): Response
+    {
+        $voucher = $this->vouchers->getVoucher($username) ?? throw $this->createNotFoundException();
+
+        return $this->svgResponse($qr->svg($username, (string) $voucher['password']));
+    }
+
+    private function svgResponse(string $svg): Response
+    {
+        return new Response($svg, Response::HTTP_OK, [
+            'Content-Type'  => 'image/svg+xml',
+            // It logs a customer in: keep it out of caches
+            'Cache-Control' => 'no-store, private',
         ]);
+    }
+
+    private function renderTickets(array $vouchers, string $title, ?int $priceKobo, bool $receipt, PortalBranding $branding, SettingsUtils $settings, VoucherQr $qr): Response
+    {
         $groups = [];
         foreach ($this->doctrine->getRepository(Group::class)->findAll() as $group) {
             $groups[$group->getName()] = $group;
         }
-
         foreach ($vouchers as &$voucher) {
-            // Credentials go in the fragment: never sent to any server, read by the portal page
-            $url = sprintf('http://%s/grase/uam#u=%s&p=%s', $lanIp, rawurlencode($voucher['username']), rawurlencode((string) $voucher['password']));
-            $voucher['qr'] = (new QRCode($qrOptions))->render($url);
+            $voucher['qr'] = $qr->svg($voucher['username'], (string) $voucher['password']);
             $voucher['group'] = $groups[$voucher['group_name']] ?? null;
         }
         unset($voucher);
 
-        return $this->render('vouchers/print.html.twig', [
-            'batch'    => $batch,
-            'vouchers' => $vouchers,
-            'portal'   => $branding->forPortal(),
-            'wifiName' => $settings->getSettingValue(Setting::PORTAL_WIFI_NAME),
+        $response = $this->render($receipt ? 'vouchers/print_receipt.html.twig' : 'vouchers/print.html.twig', [
+            'title'     => $title,
+            'vouchers'  => $vouchers,
+            'priceKobo' => $priceKobo,
+            'portal'    => $branding->forPortal(),
+            'wifiName'  => $settings->getSettingValue(Setting::PORTAL_WIFI_NAME),
         ]);
+        $response->headers->set('Cache-Control', 'no-store, private');
+
+        return $response;
     }
 
     #[Route('/{id}.csv', name: '_csv', requirements: ['id' => '\d+'])]

@@ -6444,5 +6444,89 @@ another-site.com</target>
         <target>That promo code is for a different plan. Choose that plan, or leave the code empty.</target>
       </segment>
     </unit>
+    <unit id="hbcecaab" name="vouchers.receipt.title">
+      <segment>
+        <source>vouchers.receipt.title</source>
+        <target>Receipt tickets</target>
+      </segment>
+    </unit>
+    <unit id="h4099d68" name="vouchers.receipt.hint">
+      <segment>
+        <source>vouchers.receipt.hint</source>
+        <target>For 58 mm receipt printers: one ticket per voucher. In the print window, choose the receipt printer and no margins.</target>
+      </segment>
+    </unit>
+    <unit id="h1b8e2b5" name="vouchers.receipt.scan">
+      <segment>
+        <source>vouchers.receipt.scan</source>
+        <target>Connect to the Wi-Fi, then scan with your phone camera to log in</target>
+      </segment>
+    </unit>
+    <unit id="hd5e1168" name="vouchers.receipt.all">
+      <segment>
+        <source>vouchers.receipt.all</source>
+        <target>Receipt tickets</target>
+      </segment>
+    </unit>
+    <unit id="hfbf29b3" name="vouchers.receipt.help">
+      <segment>
+        <source>vouchers.receipt.help</source>
+        <target>One ticket per unused voucher, for a 58 mm receipt printer</target>
+      </segment>
+    </unit>
+    <unit id="h91b7204" name="vouchers.qr.show">
+      <segment>
+        <source>vouchers.qr.show</source>
+        <target>Show QR code</target>
+      </segment>
+    </unit>
+    <unit id="hf1f310b" name="vouchers.qr.show_for">
+      <segment>
+        <source>vouchers.qr.show_for</source>
+        <target>QR code for voucher {username}</target>
+      </segment>
+    </unit>
+    <unit id="hbe4348f" name="vouchers.qr.title">
+      <segment>
+        <source>vouchers.qr.title</source>
+        <target>Scan to log in</target>
+      </segment>
+    </unit>
+    <unit id="ha3fba90" name="vouchers.qr.scan">
+      <segment>
+        <source>vouchers.qr.scan</source>
+        <target>The customer connects to the Wi-Fi, then scans this with their phone camera. The login page opens with the voucher filled in.</target>
+      </segment>
+    </unit>
+    <unit id="hbedc5da" name="vouchers.qr.print">
+      <segment>
+        <source>vouchers.qr.print</source>
+        <target>Print ticket</target>
+      </segment>
+    </unit>
+    <unit id="h0486ba5" name="vouchers.qr.print_a4">
+      <segment>
+        <source>vouchers.qr.print_a4</source>
+        <target>Print on A4</target>
+      </segment>
+    </unit>
+    <unit id="hdb7f231" name="vouchers.qr.close">
+      <segment>
+        <source>vouchers.qr.close</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="hb131630" name="vouchers.qr.card">
+      <segment>
+        <source>vouchers.qr.card</source>
+        <target>Voucher ticket</target>
+      </segment>
+    </unit>
+    <unit id="he3ba8ff" name="vouchers.qr.card.help">
+      <segment>
+        <source>vouchers.qr.card.help</source>
+        <target>A phone on the hotspot's Wi-Fi that scans this code opens the login page with this username and password filled in.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
