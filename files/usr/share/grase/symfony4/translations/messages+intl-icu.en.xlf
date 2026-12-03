@@ -6072,5 +6072,377 @@ another-site.com</target>
         <target>The web server cannot read the backup status in {dir}, so backups may be running without showing here. Fix: sudo chmod 755 /var/lib/ht-hotspot-ce (the upgrade does this for you).</target>
       </segment>
     </unit>
+    <unit id="h10fa4f7" name="promo.title">
+      <segment>
+        <source>promo.title</source>
+        <target>Promo codes</target>
+      </segment>
+    </unit>
+    <unit id="h72c6ab5" name="promo.subtitle">
+      <segment>
+        <source>promo.subtitle</source>
+        <target>Discounts customers type on the portal's pay form</target>
+      </segment>
+    </unit>
+    <unit id="he0a69d9" name="promo.new">
+      <segment>
+        <source>promo.new</source>
+        <target>New promo code</target>
+      </segment>
+    </unit>
+    <unit id="h9a6d94e" name="promo.edit">
+      <segment>
+        <source>promo.edit</source>
+        <target>Edit promo code</target>
+      </segment>
+    </unit>
+    <unit id="h09f8c34" name="promo.code">
+      <segment>
+        <source>promo.code</source>
+        <target>Code</target>
+      </segment>
+    </unit>
+    <unit id="h4e1322f" name="promo.code.help">
+      <segment>
+        <source>promo.code.help</source>
+        <target>3 to 32 letters, numbers, - or _. Customers can type it in small or capital letters.</target>
+      </segment>
+    </unit>
+    <unit id="hf4f07b2" name="promo.discount">
+      <segment>
+        <source>promo.discount</source>
+        <target>Discount</target>
+      </segment>
+    </unit>
+    <unit id="h2ce8582" name="promo.discount.help">
+      <segment>
+        <source>promo.discount.help</source>
+        <target>A percentage (1 to 90) or a naira amount off the plan's price. A code never brings a plan below ₦50.</target>
+      </segment>
+    </unit>
+    <unit id="h531ea2c" name="promo.kind">
+      <segment>
+        <source>promo.kind</source>
+        <target>Kind of discount</target>
+      </segment>
+    </unit>
+    <unit id="h30b2e1d" name="promo.kind.percent">
+      <segment>
+        <source>promo.kind.percent</source>
+        <target>percent off</target>
+      </segment>
+    </unit>
+    <unit id="h447b6d4" name="promo.kind.amount">
+      <segment>
+        <source>promo.kind.amount</source>
+        <target>naira off</target>
+      </segment>
+    </unit>
+    <unit id="h012637b" name="promo.plan">
+      <segment>
+        <source>promo.plan</source>
+        <target>Plan</target>
+      </segment>
+    </unit>
+    <unit id="hf843a29" name="promo.all_plans">
+      <segment>
+        <source>promo.all_plans</source>
+        <target>All plans</target>
+      </segment>
+    </unit>
+    <unit id="hc32c500" name="promo.valid">
+      <segment>
+        <source>promo.valid</source>
+        <target>Valid</target>
+      </segment>
+    </unit>
+    <unit id="h208c0c2" name="promo.no_dates">
+      <segment>
+        <source>promo.no_dates</source>
+        <target>Any time</target>
+      </segment>
+    </unit>
+    <unit id="h0a4dba3" name="promo.uses">
+      <segment>
+        <source>promo.uses</source>
+        <target>Uses</target>
+      </segment>
+    </unit>
+    <unit id="h355fdf1" name="promo.given">
+      <segment>
+        <source>promo.given</source>
+        <target>Discount given</target>
+      </segment>
+    </unit>
+    <unit id="h2e9a01b" name="promo.sales">
+      <segment>
+        <source>promo.sales</source>
+        <target>Paid with code</target>
+      </segment>
+    </unit>
+    <unit id="h6d24f28" name="promo.percent_off">
+      <segment>
+        <source>promo.percent_off</source>
+        <target>{value}% off</target>
+      </segment>
+    </unit>
+    <unit id="hc4b042f" name="promo.amount_off">
+      <segment>
+        <source>promo.amount_off</source>
+        <target>{value} off</target>
+      </segment>
+    </unit>
+    <unit id="hdead0c6" name="promo.state.on">
+      <segment>
+        <source>promo.state.on</source>
+        <target>Active</target>
+      </segment>
+    </unit>
+    <unit id="hf4834a9" name="promo.state.scheduled">
+      <segment>
+        <source>promo.state.scheduled</source>
+        <target>Not started</target>
+      </segment>
+    </unit>
+    <unit id="h852b0ef" name="promo.state.ended">
+      <segment>
+        <source>promo.state.ended</source>
+        <target>Ended</target>
+      </segment>
+    </unit>
+    <unit id="h1ac65f6" name="promo.state.used_up">
+      <segment>
+        <source>promo.state.used_up</source>
+        <target>Used up</target>
+      </segment>
+    </unit>
+    <unit id="hce1a981" name="promo.state.off">
+      <segment>
+        <source>promo.state.off</source>
+        <target>Switched off</target>
+      </segment>
+    </unit>
+    <unit id="hf344471" name="promo.none">
+      <segment>
+        <source>promo.none</source>
+        <target>No promo codes yet. Create one, then share it on a poster, WhatsApp or social media.</target>
+      </segment>
+    </unit>
+    <unit id="h80112d6" name="promo.list.help">
+      <segment>
+        <source>promo.list.help</source>
+        <target>A use is a paid payment with the code. Payments started in the last 30 minutes and not yet paid also hold a use, so the last use can't go to two customers.</target>
+      </segment>
+    </unit>
+    <unit id="ha43e81d" name="promo.max_uses">
+      <segment>
+        <source>promo.max_uses</source>
+        <target>Most uses</target>
+      </segment>
+    </unit>
+    <unit id="h0b5b0c4" name="promo.max_uses.help">
+      <segment>
+        <source>promo.max_uses.help</source>
+        <target>Leave empty for no limit.</target>
+      </segment>
+    </unit>
+    <unit id="hd3bb848" name="promo.max_uses.used">
+      <segment>
+        <source>promo.max_uses.used</source>
+        <target>Used {uses, plural, one {# time} other {# times}} so far. Leave empty for no limit.</target>
+      </segment>
+    </unit>
+    <unit id="h46d39f7" name="promo.unlimited">
+      <segment>
+        <source>promo.unlimited</source>
+        <target>No limit</target>
+      </segment>
+    </unit>
+    <unit id="h74025e5" name="promo.starts">
+      <segment>
+        <source>promo.starts</source>
+        <target>Starts</target>
+      </segment>
+    </unit>
+    <unit id="hf83c05b" name="promo.ends">
+      <segment>
+        <source>promo.ends</source>
+        <target>Ends</target>
+      </segment>
+    </unit>
+    <unit id="hf270f61" name="promo.dates.help">
+      <segment>
+        <source>promo.dates.help</source>
+        <target>Optional. In the hotspot's time zone. Leave both empty for a code that works any time.</target>
+      </segment>
+    </unit>
+    <unit id="h467c6d4" name="promo.note">
+      <segment>
+        <source>promo.note</source>
+        <target>Note (only staff see this)</target>
+      </segment>
+    </unit>
+    <unit id="h8c8927a" name="promo.note.placeholder">
+      <segment>
+        <source>promo.note.placeholder</source>
+        <target>e.g. Christmas poster at the front door</target>
+      </segment>
+    </unit>
+    <unit id="h72b57a2" name="promo.active">
+      <segment>
+        <source>promo.active</source>
+        <target>Customers can use this code</target>
+      </segment>
+    </unit>
+    <unit id="h3c1438a" name="promo.save">
+      <segment>
+        <source>promo.save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="h1e62c35" name="promo.cancel">
+      <segment>
+        <source>promo.cancel</source>
+        <target>Cancel</target>
+      </segment>
+    </unit>
+    <unit id="h20133ea" name="promo.saved">
+      <segment>
+        <source>promo.saved</source>
+        <target>Promo code {code} saved.</target>
+      </segment>
+    </unit>
+    <unit id="hcb4a5e3" name="promo.saved_audit">
+      <segment>
+        <source>promo.saved_audit</source>
+        <target>Promo code saved</target>
+      </segment>
+    </unit>
+    <unit id="ha7eba81" name="promo.help.title">
+      <segment>
+        <source>promo.help.title</source>
+        <target>How promo codes work</target>
+      </segment>
+    </unit>
+    <unit id="hc3c99d7" name="promo.help.body">
+      <segment>
+        <source>promo.help.body</source>
+        <target>When there is at least one active code, the portal's pay form shows "Have a promo code?". The customer pays the lower price, and the Payments list shows the code and the discount. Switch a code off to stop it at once; its uses stay in the report.</target>
+      </segment>
+    </unit>
+    <unit id="h53b697e" name="promo.error.code">
+      <segment>
+        <source>promo.error.code</source>
+        <target>The code must be 3 to 32 letters, numbers, - or _.</target>
+      </segment>
+    </unit>
+    <unit id="h27b778c" name="promo.error.code_taken">
+      <segment>
+        <source>promo.error.code_taken</source>
+        <target>Another promo code already uses that code.</target>
+      </segment>
+    </unit>
+    <unit id="hba07ed6" name="promo.error.percent">
+      <segment>
+        <source>promo.error.percent</source>
+        <target>Enter a percentage from 1 to 90.</target>
+      </segment>
+    </unit>
+    <unit id="h28b54c6" name="promo.error.amount">
+      <segment>
+        <source>promo.error.amount</source>
+        <target>Enter a naira amount, e.g. 100.</target>
+      </segment>
+    </unit>
+    <unit id="he9c81b6" name="promo.error.kind">
+      <segment>
+        <source>promo.error.kind</source>
+        <target>Choose percent off or naira off.</target>
+      </segment>
+    </unit>
+    <unit id="h972082c" name="promo.error.plan">
+      <segment>
+        <source>promo.error.plan</source>
+        <target>Choose a plan from the list.</target>
+      </segment>
+    </unit>
+    <unit id="ha8070b2" name="promo.error.date">
+      <segment>
+        <source>promo.error.date</source>
+        <target>Enter the dates with the date picker.</target>
+      </segment>
+    </unit>
+    <unit id="hb450b50" name="promo.error.dates_order">
+      <segment>
+        <source>promo.error.dates_order</source>
+        <target>The end must be after the start.</target>
+      </segment>
+    </unit>
+    <unit id="h87303fb" name="promo.error.max_uses">
+      <segment>
+        <source>promo.error.max_uses</source>
+        <target>Most uses must be a whole number from 1.</target>
+      </segment>
+    </unit>
+    <unit id="h51cbe1d" name="promo.error.note">
+      <segment>
+        <source>promo.error.note</source>
+        <target>The note can be at most 255 characters.</target>
+      </segment>
+    </unit>
+    <unit id="h1e86b79" name="portal.promo.summary">
+      <segment>
+        <source>portal.promo.summary</source>
+        <target>Have a promo code?</target>
+      </segment>
+    </unit>
+    <unit id="h1d05a06" name="portal.promo.label">
+      <segment>
+        <source>portal.promo.label</source>
+        <target>Promo code</target>
+      </segment>
+    </unit>
+    <unit id="hb1849e4" name="portal.promo.help">
+      <segment>
+        <source>portal.promo.help</source>
+        <target>The discount is taken off before you pay.</target>
+      </segment>
+    </unit>
+    <unit id="h6b533a8" name="portal.promo.saved">
+      <segment>
+        <source>portal.promo.saved</source>
+        <target>{amount} off with {code}</target>
+      </segment>
+    </unit>
+    <unit id="h10c987a" name="portal.pay.error_promo_unknown">
+      <segment>
+        <source>portal.pay.error_promo_unknown</source>
+        <target>We don't know that promo code. Check the spelling, or leave it empty to pay the full price.</target>
+      </segment>
+    </unit>
+    <unit id="h3a018aa" name="portal.pay.error_promo_not_started">
+      <segment>
+        <source>portal.pay.error_promo_not_started</source>
+        <target>That promo code can't be used yet.</target>
+      </segment>
+    </unit>
+    <unit id="h7831856" name="portal.pay.error_promo_ended">
+      <segment>
+        <source>portal.pay.error_promo_ended</source>
+        <target>That promo code has ended.</target>
+      </segment>
+    </unit>
+    <unit id="hce0df0a" name="portal.pay.error_promo_used_up">
+      <segment>
+        <source>portal.pay.error_promo_used_up</source>
+        <target>That promo code has been used up.</target>
+      </segment>
+    </unit>
+    <unit id="h2d343c1" name="portal.pay.error_promo_other_plan">
+      <segment>
+        <source>portal.pay.error_promo_other_plan</source>
+        <target>That promo code is for a different plan. Choose that plan, or leave the code empty.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

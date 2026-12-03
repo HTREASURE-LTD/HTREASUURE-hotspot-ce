@@ -475,5 +475,59 @@
         <target>A dúpẹ́ fún èrò rẹ!</target>
       </segment>
     </unit>
+    <unit id="h1e86b79" name="portal.promo.summary">
+      <segment>
+        <source>portal.promo.summary</source>
+        <target>Ṣé o ní kóòdù ẹ̀dínwó?</target>
+      </segment>
+    </unit>
+    <unit id="h1d05a06" name="portal.promo.label">
+      <segment>
+        <source>portal.promo.label</source>
+        <target>Kóòdù ẹ̀dínwó</target>
+      </segment>
+    </unit>
+    <unit id="hb1849e4" name="portal.promo.help">
+      <segment>
+        <source>portal.promo.help</source>
+        <target>A ó yọ ẹ̀dínwó náà kúrò kí o tó sanwó.</target>
+      </segment>
+    </unit>
+    <unit id="h6b533a8" name="portal.promo.saved">
+      <segment>
+        <source>portal.promo.saved</source>
+        <target>{amount} ẹ̀dínwó pẹ̀lú {code}</target>
+      </segment>
+    </unit>
+    <unit id="h10c987a" name="portal.pay.error_promo_unknown">
+      <segment>
+        <source>portal.pay.error_promo_unknown</source>
+        <target>A kò mọ kóòdù ẹ̀dínwó yẹn. Ṣàyẹ̀wò bí o ṣe kọ ọ́, tàbí fi sílẹ̀ ní òfo láti san iye kíkún.</target>
+      </segment>
+    </unit>
+    <unit id="h3a018aa" name="portal.pay.error_promo_not_started">
+      <segment>
+        <source>portal.pay.error_promo_not_started</source>
+        <target>A kò tíì lè lo kóòdù ẹ̀dínwó yẹn.</target>
+      </segment>
+    </unit>
+    <unit id="h7831856" name="portal.pay.error_promo_ended">
+      <segment>
+        <source>portal.pay.error_promo_ended</source>
+        <target>Kóòdù ẹ̀dínwó yẹn ti parí.</target>
+      </segment>
+    </unit>
+    <unit id="hce0df0a" name="portal.pay.error_promo_used_up">
+      <segment>
+        <source>portal.pay.error_promo_used_up</source>
+        <target>Wọ́n ti lo kóòdù ẹ̀dínwó yẹn tán.</target>
+      </segment>
+    </unit>
+    <unit id="h2d343c1" name="portal.pay.error_promo_other_plan">
+      <segment>
+        <source>portal.pay.error_promo_other_plan</source>
+        <target>Kóòdù ẹ̀dínwó yẹn wà fún ètò mìíràn. Yan ètò yẹn, tàbí fi kóòdù sílẹ̀ ní òfo.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -5,8 +5,10 @@ namespace App\Controller;
 use App\Entity\Setting;
 use App\Payment\PaymentException;
 use App\Payment\PaymentService;
+use App\Payment\PromoCodes;
 use App\Sms\TermiiSms;
 use App\Sms\VoucherSms;
+use App\Util\OpeningHours;
 use App\Util\PortalBranding;
 use App\Util\SettingsUtils;
 use Psr\Log\LoggerInterface;
@@ -32,6 +34,7 @@ class PortalPaymentController extends AbstractController
         private readonly SettingsUtils $settings,
         private readonly LoggerInterface $logger,
         private readonly VoucherSms $sms,
+        private readonly PromoCodes $promoCodes,
     ) {
     }
 
@@ -76,6 +79,16 @@ class PortalPaymentController extends AbstractController
             }
         }
 
+        // Optional: a promo code
+        $promo = null;
+        $promoInput = trim((string) $request->request->get('promo'));
+        if ('' !== $promoInput) {
+            $promo = mb_strlen($promoInput) > 64 ? 'unknown' : $this->promoCodes->apply($promoInput, $plan, OpeningHours::serverNow());
+            if (is_string($promo)) {
+                return $this->result(null, 'error_promo_' . $promo, Response::HTTP_BAD_REQUEST);
+            }
+        }
+
         $payment = $this->payments->createPayment(
             $plan,
             $provider,
@@ -84,6 +97,7 @@ class PortalPaymentController extends AbstractController
             (string) $request->request->get('ip') ?: $request->getClientIp(),
             '' === $topup ? null : $topup,
             $phone,
+            $promo,
         );
         $returnUrl = $this->generateUrl('grase_uam_pay_return', ['reference' => $payment['reference']], UrlGeneratorInterface::ABSOLUTE_URL);
         $returnUrl = $this->onLanAddress($returnUrl, $request);

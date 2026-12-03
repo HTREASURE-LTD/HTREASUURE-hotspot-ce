@@ -54,6 +54,7 @@
         <div class="card-header d-flex flex-wrap gap-2 align-items-center">
             <h3 class="card-title mb-0">{% trans %}payments.list{% endtrans %}</h3>
             <a class="btn btn-outline-primary btn-sm ms-auto" href="{{ path('grase_payment_plans') }}"><span class="material-symbols-outlined">sell</span> {% trans %}payments.plans{% endtrans %}</a>
+            <a class="btn btn-outline-primary btn-sm" href="{{ path('grase_promo_codes') }}"><span class="material-symbols-outlined">local_offer</span> {% trans %}promo.title{% endtrans %}</a>
         </div>
         <div class="card-body">
             <table class="table table-hover align-middle dataTable" data-order='[[0, "desc"]]'>
@@ -74,7 +75,7 @@
                     <tr>
                         <td data-order="{{ p.created_at }}" class="text-nowrap">{{ p.created_at|date('j M Y, H:i') }}</td>
                         <td>{{ p.plan_name }}</td>
-                        <td class="text-end text-nowrap" data-order="{{ p.amount_kobo }}">₦{{ (p.amount_kobo / 100)|number_format(p.amount_kobo % 100 ? 2 : 0) }}</td>
+                        <td class="text-end text-nowrap" data-order="{{ p.amount_kobo }}">₦{{ (p.amount_kobo / 100)|number_format(p.amount_kobo % 100 ? 2 : 0) }}{% if p.promo_code %}<div class="small text-body-secondary" title="{{ 'promo.discount'|trans }}"><code>{{ p.promo_code }}</code> −₦{{ (p.discount_kobo / 100)|number_format(p.discount_kobo % 100 ? 2 : 0) }}</div>{% endif %}</td>
                         <td>
                             <span class="badge {{ {paid: 'text-bg-success', pending: 'text-bg-warning', failed: 'text-bg-danger'}[p.status] ?? 'text-bg-secondary' }}"{% if p.message %} title="{{ p.message }}"{% endif %}>{{ ('payments.status.' ~ p.status)|trans }}</span>
                             {% if p.status == 'failed' and p.message %}<div class="small text-body-secondary">{{ p.message|truncate(60) }}</div>{% endif %}

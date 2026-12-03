@@ -40,7 +40,7 @@ class UamController extends AbstractController
      * @param SettingsUtils          $settingsUtils
      * @param EntityManagerInterface $entityManager
      */
-    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils, EntityManagerInterface $entityManager, private readonly \App\Sms\TermiiSms $termii)
+    public function __construct(TranslatorInterface $translator, SettingsUtils $settingsUtils, EntityManagerInterface $entityManager, private readonly \App\Sms\TermiiSms $termii, private readonly \App\Payment\PromoCodes $promoCodes)
     {
         $this->translator = $translator;
         $this->settingsUtils = $settingsUtils;
@@ -125,6 +125,8 @@ class UamController extends AbstractController
             'feedbackEnabled'  => !$preview && (null === $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED) || (bool) $this->settingsUtils->getSettingValue(Setting::FEEDBACK_ENABLED)),
             'smsVoucher'       => $plans && $this->smsEnabled(),
             'smsDelivery'      => $this->termii->delivery(),
+            // "Have a promo code?" only while a code can be used
+            'promoCodes'       => $plans && $this->promoCodes->anyUsable(\App\Util\OpeningHours::serverNow()),
             // CoovaChilli puts the device's MAC and IP in the portal URL; kept with the payment
             'client'           => ['mac' => (string) $request?->query->get('mac'), 'ip' => (string) $request?->query->get('ip')],
             'rememberDevices'  => (bool) $devices?->isEnabled(),

@@ -112,6 +112,17 @@
                         <span class="field__help">{{ (smsDelivery == 'whatsapp' ? 'portal.pay.phone.help_whatsapp' : (smsDelivery == 'both' ? 'portal.pay.phone.help_both' : 'portal.pay.phone.help'))|trans }}</span>
                     </label>
                 {% endif %}
+                {% if promoCodes %}
+                    <details class="topup" id="promo-details">
+                        <summary>{% trans %}portal.promo.summary{% endtrans %}</summary>
+                        <label class="field">
+                            <span class="field__label">{% trans %}portal.promo.label{% endtrans %}</span>
+                            <input class="field__input" type="text" name="promo" id="promo-code" maxlength="32"
+                                   autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+                            <span class="field__help">{% trans %}portal.promo.help{% endtrans %}</span>
+                        </label>
+                    </details>
+                {% endif %}
                 <details class="topup" id="topup-details">
                     <summary>{% trans %}portal.topup.summary{% endtrans %}</summary>
                     <label class="field">
